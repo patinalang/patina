@@ -21,6 +21,8 @@ fn explicit_panic()
 
 
 
+
+
     (unsafe {
         (((::core::erlang::error as
                     fn(term, term, term) -> term)(((::core::Panic::new as
@@ -163,4 +165,34 @@ fn panic_in_nested_loop(limit: int)
         } as ())
         ((i as int) += (1 as int) as int);
     } as !)
+} as int)
+fn unreachable_without_message()
+    ->
+        int ({
+    (unsafe {
+        (((::core::erlang::error as
+                    fn(term, term, term) -> term)(((::core::Panic::new as
+                        fn(str) -> core::Panic {core::Panic::new})(("internal error: entered unreachable code"
+                        as str)) as core::Panic), (a"none" as atom),
+                ([(((a"error_info" as atom),
+                            (#{(a"module" as atom) =>
+                                    (a"Elixir.Patina.Core.Panic" as atom)} as #{atom => atom}))
+                            as (atom, #{atom => atom}))] as [(atom, #{atom => atom})]))
+                as term).cast_unchecked::<!>() as !)
+    } as int)
+} as int)
+fn unreachable_with_message()
+    ->
+        int ({
+    (unsafe {
+        (((::core::erlang::error as
+                    fn(term, term, term) -> term)(((::core::Panic::new as
+                        fn(str) -> core::Panic {core::Panic::new})(("internal error: entered unreachable code: value was checked"
+                        as str)) as core::Panic), (a"none" as atom),
+                ([(((a"error_info" as atom),
+                            (#{(a"module" as atom) =>
+                                    (a"Elixir.Patina.Core.Panic" as atom)} as #{atom => atom}))
+                            as (atom, #{atom => atom}))] as [(atom, #{atom => atom})]))
+                as term).cast_unchecked::<!>() as !)
+    } as int)
 } as int)

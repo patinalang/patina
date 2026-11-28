@@ -39,6 +39,14 @@ macro_rules! todo {
 }
 
 #[macro_export]
+macro_rules! unreachable {
+    () => { $pkg::panic!(@raise "internal error: entered unreachable code") };
+    ($msg:literal) => {
+        $pkg::panic!(@raise $pkg::concat!("internal error: entered unreachable code: ", $msg))
+    };
+}
+
+#[macro_export]
 #[rustc_diagnostic_item = "matches_macro"]
 #[allow_internal_unstable(non_exhaustive_omitted_patterns_lint, stmt_expr_attributes)]
 macro_rules! matches {

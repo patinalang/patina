@@ -16,7 +16,9 @@
          panic_in_let_else/1,
          todo_in_let_else/1,
          panic_in_loop/1,
-         panic_in_nested_loop/1]).
+         panic_in_nested_loop/1,
+         unreachable_without_message/0,
+         unreachable_with_message/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -136,3 +138,17 @@ panic_in_nested_loop(_limit@0_0) ->
             _i@1_1 = _i@1_0 + 1,
             _$patina_loop(_i@1_1)
     end(_i@1_0).
+
+unreachable_without_message() ->
+    erlang:error('Elixir.Patina.Core.Panic':new(<<"internal error: entered unreachable "
+                                                  "code"/utf8>>),
+                 none,
+                 [{error_info,
+                   #{module => 'Elixir.Patina.Core.Panic'}}]).
+
+unreachable_with_message() ->
+    erlang:error('Elixir.Patina.Core.Panic':new(<<"internal error: entered unreachable "
+                                                  "code: value was checked"/utf8>>),
+                 none,
+                 [{error_info,
+                   #{module => 'Elixir.Patina.Core.Panic'}}]).

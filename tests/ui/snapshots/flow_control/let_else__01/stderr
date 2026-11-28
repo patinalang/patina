@@ -11,7 +11,7 @@ LL |     let (it, first) = it.next();
    |                          ^^^^
    |
 help: there is a method `ne` with a similar name, but with different arguments
-  --> $PATINA_ROOT/patina_core/src/core.pt:466:5
+  --> $PATINA_ROOT/patina_core/src/core.pt:474:5
    |
 LL |     fn ne(self, other: Rhs) -> bool {
    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

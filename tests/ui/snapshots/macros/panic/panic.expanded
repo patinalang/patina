@@ -19,6 +19,8 @@ pub fn explicit_panic() -> int {
 
 
 
+
+
     unsafe {
         ::core::erlang::error(::core::Panic::new("explicit panic"), a"none",
                 [(a"error_info",
@@ -110,5 +112,23 @@ pub fn panic_in_nested_loop(limit: int) -> int {
             j += 1;
         }
         i += 1;
+    }
+}
+pub fn unreachable_without_message() -> int {
+    unsafe {
+        ::core::erlang::error(::core::Panic::new("internal error: entered unreachable code"),
+                a"none",
+                [(a"error_info",
+                            #{a"module" =>
+                                    a"Elixir.Patina.Core.Panic"})]).cast_unchecked::<!>()
+    }
+}
+pub fn unreachable_with_message() -> int {
+    unsafe {
+        ::core::erlang::error(::core::Panic::new("internal error: entered unreachable code: value was checked"),
+                a"none",
+                [(a"error_info",
+                            #{a"module" =>
+                                    a"Elixir.Patina.Core.Panic"})]).cast_unchecked::<!>()
     }
 }

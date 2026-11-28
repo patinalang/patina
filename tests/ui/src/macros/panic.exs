@@ -74,4 +74,14 @@ defmodule PanicTest do
     formatted = IO.chardata_to_string(:erl_error.format_exception(:error, reason, stacktrace))
     assert formatted =~ "exception error: panic: unexpected value\n"
   end
+
+  test "unreachable! raises a Patina.Core.Panic exception with an unreachable-code message" do
+    assert_raise Patina.Core.Panic,
+                 "internal error: entered unreachable code",
+                 &Patina.Panic.unreachable_without_message/0
+
+    assert_raise Patina.Core.Panic,
+                 "internal error: entered unreachable code: value was checked",
+                 &Patina.Panic.unreachable_with_message/0
+  end
 end

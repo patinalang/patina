@@ -43,3 +43,11 @@ pub fn panic_in_nested_loop(limit: int) -> int {
         i += 1;
     }
 }
+
+pub fn unreachable_without_message() -> int {
+    unreachable!()
+}
+
+pub fn unreachable_with_message() -> int {
+    unreachable!("value was checked")
+}
