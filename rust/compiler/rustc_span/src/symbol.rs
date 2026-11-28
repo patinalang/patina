@@ -1203,6 +1203,7 @@ symbols! {
         le,
         legacy_receiver,
         len,
+        len_bits,
         length,
         let_chains,
         let_else,

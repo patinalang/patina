@@ -1,0 +1,39 @@
+use pkg::option::Option::{self, None, Some};
+use pkg::{BinIter, IntoIterator, Iterator};
+
+impl bin {
+    /// Returns a lazy iterator over the `int`-decoded bytes of the binary.
+    #[inline]
+    #[must_use]
+    pub fn iter(self) -> BinIter {
+        BinIter(self)
+    }
+
+    /// Returns the byte size of the `bin`.
+    /// Allowed in guards.
+    #[rustc_intrinsic]
+    #[must_use]
+    pub fn len(self) -> int;
+}
+
+impl Iterator for BinIter {
+    type Item = int;
+
+    #[inline]
+    fn next(self) -> Option<(int, BinIter)> {
+        match self.0 {
+            <<b, rest @ ..>> => Some((b, BinIter(rest))),
+            _ => None,
+        }
+    }
+}
+
+impl IntoIterator for bin {
+    type Item = int;
+    type IntoIter = BinIter;
+
+    #[inline]
+    fn into_iter(self) -> BinIter {
+        self.iter()
+    }
+}

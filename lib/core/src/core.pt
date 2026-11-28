@@ -669,6 +669,12 @@ pub struct MapIter<K, V>(term, PhantomData<(K, V)>);
 #[repr(transparent)]
 pub struct StrIter(str);
 
+#[repr(transparent)]
+pub struct BinIter(bin);
+
+#[repr(transparent)]
+pub struct BitsIter(bits);
+
 impl Iterator for Range<int> {
     type Item = int;
 

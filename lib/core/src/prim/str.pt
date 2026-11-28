@@ -5,6 +5,14 @@ use pkg::{IntoIterator, Iterator, Range, StrIter};
 
 extern mod binary;
 
+/// Every character with the Unicode `White_Space` property as a `str`.
+const WHITESPACE: [str] = [
+    "\u{9}", "\u{A}", "\u{B}", "\u{C}", "\u{D}", "\u{20}", "\u{85}", "\u{A0}", "\u{1680}",
+    "\u{2000}", "\u{2001}", "\u{2002}", "\u{2003}", "\u{2004}", "\u{2005}",
+    "\u{2006}", "\u{2007}", "\u{2008}", "\u{2009}", "\u{200A}",
+    "\u{2028}", "\u{2029}", "\u{202F}", "\u{205F}", "\u{3000}",
+];
+
 impl str {
     /// Returns a lazy iterator over the characters of the string.
     #[inline]
@@ -144,6 +152,18 @@ impl str {
             pattern,
             [a"global" as term, a"trim_all" as term, self.scope_opt(scope)]);
         unsafe { r.cast_unchecked() }
+    }
+
+    /// Splits the string by whitespace.
+    /// 
+    /// The returned list contains sub-strings of the original string
+    /// that are separated by any amount of whitespace.
+    /// 
+    /// 'Whitespace' is defined according to the terms of the Unicode Derived
+    /// Core Property `White_Space`.
+    #[inline]
+    pub fn split_whitespace(self) -> [str] {
+        self.split_trim(WHITESPACE)
     }
 
     #[inline]

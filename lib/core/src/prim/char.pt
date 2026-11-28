@@ -1,0 +1,35 @@
+impl char {
+    #[inline]
+    #[must_use]
+    pub fn len_utf8(self) -> int {
+        <<self>>.len()
+    }
+
+    #[inline]
+    #[must_use]
+    pub fn len_utf16(self) -> int {
+        match self {
+            '\u{0}'..='\u{FFFF}' => 2,
+            _ => 4,
+        }
+    }
+
+    /// Returns `true` if the character has the Unicode `White_Space` property.
+    #[must_use]
+    pub fn is_whitespace(self) -> bool {
+        match self {
+            '\u{9}'..='\u{D}' => true,
+            '\u{20}' => true,
+            '\u{85}' => true,
+            '\u{A0}' => true,
+            '\u{1680}' => true,
+            '\u{2000}'..='\u{200A}' => true,
+            '\u{2028}' => true,
+            '\u{2029}' => true,
+            '\u{202F}' => true,
+            '\u{205F}' => true,
+            '\u{3000}' => true,
+            _ => false,
+        }
+    }
+}

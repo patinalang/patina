@@ -1,0 +1,48 @@
+use pkg::option::Option::{self, None, Some};
+use pkg::{BitsIter, IntoIterator, Iterator};
+
+impl bits {
+    /// Returns a lazy iterator over the bit-string in 8-bit chunks of `bits`.
+    /// If `self.len_bits()` is not divisible by 8, the last chunk will be shorter.
+    #[inline]
+    #[must_use]
+    pub fn iter(self) -> BitsIter {
+        BitsIter(self)
+    }
+
+    /// Returns the number of bytes needed to hold the bitstring, rounded up.
+    /// See [`self.len_bits`] for the exact size in bits.
+    /// Allowed in guards.
+    #[rustc_intrinsic]
+    #[must_use]
+    pub fn len(self) -> int;
+
+    /// Returns the size of the bitstring in bits.
+    /// Allowed in guards.
+    #[rustc_intrinsic]
+    #[must_use]
+    pub fn len_bits(self) -> int;
+}
+
+impl Iterator for BitsIter {
+    type Item = bits;
+
+    #[inline]
+    fn next(self) -> Option<(bits, BitsIter)> {
+        match self.0 {
+            <<chunk: bits(8), rest @ ..>> => Some((chunk, BitsIter(rest))),
+            <<>> => None,
+            tail => Some((tail, BitsIter(<<>>))),
+        }
+    }
+}
+
+impl IntoIterator for bits {
+    type Item = bits;
+    type IntoIter = BitsIter;
+
+    #[inline]
+    fn into_iter(self) -> BitsIter {
+        self.iter()
+    }
+}
