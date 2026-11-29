@@ -24,70 +24,74 @@
 '__info__'(Key) -> module_info(Key).
 
 main() ->
-    _iter@1_0 = begin
-                    _self@0_0 =
-                        'Elixir.Patina.Core.Range.RangeInclusive':new(1, 100),
-                    _self@0_0
+    _iter@3_0 = begin
+                    _self@2_0 = begin
+                                    _start@0_0 = 1,
+                                    _end@1_0 = 100,
+                                    {'Elixir.Patina.Core.Range.RangeInclusive',
+                                     _start@0_0,
+                                     _end@1_0}
+                                end,
+                    _self@2_0
                 end,
-    _iter@1_1 = fun _$patina_loop(_iter@1_0) ->
+    _iter@3_1 = fun _$patina_loop(_iter@3_0) ->
                         case [] of
-                            {'$patina_label_0', _iter@1_2} -> _iter@1_2;
+                            {'$patina_label_0', _iter@3_2} -> _iter@3_2;
                             _ ->
                                 case begin
-                                         _self@2_0 = _iter@1_0,
-                                         case erlang:element(2, _self@2_0) =<
-                                                  erlang:element(3, _self@2_0)
-                                             of
+                                         _self@4_0 = _iter@3_0,
+                                         {'Elixir.Patina.Core.Range.RangeInclusive',
+                                          _start@5_0,
+                                          _end@6_0} =
+                                             _self@4_0,
+                                         case _start@5_0 =< _end@6_0 of
                                              true ->
-                                                 _0@6_0 = begin
-                                                              _element@3_0 =
-                                                                  erlang:element(2,
-                                                                                 _self@2_0),
-                                                              _element@5_0 =
+                                                 _0@9_0 = begin
+                                                              _element@8_0 =
                                                                   begin
-                                                                      _start@4_0 =
-                                                                          erlang:element(2,
-                                                                                         _self@2_0)
+                                                                      _start@7_0 =
+                                                                          _start@5_0
                                                                               +
                                                                               1,
                                                                       erlang:setelement(2,
-                                                                                        _self@2_0,
-                                                                                        _start@4_0)
+                                                                                        _self@4_0,
+                                                                                        _start@7_0)
                                                                   end,
-                                                              {_element@3_0,
-                                                               _element@5_0}
+                                                              {_start@5_0,
+                                                               _element@8_0}
                                                           end,
-                                                 _0@6_0;
+                                                 _0@9_0;
                                              _ -> nil
                                          end
                                      end
                                     of
                                     nil ->
-                                        _branch_value@12_0 = begin
+                                        _branch_value@15_0 = begin
                                                                  '$patina_marker':jump('$patina_label_0',
-                                                                                       _iter@1_0),
+                                                                                       _iter@3_0),
                                                                  []
                                                              end,
-                                        _iter@1_1 = _iter@1_0,
-                                        _branch_value@12_0;
-                                    _value@9_0 = {_n@7_0, _next@8_0}
-                                        when erlang:is_tuple(_value@9_0) andalso
-                                                 erlang:tuple_size(_value@9_0)
+                                        _iter@3_1 = _iter@3_0,
+                                        _branch_value@15_0;
+                                    _value@12_0 = {_n@10_0, _next@11_0}
+                                        when erlang:is_tuple(_value@12_0)
+                                                 andalso
+                                                 erlang:tuple_size(_value@12_0)
                                                      =:= 2 ->
-                                        _iter@1_1 = _next@8_0,
-                                        case _n@7_0 rem 15 =:= 0 of
+                                        _iter@3_1 = _next@11_0,
+                                        case _n@10_0 rem 15 =:= 0 of
                                             true ->
                                                 io:put_chars([[<<"fizzbuzz"/utf8>>]]),
                                                 io:nl(),
                                                 {};
                                             _ ->
-                                                case _n@7_0 rem 3 =:= 0 of
+                                                case _n@10_0 rem 3 =:= 0 of
                                                     true ->
                                                         io:put_chars([[<<"fizz"/utf8>>]]),
                                                         io:nl(),
                                                         {};
                                                     _ ->
-                                                        case _n@7_0 rem 5 =:= 0
+                                                        case _n@10_0 rem 5 =:= 0
                                                             of
                                                             true ->
                                                                 io:put_chars([[<<"buzz"/utf8>>]]),
@@ -95,14 +99,14 @@ main() ->
                                                                 {};
                                                             _ ->
                                                                 io:put_chars(begin
-                                                                                 _element@11_0 =
+                                                                                 _element@14_0 =
                                                                                      begin
-                                                                                         _element@10_0 =
+                                                                                         _element@13_0 =
                                                                                              io_lib:format("~ktp",
-                                                                                                           [_n@7_0]),
-                                                                                         [_element@10_0]
+                                                                                                           [_n@10_0]),
+                                                                                         [_element@13_0]
                                                                                      end,
-                                                                                 [_element@11_0]
+                                                                                 [_element@14_0]
                                                                              end),
                                                                 io:nl(),
                                                                 {}
@@ -110,7 +114,7 @@ main() ->
                                                 end
                                         end
                                 end,
-                                _$patina_loop(_iter@1_1)
+                                _$patina_loop(_iter@3_1)
                         end
-                end(_iter@1_0),
+                end(_iter@3_0),
     {}.

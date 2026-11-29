@@ -20,18 +20,6 @@ LL |     let numbers: [_] = numbers.into_iter().map(Result::unwrap).collect();
    |                        |
    |                        method `map` is available on `[_]`
 
-error[E0599]: no variant, associated function, or constant named `unwrap` found for enum `core::result::Result<T, E>` in the current scope
-  --> tests/ui/src/error/iter_result__05.pt:10:56
-   |
-LL |     let numbers: [_] = numbers.into_iter().map(Result::unwrap).collect();
-   |                                                        ^^^^^^ variant, associated function, or constant not found in `core::result::Result<_, _>`
-   |
-help: there is a method `unwrap_or` with a similar name
-  --> $PATINA_ROOT/patina_core/src/result.pt:89:5
-   |
-LL |     pub fn unwrap_or(self, default: T) -> T {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
 error[E0599]: no method named `map` found for struct `core::ListIter<T>` in the current scope
   --> tests/ui/src/error/iter_result__05.pt:11:42
    |
@@ -46,12 +34,12 @@ error[E0599]: no variant, associated function, or constant named `unwrap_err` fo
 LL |     let errors: [_] = errors.into_iter().map(Result::unwrap_err).collect();
    |                                                      ^^^^^^^^^^ variant, associated function, or constant not found in `core::result::Result<_, _>`
    |
-help: there is a method `unwrap_or` with a similar name
+help: there is a method `unwrap` with a similar name
   --> $PATINA_ROOT/patina_core/src/result.pt:89:5
    |
-LL |     pub fn unwrap_or(self, default: T) -> T {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+LL |     pub fn unwrap(self) -> T {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
 
-error: aborting due to 5 previous errors
+error: aborting due to 4 previous errors
 
 For more information about this error, try `rustc --explain E0599`.

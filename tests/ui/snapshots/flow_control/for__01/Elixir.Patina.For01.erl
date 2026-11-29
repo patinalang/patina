@@ -34,59 +34,58 @@ main() ->
                             _ ->
                                 case begin
                                          _self@2_0 = _iter@1_0,
-                                         case erlang:element(2, _self@2_0) <
-                                                  erlang:element(3, _self@2_0)
-                                             of
+                                         {'Elixir.Patina.Core.Range.Range',
+                                          _start@3_0,
+                                          _end@4_0} =
+                                             _self@2_0,
+                                         case _start@3_0 < _end@4_0 of
                                              true ->
-                                                 _0@6_0 = begin
-                                                              _element@3_0 =
-                                                                  erlang:element(2,
-                                                                                 _self@2_0),
-                                                              _element@5_0 =
+                                                 _0@7_0 = begin
+                                                              _element@6_0 =
                                                                   begin
-                                                                      _start@4_0 =
-                                                                          erlang:element(2,
-                                                                                         _self@2_0)
+                                                                      _start@5_0 =
+                                                                          _start@3_0
                                                                               +
                                                                               1,
                                                                       erlang:setelement(2,
                                                                                         _self@2_0,
-                                                                                        _start@4_0)
+                                                                                        _start@5_0)
                                                                   end,
-                                                              {_element@3_0,
-                                                               _element@5_0}
+                                                              {_start@3_0,
+                                                               _element@6_0}
                                                           end,
-                                                 _0@6_0;
+                                                 _0@7_0;
                                              _ -> nil
                                          end
                                      end
                                     of
                                     nil ->
-                                        _branch_value@12_0 = begin
+                                        _branch_value@13_0 = begin
                                                                  '$patina_marker':jump('$patina_label_0',
                                                                                        _iter@1_0),
                                                                  []
                                                              end,
                                         _iter@1_1 = _iter@1_0,
-                                        _branch_value@12_0;
-                                    _value@9_0 = {_n@7_0, _next@8_0}
-                                        when erlang:is_tuple(_value@9_0) andalso
-                                                 erlang:tuple_size(_value@9_0)
+                                        _branch_value@13_0;
+                                    _value@10_0 = {_n@8_0, _next@9_0}
+                                        when erlang:is_tuple(_value@10_0)
+                                                 andalso
+                                                 erlang:tuple_size(_value@10_0)
                                                      =:= 2 ->
-                                        _iter@1_1 = _next@8_0,
-                                        case _n@7_0 rem 15 =:= 0 of
+                                        _iter@1_1 = _next@9_0,
+                                        case _n@8_0 rem 15 =:= 0 of
                                             true ->
                                                 io:put_chars([[<<"fizzbuzz"/utf8>>]]),
                                                 io:nl(),
                                                 {};
                                             _ ->
-                                                case _n@7_0 rem 3 =:= 0 of
+                                                case _n@8_0 rem 3 =:= 0 of
                                                     true ->
                                                         io:put_chars([[<<"fizz"/utf8>>]]),
                                                         io:nl(),
                                                         {};
                                                     _ ->
-                                                        case _n@7_0 rem 5 =:= 0
+                                                        case _n@8_0 rem 5 =:= 0
                                                             of
                                                             true ->
                                                                 io:put_chars([[<<"buzz"/utf8>>]]),
@@ -94,14 +93,14 @@ main() ->
                                                                 {};
                                                             _ ->
                                                                 io:put_chars(begin
-                                                                                 _element@11_0 =
+                                                                                 _element@12_0 =
                                                                                      begin
-                                                                                         _element@10_0 =
+                                                                                         _element@11_0 =
                                                                                              io_lib:format("~ktp",
-                                                                                                           [_n@7_0]),
-                                                                                         [_element@10_0]
+                                                                                                           [_n@8_0]),
+                                                                                         [_element@11_0]
                                                                                      end,
-                                                                                 [_element@11_0]
+                                                                                 [_element@12_0]
                                                                              end),
                                                                 io:nl(),
                                                                 {}

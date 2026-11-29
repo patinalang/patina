@@ -1,5 +1,6 @@
 use pkg::Iterator;
 use pkg::option::Option::{self, None, Some};
+use self::sealed::Sealed;
 
 pub(pkg) mod sealed {
     pub trait Sealed {}
@@ -19,6 +20,8 @@ pub struct Range<Idx> {
     pub end: Idx,
 }
 
+impl<Idx> Sealed for Range<Idx> {}
+
 /// A closed range `start..=end`.
 #[lang = "RangeInclusive"]
 #[repr(tagged)]
@@ -27,6 +30,8 @@ pub struct RangeInclusive<Idx> {
     pub end: Idx,
 }
 
+impl<Idx> Sealed for RangeInclusive<Idx> {}
+
 /// A range that goes to infinity `start..`.
 #[lang = "RangeFrom"]
 #[repr(transparent)]
@@ -34,12 +39,16 @@ pub struct RangeFrom<Idx> {
     pub start: Idx,
 }
 
+impl<Idx> Sealed for RangeFrom<Idx> {}
+
 /// A range that goes from -infinity `..end`.
 #[lang = "RangeTo"]
 #[repr(transparent)]
 pub struct RangeTo<Idx> {
     pub end: Idx,
 }
+
+impl<Idx> Sealed for RangeTo<Idx> {}
 
 impl<Idx> RangeInclusive<Idx> {
     #[inline]
@@ -54,10 +63,21 @@ impl Iterator for Range<int> {
 
     #[inline]
     fn next(self) -> Option<(int, Range<int>)> {
-        if self.start < self.end {
-            Some((self.start, Range { start: self.start + 1, ..self }))
+        let Range{ start, end } = self;
+        if start < end {
+            Some((start, Range { start: start + 1, ..self }))
         } else {
             None
+        }
+    }
+
+    #[inline]
+    fn count(self) -> int {
+        let Range{ start, end } = self;
+        if start < end {
+            end - start
+        } else {
+            0
         }
     }
 }
@@ -67,10 +87,21 @@ impl Iterator for RangeInclusive<int> {
 
     #[inline]
     fn next(self) -> Option<(int, RangeInclusive<int>)> {
-        if self.start <= self.end {
-            Some((self.start, RangeInclusive { start: self.start + 1, ..self }))
+        let RangeInclusive{ start, end } = self;
+        if start <= end {
+            Some((start, RangeInclusive { start: start + 1, ..self }))
         } else {
             None
+        }
+    }
+
+    #[inline]
+    fn count(self) -> int {
+        let RangeInclusive{ start, end } = self;
+        if start <= end {
+            end - start + 1
+        } else {
+            0
         }
     }
 }
@@ -80,6 +111,12 @@ impl Iterator for RangeFrom<int> {
 
     #[inline]
     fn next(self) -> Option<(int, RangeFrom<int>)> {
-        Some((self.start, RangeFrom { start: self.start + 1, ..self }))
+        let RangeFrom{ start } = self;
+        Some((start, RangeFrom { start: start + 1, ..self }))
+    }
+
+    #[inline]
+    fn count(self) -> int {
+        panic!("cannot count items of an infinite range")
     }
 }

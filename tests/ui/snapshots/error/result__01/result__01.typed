@@ -19,14 +19,15 @@ fn multiply(first_number_str: str, second_number_str: str)
         int ({
     // Let's try using `unwrap()` to get the number out. Will it bite us?
     let first_number =
-        (((first_number_str as str).parse::<int>() as {type error}).unwrap()
-            as {type error});
+        (((first_number_str as str).parse::<int>() as
+                core::result::Result<int, core::prim::int::ParseIntError>).unwrap()
+            as int);
     let second_number =
-        (((second_number_str as str).parse::<int>() as {type error}).unwrap()
-            as {type error});
-    ((first_number as {type error}) * (second_number as {type error}) as
-        {type error})
-} as {type error})
+        (((second_number_str as str).parse::<int>() as
+                core::result::Result<int, core::prim::int::ParseIntError>).unwrap()
+            as int);
+    ((first_number as int) * (second_number as int) as int)
+} as int)
 
 fn main() ({
     let twenty =

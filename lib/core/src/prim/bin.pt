@@ -1,7 +1,15 @@
+use pkg::erlang;
 use pkg::option::Option::{self, None, Some};
+use pkg::range::{Range, RangeFrom, RangeInclusive, RangeTo, SliceIndex};
 use pkg::{BinIter, IntoIterator, Iterator};
 
 impl bin {
+    #[inline]
+    #[must_use]
+    pub fn get<I: SliceIndex<bin>>(self, index: I) -> Option<bin> {
+        index.get(self)
+    }
+
     /// Returns a lazy iterator over the `int`-decoded bytes of the binary.
     #[inline]
     #[must_use]
@@ -26,6 +34,11 @@ impl Iterator for BinIter {
             _ => None,
         }
     }
+
+    #[inline]
+    fn count(self) -> int {
+        self.0.len()
+    }
 }
 
 impl IntoIterator for bin {
@@ -35,5 +48,73 @@ impl IntoIterator for bin {
     #[inline]
     fn into_iter(self) -> BinIter {
         self.iter()
+    }
+}
+
+impl SliceIndex<bin> for Range<int> {
+    #[inline]
+    fn get(self, subject: bin) -> Option<bin> {
+        let Range{ start, end } = self;
+        match subject {
+            <<_: bin(^start), part: bin(end - start), ..>> => Some(part),
+            _ => None,
+        }
+    }
+
+    #[inline]
+    unsafe fn get_unchecked(self, subject: bin) -> bin {
+        let Range{ start, end } = self;
+        let slice = erlang::binary_part(subject, start, end - start);
+        unsafe { slice.cast_unchecked() }
+    }
+}
+
+impl SliceIndex<bin> for RangeInclusive<int> {
+    #[inline]
+    fn get(self, subject: bin) -> Option<bin> {
+        let RangeInclusive{ start, end } = self;
+        Range { start, end: end + 1 }.get(subject)
+    }
+
+    #[inline]
+    unsafe fn get_unchecked(self, subject: bin) -> bin {
+        let RangeInclusive{ start, end } = self;
+        unsafe { Range { start, end: end + 1 }.get_unchecked(subject) }
+    }
+}
+
+impl SliceIndex<bin> for RangeFrom<int> {
+    #[inline]
+    fn get(self, subject: bin) -> Option<bin> {
+        let RangeFrom{ start } = self;
+        match subject {
+            <<_: bin(^start), part @ ..>> => Some(part),
+            _ => None,
+        }
+    }
+
+    #[inline]
+    unsafe fn get_unchecked(self, subject: bin) -> bin {
+        let RangeFrom{ start } = self;
+        let slice = erlang::binary_part(subject, start, subject.len() - start);
+        unsafe { slice.cast_unchecked() }
+    }
+}
+
+impl SliceIndex<bin> for RangeTo<int> {
+    #[inline]
+    fn get(self, subject: bin) -> Option<bin> {
+        let RangeTo{ end } = self;
+        match subject {
+            <<part: bin(^end), ..>> => Some(part),
+            _ => None,
+        }
+    }
+
+    #[inline]
+    unsafe fn get_unchecked(self, subject: bin) -> bin {
+        let RangeTo{ end } = self;
+        let slice = erlang::binary_part(subject, 0, end);
+        unsafe { slice.cast_unchecked() }
     }
 }

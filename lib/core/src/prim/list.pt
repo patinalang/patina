@@ -115,6 +115,11 @@ impl<T> Iterator for ListIter<T> {
             [] => None,
         }
     }
+
+    #[inline]
+    fn count(self) -> int {
+        self.0.count()
+    }
 }
 
 impl<T> IntoIterator for [T] {

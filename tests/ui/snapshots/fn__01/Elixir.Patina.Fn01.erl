@@ -73,62 +73,64 @@ fizzbuzz(_n@0_0) ->
     end.
 
 fizzbuzz_to(_n@0_0) ->
-    _iter@2_0 = begin
-                    _self@1_0 =
-                        'Elixir.Patina.Core.Range.RangeInclusive':new(1,
-                                                                      _n@0_0),
-                    _self@1_0
+    _iter@4_0 = begin
+                    _self@3_0 = begin
+                                    _start@1_0 = 1,
+                                    _end@2_0 = _n@0_0,
+                                    {'Elixir.Patina.Core.Range.RangeInclusive',
+                                     _start@1_0,
+                                     _end@2_0}
+                                end,
+                    _self@3_0
                 end,
-    _iter@2_1 = fun _$patina_loop(_iter@2_0) ->
+    _iter@4_1 = fun _$patina_loop(_iter@4_0) ->
                         case [] of
-                            {'$patina_label_0', _iter@2_2} -> _iter@2_2;
+                            {'$patina_label_0', _iter@4_2} -> _iter@4_2;
                             _ ->
                                 case begin
-                                         _self@3_0 = _iter@2_0,
-                                         case erlang:element(2, _self@3_0) =<
-                                                  erlang:element(3, _self@3_0)
-                                             of
+                                         _self@5_0 = _iter@4_0,
+                                         {'Elixir.Patina.Core.Range.RangeInclusive',
+                                          _start@6_0,
+                                          _end@7_0} =
+                                             _self@5_0,
+                                         case _start@6_0 =< _end@7_0 of
                                              true ->
-                                                 _0@7_0 = begin
-                                                              _element@4_0 =
-                                                                  erlang:element(2,
-                                                                                 _self@3_0),
-                                                              _element@6_0 =
-                                                                  begin
-                                                                      _start@5_0 =
-                                                                          erlang:element(2,
-                                                                                         _self@3_0)
-                                                                              +
-                                                                              1,
-                                                                      erlang:setelement(2,
-                                                                                        _self@3_0,
-                                                                                        _start@5_0)
-                                                                  end,
-                                                              {_element@4_0,
-                                                               _element@6_0}
-                                                          end,
-                                                 _0@7_0;
+                                                 _0@10_0 = begin
+                                                               _element@9_0 =
+                                                                   begin
+                                                                       _start@8_0 =
+                                                                           _start@6_0
+                                                                               +
+                                                                               1,
+                                                                       erlang:setelement(2,
+                                                                                         _self@5_0,
+                                                                                         _start@8_0)
+                                                                   end,
+                                                               {_start@6_0,
+                                                                _element@9_0}
+                                                           end,
+                                                 _0@10_0;
                                              _ -> nil
                                          end
                                      end
                                     of
                                     nil ->
-                                        _branch_value@11_0 = begin
+                                        _branch_value@14_0 = begin
                                                                  '$patina_marker':jump('$patina_label_0',
-                                                                                       _iter@2_0),
+                                                                                       _iter@4_0),
                                                                  []
                                                              end,
-                                        _iter@2_1 = _iter@2_0,
-                                        _branch_value@11_0;
-                                    _value@10_0 = {_n@8_0, _next@9_0}
-                                        when erlang:is_tuple(_value@10_0)
+                                        _iter@4_1 = _iter@4_0,
+                                        _branch_value@14_0;
+                                    _value@13_0 = {_n@11_0, _next@12_0}
+                                        when erlang:is_tuple(_value@13_0)
                                                  andalso
-                                                 erlang:tuple_size(_value@10_0)
+                                                 erlang:tuple_size(_value@13_0)
                                                      =:= 2 ->
-                                        _iter@2_1 = _next@9_0,
-                                        fizzbuzz(_n@8_0)
+                                        _iter@4_1 = _next@12_0,
+                                        fizzbuzz(_n@11_0)
                                 end,
-                                _$patina_loop(_iter@2_1)
+                                _$patina_loop(_iter@4_1)
                         end
-                end(_iter@2_0),
+                end(_iter@4_0),
     {}.

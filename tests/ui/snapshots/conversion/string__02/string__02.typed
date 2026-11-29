@@ -16,19 +16,21 @@ use core::prelude::*;
 
 fn main() ({
     let parsed: int =
-        ((("5" as str).parse() as {type error}).unwrap() as {type error});
+        ((("5" as str).parse() as
+                core::result::Result<int, core::prim::int::ParseIntError>).unwrap()
+            as int);
     let turbo_parsed =
-        ((("10" as str).parse::<int>() as {type error}).unwrap() as
-            {type error});
-    let sum =
-        ((parsed as {type error}) + (turbo_parsed as {type error}) as
-            {type error});
+        ((("10" as str).parse::<int>() as
+                core::result::Result<int, core::prim::int::ParseIntError>).unwrap()
+            as int);
+
+    let sum = ((parsed as int) + (turbo_parsed as int) as int);
     ({
         ((::core::io::put_chars as
                 fn(term) -> term)(([([("Sum: " as str),
                             ((::core::patina_fmt::debug as
-                                    fn(term) -> term)((sum as {type error})) as term)] as
-                        [term])] as [[term]])) as term);
+                                    fn(term) -> term)((sum as int)) as term)] as [term])] as
+                [[term]])) as term);
         ((::core::io::nl as fn() -> term)() as term);
     } as ());
 } as ())

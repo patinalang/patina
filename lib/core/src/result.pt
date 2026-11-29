@@ -86,6 +86,15 @@ impl<T, E> Result<T, E> {
     }
 
     #[inline]
+    pub fn unwrap(self) -> T {
+        match self {
+            Ok(v) => v,
+            // TODO: Add the value to format as soon as panic! supports formatting.
+            Err(_) => panic!("called `Result::unwrap()` on an `Err` value"),
+        }
+    }
+
+    #[inline]
     pub fn unwrap_or(self, default: T) -> T {
         match self {
             Ok(v) => v,

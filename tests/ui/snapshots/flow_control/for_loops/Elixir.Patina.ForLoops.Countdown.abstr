@@ -135,6 +135,12 @@
           {function,
            {atom,{143,19},'Elixir.Patina.ForLoops.Countdown'},
            {atom,{143,19},'core::Iterator::next'},
+           {integer,{143,19},2}}},
+         {'fun',
+          {143,19},
+          {function,
+           {atom,{143,19},'Elixir.Patina.Core'},
+           {atom,{143,19},'core::Iterator::count'},
            {integer,{143,19},2}}}]},
        {tuple,{143,19},[]},
        {tuple,{143,19},[]}]}]}]}]

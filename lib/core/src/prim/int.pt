@@ -1,0 +1,19 @@
+use pkg::result::Result::{self, Err, Ok};
+use pkg::erlang;
+use pkg::prim::str::FromStr;
+
+pub struct ParseIntError;
+
+impl FromStr for int {
+    type Err = ParseIntError;
+
+    #[inline]
+    fn from_str(s: str) -> Result<Self, Self::Err> {
+        try {
+            let r = erlang::binary_to_integer(s);
+            Ok(unsafe{ r.cast_unchecked() })
+        } catch {
+            error(a"badarg") => Err(ParseIntError)
+        }
+    }
+}

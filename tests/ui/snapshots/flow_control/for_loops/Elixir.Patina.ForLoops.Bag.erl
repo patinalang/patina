@@ -33,7 +33,8 @@
 'core::IntoIterator::$patina_type::IntoIter'(_witness_IntoIterator@0_0) ->
     _witness_Iterator@1_0 =
         {{fun 'Elixir.Patina.Core.ListIter':'core::Iterator::$patina_type::Item'/1,
-          fun 'Elixir.Patina.Core.ListIter':'core::Iterator::next'/2},
+          fun 'Elixir.Patina.Core.ListIter':'core::Iterator::next'/2,
+          fun 'Elixir.Patina.Core.ListIter':'core::Iterator::count'/2},
          {},
          {}},
     {_witness_Iterator@1_0}.

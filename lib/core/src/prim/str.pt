@@ -1,7 +1,7 @@
 use pkg::convert::{From, Into};
 use pkg::option::Option::{self, None, Some};
-use pkg::pattern::{ErlBinaryPattern, Pattern, Replacement, ReversePattern};
-use pkg::range::sealed::Sealed;
+use pkg::pattern::{ErlStringPattern, Pattern, Replacement, ReversePattern};
+use pkg::result::Result::{self, Err, Ok};
 use pkg::range::{Range, RangeFrom, RangeInclusive, RangeTo, SliceIndex};
 use pkg::{IntoIterator, Iterator, StrIter, erlang};
 use pkg::util::cached;
@@ -18,7 +18,17 @@ const WHITESPACE: [char] = [
     '\u{2028}', '\u{2029}', '\u{202F}', '\u{205F}', '\u{3000}',
 ];
 
+pub struct Utf8Error;
+
 impl str {
+    #[inline]
+    pub fn from_utf8(bytes: bin) -> Result<str, Utf8Error> {
+        match unicode::characters_to_binary(bytes) {
+            bin(s) => unsafe { Ok((s as term).cast_unchecked()) },
+            _ => Err(Utf8Error)
+        }
+    }
+
     #[inline]
     #[must_use]
     pub fn get<I: SliceIndex<str>>(self, index: I) -> Option<str> {
@@ -99,7 +109,7 @@ impl str {
     /// Core Property `White_Space`.
     pub fn split_whitespace(self) -> [str] {
         let pattern =
-            cached(a"Patina.Core.Str.WHITESPACE_COMPILED", || ErlBinaryPattern::from(WHITESPACE).compile());
+            cached(a"Patina.Core.Str.WHITESPACE_COMPILED", || ErlStringPattern::from(WHITESPACE).compile());
 
         self.split_trim(pattern)
     }
@@ -119,7 +129,7 @@ impl str {
     /// 'Line-break' is either a "\n" or a "\r\n" sequence.
     pub fn lines(self) -> [str] {
         let pattern =
-            cached(a"Patina.Core.Str.NEWLINE_COMPILED", || ErlBinaryPattern::from(["\n", "\r\n"]).compile());
+            cached(a"Patina.Core.Str.NEWLINE_COMPILED", || ErlStringPattern::from(["\n", "\r\n"]).compile());
 
         self.split_trim(pattern)
     }
@@ -265,12 +275,34 @@ impl str {
 
     #[inline]
     pub fn starts_with<P: Pattern>(self, pattern: P) -> bool {
-        pattern.is_prefix_of(self)
+        pattern.find_prefix_of(self).is_some()
     }
 
     #[inline]
     pub fn ends_with<P: ReversePattern>(self, pattern: P) -> bool {
-        pattern.is_suffix_of(self)
+        pattern.find_suffix_of(self).is_some()
+    }
+
+    #[inline]
+    pub fn strip_prefix<P: Pattern>(self, pattern: P) -> Option<str> {
+        pattern.find_prefix_of(self)
+            .map(|prefix| unsafe { self.get_unchecked(prefix.len()..) })
+    }
+
+    #[inline]
+    pub fn strip_suffix<P: ReversePattern>(self, pattern: P) -> Option<str> {
+        pattern.find_suffix_of(self)
+            .map(|suffix| unsafe { self.get_unchecked(..(self.len()-suffix.len())) })
+    }
+
+    #[inline]
+    pub fn contains<P: Pattern>(self, pattern: P) -> bool {
+        pattern.find_first_in(self).is_some()
+    }
+
+    #[inline]
+    pub fn parse<F: FromStr>(self) -> Result<F, <F as FromStr>::Err> {
+        <F as FromStr>::from_str(self)
     }
 }
 
@@ -284,6 +316,11 @@ impl Iterator for StrIter {
             _ => None,
         }
     }
+
+    #[inline]
+    fn count(self) -> int {
+        self.0.chars().count()
+    }
 }
 
 impl IntoIterator for str {
@@ -295,8 +332,6 @@ impl IntoIterator for str {
         self.iter()
     }
 }
-
-impl Sealed for Range<int> {}
 
 impl SliceIndex<str> for Range<int> {
     #[inline]
@@ -312,13 +347,12 @@ impl SliceIndex<str> for Range<int> {
 
     #[inline]
     unsafe fn get_unchecked(self, subject: str) -> str {
+        // TODO: assert_debug would be great here for invariant checking in debug builds
         let Range{ start, end } = self;
         let slice = erlang::binary_part(subject, start, end - start);
         unsafe { slice.cast_unchecked() }
     }
 }
-
-impl Sealed for RangeInclusive<int> {}
 
 impl SliceIndex<str> for RangeInclusive<int> {
     #[inline]
@@ -329,12 +363,11 @@ impl SliceIndex<str> for RangeInclusive<int> {
 
     #[inline]
     unsafe fn get_unchecked(self, subject: str) -> str {
+        // TODO: assert_debug would be great here for invariant checking in debug builds
         let RangeInclusive{ start, end } = self;
         unsafe { Range { start, end: end + 1 }.get_unchecked(subject) }
     }
 }
-
-impl Sealed for RangeFrom<int> {}
 
 impl SliceIndex<str> for RangeFrom<int> {
     #[inline]
@@ -355,8 +388,6 @@ impl SliceIndex<str> for RangeFrom<int> {
     }
 }
 
-impl Sealed for RangeTo<int> {}
-
 impl SliceIndex<str> for RangeTo<int> {
     #[inline]
     fn get(self, subject: str) -> Option<str> {
@@ -374,4 +405,9 @@ impl SliceIndex<str> for RangeTo<int> {
         let slice = erlang::binary_part(subject, 0, end);
         unsafe { slice.cast_unchecked() }
     }
+}
+
+pub trait FromStr {
+    type Err;
+    fn from_str(s: str) -> Result<Self, Self::Err>;
 }

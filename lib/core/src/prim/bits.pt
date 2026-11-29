@@ -35,6 +35,11 @@ impl Iterator for BitsIter {
             tail => Some((tail, BitsIter(<<>>))),
         }
     }
+
+    #[inline]
+    fn count(self) -> int {
+        self.0.len()
+    }
 }
 
 impl IntoIterator for bits {

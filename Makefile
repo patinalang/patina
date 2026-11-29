@@ -127,7 +127,7 @@ $(COPYRIGHT_HTML): $(GENERATE_COPYRIGHT) Cargo.lock $(LICENSE_METADATA)
 		DEST_LIBSTD="$(abspath $(TOOLS_TARGET)/COPYRIGHT-library.html)" \
 		$(GENERATE_COPYRIGHT)
 
-$(CORE_APP): $(PATINA) $(CORE_SRC)/Patina.toml $(wildcard $(CORE_SRC)/src/**/*) $(CORE_ERL) $(CORE_APP_SRC)
+$(CORE_APP): $(PATINA) $(CORE_SRC)/Patina.toml $(shell find $(CORE_SRC)/src -type f -name '*.pt') $(CORE_ERL) $(CORE_APP_SRC)
 	rm -rf $(CORE)
 	mkdir -p $(CORE_EBIN)
 	cp -R $(CORE_SRC)/Patina.toml $(CORE_SRC)/src $(CORE_SRC)/erl_src $(CORE)

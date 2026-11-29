@@ -28,7 +28,8 @@ fn main() ({
     let numbers: [_] =
         ((((numbers as [{type error}]).into_iter() as
                     core::ListIter<{type error}>).map((Result::unwrap as
-                    {type error})) as {type error}).collect() as {type error});
+                    fn(core::result::Result<{type error}, {type error}>) -> {type error} {core::result::Result::<{type error}, {type error}>::unwrap}))
+                as {type error}).collect() as {type error});
     let errors: [_] =
         ((((errors as [{type error}]).into_iter() as
                     core::ListIter<{type error}>).map((Result::unwrap_err as

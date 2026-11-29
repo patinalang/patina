@@ -22,6 +22,11 @@ error[E0599]: no associated function or constant named `from_str` found for type
 LL |     let Ok(count) = int::from_str(count_str) else {
    |                          ^^^^^^^^ associated function or constant not found in `int`
    |
+   = help: items from traits can only be used if the trait is in scope
+help: trait `FromStr` which provides `from_str` is implemented but not in scope; perhaps you want to import it
+   |
+LL + use pkg::core::prim::str::FromStr;
+   |
 help: there is an associated function `from` with a similar name
    |
 LL -     let Ok(count) = int::from_str(count_str) else {

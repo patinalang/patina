@@ -35,7 +35,16 @@ pub trait Pattern {
             .map(|Range{ start, end }| unsafe { (subject.get_unchecked(..start), subject.get_unchecked(end..)) })
     }
 
-    fn is_prefix_of(self, subject: str) -> bool;
+    #[inline]
+    fn find_prefix_of(self, subject: str) -> Option<str> {
+        self.find_first_in(subject).and_then(|Range{ start, end }| {
+            if start == 0 {
+                Some(unsafe { subject.get_unchecked(..end) })
+            } else {
+                None
+            }
+        })
+    }
 
     #[inline]
     fn is_contained_in(self, subject: str) -> bool {
@@ -44,11 +53,11 @@ pub trait Pattern {
 }
 
 pub trait ReversePattern: Pattern {
-    fn is_suffix_of(self, subject: str) -> bool;
+    fn find_suffix_of(self, subject: str) -> Option<str>;
 }
 
 #[repr(transparent)]
-pub enum ErlBinaryPattern {
+pub enum ErlStringPattern {
     #[repr(atom)]
     Empty,
     Single(str),
@@ -56,63 +65,63 @@ pub enum ErlBinaryPattern {
     Compiled{ p: (term, term) },
 }
 
-impl From<char> for ErlBinaryPattern {
+impl From<char> for ErlStringPattern {
     #[inline]
-    fn from(c: char) -> ErlBinaryPattern {
-        ErlBinaryPattern::Single(<<c>>)
+    fn from(c: char) -> ErlStringPattern {
+        ErlStringPattern::Single(<<c>>)
     }
 }
 
-impl From<str> for ErlBinaryPattern {
+impl From<str> for ErlStringPattern {
     #[inline]
-    fn from(s: str) -> ErlBinaryPattern {
+    fn from(s: str) -> ErlStringPattern {
         match s {
-            "" => ErlBinaryPattern::Empty,
-            s => ErlBinaryPattern::Single(s)
+            "" => ErlStringPattern::Empty,
+            s => ErlStringPattern::Single(s)
         }
     }
 }
 
-impl From<[char]> for ErlBinaryPattern {
+impl From<[char]> for ErlStringPattern {
     #[inline]
-    fn from(cs: [char]) -> ErlBinaryPattern {
+    fn from(cs: [char]) -> ErlStringPattern {
         match cs {
-            [] => ErlBinaryPattern::Empty,
-            cs => ErlBinaryPattern::Many(cs.map(|c| <<c>>))
+            [] => ErlStringPattern::Empty,
+            cs => ErlStringPattern::Many(cs.map(|c| <<c>>))
         }
     }
 }
 
-impl From<[str]> for ErlBinaryPattern {
+impl From<[str]> for ErlStringPattern {
     #[inline]
-    fn from(strs: [str]) -> ErlBinaryPattern {
+    fn from(strs: [str]) -> ErlStringPattern {
         if strs.is_empty() || strs.contains("") {
-            ErlBinaryPattern::Empty
+            ErlStringPattern::Empty
         } else {
-            ErlBinaryPattern::Many(strs)
+            ErlStringPattern::Many(strs)
         }
     }
 }
 
-impl ErlBinaryPattern {
+impl ErlStringPattern {
     #[inline]
-    pub fn compile(self) -> ErlBinaryPattern {
+    pub fn compile(self) -> ErlStringPattern {
         match self {
-            ErlBinaryPattern::Empty | ErlBinaryPattern::Compiled{ .. } => self,
+            ErlStringPattern::Empty | ErlStringPattern::Compiled{ .. } => self,
             _ => {
                 let p = binary::compile_pattern(self);
-                ErlBinaryPattern::Compiled{ p: unsafe { p.cast_unchecked() } }
+                ErlStringPattern::Compiled{ p: unsafe { p.cast_unchecked() } }
             }
         }
     }
 }
 
-impl<T: Into<ErlBinaryPattern>> Pattern for T {
+impl<T: Into<ErlStringPattern>> Pattern for T {
     #[inline]
     fn find_first_in(self, subject: str) -> Option<Range<int>> {
-        let pattern: ErlBinaryPattern = self.into();
+        let pattern: ErlStringPattern = self.into();
 
-        if let ErlBinaryPattern::Empty = pattern {
+        if let ErlStringPattern::Empty = pattern {
             return Some(Range{ start: 0, end: 0 });
         }
 
@@ -124,9 +133,9 @@ impl<T: Into<ErlBinaryPattern>> Pattern for T {
 
     #[inline]
     fn find_in(self, subject: str) -> [Range<int>] {
-        let pattern: ErlBinaryPattern = self.into();
+        let pattern: ErlStringPattern = self.into();
 
-        if let ErlBinaryPattern::Empty = pattern {
+        if let ErlStringPattern::Empty = pattern {
             let mut ranges = [Range{ start: 0, end: 0 }];
             let mut pos = 0;
             while pos < subject.len() {
@@ -144,9 +153,9 @@ impl<T: Into<ErlBinaryPattern>> Pattern for T {
 
     #[inline]
     fn replace_in(self, subject: str, replacement: Replacement) -> str {
-        let pattern: ErlBinaryPattern = self.into();
+        let pattern: ErlStringPattern = self.into();
 
-        if let ErlBinaryPattern::Empty = pattern {
+        if let ErlStringPattern::Empty = pattern {
             let replace = match replacement {
                 Replacement::Static(s) => |_| s,
                 Replacement::Dynamic(f) => f,
@@ -164,9 +173,9 @@ impl<T: Into<ErlBinaryPattern>> Pattern for T {
 
     #[inline]
     fn replace_first_in(self, subject: str, replacement: Replacement) -> str {
-        let pattern: ErlBinaryPattern = self.into();
+        let pattern: ErlStringPattern = self.into();
 
-        if let ErlBinaryPattern::Empty = pattern {
+        if let ErlStringPattern::Empty = pattern {
             let r = match replacement {
                 Replacement::Static(s) => s,
                 Replacement::Dynamic(f) => f(""),
@@ -180,9 +189,9 @@ impl<T: Into<ErlBinaryPattern>> Pattern for T {
 
     #[inline]
     fn split_in(self, subject: str) -> [str] {
-        let pattern: ErlBinaryPattern = self.into();
+        let pattern: ErlStringPattern = self.into();
 
-        if let ErlBinaryPattern::Empty = pattern {
+        if let ErlStringPattern::Empty = pattern {
             return ["", ..subject.chars().map(|c| <<c>>)].concat([""]);
         }
 
@@ -192,9 +201,9 @@ impl<T: Into<ErlBinaryPattern>> Pattern for T {
 
     #[inline]
     fn split_trim_in(self, subject: str) -> [str] {
-        let pattern: ErlBinaryPattern = self.into();
+        let pattern: ErlStringPattern = self.into();
 
-        if let ErlBinaryPattern::Empty = pattern {
+        if let ErlStringPattern::Empty = pattern {
             return subject.chars().map(|c| <<c>>);
         }
 
@@ -204,9 +213,9 @@ impl<T: Into<ErlBinaryPattern>> Pattern for T {
 
     #[inline]
     fn split_first_in(self, subject: str) -> Option<(str, str)> {
-        let pattern: ErlBinaryPattern = self.into();
+        let pattern: ErlStringPattern = self.into();
 
-        if let ErlBinaryPattern::Empty = pattern {
+        if let ErlStringPattern::Empty = pattern {
             return Some(("", subject));
         }
 
@@ -217,58 +226,82 @@ impl<T: Into<ErlBinaryPattern>> Pattern for T {
     }
 
     #[inline]
-    fn is_prefix_of(self, subject: str) -> bool {
-        let pattern: ErlBinaryPattern = self.into();
+    fn find_prefix_of(self, subject: str) -> Option<str> {
+        let pattern: ErlStringPattern = self.into();
         match pattern {
-            ErlBinaryPattern::Empty => true,
-            ErlBinaryPattern::Single(prefix) => matches!(subject, <<^prefix, ..>>),
-            ErlBinaryPattern::Many(prefixes) => {
+            ErlStringPattern::Empty => Some(""),
+            ErlStringPattern::Single(prefix) => {
+                if let <<^prefix, ..>> = subject {
+                    Some(prefix)
+                } else {
+                    None
+                }
+            }
+            ErlStringPattern::Many(prefixes) => {
+                let mut longest_prefix: Option<str> = None;
                 for prefix in prefixes {
-                    if matches!(subject, <<^prefix, ..>>) {
-                        return true;
+                    if let Some(prev) = longest_prefix && prev.len() >= prefix.len() {
+                        continue;
+                    }
+                    if let <<^prefix, ..>> = subject {
+                        longest_prefix = Some(prefix);
                     }
                 }
-                false
+                longest_prefix
             }
-            ErlBinaryPattern::Compiled{ .. } => matches!(binary::`match`(subject, pattern), (0, _)),
+            ErlStringPattern::Compiled{ .. } => {
+                if let (0, int(end)) = binary::`match`(subject, pattern) {
+                    Some(unsafe { subject.get_unchecked(..end) })
+                } else {
+                    None
+                }
+            }
         }
     }
 }
 
 impl ReversePattern for str {
     #[inline]
-    fn is_suffix_of(self, subject: str) -> bool {
+    fn find_suffix_of(self, subject: str) -> Option<str> {
         let suffix = self;
-        matches!(subject, <<_: bin(subject.len() - suffix.len()), ^suffix>>)
+        if let <<_: bin(subject.len() - suffix.len()), ^suffix>> = subject {
+            Some(self)
+        } else {
+            None
+        }
     }
 }
 
 impl ReversePattern for char {
     #[inline]
-    fn is_suffix_of(self, subject: str) -> bool {
-        <<self>>.is_suffix_of(subject)
+    fn find_suffix_of(self, subject: str) -> Option<str> {
+        <<self>>.find_suffix_of(subject)
     }
 }
 
 impl ReversePattern for [str] {
     #[inline]
-    fn is_suffix_of(self, subject: str) -> bool {
+    fn find_suffix_of(self, subject: str) -> Option<str> {
         if self.is_empty() {
-            return true;
+            return Some("");
         }
+        let mut longest_suffix: Option<str> = None;
         for suffix in self {
-            if matches!(subject, <<_: bin(subject.len() - suffix.len()), ^suffix>>) {
-                return true;
+            if let Some(prev) = longest_suffix && prev.len() >= suffix.len() {
+                continue;
+            }
+            if let <<_: bin(subject.len() - suffix.len()), ^suffix>> = subject {
+                longest_suffix = Some(suffix);
             }
         }
-        false
+        longest_suffix
     }
 }
 
 impl ReversePattern for [char] {
     #[inline]
-    fn is_suffix_of(self, subject: str) -> bool {
-        self.map(|c| <<c>>).is_suffix_of(subject)
+    fn find_suffix_of(self, subject: str) -> Option<str> {
+        self.map(|c| <<c>>).find_suffix_of(subject)
     }
 }
 

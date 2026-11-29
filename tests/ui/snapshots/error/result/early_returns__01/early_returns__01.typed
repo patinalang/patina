@@ -21,28 +21,30 @@ fn multiply(first_number_str: str, second_number_str: str)
         Result<int,
         ParseIntError> ({
     let first_number =
-        (match ((first_number_str as str).parse::<int>() as {type error}) {
-            Ok(first_number) => (first_number as {type error}),
+        (match ((first_number_str as str).parse::<int>() as
+                core::result::Result<int, core::prim::int::ParseIntError>) {
+            Ok(first_number) => (first_number as int),
             Err(e) =>
                 (return ((Err as
                             fn({type error}) -> core::result::Result<{type error}, {type error}> {core::result::Result::<{type error}, {type error}>::Err})((e
-                            as {type error})) as
+                            as core::prim::int::ParseIntError)) as
                         core::result::Result<{type error}, {type error}>) as !),
-        } as {type error});
+        } as int);
 
     let second_number =
-        (match ((second_number_str as str).parse::<int>() as {type error}) {
-            Ok(second_number) => (second_number as {type error}),
+        (match ((second_number_str as str).parse::<int>() as
+                core::result::Result<int, core::prim::int::ParseIntError>) {
+            Ok(second_number) => (second_number as int),
             Err(e) =>
                 (return ((Err as
                             fn({type error}) -> core::result::Result<{type error}, {type error}> {core::result::Result::<{type error}, {type error}>::Err})((e
-                            as {type error})) as
+                            as core::prim::int::ParseIntError)) as
                         core::result::Result<{type error}, {type error}>) as !),
-        } as {type error});
+        } as int);
 
     ((Ok as
             fn(int) -> core::result::Result<int, {type error}> {core::result::Result::<int, {type error}>::Ok})(((first_number
-                as {type error}) * (second_number as {type error}) as int)) as
+                as int) * (second_number as int) as int)) as
         core::result::Result<int, {type error}>)
 } as {type error})
 

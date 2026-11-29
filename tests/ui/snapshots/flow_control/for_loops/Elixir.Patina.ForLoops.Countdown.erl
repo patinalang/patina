@@ -46,6 +46,7 @@
 
 'core::Iterator::$patina_witness'() ->
     {{fun 'Elixir.Patina.ForLoops.Countdown':'core::Iterator::$patina_type::Item'/1,
-      fun 'Elixir.Patina.ForLoops.Countdown':'core::Iterator::next'/2},
+      fun 'Elixir.Patina.ForLoops.Countdown':'core::Iterator::next'/2,
+      fun 'Elixir.Patina.Core':'core::Iterator::count'/2},
      {},
      {}}.

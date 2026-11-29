@@ -22,18 +22,19 @@ fn main()
         ParseIntError> ({
     let number_str = ("10" as str);
     let number =
-        (match ((number_str as str).parse::<int>() as {type error}) {
-            Ok(number) => (number as term),
+        (match ((number_str as str).parse::<int>() as
+                core::result::Result<int, core::prim::int::ParseIntError>) {
+            Ok(number) => (number as int),
             Err(e) =>
                 (return ((Err as
                             fn({type error}) -> core::result::Result<{type error}, {type error}> {core::result::Result::<{type error}, {type error}>::Err})((e
-                            as {type error})) as
+                            as core::prim::int::ParseIntError)) as
                         core::result::Result<{type error}, {type error}>) as !),
-        } as term);
+        } as int);
     ({
         ((::core::io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
-                                    fn(term) -> term)((number as term)) as term)] as [term])] as
+                                    fn(term) -> term)((number as int)) as term)] as [term])] as
                 [[term]])) as term);
         ((::core::io::nl as fn() -> term)() as term);
     } as ());

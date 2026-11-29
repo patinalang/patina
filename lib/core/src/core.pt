@@ -620,6 +620,17 @@ pub trait Iterator {
 
     #[lang = "next"]
     fn next(self) -> Option<(Self::Item, Self)>;
+
+    #[inline]
+    fn count(self) -> int {
+        let mut cnt = 0;
+        let mut iter = self;
+        while let Option::Some((_, next_iter)) = iter.next() {
+            cnt += 1;
+            iter = next_iter;
+        }
+        cnt
+    }
 }
 
 /// A value that can be turned into an iterator.

@@ -4,19 +4,6 @@ error[E0433]: cannot find type `Std` in this scope
 LL | use Std::Num::ParseIntError;
    |     ^^^ use of undeclared type `Std`
 
-error[E0599]: no method named `parse` found for type `str` in the current scope
-  --> tests/ui/src/error/result/result_map__02.pt:10:22
-   |
-LL |     first_number_str.parse::<int>().and_then(|first_number| {
-   |                      ^^^^^ method not found in `str`
+error: aborting due to 1 previous error
 
-error[E0599]: no method named `parse` found for type `str` in the current scope
-  --> tests/ui/src/error/result/result_map__02.pt:11:27
-   |
-LL |         second_number_str.parse::<int>().map(|second_number| first_number * second_number)
-   |                           ^^^^^ method not found in `str`
-
-error: aborting due to 3 previous errors
-
-Some errors have detailed explanations: E0433, E0599.
-For more information about an error, try `rustc --explain E0433`.
+For more information about this error, try `rustc --explain E0433`.
