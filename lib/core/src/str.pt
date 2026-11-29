@@ -275,7 +275,7 @@ impl str {
             return 0
         };
         while !self.is_char_boundary(index) {
-            index = index - 1;
+            index = index + 1;
         }
         index
     }
