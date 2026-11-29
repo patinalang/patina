@@ -10,12 +10,6 @@ defmodule RangesTest do
     assert Ranges.closed_bounds() == {1, 100}
   end
 
-  test "ranges are Core native records" do
-    assert :records.get_module(Ranges.half_open(1, 5)) == Patina.Core.Range
-    assert :records.get_module(Ranges.closed(1, 5)) == Patina.Core.RangeInclusive
-    assert :records.get_module(Ranges.char_range()) == Patina.Core.RangeInclusive
-  end
-
   test "a range can be destructured" do
     assert Ranges.destructure(Ranges.half_open(3, 10)) == 7
   end

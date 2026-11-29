@@ -25,8 +25,8 @@
 
 main() ->
     _iter@1_0 = begin
-                    _self@0_0 = 'Elixir.Patina.Core.RangeInclusive':new(1,
-                                                                        100),
+                    _self@0_0 =
+                        'Elixir.Patina.Core.Range.RangeInclusive':new(1, 100),
                     _self@0_0
                 end,
     _iter@1_1 = fun _$patina_loop(_iter@1_0) ->
@@ -35,24 +35,24 @@ main() ->
                             _ ->
                                 case begin
                                          _self@2_0 = _iter@1_0,
-                                         case
-                                             _self@2_0#'Elixir.Patina.Core.RangeInclusive':'RangeInclusive'.start
-                                                 =<
-                                                 _self@2_0#'Elixir.Patina.Core.RangeInclusive':'RangeInclusive'.'end'
+                                         case erlang:element(2, _self@2_0) =<
+                                                  erlang:element(3, _self@2_0)
                                              of
                                              true ->
                                                  _0@6_0 = begin
                                                               _element@3_0 =
-                                                                  _self@2_0#'Elixir.Patina.Core.RangeInclusive':'RangeInclusive'.start,
+                                                                  erlang:element(2,
+                                                                                 _self@2_0),
                                                               _element@5_0 =
                                                                   begin
                                                                       _start@4_0 =
-                                                                          _self@2_0#'Elixir.Patina.Core.RangeInclusive':'RangeInclusive'.start
+                                                                          erlang:element(2,
+                                                                                         _self@2_0)
                                                                               +
                                                                               1,
-                                                                      _self@2_0#'Elixir.Patina.Core.RangeInclusive':'RangeInclusive'{start
-                                                                                                                                         =
-                                                                                                                                         _start@4_0}
+                                                                      erlang:setelement(2,
+                                                                                        _self@2_0,
+                                                                                        _start@4_0)
                                                                   end,
                                                               {_element@3_0,
                                                                _element@5_0}

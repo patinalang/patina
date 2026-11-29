@@ -1,4 +1,4 @@
-use core::{Range, RangeInclusive};
+use core::range::{Range, RangeInclusive};
 
 pub fn half_open(start: int, end: int) -> Range<int> { start..end }
 

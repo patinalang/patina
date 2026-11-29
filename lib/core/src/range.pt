@@ -1,0 +1,85 @@
+use pkg::Iterator;
+use pkg::option::Option::{self, None, Some};
+
+pub(pkg) mod sealed {
+    pub trait Sealed {}
+}
+
+pub trait SliceIndex<S>: sealed::Sealed {
+    fn get(self, subject: S) -> Option<S>;
+
+    unsafe fn get_unchecked(self, subject: S) -> S;
+}
+
+/// A half-open range `start..end`.
+#[lang = "Range"]
+#[repr(tagged)]
+pub struct Range<Idx> {
+    pub start: Idx,
+    pub end: Idx,
+}
+
+/// A closed range `start..=end`.
+#[lang = "RangeInclusive"]
+#[repr(tagged)]
+pub struct RangeInclusive<Idx> {
+    pub start: Idx,
+    pub end: Idx,
+}
+
+/// A range that goes to infinity `start..`.
+#[lang = "RangeFrom"]
+#[repr(transparent)]
+pub struct RangeFrom<Idx> {
+    pub start: Idx,
+}
+
+/// A range that goes from -infinity `..end`.
+#[lang = "RangeTo"]
+#[repr(transparent)]
+pub struct RangeTo<Idx> {
+    pub end: Idx,
+}
+
+impl<Idx> RangeInclusive<Idx> {
+    #[inline]
+    #[lang = "range_inclusive_new"]
+    pub fn new(start: Idx, end: Idx) -> RangeInclusive<Idx> {
+        RangeInclusive { start, end }
+    }
+}
+
+impl Iterator for Range<int> {
+    type Item = int;
+
+    #[inline]
+    fn next(self) -> Option<(int, Range<int>)> {
+        if self.start < self.end {
+            Some((self.start, Range { start: self.start + 1, ..self }))
+        } else {
+            None
+        }
+    }
+}
+
+impl Iterator for RangeInclusive<int> {
+    type Item = int;
+
+    #[inline]
+    fn next(self) -> Option<(int, RangeInclusive<int>)> {
+        if self.start <= self.end {
+            Some((self.start, RangeInclusive { start: self.start + 1, ..self }))
+        } else {
+            None
+        }
+    }
+}
+
+impl Iterator for RangeFrom<int> {
+    type Item = int;
+
+    #[inline]
+    fn next(self) -> Option<(int, RangeFrom<int>)> {
+        Some((self.start, RangeFrom { start: self.start + 1, ..self }))
+    }
+}

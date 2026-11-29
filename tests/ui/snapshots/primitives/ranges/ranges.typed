@@ -12,31 +12,33 @@ extern pkg core;
 use core::prelude::*;
 
 use ::{};
-use core::Range;
-use core::RangeInclusive;
+use core::range::Range;
+use core::range::RangeInclusive;
 
 fn half_open(start: int, end: int)
     ->
         Range<int> ({
-    (Range { start: (start as int), end: (end as int) } as core::Range<int>)
-} as core::Range<int>)
+    (Range { start: (start as int), end: (end as int) } as
+        core::range::Range<int>)
+} as core::range::Range<int>)
 
 fn closed(start: int, end: int)
     ->
         RangeInclusive<int> ({
     ((range_inclusive_new as
-            fn(int, int) -> core::RangeInclusive<int> {core::RangeInclusive::<int>::new})((start
-            as int), (end as int)) as core::RangeInclusive<int>)
-} as core::RangeInclusive<int>)
+            fn(int, int) -> core::range::RangeInclusive<int> {core::range::RangeInclusive::<int>::new})((start
+            as int), (end as int)) as core::range::RangeInclusive<int>)
+} as core::range::RangeInclusive<int>)
 
 fn half_open_bounds()
     ->
         (int,
         int) ({
     let range =
-        (Range { start: (1 as int), end: (101 as int) } as core::Range<int>);
-    ((((range as core::Range<int>).start as int),
-        ((range as core::Range<int>).end as int)) as (int, int))
+        (Range { start: (1 as int), end: (101 as int) } as
+            core::range::Range<int>);
+    ((((range as core::range::Range<int>).start as int),
+        ((range as core::range::Range<int>).end as int)) as (int, int))
 } as (int, int))
 
 fn closed_bounds()
@@ -45,23 +47,24 @@ fn closed_bounds()
         int) ({
     let range =
         ((range_inclusive_new as
-                fn(int, int) -> core::RangeInclusive<int> {core::RangeInclusive::<int>::new})((1
-                as int), (100 as int)) as core::RangeInclusive<int>);
-    ((((range as core::RangeInclusive<int>).start as int),
-        ((range as core::RangeInclusive<int>).end as int)) as (int, int))
+                fn(int, int) -> core::range::RangeInclusive<int> {core::range::RangeInclusive::<int>::new})((1
+                as int), (100 as int)) as core::range::RangeInclusive<int>);
+    ((((range as core::range::RangeInclusive<int>).start as int),
+        ((range as core::range::RangeInclusive<int>).end as int)) as
+        (int, int))
 } as (int, int))
 
 fn char_range()
     ->
         RangeInclusive<char> ({
     ((range_inclusive_new as
-            fn(char, char) -> core::RangeInclusive<char> {core::RangeInclusive::<char>::new})(('a'
-            as char), ('z' as char)) as core::RangeInclusive<char>)
-} as core::RangeInclusive<char>)
+            fn(char, char) -> core::range::RangeInclusive<char> {core::range::RangeInclusive::<char>::new})(('a'
+            as char), ('z' as char)) as core::range::RangeInclusive<char>)
+} as core::range::RangeInclusive<char>)
 
 fn destructure(range: Range<int>)
     ->
         int ({
-    let Range {  start,  end } = (range as core::Range<int>);
+    let Range {  start,  end } = (range as core::range::Range<int>);
     ((end as int) - (start as int) as int)
 } as int)

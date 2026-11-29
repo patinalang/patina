@@ -59,14 +59,16 @@ macro_rules! matches {
     };
 }
 
-use option::Option::{self, None, Some};
+use option::Option;
 
 pub mod convert;
 pub mod option;
 pub mod pattern;
 mod prim;
 pub mod proc_macro;
+pub mod range;
 pub mod result;
+mod util;
 
 pub extern mod erlang;
 pub extern mod io;
@@ -600,27 +602,6 @@ pub trait FromResidual<R = <Self as Try>::Residual> {
 #[lang = "phantom_data"]
 pub struct PhantomData<T>;
 
-/// A half-open range `start..end`.
-#[lang = "Range"]
-pub struct Range<Idx> {
-    pub start: Idx,
-    pub end: Idx,
-}
-
-/// A closed range `start..=end`.
-#[lang = "RangeInclusive"]
-pub struct RangeInclusive<Idx> {
-    pub start: Idx,
-    pub end: Idx,
-}
-
-impl<Idx> RangeInclusive<Idx> {
-    #[lang = "range_inclusive_new"]
-    pub fn new(start: Idx, end: Idx) -> RangeInclusive<Idx> {
-        RangeInclusive { start, end }
-    }
-}
-
 impl term {
     /// Asserts, without checking, that this term is a value of type `T`.
     ///
@@ -674,32 +655,6 @@ pub struct BinIter(bin);
 
 #[repr(transparent)]
 pub struct BitsIter(bits);
-
-impl Iterator for Range<int> {
-    type Item = int;
-
-    #[inline]
-    fn next(self) -> Option<(int, Range<int>)> {
-        if self.start < self.end {
-            Some((self.start, Range { start: self.start + 1, ..self }))
-        } else {
-            None
-        }
-    }
-}
-
-impl Iterator for RangeInclusive<int> {
-    type Item = int;
-
-    #[inline]
-    fn next(self) -> Option<(int, RangeInclusive<int>)> {
-        if self.start <= self.end {
-            Some((self.start, RangeInclusive { start: self.start + 1, ..self }))
-        } else {
-            None
-        }
-    }
-}
 
 #[lang = "timeout"]
 pub enum Timeout {

@@ -103,18 +103,19 @@ fn sum_range(start: int, end: int)
     ({
         let _t =
             (match ((into_iter as
-                        fn(core::Range<int>) -> <core::Range<int> as core::IntoIterator>::IntoIter {<core::Range<int> as core::IntoIterator>::into_iter})((Range {
+                        fn(core::range::Range<int>) -> <core::range::Range<int> as core::IntoIterator>::IntoIter {<core::range::Range<int> as core::IntoIterator>::into_iter})((Range {
                         start: (start as int), end: (end as int) } as
-                        core::Range<int>)) as core::Range<int>) {
+                        core::range::Range<int>)) as core::range::Range<int>) {
                 mut iter =>
                     (loop {
                         (match ((next as
-                                    fn(core::Range<int>) -> core::option::Option<(<core::Range<int> as core::Iterator>::Item, core::Range<int>)> {<core::Range<int> as core::Iterator>::next})((iter
-                                    as core::Range<int>)) as
-                                core::option::Option<(int, core::Range<int>)>) {
+                                    fn(core::range::Range<int>) -> core::option::Option<(<core::range::Range<int> as core::Iterator>::Item, core::range::Range<int>)> {<core::range::Range<int> as core::Iterator>::next})((iter
+                                    as core::range::Range<int>)) as
+                                core::option::Option<(int, core::range::Range<int>)>) {
                             None {} => (break as !),
                             Some {  0: (n, next) } => {
-                                (iter = (next as core::Range<int>) as core::Range<int>);
+                                (iter = (next as core::range::Range<int>) as
+                                    core::range::Range<int>);
                                 ({ ((total as int) += (n as int) as int); } as ())
                             }
                         } as ())
@@ -132,21 +133,22 @@ fn sum_range_inclusive(start: int, end: int)
     ({
         let _t =
             (match ((into_iter as
-                        fn(core::RangeInclusive<int>) -> <core::RangeInclusive<int> as core::IntoIterator>::IntoIter {<core::RangeInclusive<int> as core::IntoIterator>::into_iter})(((range_inclusive_new
+                        fn(core::range::RangeInclusive<int>) -> <core::range::RangeInclusive<int> as core::IntoIterator>::IntoIter {<core::range::RangeInclusive<int> as core::IntoIterator>::into_iter})(((range_inclusive_new
                             as
-                            fn(int, int) -> core::RangeInclusive<int> {core::RangeInclusive::<int>::new})((start
-                            as int), (end as int)) as core::RangeInclusive<int>)) as
-                    core::RangeInclusive<int>) {
+                            fn(int, int) -> core::range::RangeInclusive<int> {core::range::RangeInclusive::<int>::new})((start
+                            as int), (end as int)) as core::range::RangeInclusive<int>))
+                    as core::range::RangeInclusive<int>) {
                 mut iter =>
                     (loop {
                         (match ((next as
-                                    fn(core::RangeInclusive<int>) -> core::option::Option<(<core::RangeInclusive<int> as core::Iterator>::Item, core::RangeInclusive<int>)> {<core::RangeInclusive<int> as core::Iterator>::next})((iter
-                                    as core::RangeInclusive<int>)) as
-                                core::option::Option<(int, core::RangeInclusive<int>)>) {
+                                    fn(core::range::RangeInclusive<int>) -> core::option::Option<(<core::range::RangeInclusive<int> as core::Iterator>::Item, core::range::RangeInclusive<int>)> {<core::range::RangeInclusive<int> as core::Iterator>::next})((iter
+                                    as core::range::RangeInclusive<int>)) as
+                                core::option::Option<(int, core::range::RangeInclusive<int>)>)
+                            {
                             None {} => (break as !),
                             Some {  0: (n, next) } => {
-                                (iter = (next as core::RangeInclusive<int>) as
-                                    core::RangeInclusive<int>);
+                                (iter = (next as core::range::RangeInclusive<int>) as
+                                    core::range::RangeInclusive<int>);
                                 ({ ((total as int) += (n as int) as int); } as ())
                             }
                         } as ())
@@ -297,9 +299,9 @@ fn total_range(end: int)
     ->
         int ({
     ((total as
-            fn(core::Range<int>) -> int {total::<core::Range<int>>})((Range {
-            start: (0 as int), end: (end as int) } as core::Range<int>)) as
-        int)
+            fn(core::range::Range<int>) -> int {total::<core::range::Range<int>>})((Range {
+            start: (0 as int), end: (end as int) } as
+            core::range::Range<int>)) as int)
 } as int)
 
 fn total_list(xs: [int])

@@ -1,0 +1,14 @@
+extern mod persistent_term;
+
+#[inline]
+pub(pkg) fn cached<T>(key: term, initializer: fn() -> T) -> T {
+    let miss = a"Patina.Core.Util.CacheMiss";
+    match persistent_term::get(key, miss) {
+        ^miss => {
+            let value = initializer();
+            persistent_term::put(key, value);
+            value
+        }
+        saved => unsafe { saved.cast_unchecked::<T>() }
+    }
+}

@@ -39,9 +39,9 @@ main() ->
 'main::sum_odd_numbers'(_up_to@0_0) ->
     _acc@1_0 = 0,
     _iter@3_0 = begin
-                    _self@2_0 =
-                        'Elixir.Patina.Core.Range':'$patina_constructor__Range'(0,
-                                                                                _up_to@0_0),
+                    _self@2_0 = {'Elixir.Patina.Core.Range.Range',
+                                 0,
+                                 _up_to@0_0},
                     _self@2_0
                 end,
     {_iter@3_1, _acc@1_1} = fun _$patina_loop(_iter@3_0,
@@ -62,24 +62,28 @@ main() ->
                                                              _self@4_0 =
                                                                  _iter@3_0,
                                                              case
-                                                                 _self@4_0#'Elixir.Patina.Core.Range':'Range'.start
+                                                                 erlang:element(2,
+                                                                                _self@4_0)
                                                                      <
-                                                                     _self@4_0#'Elixir.Patina.Core.Range':'Range'.'end'
+                                                                     erlang:element(3,
+                                                                                    _self@4_0)
                                                                  of
                                                                  true ->
                                                                      _0@8_0 =
                                                                          begin
                                                                              _element@5_0 =
-                                                                                 _self@4_0#'Elixir.Patina.Core.Range':'Range'.start,
+                                                                                 erlang:element(2,
+                                                                                                _self@4_0),
                                                                              _element@7_0 =
                                                                                  begin
                                                                                      _start@6_0 =
-                                                                                         _self@4_0#'Elixir.Patina.Core.Range':'Range'.start
+                                                                                         erlang:element(2,
+                                                                                                        _self@4_0)
                                                                                              +
                                                                                              1,
-                                                                                     _self@4_0#'Elixir.Patina.Core.Range':'Range'{start
-                                                                                                                                      =
-                                                                                                                                      _start@6_0}
+                                                                                     erlang:setelement(2,
+                                                                                                       _self@4_0,
+                                                                                                       _start@6_0)
                                                                                  end,
                                                                              {_element@5_0,
                                                                               _element@7_0}

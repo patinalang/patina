@@ -82,18 +82,19 @@ fn sum_to(n: int)
     ({
         let _t =
             (match ((into_iter as
-                        fn(core::Range<int>) -> <core::Range<int> as core::IntoIterator>::IntoIter {<core::Range<int> as core::IntoIterator>::into_iter})((Range {
-                        start: (0 as int), end: (n as int) } as core::Range<int>))
-                    as core::Range<int>) {
+                        fn(core::range::Range<int>) -> <core::range::Range<int> as core::IntoIterator>::IntoIter {<core::range::Range<int> as core::IntoIterator>::into_iter})((Range {
+                        start: (0 as int), end: (n as int) } as
+                        core::range::Range<int>)) as core::range::Range<int>) {
                 mut iter =>
                     (loop {
                         (match ((next as
-                                    fn(core::Range<int>) -> core::option::Option<(<core::Range<int> as core::Iterator>::Item, core::Range<int>)> {<core::Range<int> as core::Iterator>::next})((iter
-                                    as core::Range<int>)) as
-                                core::option::Option<(int, core::Range<int>)>) {
+                                    fn(core::range::Range<int>) -> core::option::Option<(<core::range::Range<int> as core::Iterator>::Item, core::range::Range<int>)> {<core::range::Range<int> as core::Iterator>::next})((iter
+                                    as core::range::Range<int>)) as
+                                core::option::Option<(int, core::range::Range<int>)>) {
                             None {} => (break as !),
                             Some {  0: (i, next) } => {
-                                (iter = (next as core::Range<int>) as core::Range<int>);
+                                (iter = (next as core::range::Range<int>) as
+                                    core::range::Range<int>);
                                 ({ ((total as int) += (i as int) as int); } as ())
                             }
                         } as ())

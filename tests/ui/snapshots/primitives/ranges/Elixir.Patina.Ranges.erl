@@ -30,37 +30,33 @@
 '__info__'(Key) -> module_info(Key).
 
 half_open(_start@0_0, _end@1_0) ->
-    'Elixir.Patina.Core.Range':'$patina_constructor__Range'(_start@0_0,
-                                                            _end@1_0).
+    {'Elixir.Patina.Core.Range.Range',
+     _start@0_0,
+     _end@1_0}.
 
 closed(_start@0_0, _end@1_0) ->
-    'Elixir.Patina.Core.RangeInclusive':new(_start@0_0,
-                                            _end@1_0).
+    'Elixir.Patina.Core.Range.RangeInclusive':new(_start@0_0,
+                                                  _end@1_0).
 
 half_open_bounds() ->
-    _range@0_0 =
-        'Elixir.Patina.Core.Range':'$patina_constructor__Range'(1,
-                                                                101),
-    _element@1_0 =
-        _range@0_0#'Elixir.Patina.Core.Range':'Range'.start,
-    _element@2_0 =
-        _range@0_0#'Elixir.Patina.Core.Range':'Range'.'end',
+    _range@0_0 = {'Elixir.Patina.Core.Range.Range', 1, 101},
+    _element@1_0 = erlang:element(2, _range@0_0),
+    _element@2_0 = erlang:element(3, _range@0_0),
     {_element@1_0, _element@2_0}.
 
 closed_bounds() ->
-    _range@0_0 = 'Elixir.Patina.Core.RangeInclusive':new(1,
-                                                         100),
-    _element@1_0 =
-        _range@0_0#'Elixir.Patina.Core.RangeInclusive':'RangeInclusive'.start,
-    _element@2_0 =
-        _range@0_0#'Elixir.Patina.Core.RangeInclusive':'RangeInclusive'.'end',
+    _range@0_0 =
+        'Elixir.Patina.Core.Range.RangeInclusive':new(1, 100),
+    _element@1_0 = erlang:element(2, _range@0_0),
+    _element@2_0 = erlang:element(3, _range@0_0),
     {_element@1_0, _element@2_0}.
 
 char_range() ->
-    'Elixir.Patina.Core.RangeInclusive':new($a, $z).
+    'Elixir.Patina.Core.Range.RangeInclusive':new($a, $z).
 
 destructure(_range@0_0) ->
-    #'Elixir.Patina.Core.Range':'Range'{start = _start@1_0,
-                                        'end' = _end@2_0} =
+    {'Elixir.Patina.Core.Range.Range',
+     _start@1_0,
+     _end@2_0} =
         _range@0_0,
     _end@2_0 - _start@1_0.

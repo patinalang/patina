@@ -2,34 +2,35 @@ impl char {
     #[inline]
     #[must_use]
     pub fn len_utf8(self) -> int {
-        <<self>>.len()
+        match self as int {
+            c if c < 0x80 => 1,
+            c if c < 0x800 => 2,
+            c if c < 0x10000 => 3,
+            _ => 4,
+        }
     }
 
     #[inline]
     #[must_use]
     pub fn len_utf16(self) -> int {
-        match self {
-            '\u{0}'..='\u{FFFF}' => 2,
-            _ => 4,
-        }
+        if (self as int) < 0x10000 { 2 } else { 4 }
     }
 
     /// Returns `true` if the character has the Unicode `White_Space` property.
+    #[inline]
     #[must_use]
     pub fn is_whitespace(self) -> bool {
-        match self {
-            '\u{9}'..='\u{D}' => true,
-            '\u{20}' => true,
-            '\u{85}' => true,
-            '\u{A0}' => true,
-            '\u{1680}' => true,
-            '\u{2000}'..='\u{200A}' => true,
-            '\u{2028}' => true,
-            '\u{2029}' => true,
-            '\u{202F}' => true,
-            '\u{205F}' => true,
-            '\u{3000}' => true,
-            _ => false,
-        }
+        let c = self as int;
+        (c >= 0x9 && c <= 0xD)
+            || c == 0x20
+            || c == 0x85
+            || c == 0xA0
+            || c == 0x1680
+            || (c >= 0x2000 && c <= 0x200A)
+            || c == 0x2028
+            || c == 0x2029
+            || c == 0x202F
+            || c == 0x205F
+            || c == 0x3000
     }
 }

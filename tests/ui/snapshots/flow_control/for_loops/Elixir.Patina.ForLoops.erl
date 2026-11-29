@@ -216,9 +216,9 @@ sum_twice(_xs@0_0) ->
 sum_range(_start@0_0, _end@1_0) ->
     _total@2_0 = 0,
     _iter@4_0 = begin
-                    _self@3_0 =
-                        'Elixir.Patina.Core.Range':'$patina_constructor__Range'(_start@0_0,
-                                                                                _end@1_0),
+                    _self@3_0 = {'Elixir.Patina.Core.Range.Range',
+                                 _start@0_0,
+                                 _end@1_0},
                     _self@3_0
                 end,
     {_iter@4_1, _total@2_1} = fun _$patina_loop(_iter@4_0,
@@ -231,24 +231,27 @@ sum_range(_start@0_0, _end@1_0) ->
                                           _ ->
                                               case begin
                                                        _self@5_0 = _iter@4_0,
-                                                       case
-                                                           _self@5_0#'Elixir.Patina.Core.Range':'Range'.start
-                                                               <
-                                                               _self@5_0#'Elixir.Patina.Core.Range':'Range'.'end'
+                                                       case erlang:element(2,
+                                                                           _self@5_0)
+                                                                <
+                                                                erlang:element(3,
+                                                                               _self@5_0)
                                                            of
                                                            true ->
                                                                _0@9_0 = begin
                                                                             _element@6_0 =
-                                                                                _self@5_0#'Elixir.Patina.Core.Range':'Range'.start,
+                                                                                erlang:element(2,
+                                                                                               _self@5_0),
                                                                             _element@8_0 =
                                                                                 begin
                                                                                     _start@7_0 =
-                                                                                        _self@5_0#'Elixir.Patina.Core.Range':'Range'.start
+                                                                                        erlang:element(2,
+                                                                                                       _self@5_0)
                                                                                             +
                                                                                             1,
-                                                                                    _self@5_0#'Elixir.Patina.Core.Range':'Range'{start
-                                                                                                                                     =
-                                                                                                                                     _start@7_0}
+                                                                                    erlang:setelement(2,
+                                                                                                      _self@5_0,
+                                                                                                      _start@7_0)
                                                                                 end,
                                                                             {_element@6_0,
                                                                              _element@8_0}
@@ -290,8 +293,8 @@ sum_range_inclusive(_start@0_0, _end@1_0) ->
     _total@2_0 = 0,
     _iter@4_0 = begin
                     _self@3_0 =
-                        'Elixir.Patina.Core.RangeInclusive':new(_start@0_0,
-                                                                _end@1_0),
+                        'Elixir.Patina.Core.Range.RangeInclusive':new(_start@0_0,
+                                                                      _end@1_0),
                     _self@3_0
                 end,
     {_iter@4_1, _total@2_1} = fun _$patina_loop(_iter@4_0,
@@ -304,24 +307,27 @@ sum_range_inclusive(_start@0_0, _end@1_0) ->
                                           _ ->
                                               case begin
                                                        _self@5_0 = _iter@4_0,
-                                                       case
-                                                           _self@5_0#'Elixir.Patina.Core.RangeInclusive':'RangeInclusive'.start
-                                                               =<
-                                                               _self@5_0#'Elixir.Patina.Core.RangeInclusive':'RangeInclusive'.'end'
+                                                       case erlang:element(2,
+                                                                           _self@5_0)
+                                                                =<
+                                                                erlang:element(3,
+                                                                               _self@5_0)
                                                            of
                                                            true ->
                                                                _0@9_0 = begin
                                                                             _element@6_0 =
-                                                                                _self@5_0#'Elixir.Patina.Core.RangeInclusive':'RangeInclusive'.start,
+                                                                                erlang:element(2,
+                                                                                               _self@5_0),
                                                                             _element@8_0 =
                                                                                 begin
                                                                                     _start@7_0 =
-                                                                                        _self@5_0#'Elixir.Patina.Core.RangeInclusive':'RangeInclusive'.start
+                                                                                        erlang:element(2,
+                                                                                                       _self@5_0)
                                                                                             +
                                                                                             1,
-                                                                                    _self@5_0#'Elixir.Patina.Core.RangeInclusive':'RangeInclusive'{start
-                                                                                                                                                       =
-                                                                                                                                                       _start@7_0}
+                                                                                    erlang:setelement(2,
+                                                                                                      _self@5_0,
+                                                                                                      _start@7_0)
                                                                                 end,
                                                                             {_element@6_0,
                                                                              _element@8_0}
@@ -652,7 +658,7 @@ total(_witnesses_where_total@0_0, _items@1_0) ->
 
 total_range(_end@0_0) ->
     _witness_Iterator@1_0 =
-        'Elixir.Patina.Core.Range':'core::Iterator::$patina_witness<int>'(),
+        'Elixir.Patina.Core.Range.Range':'core::Iterator::$patina_witness<int>'(),
     _witnesses_where_IntoIterator@2_0 =
         {_witness_Iterator@1_0},
     _witness_IntoIterator@3_0 =
@@ -660,8 +666,7 @@ total_range(_end@0_0) ->
     _witnesses_where_total@4_0 =
         {_witness_IntoIterator@3_0},
     total(_witnesses_where_total@4_0,
-          'Elixir.Patina.Core.Range':'$patina_constructor__Range'(0,
-                                                                  _end@0_0)).
+          {'Elixir.Patina.Core.Range.Range', 0, _end@0_0}).
 
 total_list(_xs@0_0) ->
     _witness_IntoIterator@1_0 =

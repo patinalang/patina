@@ -1,19 +1,43 @@
-use pkg::convert::Into;
+use pkg::convert::{From, Into};
 use pkg::option::Option::{self, None, Some};
-use pkg::pattern::{Pattern, Replacement};
-use pkg::{IntoIterator, Iterator, Range, StrIter};
+use pkg::pattern::{ErlBinaryPattern, Pattern, Replacement, ReversePattern};
+use pkg::range::sealed::Sealed;
+use pkg::range::{Range, RangeFrom, RangeInclusive, RangeTo, SliceIndex};
+use pkg::{IntoIterator, Iterator, StrIter, erlang};
+use pkg::util::cached;
 
 extern mod binary;
+extern mod string;
+extern mod unicode;
 
-/// Every character with the Unicode `White_Space` property as a `str`.
-const WHITESPACE: [str] = [
-    "\u{9}", "\u{A}", "\u{B}", "\u{C}", "\u{D}", "\u{20}", "\u{85}", "\u{A0}", "\u{1680}",
-    "\u{2000}", "\u{2001}", "\u{2002}", "\u{2003}", "\u{2004}", "\u{2005}",
-    "\u{2006}", "\u{2007}", "\u{2008}", "\u{2009}", "\u{200A}",
-    "\u{2028}", "\u{2029}", "\u{202F}", "\u{205F}", "\u{3000}",
+/// Every character with the Unicode `White_Space` property.
+const WHITESPACE: [char] = [
+    '\u{9}', '\u{A}', '\u{B}', '\u{C}', '\u{D}', '\u{20}', '\u{85}', '\u{A0}', '\u{1680}',
+    '\u{2000}', '\u{2001}', '\u{2002}', '\u{2003}', '\u{2004}', '\u{2005}',
+    '\u{2006}', '\u{2007}', '\u{2008}', '\u{2009}', '\u{200A}',
+    '\u{2028}', '\u{2029}', '\u{202F}', '\u{205F}', '\u{3000}',
 ];
 
 impl str {
+    #[inline]
+    #[must_use]
+    pub fn get<I: SliceIndex<str>>(self, index: I) -> Option<str> {
+        index.get(self)
+    }
+
+    #[inline]
+    #[must_use]
+    pub unsafe fn get_unchecked<I: SliceIndex<str>>(self, index: I) -> str {
+        unsafe { index.get_unchecked(self) }
+    }
+
+    #[inline]
+    #[must_use]
+    pub fn chars(self) -> [char] {
+        let r = unicode::characters_to_list(self);
+        unsafe { r.cast_unchecked() }
+    }
+
     /// Returns a lazy iterator over the characters of the string.
     #[inline]
     #[must_use]
@@ -28,176 +52,225 @@ impl str {
 
     /// Returns the byte range of the first match of `pattern` in `self`.
     #[inline]
-    pub fn find<P: Into<Pattern>>(self, pattern: P) -> Option<Range<int>> {
-        let pattern: Pattern = pattern.into();
-        match binary::`match`(self, pattern) {
-            (int(pos), int(len)) => Some(Range{ start: pos, end: pos + len }),
-            _ => None,
-        }
-    }
-
-    /// As [`self.find`], but scopes the search to the given `scope`.
-    /// The `scope` is a range over byte offsets.
-    /// It's clamped to the `self`'s byte range before matching.
-    #[inline]
-    pub fn find_in<P: Into<Pattern>>(self, pattern: P, scope: Range<int>) -> Option<Range<int>> {
-        let pattern: Pattern = pattern.into();
-        match binary::`match`(self, pattern, [self.scope_opt(scope)]) {
-            (int(pos), int(len)) => Some(Range{ start: pos, end: pos + len }),
-            _ => None,
-        }
+    pub fn find_first<P: Pattern>(self, pattern: P) -> Option<Range<int>> {
+        pattern.find_first_in(self)
     }
 
     /// Returns the byte ranges of all matches of `pattern` in `self`.
     #[inline]
-    pub fn matches<P: Into<Pattern>>(self, pattern: P) -> [Range<int>] {
-        let pattern: Pattern = pattern.into();
-        let matches = binary::matches(self, pattern);
-        unsafe { matches.cast_unchecked::<[(int, int)]>() }
-            .map(|(pos, len)| Range{ start: pos, end: pos + len })
-    }
-
-    /// As [`self.matches`], but scopes the search to the given `scope`.
-    /// The `scope` is a range over byte offsets.
-    /// It's clamped to the `self`'s byte range before matching.
-    #[inline]
-    pub fn matches_in<P: Into<Pattern>>(self, pattern: P, scope: Range<int>) -> [Range<int>] {
-        let pattern: Pattern = pattern.into();
-        let matches = binary::matches(self, pattern, [self.scope_opt(scope)]);
-        unsafe { matches.cast_unchecked::<[(int, int)]>() }
-            .map(|(pos, len)| Range{ start: pos, end: pos + len })
+    pub fn find<P: Pattern>(self, pattern: P) -> [Range<int>] {
+        pattern.find_in(self)
     }
 
     #[inline]
-    pub fn replace<P: Into<Pattern>, R: Into<Replacement>>(
+    pub fn replace<P: Pattern, R: Into<Replacement>>(
         self,
         pattern: P,
         replacement: R
     ) -> str {
-        let pattern: Pattern = pattern.into();
-        let replacement: Replacement = replacement.into();
-        let r = binary::replace(self, pattern, replacement, [a"global"]);
-        unsafe { r.cast_unchecked() }
+        pattern.replace_in(self, replacement.into())
     }
 
     #[inline]
-    pub fn replace_in<P: Into<Pattern>, R: Into<Replacement>>(
-        self,
-        pattern: P,
-        replacement: R,
-        scope: Range<int>
-    ) -> str {
-        let pattern: Pattern = pattern.into();
-        let replacement: Replacement = replacement.into();
-        let r = binary::replace(
-            self,
-            pattern,
-            replacement,
-            [a"global" as term, self.scope_opt(scope)]);
-
-        unsafe { r.cast_unchecked() }
-    }
-
-    #[inline]
-    pub fn replace_once<P: Into<Pattern>, R: Into<Replacement>>(
+    pub fn replace_first<P: Pattern, R: Into<Replacement>>(
         self,
         pattern: P,
         replacement: R
     ) -> str {
-        let pattern: Pattern = pattern.into();
-        let replacement: Replacement = replacement.into();
-        let r = binary::replace(self, pattern, replacement);
-        unsafe { r.cast_unchecked() }
+        pattern.replace_first_in(self, replacement.into())
     }
 
     #[inline]
-    pub fn replace_once_in<P: Into<Pattern>, R: Into<Replacement>>(
-        self,
-        pattern: P,
-        replacement: R,
-        scope: Range<int>
-    ) -> str {
-        let pattern: Pattern = pattern.into();
-        let replacement: Replacement = replacement.into();
-        let r = binary::replace(self, pattern, replacement, [self.scope_opt(scope)]);
-        unsafe { r.cast_unchecked() }
+    pub fn split<P: Pattern>(self, pattern: P) -> [str] {
+        pattern.split_in(self)
     }
 
     #[inline]
-    pub fn split<P: Into<Pattern>>(self, pattern: P) -> [str] {
-        let pattern: Pattern = pattern.into();
-        let r = binary::split(self, pattern, [a"global"]);
-        unsafe { r.cast_unchecked() }
-    }
-
-    #[inline]
-    pub fn split_in<P: Into<Pattern>>(self, pattern: P, scope: Range<int>) -> [str] {
-        let pattern: Pattern = pattern.into();
-        let r = binary::split(self, pattern, [a"global" as term, self.scope_opt(scope)]);
-        unsafe { r.cast_unchecked() }
-    }
-
-    #[inline]
-    pub fn split_trim<P: Into<Pattern>>(self, pattern: P) -> [str] {
-        let pattern: Pattern = pattern.into();
-        let r = binary::split(self, pattern, [a"global", a"trim_all"]);
-        unsafe { r.cast_unchecked() }
-    }
-
-    #[inline]
-    pub fn split_trim_in<P: Into<Pattern>>(self, pattern: P, scope: Range<int>) -> [str] {
-        let pattern: Pattern = pattern.into();
-        let r = binary::split(
-            self,
-            pattern,
-            [a"global" as term, a"trim_all" as term, self.scope_opt(scope)]);
-        unsafe { r.cast_unchecked() }
+    pub fn split_trim<P: Pattern>(self, pattern: P) -> [str] {
+        pattern.split_trim_in(self)
     }
 
     /// Splits the string by whitespace.
-    /// 
+    ///
     /// The returned list contains sub-strings of the original string
     /// that are separated by any amount of whitespace.
-    /// 
+    ///
     /// 'Whitespace' is defined according to the terms of the Unicode Derived
     /// Core Property `White_Space`.
-    #[inline]
     pub fn split_whitespace(self) -> [str] {
-        self.split_trim(WHITESPACE)
+        let pattern =
+            cached(a"Patina.Core.Str.WHITESPACE_COMPILED", || ErlBinaryPattern::from(WHITESPACE).compile());
+
+        self.split_trim(pattern)
     }
 
     #[inline]
-    pub fn split_once<P: Into<Pattern>>(self, pattern: P) -> Option<(str, str)> {
-        let pattern: Pattern = pattern.into();
-        match binary::split(self, pattern) {
-            [a, b] => Some(unsafe { (a.cast_unchecked::<str>(), b.cast_unchecked::<str>()) }),
-            _ => None
+    pub fn split_first<P: Pattern>(self, pattern: P) -> Option<(str, str)> {
+        pattern.split_first_in(self)
+    }
+
+    /// Splits the string by line breaks.
+    ///
+    /// The returned list contains sub-strings of the original string
+    /// that are separated by any number of line breaks.
+    /// Empty lines are not returned, and this function returns the same list
+    /// whether or not the string ends with a line break.
+    ///
+    /// 'Line-break' is either a "\n" or a "\r\n" sequence.
+    pub fn lines(self) -> [str] {
+        let pattern =
+            cached(a"Patina.Core.Str.NEWLINE_COMPILED", || ErlBinaryPattern::from(["\n", "\r\n"]).compile());
+
+        self.split_trim(pattern)
+    }
+
+    /// Converts string to lowercase.
+    #[inline]
+    pub fn to_lowercase(self) -> str {
+        let r = string::lowercase(self);
+        unsafe { r.cast_unchecked() }
+    }
+
+    /// Converts string to uppercase.
+    #[inline]
+    pub fn to_uppercase(self) -> str {
+        let r = string::uppercase(self);
+        unsafe { r.cast_unchecked() }
+    }
+
+    /// Converts string, which is assumed to be a single word, to titlecase.
+    #[inline]
+    pub fn word_to_titlecase(self) -> str {
+        let r = string::titlecase(self);
+        unsafe { r.cast_unchecked() }
+    }
+
+    /// Returns a new string where leading and trailing whitespace of this string is removed.
+    ///
+    /// 'Whitespace' is defined according to the terms of the Unicode Derived
+    /// Core Property `White_Space`.
+    pub fn trim(self) -> str {
+        self.trim_start().trim_end()
+    }
+
+    /// Returns a new string where leading whitespace of this string is removed.
+    ///
+    /// 'Whitespace' is defined according to the terms of the Unicode Derived
+    /// Core Property `White_Space`.
+    pub fn trim_start(self) -> str {
+        let mut start = 0;
+        while start < self.len() {
+            match self.byte_at(start) {
+                0x20 => { start = start + 1; }
+                0x09..=0x0D => { start = start + 1; }
+                0x00..=0x7F => break,
+                _ => {
+                    let <<_: bin(^start), c: char, ..>> = self else { unreachable!() };
+                    if !c.is_whitespace() {
+                        break;
+                    }
+                    start = start + c.len_utf8();
+                }
+            }
+        }
+        if start == 0 {
+            self
+        } else {
+            unsafe { self.get_unchecked(start..) }
         }
     }
 
-    #[inline]
-    pub fn split_once_in<P: Into<Pattern>>(self, pattern: P, scope: Range<int>) -> Option<(str, str)> {
-        let pattern: Pattern = pattern.into();
-        match binary::split(self, pattern, [self.scope_opt(scope)]) {
-            [a, b] => Some(unsafe { (a.cast_unchecked::<str>(), b.cast_unchecked::<str>()) }),
-            _ => None
+    /// Returns a new string where trailing whitespace of this string is removed.
+    ///
+    /// 'Whitespace' is defined according to the terms of the Unicode Derived
+    /// Core Property `White_Space`.
+    pub fn trim_end(self) -> str {
+        let mut end = self.len();
+        while end > 0 {
+            match self.byte_at(end - 1) {
+                0x20 => { end = end - 1; }
+                0x09..=0x0D => { end = end - 1; }
+                0x00..=0x7F => break,
+                _ => {
+                    let start = self.floor_char_boundary(end - 1);
+                    let <<_: bin(^start), c: char, ..>> = self else { unreachable!() };
+                    if !c.is_whitespace() {
+                        break;
+                    }
+                    end = start;
+                }
+            }
+        }
+        if end == self.len() {
+            self
+        } else {
+            unsafe { self.get_unchecked(..end) }
         }
     }
 
+    /// Checks that index-th byte is the first byte in a UTF-8
+    /// code point sequence or the end of the string.
+    /// 
+    /// The start and end of the string (when `index == self.len()`)
+    /// are considered to be boundaries.
+    /// 
+    /// Otherwise, anything outside of string's bounds will return `false`.
     #[inline]
-    fn scope_opt(self, scope: Range<int>) -> term {
-        let Range { start, end } = scope;
-        let start = match start {
-            _ if start < 0 => 0,
-            _ if start > self.len() => self.len(),
-            _ => start
+    pub fn is_char_boundary(self, index: int) -> bool {
+        index >= 0
+            && index <= self.len()
+            && (index == self.len() || self.byte_at(index) >> 6 != 0b10)
+    }
+
+    /// Find the closest `x` not above `index` where [`is_char_boundary`] is `true`.
+    ///
+    /// If index is greater than the length of the string, this returns the length of the string.
+    /// If it's less than 0, returns 0.
+    #[inline]
+    pub fn floor_char_boundary(self, mut index: int) -> int {
+        if index >= self.len() {
+            return self.len()
+        }
+        if index <= 0 {
+            return 0
+        }
+        while !self.is_char_boundary(index) {
+            index = index - 1;
+        }
+        index
+    }
+
+    /// Find the closest `x` not below `index` where [`is_char_boundary`] is `true`.
+    /// 
+    /// If index is greater than the length of the string, this returns the length of the string.
+    /// If it's less than 0, returns 0.
+    #[inline]
+    pub fn ceil_char_boundary(self, mut index: int) -> int {
+        if index >= self.len() {
+            return self.len()
+        }
+        if index <= 0 {
+            return 0
         };
-        let end = match end {
-            _ if end < 0 => 0,
-            _ if end > self.len() => self.len(),
-            _ => end
-        };
-        (a"scope", (start, end - start))
+        while !self.is_char_boundary(index) {
+            index = index - 1;
+        }
+        index
+    }
+
+    #[inline]
+    fn byte_at(self, idx: int) -> int {
+        unsafe { binary::at(self, idx).cast_unchecked() }
+    }
+
+    #[inline]
+    pub fn starts_with<P: Pattern>(self, pattern: P) -> bool {
+        pattern.is_prefix_of(self)
+    }
+
+    #[inline]
+    pub fn ends_with<P: ReversePattern>(self, pattern: P) -> bool {
+        pattern.is_suffix_of(self)
     }
 }
 
@@ -220,5 +293,85 @@ impl IntoIterator for str {
     #[inline]
     fn into_iter(self) -> StrIter {
         self.iter()
+    }
+}
+
+impl Sealed for Range<int> {}
+
+impl SliceIndex<str> for Range<int> {
+    #[inline]
+    fn get(self, subject: str) -> Option<str> {
+        let Range{ start, end } = self;
+        match subject {
+            <<_: bin(^start), 0b10:2, ..>> => None,
+            <<_: bin(^start), _: bin(end - start), 0b10:2, ..>> => None,
+            <<_: bin(^start), part: bin(end - start), ..>> => Some(unsafe { (part as term).cast_unchecked::<str>() }),
+            _ => None,
+        }
+    }
+
+    #[inline]
+    unsafe fn get_unchecked(self, subject: str) -> str {
+        let Range{ start, end } = self;
+        let slice = erlang::binary_part(subject, start, end - start);
+        unsafe { slice.cast_unchecked() }
+    }
+}
+
+impl Sealed for RangeInclusive<int> {}
+
+impl SliceIndex<str> for RangeInclusive<int> {
+    #[inline]
+    fn get(self, subject: str) -> Option<str> {
+        let RangeInclusive{ start, end } = self;
+        Range { start, end: end + 1 }.get(subject)
+    }
+
+    #[inline]
+    unsafe fn get_unchecked(self, subject: str) -> str {
+        let RangeInclusive{ start, end } = self;
+        unsafe { Range { start, end: end + 1 }.get_unchecked(subject) }
+    }
+}
+
+impl Sealed for RangeFrom<int> {}
+
+impl SliceIndex<str> for RangeFrom<int> {
+    #[inline]
+    fn get(self, subject: str) -> Option<str> {
+        let RangeFrom{ start } = self;
+        match subject {
+            <<_: bin(^start), 0b10: int(2), ..>> => None,
+            <<_: bin(^start), part @ ..>> => Some(unsafe { (part as term).cast_unchecked::<str>() }),
+            _ => None,
+        }
+    }
+
+    #[inline]
+    unsafe fn get_unchecked(self, subject: str) -> str {
+        let RangeFrom{ start } = self;
+        let slice = erlang::binary_part(subject, start, subject.len() - start);
+        unsafe { slice.cast_unchecked() }
+    }
+}
+
+impl Sealed for RangeTo<int> {}
+
+impl SliceIndex<str> for RangeTo<int> {
+    #[inline]
+    fn get(self, subject: str) -> Option<str> {
+        let RangeTo{ end } = self;
+        match subject {
+            <<_: bin(^end), 0b10: int(2), ..>> => None,
+            <<part: bin(^end), ..>> => Some(unsafe { (part as term).cast_unchecked::<str>() }),
+            _ => None,
+        }
+    }
+
+    #[inline]
+    unsafe fn get_unchecked(self, subject: str) -> str {
+        let RangeTo{ end } = self;
+        let slice = erlang::binary_part(subject, 0, end);
+        unsafe { slice.cast_unchecked() }
     }
 }
