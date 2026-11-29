@@ -124,16 +124,26 @@ impl str {
     /// Splits the string by line breaks.
     ///
     /// The returned list contains sub-strings of the original string
-    /// that are separated by any number of line breaks.
-    /// Empty lines are not returned, and this function returns the same list
-    /// whether or not the string ends with a line break.
+    /// that are separated by a line break. Empty lines are returned.
+    ///
+    /// This function returns the same list whether or not the string
+    /// ends with a line break; the final line-break is ignored.
     ///
     /// 'Line-break' is either a "\n" or a "\r\n" sequence.
     pub fn lines(self) -> [str] {
         let pattern =
             cached(a"Patina.Core.Str.NEWLINE_COMPILED", || ErlStringPattern::from(["\n", "\r\n"]).compile());
 
-        self.split_trim(pattern)
+        match self {
+            "" => [],
+            <<s: bin(self.len()-2), "\r\n">> => {
+                unsafe { (s as term).cast_unchecked::<str>() }.split(pattern)
+            }
+            <<s: bin(self.len()-1), "\n">> => {
+                unsafe { (s as term).cast_unchecked::<str>() }.split(pattern)
+            }
+            _ => self.split(pattern)
+        }
     }
 
     /// Converts string to lowercase.
