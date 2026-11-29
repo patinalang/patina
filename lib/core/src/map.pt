@@ -1,3 +1,5 @@
+#![module = "Elixir.Patina.Core.PrimImpl.Map"]
+
 use pkg::option::Option::{self, None, Some};
 use pkg::{IntoIterator, Iterator, NativeEq, MapIter, PartialEq, PhantomData};
 

@@ -35,7 +35,7 @@ main() ->
                                       catch
                                           error:badarg ->
                                               {error,
-                                               'Elixir.Patina.Core.Prim.Int.ParseIntError'}
+                                               'Elixir.Patina.Core.Int.ParseIntError'}
                                       end
                                   end,
                       case _self@4_0 of
@@ -60,7 +60,7 @@ main() ->
                                               catch
                                                   error:badarg ->
                                                       {error,
-                                                       'Elixir.Patina.Core.Prim.Int.ParseIntError'}
+                                                       'Elixir.Patina.Core.Int.ParseIntError'}
                                               end
                                           end,
                              case _self@11_0 of

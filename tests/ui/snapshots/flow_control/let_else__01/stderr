@@ -2,7 +2,12 @@ error[E0432]: unresolved import `str`
   --> tests/ui/src/flow_control/let_else__01.pt:4:5
    |
 LL | use str::FromStr;
-   |     ^^^ `str` is a builtin type, not a module
+   |     ^^^
+   |
+help: a similar path exists
+   |
+LL | use core::str::FromStr;
+   |     ++++++
 
 error[E0599]: no method named `next` found for slice `[str]` in the current scope
   --> tests/ui/src/flow_control/let_else__01.pt:8:26
@@ -11,7 +16,7 @@ LL |     let (it, first) = it.next();
    |                          ^^^^
    |
 help: there is a method `ne` with a similar name, but with different arguments
-  --> $PATINA_ROOT/patina_core/src/core.pt:476:5
+  --> $PATINA_ROOT/patina_core/src/core.pt:482:5
    |
 LL |     fn ne(self, other: Rhs) -> bool {
    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -25,7 +30,7 @@ LL |     let Ok(count) = int::from_str(count_str) else {
    = help: items from traits can only be used if the trait is in scope
 help: trait `FromStr` which provides `from_str` is implemented but not in scope; perhaps you want to import it
    |
-LL + use pkg::core::prim::str::FromStr;
+LL + use pkg::core::str::FromStr;
    |
 help: there is an associated function `from` with a similar name
    |

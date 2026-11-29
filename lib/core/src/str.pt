@@ -1,3 +1,5 @@
+#![module = "Elixir.Patina.Core.PrimImpl.Str"]
+
 use pkg::convert::{From, Into};
 use pkg::option::Option::{self, None, Some};
 use pkg::pattern::{ErlStringPattern, Pattern, Replacement, ReversePattern};

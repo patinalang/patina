@@ -1,3 +1,5 @@
+#![module = "Elixir.Patina.Core.PrimImpl.Char"]
+
 impl char {
     #[inline]
     #[must_use]

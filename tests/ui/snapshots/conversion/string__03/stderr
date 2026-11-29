@@ -8,7 +8,12 @@ error[E0432]: unresolved import `str`
   --> tests/ui/src/conversion/string__03.pt:5:5
    |
 LL | use str::FromStr;
-   |     ^^^ `str` is a builtin type, not a module
+   |     ^^^
+   |
+help: a similar path exists
+   |
+LL | use core::str::FromStr;
+   |     ++++++
 
 error: cannot find derive macro `Debug` in this scope
   --> tests/ui/src/conversion/string__03.pt:7:10

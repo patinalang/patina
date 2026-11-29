@@ -36,7 +36,7 @@ multiply(_first_number_str@0_0,
                                             catch
                                                 error:badarg ->
                                                     {error,
-                                                     'Elixir.Patina.Core.Prim.Int.ParseIntError'}
+                                                     'Elixir.Patina.Core.Int.ParseIntError'}
                                             end
                                         end,
                             case _self@6_0 of
@@ -62,7 +62,7 @@ multiply(_first_number_str@0_0,
                                                catch
                                                    error:badarg ->
                                                        {error,
-                                                        'Elixir.Patina.Core.Prim.Int.ParseIntError'}
+                                                        'Elixir.Patina.Core.Int.ParseIntError'}
                                                end
                                            end,
                               case _self@13_0 of

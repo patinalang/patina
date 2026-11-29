@@ -1,3 +1,5 @@
+#![module = "Elixir.Patina.Core.PrimImpl.Bin"]
+
 use pkg::erlang;
 use pkg::option::Option::{self, None, Some};
 use pkg::range::{Range, RangeFrom, RangeInclusive, RangeTo, SliceIndex};

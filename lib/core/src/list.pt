@@ -1,3 +1,5 @@
+#![module = "Elixir.Patina.Core.PrimImpl.List"]
+
 use pkg::option::Option::{self, None, Some};
 use pkg::{IntoIterator, Iterator, ListIter, NativeEq, PartialEq};
 

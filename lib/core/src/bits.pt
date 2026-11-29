@@ -1,3 +1,5 @@
+#![module = "Elixir.Patina.Core.PrimImpl.Bits"]
+
 use pkg::option::Option::{self, None, Some};
 use pkg::{BitsIter, IntoIterator, Iterator};
 

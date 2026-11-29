@@ -23,12 +23,12 @@ fn main()
     let number_str = ("10" as str);
     let number =
         (match ((number_str as str).parse::<int>() as
-                core::result::Result<int, core::prim::int::ParseIntError>) {
+                core::result::Result<int, core::int::ParseIntError>) {
             Ok(number) => (number as int),
             Err(e) =>
                 (return ((Err as
                             fn({type error}) -> core::result::Result<{type error}, {type error}> {core::result::Result::<{type error}, {type error}>::Err})((e
-                            as core::prim::int::ParseIntError)) as
+                            as core::int::ParseIntError)) as
                         core::result::Result<{type error}, {type error}>) as !),
         } as int);
     ({

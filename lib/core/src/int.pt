@@ -1,6 +1,8 @@
+#![module = "Elixir.Patina.Core.PrimImpl.Int"]
+
 use pkg::result::Result::{self, Err, Ok};
 use pkg::erlang;
-use pkg::prim::str::FromStr;
+use pkg::str::FromStr;
 
 pub struct ParseIntError;
 

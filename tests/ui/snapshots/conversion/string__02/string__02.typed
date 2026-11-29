@@ -17,11 +17,11 @@ use core::prelude::*;
 fn main() ({
     let parsed: int =
         ((("5" as str).parse() as
-                core::result::Result<int, core::prim::int::ParseIntError>).unwrap()
+                core::result::Result<int, core::int::ParseIntError>).unwrap()
             as int);
     let turbo_parsed =
         ((("10" as str).parse::<int>() as
-                core::result::Result<int, core::prim::int::ParseIntError>).unwrap()
+                core::result::Result<int, core::int::ParseIntError>).unwrap()
             as int);
 
     let sum = ((parsed as int) + (turbo_parsed as int) as int);

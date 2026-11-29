@@ -22,23 +22,23 @@ fn multiply(first_number_str: str, second_number_str: str)
         ParseIntError> ({
     let first_number =
         (match ((first_number_str as str).parse::<int>() as
-                core::result::Result<int, core::prim::int::ParseIntError>) {
+                core::result::Result<int, core::int::ParseIntError>) {
             Ok(first_number) => (first_number as int),
             Err(e) =>
                 (return ((Err as
                             fn({type error}) -> core::result::Result<{type error}, {type error}> {core::result::Result::<{type error}, {type error}>::Err})((e
-                            as core::prim::int::ParseIntError)) as
+                            as core::int::ParseIntError)) as
                         core::result::Result<{type error}, {type error}>) as !),
         } as int);
 
     let second_number =
         (match ((second_number_str as str).parse::<int>() as
-                core::result::Result<int, core::prim::int::ParseIntError>) {
+                core::result::Result<int, core::int::ParseIntError>) {
             Ok(second_number) => (second_number as int),
             Err(e) =>
                 (return ((Err as
                             fn({type error}) -> core::result::Result<{type error}, {type error}> {core::result::Result::<{type error}, {type error}>::Err})((e
-                            as core::prim::int::ParseIntError)) as
+                            as core::int::ParseIntError)) as
                         core::result::Result<{type error}, {type error}>) as !),
         } as int);
 
