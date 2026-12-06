@@ -8,7 +8,7 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::erl::ErlCallTarget;
 use rustc_middle::erl::etir::{Callee, Expr, ExprId, ExprKind, Pat, PatId, PatKind, VarId};
 use rustc_middle::span_bug;
-use rustc_middle::ty::GenericArgsRef;
+use rustc_middle::ty::{GenericArgs, GenericArgsRef};
 use rustc_span::{Ident, Span};
 
 use crate::graft::Graft;
@@ -27,14 +27,31 @@ impl<'tcx> BodyBuildCx<'tcx> {
 
 struct Inliner<'a, 'tcx> {
     cx: &'a mut BodyBuildCx<'tcx>,
-    stack: Vec<DefId>,
+    stack: Vec<(DefId, GenericArgsRef<'tcx>)>,
     const_vars: FxHashMap<(DefId, GenericArgsRef<'tcx>), VarId>,
     const_bindings: &'a mut ExprBlock,
 }
 
 impl<'a, 'tcx> Inliner<'a, 'tcx> {
     fn new(cx: &'a mut BodyBuildCx<'tcx>, const_bindings: &'a mut ExprBlock) -> Self {
-        Self { stack: vec![cx.owner], cx, const_vars: FxHashMap::default(), const_bindings }
+        let owner = (cx.owner, GenericArgs::identity_for_item(cx.tcx, cx.owner));
+        Self { stack: vec![owner], cx, const_vars: FxHashMap::default(), const_bindings }
+    }
+
+    fn is_recursive(&self, def_id: DefId, args: GenericArgsRef<'tcx>) -> bool {
+        let mut nested = 0;
+        for &(outer_def_id, outer_args) in &self.stack {
+            if outer_def_id == def_id {
+                if outer_args == args {
+                    return true;
+                }
+                nested += 1;
+            }
+        }
+        // Special case for nesting the same def_id with different args.
+        // Just so we don't permit infinite recursion, e.g. when each step
+        // constructs a new type to recurse into.
+        nested >= 5
     }
 
     fn inline(&mut self, exprs: Range<ExprId>, pats: Range<PatId>) {
@@ -100,7 +117,7 @@ impl<'a, 'tcx> Inliner<'a, 'tcx> {
         };
 
         // Break the inline loop by keeping the original call.
-        if !tcx.has_inline_attr(def_id) || self.stack.contains(&def_id) {
+        if !tcx.has_inline_attr(def_id) || self.is_recursive(def_id, inline_args) {
             return None;
         }
 
@@ -113,7 +130,7 @@ impl<'a, 'tcx> Inliner<'a, 'tcx> {
             return var;
         }
 
-        if self.stack.contains(&def_id) {
+        if self.stack.iter().any(|&(outer_def_id, _)| outer_def_id == def_id) {
             span_bug!(span, "cycle between constants should've been reported as a query cycle");
         }
 
@@ -138,7 +155,7 @@ impl<'a, 'tcx> Inliner<'a, 'tcx> {
 
         let Graft { value, exprs, pats } = self.cx.graft(template, args, call_args, span);
 
-        self.stack.push(def_id);
+        self.stack.push((def_id, args));
         self.inline(exprs, pats);
         self.stack.pop();
 

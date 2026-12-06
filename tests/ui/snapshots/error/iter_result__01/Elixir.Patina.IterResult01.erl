@@ -48,8 +48,9 @@ main() ->
                                                                    'Elixir.Patina.Core.Int.ParseIntError'}
                                                           end
                                                   end,
-                                         'Elixir.Patina.Core.Iter.Map':'$patina_constructor__Map'(_self@3_0,
-                                                                                                  _f@9_0)
+                                         {'Elixir.Patina.Core.Iter.Map',
+                                          _self@3_0,
+                                          _f@9_0}
                                      end,
                         _iter@11_0 = _self@10_0,
                         _acc@12_0 = [],
@@ -91,12 +92,9 @@ main() ->
                                                                                       begin
                                                                                           _self@15_0 =
                                                                                               _iter@14_0,
-                                                                                          #'Elixir.Patina.Core.Iter.Map':'Map'{'0'
-                                                                                                                                   =
-                                                                                                                                   _iter@16_0,
-                                                                                                                               '1'
-                                                                                                                                   =
-                                                                                                                                   _f@17_0} =
+                                                                                          {'Elixir.Patina.Core.Iter.Map',
+                                                                                           _iter@16_0,
+                                                                                           _mapper@17_0} =
                                                                                               _self@15_0,
                                                                                           case
                                                                                               begin
@@ -127,10 +125,11 @@ main() ->
                                                                                                   _0@28_0 =
                                                                                                       begin
                                                                                                           _element@26_0 =
-                                                                                                              _f@17_0(_item@23_0),
+                                                                                                              _mapper@17_0(_item@23_0),
                                                                                                           _element@27_0 =
-                                                                                                              'Elixir.Patina.Core.Iter.Map':'$patina_constructor__Map'(_rest@24_0,
-                                                                                                                                                                       _f@17_0),
+                                                                                                              erlang:setelement(2,
+                                                                                                                                _self@15_0,
+                                                                                                                                _rest@24_0),
                                                                                                           {_element@26_0,
                                                                                                            _element@27_0}
                                                                                                       end,

@@ -47,6 +47,7 @@
       fun 'Elixir.Patina.ForStrMatchContext.Chars':'core::iter::Iterator::next'/2,
       fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::count'/2,
       fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::map'/3,
+      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::intersperse'/3,
       fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::collect'/3},
      {},
      {}}.

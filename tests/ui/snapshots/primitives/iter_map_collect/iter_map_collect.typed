@@ -11,13 +11,15 @@ extern pkg core;
 #[attr = PreludeImport]
 use core::prelude::*;
 
+extern mod erlang;
+
 fn doubled(xs: [int])
     ->
         [int] ({
     ((((xs as [int]).iter() as
                 core::list::Elements<int>).map((|x|
                 ((x as int) * (2 as int) as int) as
-                {closure@tests/ui/src/primitives/iter_map_collect.pt:2:19: 2:22}))
+                {closure@tests/ui/src/primitives/iter_map_collect.pt:4:19: 4:22}))
             as core::iter::Map<core::list::Elements<int>, int>).collect() as
         [int])
 } as [int])
@@ -28,11 +30,11 @@ fn chained(xs: [int])
     (((((xs as [int]).iter() as
                     core::list::Elements<int>).map((|x|
                     ((x as int) + (1 as int) as int) as
-                    {closure@tests/ui/src/primitives/iter_map_collect.pt:6:19: 6:22}))
+                    {closure@tests/ui/src/primitives/iter_map_collect.pt:8:19: 8:22}))
                 as
                 core::iter::Map<core::list::Elements<int>, int>).map((|x|
                 ((x as int) * (10 as int) as int) as
-                {closure@tests/ui/src/primitives/iter_map_collect.pt:6:34: 6:37}))
+                {closure@tests/ui/src/primitives/iter_map_collect.pt:8:34: 8:37}))
             as
             core::iter::Map<core::iter::Map<core::list::Elements<int>, int>, int>).collect()
         as [int])
@@ -44,7 +46,7 @@ fn range_squares(n: int)
     (((Range { start: (0 as int), end: (n as int) } as
                 core::range::Range<int>).map((|x|
                 ((x as int) * (x as int) as int) as
-                {closure@tests/ui/src/primitives/iter_map_collect.pt:10:16: 10:19}))
+                {closure@tests/ui/src/primitives/iter_map_collect.pt:12:16: 12:19}))
             as core::iter::Map<core::range::Range<int>, int>).collect() as
         [int])
 } as [int])
@@ -63,7 +65,7 @@ fn spaces_to_dashes(s: str)
                 (if ((c as char).is_whitespace() as bool) {
                     ('-' as char)
                 } else { (c as char) } as char) as
-                {closure@tests/ui/src/primitives/iter_map_collect.pt:18:19: 18:22}))
+                {closure@tests/ui/src/primitives/iter_map_collect.pt:20:19: 20:22}))
             as core::iter::Map<core::str::Chars, char>).collect() as str)
 } as str)
 
@@ -80,7 +82,7 @@ fn to_map(xs: [int])
                 core::list::Elements<int>).map((|x|
                 (((x as int), ((x as int) * (x as int) as int)) as (int, int))
                 as
-                {closure@tests/ui/src/primitives/iter_map_collect.pt:26:19: 26:22}))
+                {closure@tests/ui/src/primitives/iter_map_collect.pt:28:19: 28:22}))
             as
             core::iter::Map<core::list::Elements<int>, (int, int)>).collect()
         as #{int => int})
@@ -92,11 +94,160 @@ fn mapped_count(xs: [int])
     ((((xs as [int]).iter() as
                 core::list::Elements<int>).map((|x|
                 ((x as int) + (1 as int) as int) as
-                {closure@tests/ui/src/primitives/iter_map_collect.pt:30:19: 30:22}))
+                {closure@tests/ui/src/primitives/iter_map_collect.pt:32:19: 32:22}))
             as core::iter::Map<core::list::Elements<int>, int>).count() as
         int)
 } as int)
 
-// The empty-pattern split goes through `chars().map(..).collect()`.
-fn split_empty(s: str)
+fn split_on_empty_pattern(s: str)
     -> [str] ({ ((s as str).split(("" as str)) as [str]) } as [str])
+
+fn interspersed(xs: [int])
+    ->
+        [int] ({
+    ((((xs as [int]).iter() as
+                core::list::Elements<int>).intersperse((0 as int)) as
+            core::iter::Intersperse<core::list::Elements<int>>).collect() as
+        [int])
+} as [int])
+
+fn interspersed_count(xs: [int])
+    ->
+        int ({
+    ((((xs as [int]).iter() as
+                core::list::Elements<int>).intersperse((0 as int)) as
+            core::iter::Intersperse<core::list::Elements<int>>).count() as
+        int)
+} as int)
+
+fn join_with_comma(parts: [str])
+    ->
+        str ({
+    ((((parts as [str]).iter() as
+                core::list::Elements<str>).intersperse((", " as str)) as
+            core::iter::Intersperse<core::list::Elements<str>>).collect() as
+        str)
+} as str)
+
+fn spaced_chars(s: str)
+    ->
+        str ({
+    ((((s as str).chars() as core::str::Chars).intersperse((' ' as char)) as
+            core::iter::Intersperse<core::str::Chars>).collect() as str)
+} as str)
+
+fn map_then_intersperse(xs: [int])
+    ->
+        [int] ({
+    (((((xs as [int]).iter() as
+                    core::list::Elements<int>).map((|x|
+                    ((x as int) * (10 as int) as int) as
+                    {closure@tests/ui/src/primitives/iter_map_collect.pt:56:19: 56:22}))
+                as
+                core::iter::Map<core::list::Elements<int>, int>).intersperse((0
+                as int)) as
+            core::iter::Intersperse<core::iter::Map<core::list::Elements<int>, int>>).collect()
+        as [int])
+} as [int])
+
+fn intersperse_then_map(xs: [int])
+    ->
+        [int] ({
+    (((((xs as [int]).iter() as
+                    core::list::Elements<int>).intersperse((0 as int)) as
+                core::iter::Intersperse<core::list::Elements<int>>).map((|x|
+                ((x as int) + (1 as int) as int) as
+                {closure@tests/ui/src/primitives/iter_map_collect.pt:60:34: 60:37}))
+            as
+            core::iter::Map<core::iter::Intersperse<core::list::Elements<int>>, int>).collect()
+        as [int])
+} as [int])
+
+fn intersperse_twice(xs: [int])
+    ->
+        [int] ({
+    (((((xs as [int]).iter() as
+                    core::list::Elements<int>).intersperse((0 as int)) as
+                core::iter::Intersperse<core::list::Elements<int>>).intersperse((9
+                as int)) as
+            core::iter::Intersperse<core::iter::Intersperse<core::list::Elements<int>>>).collect()
+        as [int])
+} as [int])
+
+fn intersperse_state_lookalike_atoms(xs: [atom], separator: atom)
+    ->
+        [atom] ({
+    ((((xs as [atom]).iter() as
+                core::list::Elements<atom>).intersperse((separator as atom))
+            as core::iter::Intersperse<core::list::Elements<atom>>).collect()
+        as [atom])
+} as [atom])
+
+fn intersperse_options(xs: [Option<Option<int>>])
+    ->
+        [Option<Option<int>>] ({
+    ((((xs as [core::option::Option<core::option::Option<int>>]).iter() as
+                core::list::Elements<core::option::Option<core::option::Option<int>>>).intersperse(((Some
+                    as
+                    fn(core::option::Option<int>) -> core::option::Option<core::option::Option<int>> {core::option::Option::<core::option::Option<int>>::Some})((None
+                    as core::option::Option<int>)) as
+                core::option::Option<core::option::Option<int>>)) as
+            core::iter::Intersperse<core::list::Elements<core::option::Option<core::option::Option<int>>>>).collect()
+        as [core::option::Option<core::option::Option<int>>])
+} as [core::option::Option<core::option::Option<int>>])
+
+fn collect_without_inlining<I>(iter: I) -> [int] where I: Iterator<Item =
+    int> ({ ((iter as I).collect() as [int]) } as [int])
+
+fn intersperse_without_inlining(xs: [int])
+    ->
+        [int] ({
+    ((collect_without_inlining as
+            fn(core::iter::Intersperse<core::list::Elements<int>>) -> [int] {collect_without_inlining::<core::iter::Intersperse<core::list::Elements<int>>>})((((xs
+                    as [int]).iter() as
+                core::list::Elements<int>).intersperse((0 as int)) as
+            core::iter::Intersperse<core::list::Elements<int>>)) as [int])
+} as [int])
+
+fn take_interspersed_and_log_mapped(xs: [int], n: int)
+    ->
+        [int] ({
+    let mut iter =
+        ((((xs as [int]).iter() as
+                    core::list::Elements<int>).map((|x|
+                    ({
+                        ((erlang::put as
+                                fn(term, term) -> term)((x as int), (true as bool)) as
+                            term);
+                        (x as int)
+                    } as int) as
+                    {closure@tests/ui/src/primitives/iter_map_collect.pt:84:34: 84:37}))
+                as
+                core::iter::Map<core::list::Elements<int>, int>).intersperse((0
+                as int)) as
+            core::iter::Intersperse<core::iter::Map<core::list::Elements<int>, int>>);
+    let mut taken = ([] as [int]);
+    let mut left = (n as int);
+    (loop {
+        (if ((left as int) > (0 as int) as bool) {
+            (match ((iter as
+                        core::iter::Intersperse<core::iter::Map<core::list::Elements<int>, int>>).next()
+                    as
+                    core::option::Option<(int, core::iter::Intersperse<core::iter::Map<core::list::Elements<int>, int>>)>)
+                {
+                Some((item, rest)) => {
+                    (taken = ([(item as int), ..(taken as [int])] as [int]) as
+                        [int]);
+                    (iter =
+                        (rest as
+                            core::iter::Intersperse<core::iter::Map<core::list::Elements<int>, int>>)
+                        as
+                        core::iter::Intersperse<core::iter::Map<core::list::Elements<int>, int>>);
+                    ((left as int) -= (1 as int) as int);
+                }
+                None => { (left = (0 as int) as int); }
+            } as ())
+        } else { (break as !); } as ())
+    } as ())
+    ((taken as [int]).reverse() as [int])
+} as [int])

@@ -1,4 +1,4 @@
-use pkg::option::Option;
+use pkg::option::Option::{self, Some, None};
 
 /// A lazy sequence of values.
 #[lang = "iterator"]
@@ -21,7 +21,14 @@ pub trait Iterator {
     #[inline]
     #[must_use]
     fn map<U>(self, f: fn(Self::Item) -> U) -> Map<Self, U> {
-        Map(self, f)
+        Map{ iter: self, mapper: f }
+    }
+
+    /// Returns a lazy iterator that yields `separator` between all items of this one.
+    #[inline]
+    #[must_use]
+    fn intersperse(self, separator: Self::Item) -> Intersperse<Self> {
+        Intersperse{ iter: self, separator, next: IntersperseNext::First }
     }
 
     /// Consumes the iterator and builds a collection from its items.
@@ -33,17 +40,69 @@ pub trait Iterator {
 }
 
 /// A lazy iterator that maps the items of `I` with a function.
-pub struct Map<I: Iterator, U>(I, fn(I::Item) -> U);
+#[repr(tagged)]
+pub struct Map<I: Iterator, U>{
+    iter: I,
+    mapper: fn(I::Item) -> U,
+}
 
 impl<I: Iterator, U> Iterator for Map<I, U> {
     type Item = U;
 
     #[inline]
     fn next(self) -> Option<(U, Map<I, U>)> {
-        let Map(iter, f) = self;
+        let Map{ iter, mapper } = self;
         match iter.next() {
-            Option::Some((item, rest)) => Option::Some((f(item), Map(rest, f))),
-            Option::None => Option::None,
+            Some((item, rest)) => Some((mapper(item), Map{ iter: rest, ..self })),
+            None => None,
+        }
+    }
+}
+
+enum IntersperseNext<T> {
+    #[repr(atom)]
+    First,
+    #[repr(atom)]
+    Separator,
+    #[repr(transparent, dynamic_wrap)]
+    Prepared(T),
+}
+
+/// A lazy iterator that yields `separator` between all real items.
+#[repr(tagged)]
+pub struct Intersperse<I: Iterator>{
+    iter: I,
+    separator: I::Item,
+    next: IntersperseNext<I::Item>,
+}
+
+impl<I: Iterator> Iterator for Intersperse<I> {
+    type Item = I::Item;
+
+    #[inline]
+    fn next(self) -> Option<(I::Item, Intersperse<I>)> {
+        use IntersperseNext::*;
+        let Intersperse{ iter, separator, next } = self;
+        match next {
+            First => {
+                match iter.next() {
+                    Some((item, rest)) => {
+                        Some((item, Intersperse{ iter: rest, next: Separator, ..self }))
+                    }
+                    None => None,
+                }
+            }
+            Prepared(item) => {
+                Some((item, Intersperse{ next: Separator, ..self }))
+            }
+            Separator => {
+                match iter.next() {
+                    Some((item, rest)) => {
+                        Some((separator, Intersperse{ iter: rest, next: Prepared(item), ..self }))
+                    }
+                    None => None,
+                }
+            }
         }
     }
 }

@@ -1,3 +1,4 @@
+extern mod erlang;
 pub fn doubled(xs: [int]) -> [int] { xs.iter().map(|x| x * 2).collect() }
 
 pub fn chained(xs: [int]) -> [int] {
@@ -20,5 +21,64 @@ pub fn to_map(xs: [int]) -> #{int => int} {
 
 pub fn mapped_count(xs: [int]) -> int { xs.iter().map(|x| x + 1).count() }
 
-// The empty-pattern split goes through `chars().map(..).collect()`.
-pub fn split_empty(s: str) -> [str] { s.split("") }
+pub fn split_on_empty_pattern(s: str) -> [str] { s.split("") }
+
+pub fn interspersed(xs: [int]) -> [int] { xs.iter().intersperse(0).collect() }
+
+pub fn interspersed_count(xs: [int]) -> int {
+    xs.iter().intersperse(0).count()
+}
+
+pub fn join_with_comma(parts: [str]) -> str {
+    parts.iter().intersperse(", ").collect()
+}
+
+pub fn spaced_chars(s: str) -> str { s.chars().intersperse(' ').collect() }
+
+pub fn map_then_intersperse(xs: [int]) -> [int] {
+    xs.iter().map(|x| x * 10).intersperse(0).collect()
+}
+
+pub fn intersperse_then_map(xs: [int]) -> [int] {
+    xs.iter().intersperse(0).map(|x| x + 1).collect()
+}
+
+pub fn intersperse_twice(xs: [int]) -> [int] {
+    xs.iter().intersperse(0).intersperse(9).collect()
+}
+
+pub fn intersperse_state_lookalike_atoms(xs: [atom], separator: atom)
+    -> [atom] {
+    xs.iter().intersperse(separator).collect()
+}
+
+pub fn intersperse_options(xs: [Option<Option<int>>])
+    -> [Option<Option<int>>] {
+    xs.iter().intersperse(Some(None)).collect()
+}
+
+fn collect_without_inlining<I: Iterator<Item = int>>(iter: I) -> [int] {
+    iter.collect()
+}
+
+pub fn intersperse_without_inlining(xs: [int]) -> [int] {
+    collect_without_inlining(xs.iter().intersperse(0))
+}
+
+pub fn take_interspersed_and_log_mapped(xs: [int], n: int) -> [int] {
+    let mut iter =
+        xs.iter().map(|x| { erlang::put(x, true); x }).intersperse(0);
+    let mut taken = [];
+    let mut left = n;
+    while left > 0 {
+        match iter.next() {
+            Some((item, rest)) => {
+                taken = [item, ..taken];
+                iter = rest;
+                left -= 1;
+            }
+            None => { left = 0; }
+        }
+    }
+    taken.reverse()
+}
