@@ -1,9 +1,3 @@
-LineComment { doc_style: None }
-Whitespace
-LineComment { doc_style: None }
-Whitespace
-LineComment { doc_style: None }
-Whitespace
 Ident
 Whitespace
 Ident
@@ -41,6 +35,10 @@ Whitespace
 Ident
 Whitespace
 Ident
+Dot
+Ident
+OpenParen
+CloseParen
 Whitespace
 OpenBrace
 Whitespace
@@ -61,8 +59,6 @@ Whitespace
 Ident
 Whitespace
 CloseBrace
-Whitespace
-LineComment { doc_style: Some(Outer) }
 Whitespace
 LineComment { doc_style: Some(Outer) }
 Whitespace

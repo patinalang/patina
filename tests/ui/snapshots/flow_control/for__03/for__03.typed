@@ -21,19 +21,19 @@ fn main() ({
     ({
         let _t =
             (match ((into_iter as
-                        fn(core::ListIter<str>) -> <core::ListIter<str> as core::IntoIterator>::IntoIter {<core::ListIter<str> as core::IntoIterator>::into_iter})(((names
-                            as [str]).iter() as core::ListIter<str>)) as
-                    core::ListIter<str>) {
+                        fn(core::list::Elements<str>) -> <core::list::Elements<str> as core::iter::IntoIterator>::IntoIter {<core::list::Elements<str> as core::iter::IntoIterator>::into_iter})(((names
+                            as [str]).iter() as core::list::Elements<str>)) as
+                    core::list::Elements<str>) {
                 mut iter =>
                     (loop {
                         (match ((next as
-                                    fn(core::ListIter<str>) -> core::option::Option<(<core::ListIter<str> as core::Iterator>::Item, core::ListIter<str>)> {<core::ListIter<str> as core::Iterator>::next})((iter
-                                    as core::ListIter<str>)) as
-                                core::option::Option<(str, core::ListIter<str>)>) {
+                                    fn(core::list::Elements<str>) -> core::option::Option<(<core::list::Elements<str> as core::iter::Iterator>::Item, core::list::Elements<str>)> {<core::list::Elements<str> as core::iter::Iterator>::next})((iter
+                                    as core::list::Elements<str>)) as
+                                core::option::Option<(str, core::list::Elements<str>)>) {
                             None {} => (break as !),
                             Some {  0: (name, next) } => {
-                                (iter = (next as core::ListIter<str>) as
-                                    core::ListIter<str>);
+                                (iter = (next as core::list::Elements<str>) as
+                                    core::list::Elements<str>);
                                 ({
                                     (match (name as str) {
                                         "Ferris" =>

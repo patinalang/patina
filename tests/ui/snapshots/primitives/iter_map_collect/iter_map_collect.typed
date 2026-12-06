@@ -1,0 +1,102 @@
+#![allow(internal_features)]
+#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
+#![attr = NoStd]
+#![attr = NoCore]
+
+#[allow(unused_imports)]
+#[attr = MacroUse {arguments: UseAll}]
+extern pkg core;
+
+#[allow(unused_imports)]
+#[attr = PreludeImport]
+use core::prelude::*;
+
+fn doubled(xs: [int])
+    ->
+        [int] ({
+    ((((xs as [int]).iter() as
+                core::list::Elements<int>).map((|x|
+                ((x as int) * (2 as int) as int) as
+                {closure@tests/ui/src/primitives/iter_map_collect.pt:2:19: 2:22}))
+            as core::iter::Map<core::list::Elements<int>, int>).collect() as
+        [int])
+} as [int])
+
+fn chained(xs: [int])
+    ->
+        [int] ({
+    (((((xs as [int]).iter() as
+                    core::list::Elements<int>).map((|x|
+                    ((x as int) + (1 as int) as int) as
+                    {closure@tests/ui/src/primitives/iter_map_collect.pt:6:19: 6:22}))
+                as
+                core::iter::Map<core::list::Elements<int>, int>).map((|x|
+                ((x as int) * (10 as int) as int) as
+                {closure@tests/ui/src/primitives/iter_map_collect.pt:6:34: 6:37}))
+            as
+            core::iter::Map<core::iter::Map<core::list::Elements<int>, int>, int>).collect()
+        as [int])
+} as [int])
+
+fn range_squares(n: int)
+    ->
+        [int] ({
+    (((Range { start: (0 as int), end: (n as int) } as
+                core::range::Range<int>).map((|x|
+                ((x as int) * (x as int) as int) as
+                {closure@tests/ui/src/primitives/iter_map_collect.pt:10:16: 10:19}))
+            as core::iter::Map<core::range::Range<int>, int>).collect() as
+        [int])
+} as [int])
+
+fn chars_to_list(s: str)
+    ->
+        [char] ({
+    (((s as str).chars() as core::str::Chars).collect() as [char])
+} as [char])
+
+fn spaces_to_dashes(s: str)
+    ->
+        str ({
+    ((((s as str).chars() as
+                core::str::Chars).map((|c|
+                (if ((c as char).is_whitespace() as bool) {
+                    ('-' as char)
+                } else { (c as char) } as char) as
+                {closure@tests/ui/src/primitives/iter_map_collect.pt:18:19: 18:22}))
+            as core::iter::Map<core::str::Chars, char>).collect() as str)
+} as str)
+
+fn join(parts: [str])
+    ->
+        str ({
+    (((parts as [str]).iter() as core::list::Elements<str>).collect() as str)
+} as str)
+
+fn to_map(xs: [int])
+    ->
+        #{int => int} ({
+    ((((xs as [int]).iter() as
+                core::list::Elements<int>).map((|x|
+                (((x as int), ((x as int) * (x as int) as int)) as (int, int))
+                as
+                {closure@tests/ui/src/primitives/iter_map_collect.pt:26:19: 26:22}))
+            as
+            core::iter::Map<core::list::Elements<int>, (int, int)>).collect()
+        as #{int => int})
+} as #{int => int})
+
+fn mapped_count(xs: [int])
+    ->
+        int ({
+    ((((xs as [int]).iter() as
+                core::list::Elements<int>).map((|x|
+                ((x as int) + (1 as int) as int) as
+                {closure@tests/ui/src/primitives/iter_map_collect.pt:30:19: 30:22}))
+            as core::iter::Map<core::list::Elements<int>, int>).count() as
+        int)
+} as int)
+
+// The empty-pattern split goes through `chars().map(..).collect()`.
+fn split_empty(s: str)
+    -> [str] ({ ((s as str).split(("" as str)) as [str]) } as [str])

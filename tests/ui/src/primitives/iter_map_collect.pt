@@ -1,0 +1,36 @@
+pub fn doubled(xs: [int]) -> [int] {
+    xs.iter().map(|x| x * 2).collect()
+}
+
+pub fn chained(xs: [int]) -> [int] {
+    xs.iter().map(|x| x + 1).map(|x| x * 10).collect()
+}
+
+pub fn range_squares(n: int) -> [int] {
+    (0..n).map(|x| x * x).collect()
+}
+
+pub fn chars_to_list(s: str) -> [char] {
+    s.chars().collect()
+}
+
+pub fn spaces_to_dashes(s: str) -> str {
+    s.chars().map(|c| if c.is_whitespace() { '-' } else { c }).collect()
+}
+
+pub fn join(parts: [str]) -> str {
+    parts.iter().collect()
+}
+
+pub fn to_map(xs: [int]) -> #{int => int} {
+    xs.iter().map(|x| (x, x * x)).collect()
+}
+
+pub fn mapped_count(xs: [int]) -> int {
+    xs.iter().map(|x| x + 1).count()
+}
+
+// The empty-pattern split goes through `chars().map(..).collect()`.
+pub fn split_empty(s: str) -> [str] {
+    s.split("")
+}

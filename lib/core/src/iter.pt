@@ -1,0 +1,75 @@
+use pkg::option::Option;
+
+/// A lazy sequence of values.
+#[lang = "iterator"]
+pub trait Iterator {
+    type Item;
+
+    #[lang = "next"]
+    fn next(self) -> Option<(Self::Item, Self)>;
+
+    #[inline]
+    fn count(self) -> int {
+        let mut cnt = 0;
+        for _ in self {
+            cnt += 1;
+        }
+        cnt
+    }
+
+    /// Returns a lazy iterator that calls `f` on each item of this one.
+    #[inline]
+    #[must_use]
+    fn map<U>(self, f: fn(Self::Item) -> U) -> Map<Self, U> {
+        Map(self, f)
+    }
+
+    /// Consumes the iterator and builds a collection from its items.
+    #[inline]
+    #[must_use]
+    fn collect<B: FromIterator<Self::Item>>(self) -> B {
+        B::from_iter(self)
+    }
+}
+
+/// A lazy iterator that maps the items of `I` with a function.
+pub struct Map<I: Iterator, U>(I, fn(I::Item) -> U);
+
+impl<I: Iterator, U> Iterator for Map<I, U> {
+    type Item = U;
+
+    #[inline]
+    fn next(self) -> Option<(U, Map<I, U>)> {
+        let Map(iter, f) = self;
+        match iter.next() {
+            Option::Some((item, rest)) => Option::Some((f(item), Map(rest, f))),
+            Option::None => Option::None,
+        }
+    }
+}
+
+/// A type that can be built from the items of an iterator.
+///
+/// Used by [`Iterator::collect`].
+pub trait FromIterator<A> {
+    fn from_iter<I: IntoIterator<Item = A>>(iter: I) -> Self;
+}
+
+/// A value that can be turned into an iterator.
+pub trait IntoIterator {
+    type Item;
+    type IntoIter: Iterator<Item = Self::Item>;
+
+    #[lang = "into_iter"]
+    fn into_iter(self) -> Self::IntoIter;
+}
+
+impl<I: Iterator> IntoIterator for I {
+    type Item = I::Item;
+    type IntoIter = I;
+
+    #[inline]
+    fn into_iter(self) -> I {
+        self
+    }
+}

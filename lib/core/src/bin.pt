@@ -3,7 +3,7 @@
 use pkg::erlang;
 use pkg::option::Option::{self, None, Some};
 use pkg::range::{Range, RangeFrom, RangeInclusive, RangeTo, SliceIndex};
-use pkg::{BinIter, IntoIterator, Iterator};
+use pkg::iter::{IntoIterator, Iterator};
 
 impl bin {
     #[inline]
@@ -15,8 +15,8 @@ impl bin {
     /// Returns a lazy iterator over the `int`-decoded bytes of the binary.
     #[inline]
     #[must_use]
-    pub fn iter(self) -> BinIter {
-        BinIter(self)
+    pub fn bytes(self) -> Bytes {
+        Bytes(self)
     }
 
     /// Returns the byte size of the `bin`.
@@ -26,13 +26,16 @@ impl bin {
     pub fn len(self) -> int;
 }
 
-impl Iterator for BinIter {
+#[repr(transparent)]
+pub struct Bytes(bin);
+
+impl Iterator for Bytes {
     type Item = int;
 
     #[inline]
-    fn next(self) -> Option<(int, BinIter)> {
+    fn next(self) -> Option<(int, Bytes)> {
         match self.0 {
-            <<b, rest @ ..>> => Some((b, BinIter(rest))),
+            <<b, rest @ ..>> => Some((b, Bytes(rest))),
             _ => None,
         }
     }
@@ -45,11 +48,11 @@ impl Iterator for BinIter {
 
 impl IntoIterator for bin {
     type Item = int;
-    type IntoIter = BinIter;
+    type IntoIter = Bytes;
 
     #[inline]
-    fn into_iter(self) -> BinIter {
-        self.iter()
+    fn into_iter(self) -> Bytes {
+        self.bytes()
     }
 }
 
@@ -64,6 +67,15 @@ impl SliceIndex<bin> for Range<int> {
     }
 
     #[inline]
+    fn get_truncated(self, subject: bin) -> bin {
+        let Range{ start, end } = self;
+        let len = subject.len();
+        let start = if start < 0 { 0 } else if start > len { len } else { start };
+        let end = if end > len { len } else if end < start { start } else { end };
+        unsafe { Range{ start, end }.get_unchecked(subject) }
+    }
+
+    #[inline]
     unsafe fn get_unchecked(self, subject: bin) -> bin {
         let Range{ start, end } = self;
         let slice = erlang::binary_part(subject, start, end - start);
@@ -75,13 +87,19 @@ impl SliceIndex<bin> for RangeInclusive<int> {
     #[inline]
     fn get(self, subject: bin) -> Option<bin> {
         let RangeInclusive{ start, end } = self;
-        Range { start, end: end + 1 }.get(subject)
+        Range{ start, end: end + 1 }.get(subject)
+    }
+
+    #[inline]
+    fn get_truncated(self, subject: bin) -> bin {
+        let RangeInclusive{ start, end } = self;
+        Range{ start, end: end + 1 }.get_truncated(subject)
     }
 
     #[inline]
     unsafe fn get_unchecked(self, subject: bin) -> bin {
         let RangeInclusive{ start, end } = self;
-        unsafe { Range { start, end: end + 1 }.get_unchecked(subject) }
+        unsafe { Range{ start, end: end + 1 }.get_unchecked(subject) }
     }
 }
 
@@ -93,6 +111,14 @@ impl SliceIndex<bin> for RangeFrom<int> {
             <<_: bin(^start), part @ ..>> => Some(part),
             _ => None,
         }
+    }
+
+    #[inline]
+    fn get_truncated(self, subject: bin) -> bin {
+        let RangeFrom{ start } = self;
+        let len = subject.len();
+        let start = if start < 0 { 0 } else if start > len { len } else { start };
+        unsafe { RangeFrom{ start }.get_unchecked(subject) }
     }
 
     #[inline]
@@ -111,6 +137,14 @@ impl SliceIndex<bin> for RangeTo<int> {
             <<part: bin(^end), ..>> => Some(part),
             _ => None,
         }
+    }
+
+    #[inline]
+    fn get_truncated(self, subject: bin) -> bin {
+        let RangeTo{ end } = self;
+        let len = subject.len();
+        let end = if end < 0 { 0 } else if end > len { len } else { end };
+        unsafe { RangeTo{ end }.get_unchecked(subject) }
     }
 
     #[inline]

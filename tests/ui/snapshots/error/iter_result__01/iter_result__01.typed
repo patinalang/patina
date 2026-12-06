@@ -18,16 +18,20 @@ fn main() ({
     let strings = ([("tofu" as str), ("93" as str), ("18" as str)] as [str]);
     let numbers: [_] =
         ((((strings as [str]).into_iter() as
-                    core::ListIter<str>).map((|s|
-                    ((s as {type error}).parse::<int>() as {type error}) as
+                    core::list::Elements<str>).map((|s|
+                    ((s as str).parse::<int>() as
+                        core::result::Result<int, core::int::ParseIntError>) as
                     {closure@tests/ui/src/error/iter_result__01.pt:8:14: 8:17}))
-                as {type error}).collect() as {type error});
+                as
+                core::iter::Map<core::list::Elements<str>, core::result::Result<int, core::int::ParseIntError>>).collect()
+            as [core::result::Result<int, core::int::ParseIntError>]);
     ({
         ((::core::io::put_chars as
                 fn(term) -> term)(([([("Results: " as str),
                             ((::core::patina_fmt::debug as
-                                    fn(term) -> term)((numbers as {type error})) as term)] as
-                        [term])] as [[term]])) as term);
+                                    fn(term) -> term)((numbers as
+                                    [core::result::Result<int, core::int::ParseIntError>])) as
+                                term)] as [term])] as [[term]])) as term);
         ((::core::io::nl as fn() -> term)() as term);
     } as ());
 } as ())

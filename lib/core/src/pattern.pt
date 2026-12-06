@@ -1,6 +1,7 @@
 use pkg::convert::{From, Into};
 use pkg::option::Option::{self, None, Some};
 use pkg::range::Range;
+use pkg::iter::Iterator;
 
 extern mod binary;
 
@@ -192,7 +193,7 @@ impl<T: Into<ErlStringPattern>> Pattern for T {
         let pattern: ErlStringPattern = self.into();
 
         if let ErlStringPattern::Empty = pattern {
-            return ["", ..subject.chars().map(|c| <<c>>)].concat([""]);
+            return ["", ..subject.chars().map(|c| <<c>>).collect::<[str]>()].concat([""]);
         }
 
         let r = binary::split(subject, pattern, [a"global"]);
@@ -204,7 +205,7 @@ impl<T: Into<ErlStringPattern>> Pattern for T {
         let pattern: ErlStringPattern = self.into();
 
         if let ErlStringPattern::Empty = pattern {
-            return subject.chars().map(|c| <<c>>);
+            return subject.chars().map(|c| <<c>>).collect();
         }
 
         let r = binary::split(subject, pattern, [a"global", a"trim_all"]);

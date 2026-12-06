@@ -49,61 +49,49 @@ LL +     use pkg::`pkg`::visible;
 LL +     use pkg::first::visible;
    |
 
+error[E0425]: cannot find type `Option` in package `core2`
+  --> tests/ui/src/mod/errors/pkg_keyword.pt:89:19
+   |
+LL |     let _: core2::Option<int> = core2::Option::Some(call_visible!());
+   |                   ^^^^^^ not found in `core2`
+   |
+help: consider importing one of these enums
+  --> <patina-prelude>:11:1
+   |
+LL + use pkg::core2::prelude::Option;
+   |
+LL + use core::prelude::Option;
+   |
+help: if you import `Option`, refer to it directly
+   |
+LL -     let _: core2::Option<int> = core2::Option::Some(call_visible!());
+LL +     let _: Option<int> = core2::Option::Some(call_visible!());
+   |
+
+error[E0433]: cannot find `Option` in `core2`
+  --> tests/ui/src/mod/errors/pkg_keyword.pt:89:40
+   |
+LL |     let _: core2::Option<int> = core2::Option::Some(call_visible!());
+   |                                        ^^^^^^ could not find `Option` in `core2`
+   |
+help: consider importing one of these enums
+  --> <patina-prelude>:11:1
+   |
+LL + use pkg::core2::prelude::Option;
+   |
+LL + use core::prelude::Option;
+   |
+help: if you import `Option`, refer to it directly
+   |
+LL -     let _: core2::Option<int> = core2::Option::Some(call_visible!());
+LL +     let _: core2::Option<int> = Option::Some(call_visible!());
+   |
+
 error[E0425]: cannot find function `missing` in module `pkg::first`
   --> tests/ui/src/mod/errors/pkg_keyword.pt:92:17
    |
 LL |     pkg::first::missing();
    |                 ^^^^^^^ not found in `pkg::first`
-
-error[E0603]: enum `Option` is private
-  --> tests/ui/src/mod/errors/pkg_keyword.pt:89:19
-   |
-LL |     let _: core2::Option<int> = core2::Option::Some(call_visible!());
-   |                   ^^^^^^ private enum
-   |
-note: the enum `Option` is defined here
-  --> $PATINA_ROOT/patina_core/src/core.pt:62:5
-   |
-LL | use option::Option;
-   |     ^^^^^^^^^^^^^^
-help: consider importing one of these enums instead
-   |
-LL -     let _: core2::Option<int> = core2::Option::Some(call_visible!());
-LL +     let _: pkg::core2::prelude::Option<int> = core2::Option::Some(call_visible!());
-   |
-LL -     let _: core2::Option<int> = core2::Option::Some(call_visible!());
-LL +     let _: core::prelude::Option<int> = core2::Option::Some(call_visible!());
-   |
-help: import `Option` directly
-   |
-LL -     let _: core2::Option<int> = core2::Option::Some(call_visible!());
-LL +     let _: core::option::Option = core2::Option::Some(call_visible!());
-   |
-
-error[E0603]: enum `Option` is private
-  --> tests/ui/src/mod/errors/pkg_keyword.pt:89:40
-   |
-LL |     let _: core2::Option<int> = core2::Option::Some(call_visible!());
-   |                                        ^^^^^^ private enum
-   |
-note: the enum `Option` is defined here
-  --> $PATINA_ROOT/patina_core/src/core.pt:62:5
-   |
-LL | use option::Option;
-   |     ^^^^^^^^^^^^^^
-help: consider importing one of these tuple variants instead
-   |
-LL -     let _: core2::Option<int> = core2::Option::Some(call_visible!());
-LL +     let _: core2::Option<int> = pkg::core2::prelude::Some(call_visible!());
-   |
-LL -     let _: core2::Option<int> = core2::Option::Some(call_visible!());
-LL +     let _: core2::Option<int> = core::prelude::Some(call_visible!());
-   |
-help: import `Option` directly
-   |
-LL -     let _: core2::Option<int> = core2::Option::Some(call_visible!());
-LL +     let _: core2::Option<int> = core::option::Option(call_visible!());
-   |
 
 warning: unused import: `pkg`
   --> tests/ui/src/mod/errors/pkg_keyword.pt:68:5
@@ -168,5 +156,5 @@ LL | #[doc(pkg::alias)]
 
 error: aborting due to 10 previous errors; 2 warnings emitted
 
-Some errors have detailed explanations: E0308, E0425, E0433, E0539, E0603.
+Some errors have detailed explanations: E0308, E0425, E0433, E0539.
 For more information about an error, try `rustc --explain E0308`.

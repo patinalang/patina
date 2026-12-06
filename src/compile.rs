@@ -612,6 +612,7 @@ fn make_config(
             ui_testing: true,
             no_steal_thir: true,
             cache_proc_macros: true,
+            write_long_types_to_disk: false,
             ..Default::default()
         },
         error_format,

@@ -1,9 +1,9 @@
 warning: [{"tests/ui/src/flow_control/for_str_match_context.pt",
-           [{7,beam_ssa_bsm,context_reused},
-            {7,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,72}},true}}]}]
+           [{3,beam_ssa_bsm,context_reused},
+            {3,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,60}},true}}]}]
 
 warning: [{"tests/ui/src/flow_control/for_str_match_context.pt",
-           [{20,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,13}},true}}]}]
+           [{15,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,13}},true}}]}]
 
 warning: 2 warnings emitted
 

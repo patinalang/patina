@@ -18,11 +18,13 @@ fn main() ({
     let strings = ([("tofu" as str), ("93" as str), ("18" as str)] as [str]);
     let (numbers, errors): ([_], [_]) =
         ((((strings as [str]).into_iter() as
-                    core::ListIter<str>).map((|s|
-                    ((s as {type error}).parse::<int>() as {type error}) as
+                    core::list::Elements<str>).map((|s|
+                    ((s as str).parse::<int>() as
+                        core::result::Result<int, core::int::ParseIntError>) as
                     {closure@tests/ui/src/error/iter_result__04.pt:8:14: 8:17}))
                 as
-                {type error}).partition((Result::is_ok as
+                core::iter::Map<core::list::Elements<str>, core::result::Result<int, core::int::ParseIntError>>).partition((Result::is_ok
+                as
                 fn(core::result::Result<{type error}, {type error}>) -> bool {core::result::Result::<{type error}, {type error}>::is_ok}))
             as {type error});
     ({

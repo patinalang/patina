@@ -59,13 +59,12 @@ macro_rules! matches {
     };
 }
 
-use option::Option;
-
 pub mod bin;
 pub mod bits;
 pub mod char;
 pub mod convert;
 pub mod int;
+pub mod iter;
 pub mod list;
 pub mod map;
 pub mod option;
@@ -600,7 +599,7 @@ pub trait FromResidual<R = <Self as Try>::Residual> {
 /// `PhantomData` fields have no runtime representation; they are only visible in the type system,
 /// and they don't contribute to the decision on `#[repr(...)]`. For example,
 /// `struct S(int, PhantomData<str>)` can still be `#[repr(transparent)]`.
-/// 
+///
 /// The type argument decides the variance of the parameter:
 /// - `PhantomData<T>`: covariant, for a type that holds or produces `T` values.
 /// - `PhantomData<fn(T)>`: contravariant, for a type that consumes `T` values.
@@ -618,60 +617,6 @@ impl term {
     #[rustc_intrinsic]
     pub unsafe fn cast_unchecked<T>(self) -> T;
 }
-
-/// A lazy sequence of values.
-#[lang = "iterator"]
-pub trait Iterator {
-    type Item;
-
-    #[lang = "next"]
-    fn next(self) -> Option<(Self::Item, Self)>;
-
-    #[inline]
-    fn count(self) -> int {
-        let mut cnt = 0;
-        let mut iter = self;
-        while let Option::Some((_, next_iter)) = iter.next() {
-            cnt += 1;
-            iter = next_iter;
-        }
-        cnt
-    }
-}
-
-/// A value that can be turned into an iterator.
-pub trait IntoIterator {
-    type Item;
-    type IntoIter: Iterator<Item = Self::Item>;
-
-    #[lang = "into_iter"]
-    fn into_iter(self) -> Self::IntoIter;
-}
-
-impl<I: Iterator> IntoIterator for I {
-    type Item = I::Item;
-    type IntoIter = I;
-
-    #[inline]
-    fn into_iter(self) -> I {
-        self
-    }
-}
-
-#[repr(transparent)]
-pub struct ListIter<T>([T]);
-
-#[repr(transparent)]
-pub struct MapIter<K, V>(term, PhantomData<(K, V)>);
-
-#[repr(transparent)]
-pub struct StrIter(str);
-
-#[repr(transparent)]
-pub struct BinIter(bin);
-
-#[repr(transparent)]
-pub struct BitsIter(bits);
 
 #[lang = "timeout"]
 pub enum Timeout {
@@ -709,8 +654,9 @@ pub mod prelude {
     pub use pkg::option::Option::{self, None, Some};
     pub use pkg::result::Result::{self, Ok, Err};
     pub use pkg::{
-        Copy, Fn, FnOnce, IntoIterator, Iterator, NativeEq, PartialEq, PartialOrd, Timeout,
+        Copy, Fn, FnOnce, NativeEq, PartialEq, PartialOrd, Timeout,
         convert::{From, Into},
         derive,
+        iter::{FromIterator, IntoIterator, Iterator},
     };
 }

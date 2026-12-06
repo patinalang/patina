@@ -1,12 +1,12 @@
 pub fn sum_chars(s: str) -> int {
     let mut total = 0;
-    for c in s {
+    for c in s.chars() {
         total += c as int;
     }
     total
 }
 
-/// Like `StrIter`, but its `next` isn't inlined.
+/// Like `core::str::Chars`, but its `next` isn't inlined.
 struct Chars(str);
 
 impl Iterator for Chars {

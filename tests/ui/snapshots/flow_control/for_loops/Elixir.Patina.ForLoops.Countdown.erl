@@ -9,9 +9,9 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'core::Iterator::$patina_type::Item'/1,
-         'core::Iterator::next'/2,
-         'core::Iterator::$patina_witness'/0]).
+         'core::iter::Iterator::$patina_type::Item'/1,
+         'core::iter::Iterator::next'/2,
+         'core::iter::Iterator::$patina_witness'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -26,11 +26,11 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'core::Iterator::$patina_type::Item'(_witness_Iterator@0_0) ->
+'core::iter::Iterator::$patina_type::Item'(_witness_Iterator@0_0) ->
     {}.
 
-'core::Iterator::next'(_witness_Iterator@0_0,
-                       _self@1_0) ->
+'core::iter::Iterator::next'(_witness_Iterator@0_0,
+                             _self@1_0) ->
     case _self@1_0 =:= 0 of
         true -> nil;
         _ ->
@@ -44,9 +44,11 @@
             _0@5_0
     end.
 
-'core::Iterator::$patina_witness'() ->
-    {{fun 'Elixir.Patina.ForLoops.Countdown':'core::Iterator::$patina_type::Item'/1,
-      fun 'Elixir.Patina.ForLoops.Countdown':'core::Iterator::next'/2,
-      fun 'Elixir.Patina.Core':'core::Iterator::count'/2},
+'core::iter::Iterator::$patina_witness'() ->
+    {{fun 'Elixir.Patina.ForLoops.Countdown':'core::iter::Iterator::$patina_type::Item'/1,
+      fun 'Elixir.Patina.ForLoops.Countdown':'core::iter::Iterator::next'/2,
+      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::count'/2,
+      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::map'/3,
+      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::collect'/3},
      {},
      {}}.

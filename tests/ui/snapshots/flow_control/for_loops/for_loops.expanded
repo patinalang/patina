@@ -132,9 +132,9 @@ struct Bag {
 
 impl IntoIterator for Bag {
     type Item = str;
-    type IntoIter = core::ListIter<str>;
+    type IntoIter = core::list::Elements<str>;
 
-    fn into_iter(self) -> core::ListIter<str> { self.items.iter() }
+    fn into_iter(self) -> core::list::Elements<str> { self.items.iter() }
 }
 
 pub fn bag_count(items: [str]) -> int { count(Bag { items: items }) }

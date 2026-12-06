@@ -5,7 +5,9 @@ use pkg::option::Option::{self, None, Some};
 use pkg::pattern::{ErlStringPattern, Pattern, Replacement, ReversePattern};
 use pkg::result::Result::{self, Err, Ok};
 use pkg::range::{Range, RangeFrom, RangeInclusive, RangeTo, SliceIndex};
-use pkg::{IntoIterator, Iterator, StrIter, erlang};
+use pkg::bin::Bytes;
+use pkg::iter::{FromIterator, IntoIterator, Iterator};
+use pkg::{NativeEq, PartialEq, erlang};
 use pkg::util::cached;
 
 extern mod binary;
@@ -37,24 +39,40 @@ impl str {
         index.get(self)
     }
 
+    /// Like [`get`], but the slice boundaries are automatically shrunk to character
+    /// boundaries with [`floor_char_boundary`] and [`ceil_char_boundary`],
+    /// so the returned result is always a valid UTF-8 `str`.
+    #[inline]
+    #[must_use]
+    pub fn get_truncated<I: SliceIndex<str>>(self, index: I) -> str {
+         index.get_truncated(self)
+    }
+
     #[inline]
     #[must_use]
     pub unsafe fn get_unchecked<I: SliceIndex<str>>(self, index: I) -> str {
         unsafe { index.get_unchecked(self) }
     }
 
-    #[inline]
-    #[must_use]
-    pub fn chars(self) -> [char] {
-        let r = unicode::characters_to_list(self);
-        unsafe { r.cast_unchecked() }
-    }
-
     /// Returns a lazy iterator over the characters of the string.
     #[inline]
     #[must_use]
-    pub fn iter(self) -> StrIter {
-        StrIter(self)
+    pub fn chars(self) -> Chars {
+        Chars(self)
+    }
+
+    /// Returns a lazy iterator over the bytes of the string.
+    #[inline]
+    #[must_use]
+    pub fn bytes(self) -> Bytes {
+        (self as bin).bytes()
+    }
+
+    /// Returns a lazy iterator over the graphemes of the string.
+    #[inline]
+    #[must_use]
+    pub fn graphemes(self) -> Graphemes {
+        Graphemes(self)
     }
 
     /// Returns the byte size of the string.
@@ -232,10 +250,10 @@ impl str {
 
     /// Checks that index-th byte is the first byte in a UTF-8
     /// code point sequence or the end of the string.
-    /// 
+    ///
     /// The start and end of the string (when `index == self.len()`)
     /// are considered to be boundaries.
-    /// 
+    ///
     /// Otherwise, anything outside of string's bounds will return `false`.
     #[inline]
     pub fn is_char_boundary(self, index: int) -> bool {
@@ -263,7 +281,7 @@ impl str {
     }
 
     /// Find the closest `x` not below `index` where [`is_char_boundary`] is `true`.
-    /// 
+    ///
     /// If index is greater than the length of the string, this returns the length of the string.
     /// If it's less than 0, returns 0.
     #[inline]
@@ -318,33 +336,6 @@ impl str {
     }
 }
 
-impl Iterator for StrIter {
-    type Item = char;
-
-    #[inline]
-    fn next(self) -> Option<(char, StrIter)> {
-        match self.0 {
-            <<c: char, rest @ ..>> => Some((c, StrIter(rest))),
-            _ => None,
-        }
-    }
-
-    #[inline]
-    fn count(self) -> int {
-        self.0.chars().count()
-    }
-}
-
-impl IntoIterator for str {
-    type Item = char;
-    type IntoIter = StrIter;
-
-    #[inline]
-    fn into_iter(self) -> StrIter {
-        self.iter()
-    }
-}
-
 impl SliceIndex<str> for Range<int> {
     #[inline]
     fn get(self, subject: str) -> Option<str> {
@@ -355,6 +346,15 @@ impl SliceIndex<str> for Range<int> {
             <<_: bin(^start), part: bin(end - start), ..>> => Some(unsafe { (part as term).cast_unchecked::<str>() }),
             _ => None,
         }
+    }
+
+    #[inline]
+    fn get_truncated(self, subject: str) -> str {
+        let Range{ start, end } = self;
+        let start = subject.ceil_char_boundary(start);
+        let end = subject.floor_char_boundary(end);
+        let end = if end < start { start } else { end };
+        unsafe { Range { start, end }.get_unchecked(subject) }
     }
 
     #[inline]
@@ -371,6 +371,12 @@ impl SliceIndex<str> for RangeInclusive<int> {
     fn get(self, subject: str) -> Option<str> {
         let RangeInclusive{ start, end } = self;
         Range { start, end: end + 1 }.get(subject)
+    }
+
+    #[inline]
+    fn get_truncated(self, subject: str) -> str {
+        let RangeInclusive{ start, end } = self;
+        Range{ start, end: end + 1 }.get_truncated(subject)
     }
 
     #[inline]
@@ -393,6 +399,13 @@ impl SliceIndex<str> for RangeFrom<int> {
     }
 
     #[inline]
+    fn get_truncated(self, subject: str) -> str {
+        let RangeFrom{ start } = self;
+        let start = subject.ceil_char_boundary(start);
+        unsafe { RangeFrom{ start }.get_unchecked(subject) }
+    }
+
+    #[inline]
     unsafe fn get_unchecked(self, subject: str) -> str {
         let RangeFrom{ start } = self;
         let slice = erlang::binary_part(subject, start, subject.len() - start);
@@ -412,6 +425,13 @@ impl SliceIndex<str> for RangeTo<int> {
     }
 
     #[inline]
+    fn get_truncated(self, subject: str) -> str {
+        let RangeTo{ end } = self;
+        let end = subject.floor_char_boundary(end);
+        unsafe { RangeTo{ end }.get_unchecked(subject) }
+    }
+
+    #[inline]
     unsafe fn get_unchecked(self, subject: str) -> str {
         let RangeTo{ end } = self;
         let slice = erlang::binary_part(subject, 0, end);
@@ -422,4 +442,96 @@ impl SliceIndex<str> for RangeTo<int> {
 pub trait FromStr {
     type Err;
     fn from_str(s: str) -> Result<Self, Self::Err>;
+}
+
+impl FromIterator<char> for str {
+    #[inline]
+    fn from_iter<I: IntoIterator<Item = char>>(iter: I) -> str {
+        let chars: [char] = iter.into_iter().collect();
+        unsafe { unicode::characters_to_binary(chars).cast_unchecked() }
+    }
+}
+
+impl FromIterator<str> for str {
+    /// Concatenates the strings.
+    #[inline]
+    fn from_iter<I: IntoIterator<Item = str>>(iter: I) -> str {
+        let parts: [str] = iter.into_iter().collect();
+        unsafe { erlang::iolist_to_binary(parts).cast_unchecked() }
+    }
+}
+
+#[repr(transparent)]
+pub struct Chars(str);
+
+impl Iterator for Chars {
+    type Item = char;
+
+    #[inline]
+    fn next(self) -> Option<(char, Self)> {
+        match self.0 {
+            <<c: char, rest @ ..>> => Some((c, Self(rest))),
+            _ => None,
+        }
+    }
+}
+
+#[repr(transparent)]
+pub struct Grapheme(str);
+
+impl Grapheme {
+    #[inline]
+    pub fn to_str(self) -> str {
+        self.0
+    }
+
+    #[inline]
+    pub fn to_chars(self) -> [char] {
+        unsafe { unicode::characters_to_list(self.0).cast_unchecked() }
+    }
+}
+
+impl PartialEq for Grapheme {
+    #[inline]
+    fn eq(self, other: Grapheme) -> bool {
+        self.0 == other.0
+    }
+}
+
+impl NativeEq for Grapheme {}
+
+impl PartialEq<str> for Grapheme {
+    #[inline]
+    fn eq(self, other: str) -> bool {
+        self.0 == other
+    }
+}
+
+impl FromIterator<Grapheme> for str {
+    /// Concatenates the graphemes.
+    #[inline]
+    fn from_iter<I: IntoIterator<Item = Grapheme>>(iter: I) -> str {
+        let parts: [Grapheme] = iter.into_iter().collect();
+        unsafe { erlang::iolist_to_binary(parts).cast_unchecked() }
+    }
+}
+
+#[repr(transparent)]
+pub struct Graphemes(str);
+
+impl Iterator for Graphemes {
+    type Item = Grapheme;
+
+    #[inline]
+    fn next(self) -> Option<(Grapheme, Self)> {
+        match string::next_grapheme(self.0) {
+            // For binary input, `next_grapheme` returns an improper list.
+            [_, rest @ ..] => {
+                let rest: str = unsafe { (rest as term).cast_unchecked() };
+                let item = unsafe { self.0.get_unchecked(..self.0.len() - rest.len()) };
+                Some((Grapheme(item), Self(rest)))
+            }
+            _ => None,
+        }
+    }
 }

@@ -1,32 +1,14 @@
-error[E0599]: no method named `map` found for struct `core::ListIter<T>` in the current scope
-  --> tests/ui/src/error/iter_result__05.pt:8:10
+error[E0599]: no method named `partition` found for struct `core::iter::Map<I, U>` in the current scope
+  --> tests/ui/src/error/iter_result__05.pt:9:10
    |
 LL |       let (numbers, errors): ([_], [_]) = strings
-   |                                           -------
-   |                                           |
-   |  _________________________________________method `map` is available on `[str]`
-   | |
+   |  _________________________________________-
 LL | |         .into_iter()
 LL | |         .map(|s| s.parse::<int>())
-   | |         -^^^ method not found in `core::ListIter<str>`
+LL | |         .partition(Result::is_ok);
+   | |         -^^^^^^^^^ method not found in `core::iter::Map<core::list::Elements<str>, core::result::Result<int, core::int::ParseIntError>>`
    | |_________|
    |
-
-error[E0599]: no method named `map` found for struct `core::ListIter<T>` in the current scope
-  --> tests/ui/src/error/iter_result__05.pt:10:44
-   |
-LL |     let numbers: [_] = numbers.into_iter().map(Result::unwrap).collect();
-   |                        -------             ^^^ method not found in `core::ListIter<_>`
-   |                        |
-   |                        method `map` is available on `[_]`
-
-error[E0599]: no method named `map` found for struct `core::ListIter<T>` in the current scope
-  --> tests/ui/src/error/iter_result__05.pt:11:42
-   |
-LL |     let errors: [_] = errors.into_iter().map(Result::unwrap_err).collect();
-   |                       ------             ^^^ method not found in `core::ListIter<_>`
-   |                       |
-   |                       method `map` is available on `[_]`
 
 error[E0599]: no variant, associated function, or constant named `unwrap_err` found for enum `core::result::Result<T, E>` in the current scope
   --> tests/ui/src/error/iter_result__05.pt:11:54
@@ -40,6 +22,6 @@ help: there is a method `unwrap` with a similar name
 LL |     pub fn unwrap(self) -> T {
    |     ^^^^^^^^^^^^^^^^^^^^^^^^
 
-error: aborting due to 4 previous errors
+error: aborting due to 2 previous errors
 
 For more information about this error, try `rustc --explain E0599`.

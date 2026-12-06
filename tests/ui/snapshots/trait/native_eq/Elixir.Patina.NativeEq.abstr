@@ -576,7 +576,7 @@
                        {atom,{79,5},'Elixir.Patina.Core.List'},
                        {atom,
                            {79,5},
-                           'core::PartialEq::$patina_witness<core::list::{impl#5}>'}},
+                           'core::PartialEq::$patina_witness<core::list::{impl#6}>'}},
                    [{var,{79,5},'_witnesses_where_PartialEq@3_0'}]}},
            {match,
                {79,5},

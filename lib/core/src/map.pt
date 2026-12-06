@@ -1,7 +1,8 @@
 #![module = "Elixir.Patina.Core.PrimImpl.Map"]
 
 use pkg::option::Option::{self, None, Some};
-use pkg::{IntoIterator, Iterator, NativeEq, MapIter, PartialEq, PhantomData};
+use pkg::iter::{FromIterator, IntoIterator, Iterator};
+use pkg::{NativeEq, PartialEq, PhantomData};
 
 extern mod maps;
 
@@ -9,8 +10,8 @@ impl<K, V> #{K => V} {
     /// Returns a lazy iterator over the `(key, value)` entries of the map, in undefined order.
     #[inline]
     #[must_use]
-    pub fn iter(self) -> MapIter<K, V> {
-        MapIter(unsafe { maps::iterator(self).cast_unchecked() }, PhantomData)
+    pub fn iter(self) -> KeyValues<K, V> {
+        KeyValues(unsafe { maps::iterator(self).cast_unchecked() }, PhantomData)
     }
 
     /// Returns the number of entries in the map.
@@ -93,15 +94,18 @@ impl<K, V> #{K => V} {
     }
 }
 
-impl<K, V> Iterator for MapIter<K, V> {
+#[repr(transparent)]
+pub struct KeyValues<K, V>(term, PhantomData<(K, V)>);
+
+impl<K, V> Iterator for KeyValues<K, V> {
     type Item = (K, V);
 
     #[inline]
-    fn next(self) -> Option<((K, V), MapIter<K, V>)> {
+    fn next(self) -> Option<((K, V), KeyValues<K, V>)> {
         match maps::next(self.0) {
             (key, value, rest) => {
                 let entry = unsafe { (key.cast_unchecked(), value.cast_unchecked()) };
-                Some((entry, MapIter(rest, PhantomData)))
+                Some((entry, KeyValues(rest, PhantomData)))
             }
             _ => None,
         }
@@ -110,11 +114,21 @@ impl<K, V> Iterator for MapIter<K, V> {
 
 impl<K, V> IntoIterator for #{K => V} {
     type Item = (K, V);
-    type IntoIter = MapIter<K, V>;
+    type IntoIter = KeyValues<K, V>;
 
     #[inline]
-    fn into_iter(self) -> MapIter<K, V> {
+    fn into_iter(self) -> KeyValues<K, V> {
         self.iter()
+    }
+}
+
+impl<K, V> FromIterator<(K, V)> for #{K => V} {
+    /// Builds a map from `(key, value)` entries. A later entry overwrites an earlier one with the
+    /// same key.
+    #[inline]
+    fn from_iter<I: IntoIterator<Item = (K, V)>>(iter: I) -> #{K => V} {
+        let entries: [(K, V)] = iter.into_iter().collect();
+        unsafe { maps::from_list(entries).cast_unchecked() }
     }
 }
 

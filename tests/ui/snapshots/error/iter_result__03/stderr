@@ -1,17 +1,32 @@
-error[E0599]: no method named `map` found for struct `core::ListIter<T>` in the current scope
+error[E0277]: the trait bound `core::result::Result<[_], _>: core::iter::FromIterator<core::result::Result<int, core::int::ParseIntError>>` is not satisfied
+  --> tests/ui/src/error/iter_result__03.pt:9:10
+   |
+LL |         .collect();
+   |          ^^^^^^^ unsatisfied trait bound
+   |
+   = help: the trait `core::iter::FromIterator<core::result::Result<int, core::int::ParseIntError>>` is not implemented for `core::result::Result<[_], _>`
+   = help: the following other types implement trait `core::iter::FromIterator<A>`:
+             `#{K => V}` implements `core::iter::FromIterator<(K, V)>`
+             `[T]` implements `core::iter::FromIterator<T>`
+             `str` implements `core::iter::FromIterator<char>`
+             `str` implements `core::iter::FromIterator<core::str::Grapheme>`
+             `str` implements `core::iter::FromIterator<str>`
+note: the method call chain might not have had the expected associated types
   --> tests/ui/src/error/iter_result__03.pt:8:10
    |
-LL |       let numbers: Result<[_], _> = strings
-   |                                     -------
-   |                                     |
-   |  ___________________________________method `map` is available on `[str]`
-   | |
-LL | |         .into_iter()
-LL | |         .map(|s| s.parse::<int>())
-   | |         -^^^ method not found in `core::ListIter<str>`
-   | |_________|
+LL |     let strings = ["tofu", "93", "18"];
+   |                   -------------------- this expression has type `[str]`
+LL |     let numbers: Result<[_], _> = strings
+LL |         .into_iter()
+   |          ----------- `Iterator::Item` is `str` here
+LL |         .map(|s| s.parse::<int>())
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^^ `Iterator::Item` changed to `Result<int, ParseIntError>` here
+note: required by a bound in `core::iter::Iterator::collect`
+  --> $PATINA_ROOT/patina_core/src/iter.pt:30:19
    |
+LL |     fn collect<B: FromIterator<Self::Item>>(self) -> B {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Iterator::collect`
 
 error: aborting due to 1 previous error
 
-For more information about this error, try `rustc --explain E0599`.
+For more information about this error, try `rustc --explain E0277`.

@@ -1,7 +1,8 @@
 #![module = "Elixir.Patina.Core.PrimImpl.List"]
 
 use pkg::option::Option::{self, None, Some};
-use pkg::{IntoIterator, Iterator, ListIter, NativeEq, PartialEq};
+use pkg::iter::{FromIterator, IntoIterator, Iterator};
+use pkg::{NativeEq, PartialEq};
 
 extern mod lists;
 
@@ -9,8 +10,8 @@ impl<T> [T] {
     /// Returns a lazy iterator over the elements of the list.
     #[inline]
     #[must_use]
-    pub fn iter(self) -> ListIter<T> {
-        ListIter(self)
+    pub fn iter(self) -> Elements<T> {
+        Elements(self)
     }
 
     /// Returns the number of elements in the list by walking the whole list.
@@ -107,13 +108,16 @@ impl<T> [T] {
     }
 }
 
-impl<T> Iterator for ListIter<T> {
+#[repr(transparent)]
+pub struct Elements<T>([T]);
+
+impl<T> Iterator for Elements<T> {
     type Item = T;
 
     #[inline]
-    fn next(self) -> Option<(T, ListIter<T>)> {
+    fn next(self) -> Option<(T, Elements<T>)> {
         match self.0 {
-            [head, tail @ ..] => Some((head, ListIter(tail))),
+            [head, tail @ ..] => Some((head, Elements(tail))),
             [] => None,
         }
     }
@@ -126,11 +130,22 @@ impl<T> Iterator for ListIter<T> {
 
 impl<T> IntoIterator for [T] {
     type Item = T;
-    type IntoIter = ListIter<T>;
+    type IntoIter = Elements<T>;
 
     #[inline]
-    fn into_iter(self) -> ListIter<T> {
+    fn into_iter(self) -> Elements<T> {
         self.iter()
+    }
+}
+
+impl<T> FromIterator<T> for [T] {
+    #[inline]
+    fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> [T] {
+        let mut acc = [];
+        for item in iter {
+            acc = [item, ..acc];
+        }
+        acc.reverse()
     }
 }
 

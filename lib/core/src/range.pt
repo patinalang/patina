@@ -1,4 +1,4 @@
-use pkg::Iterator;
+use pkg::iter::Iterator;
 use pkg::option::Option::{self, None, Some};
 use self::sealed::Sealed;
 
@@ -8,6 +8,8 @@ pub(pkg) mod sealed {
 
 pub trait SliceIndex<S>: sealed::Sealed {
     fn get(self, subject: S) -> Option<S>;
+
+    fn get_truncated(self, subject: S) -> S;
 
     unsafe fn get_unchecked(self, subject: S) -> S;
 }

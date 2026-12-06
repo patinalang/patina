@@ -94,19 +94,19 @@ fn main() ({
     ({
         let _t =
             (match ((into_iter as
-                        fn(#{str => str}) -> <#{str => str} as core::IntoIterator>::IntoIter {<#{str => str} as core::IntoIterator>::into_iter})((contacts
-                        as #{str => str})) as core::MapIter<str, str>) {
+                        fn(#{str => str}) -> <#{str => str} as core::iter::IntoIterator>::IntoIter {<#{str => str} as core::iter::IntoIterator>::into_iter})((contacts
+                        as #{str => str})) as core::map::KeyValues<str, str>) {
                 mut iter =>
                     (loop {
                         (match ((next as
-                                    fn(core::MapIter<str, str>) -> core::option::Option<(<core::MapIter<str, str> as core::Iterator>::Item, core::MapIter<str, str>)> {<core::MapIter<str, str> as core::Iterator>::next})((iter
-                                    as core::MapIter<str, str>)) as
-                                core::option::Option<((str, str), core::MapIter<str, str>)>)
+                                    fn(core::map::KeyValues<str, str>) -> core::option::Option<(<core::map::KeyValues<str, str> as core::iter::Iterator>::Item, core::map::KeyValues<str, str>)> {<core::map::KeyValues<str, str> as core::iter::Iterator>::next})((iter
+                                    as core::map::KeyValues<str, str>)) as
+                                core::option::Option<((str, str), core::map::KeyValues<str, str>)>)
                             {
                             None {} => (break as !),
                             Some {  0: ((contact, number), next) } => {
-                                (iter = (next as core::MapIter<str, str>) as
-                                    core::MapIter<str, str>);
+                                (iter = (next as core::map::KeyValues<str, str>) as
+                                    core::map::KeyValues<str, str>);
                                 ({
                                     ({
                                         ((::core::io::put_chars as

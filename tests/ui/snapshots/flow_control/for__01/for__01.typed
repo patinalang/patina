@@ -20,13 +20,13 @@ fn main() ({
     ({
         let _t =
             (match ((into_iter as
-                        fn(core::range::Range<int>) -> <core::range::Range<int> as core::IntoIterator>::IntoIter {<core::range::Range<int> as core::IntoIterator>::into_iter})((Range {
+                        fn(core::range::Range<int>) -> <core::range::Range<int> as core::iter::IntoIterator>::IntoIter {<core::range::Range<int> as core::iter::IntoIterator>::into_iter})((Range {
                         start: (1 as int), end: (101 as int) } as
                         core::range::Range<int>)) as core::range::Range<int>) {
                 mut iter =>
                     (loop {
                         (match ((next as
-                                    fn(core::range::Range<int>) -> core::option::Option<(<core::range::Range<int> as core::Iterator>::Item, core::range::Range<int>)> {<core::range::Range<int> as core::Iterator>::next})((iter
+                                    fn(core::range::Range<int>) -> core::option::Option<(<core::range::Range<int> as core::iter::Iterator>::Item, core::range::Range<int>)> {<core::range::Range<int> as core::iter::Iterator>::next})((iter
                                     as core::range::Range<int>)) as
                                 core::option::Option<(int, core::range::Range<int>)>) {
                             None {} => (break as !),

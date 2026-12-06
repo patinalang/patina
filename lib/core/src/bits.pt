@@ -1,15 +1,15 @@
 #![module = "Elixir.Patina.Core.PrimImpl.Bits"]
 
 use pkg::option::Option::{self, None, Some};
-use pkg::{BitsIter, IntoIterator, Iterator};
+use pkg::iter::{IntoIterator, Iterator};
 
 impl bits {
     /// Returns a lazy iterator over the bit-string in 8-bit chunks of `bits`.
     /// If `self.len_bits()` is not divisible by 8, the last chunk will be shorter.
     #[inline]
     #[must_use]
-    pub fn iter(self) -> BitsIter {
-        BitsIter(self)
+    pub fn bit_chunks(self) -> BitChunks {
+        BitChunks(self)
     }
 
     /// Returns the number of bytes needed to hold the bitstring, rounded up.
@@ -26,15 +26,18 @@ impl bits {
     pub fn len_bits(self) -> int;
 }
 
-impl Iterator for BitsIter {
+#[repr(transparent)]
+pub struct BitChunks(bits);
+
+impl Iterator for BitChunks {
     type Item = bits;
 
     #[inline]
-    fn next(self) -> Option<(bits, BitsIter)> {
+    fn next(self) -> Option<(bits, BitChunks)> {
         match self.0 {
-            <<chunk: bits(8), rest @ ..>> => Some((chunk, BitsIter(rest))),
+            <<chunk: bits(8), rest @ ..>> => Some((chunk, BitChunks(rest))),
             <<>> => None,
-            tail => Some((tail, BitsIter(<<>>))),
+            tail => Some((tail, BitChunks(<<>>))),
         }
     }
 
@@ -46,10 +49,10 @@ impl Iterator for BitsIter {
 
 impl IntoIterator for bits {
     type Item = bits;
-    type IntoIter = BitsIter;
+    type IntoIter = BitChunks;
 
     #[inline]
-    fn into_iter(self) -> BitsIter {
-        self.iter()
+    fn into_iter(self) -> BitChunks {
+        self.bit_chunks()
     }
 }

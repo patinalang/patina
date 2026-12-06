@@ -1,6 +1,6 @@
 -file("tests/ui/src/flow_control/for_str_match_conte"
       "xt.pt",
-      5).
+      1).
 
 -module('Elixir.Patina.ForStrMatchContext').
 
@@ -29,117 +29,105 @@
 
 sum_chars(_s@0_0) ->
     _total@1_0 = 0,
-    case [] of
-        {'$patina_label_3', _iter@5_0} ->
-            {_iter@5_1, _total@1_1} = fun _$patina_loop(_iter@5_0,
-                                                        _total@1_0) ->
+    _iter@4_0 = begin
+                    _self@3_0 = begin _self@2_0 = _s@0_0, _self@2_0 end,
+                    _self@3_0
+                end,
+    {_iter@4_1, _total@1_1} = fun _$patina_loop(_iter@4_0,
+                                                _total@1_0) ->
+                                      case [] of
+                                          {'$patina_label_0',
+                                           _iter@4_2,
+                                           _total@1_2} ->
+                                              {_iter@4_2, _total@1_2};
+                                          _ ->
                                               case [] of
-                                                  {'$patina_label_0',
-                                                   _iter@5_2,
-                                                   _total@1_2} ->
-                                                      {_iter@5_2, _total@1_2};
+                                                  {'$patina_label_1',
+                                                   _iter@4_1,
+                                                   _total@1_1} ->
+                                                      '$patina_marker':jump('$patina_label_0',
+                                                                            _iter@4_1,
+                                                                            _total@1_1),
+                                                      [];
                                                   _ ->
                                                       case [] of
-                                                          {'$patina_label_1',
-                                                           _iter@5_1,
-                                                           _total@1_1} ->
-                                                              '$patina_marker':jump('$patina_label_0',
-                                                                                    _iter@5_1,
-                                                                                    _total@1_1),
-                                                              [];
+                                                          {'$patina_label_2',
+                                                           _next@16_0,
+                                                           _c@17_0} ->
+                                                              _iter@4_1 =
+                                                                  _next@16_0,
+                                                              _total@1_1 =
+                                                                  _total@1_0 +
+                                                                      _c@17_0,
+                                                              {};
                                                           _ ->
-                                                              case [] of
-                                                                  {'$patina_label_2',
-                                                                   _next@17_0,
-                                                                   _c@18_0} ->
-                                                                      _iter@5_1 =
-                                                                          _next@17_0,
-                                                                      _total@1_1 =
-                                                                          _total@1_0
-                                                                              +
-                                                                              _c@18_0,
-                                                                      {};
-                                                                  _ ->
-                                                                      _branch_value@19_0 =
-                                                                          begin
-                                                                              _self@6_0 =
-                                                                                  _iter@5_0,
+                                                              _branch_value@18_0 =
+                                                                  begin
+                                                                      _self@5_0 =
+                                                                          _iter@4_0,
+                                                                      case
+                                                                          _self@5_0
+                                                                          of
+                                                                          <<_c@6_0/utf8,
+                                                                            _rest@7_0/binary>> ->
+                                                                              _0@9_0 =
+                                                                                  begin
+                                                                                      _element@8_0 =
+                                                                                          _rest@7_0,
+                                                                                      {_c@6_0,
+                                                                                       _element@8_0}
+                                                                                  end,
                                                                               case
-                                                                                  _self@6_0
+                                                                                  _0@9_0
                                                                                   of
-                                                                                  <<_c@7_0/utf8,
-                                                                                    _rest@8_0/binary>> ->
-                                                                                      _0@10_0 =
-                                                                                          begin
-                                                                                              _element@9_0 =
-                                                                                                  _rest@8_0,
-                                                                                              {_c@7_0,
-                                                                                               _element@9_0}
-                                                                                          end,
-                                                                                      case
-                                                                                          _0@10_0
-                                                                                          of
-                                                                                          nil ->
-                                                                                              '$patina_marker':jump('$patina_label_1',
-                                                                                                                    _iter@5_0,
-                                                                                                                    _total@1_0),
-                                                                                              [];
-                                                                                          _value@13_0 =
-                                                                                              {_c@11_0,
-                                                                                               _next@12_0} ->
-                                                                                              '$patina_marker':jump('$patina_label_2',
-                                                                                                                    _next@12_0,
-                                                                                                                    _c@11_0),
-                                                                                              []
-                                                                                      end;
-                                                                                  _ ->
-                                                                                      case
-                                                                                          nil
-                                                                                          of
-                                                                                          nil ->
-                                                                                              '$patina_marker':jump('$patina_label_1',
-                                                                                                                    _iter@5_0,
-                                                                                                                    _total@1_0),
-                                                                                              [];
-                                                                                          _value@16_0 =
-                                                                                              {_c@14_0,
-                                                                                               _next@15_0} ->
-                                                                                              '$patina_marker':jump('$patina_label_2',
-                                                                                                                    _next@15_0,
-                                                                                                                    _c@14_0),
-                                                                                              []
-                                                                                      end
+                                                                                  nil ->
+                                                                                      '$patina_marker':jump('$patina_label_1',
+                                                                                                            _iter@4_0,
+                                                                                                            _total@1_0),
+                                                                                      [];
+                                                                                  _value@12_0 =
+                                                                                      {_c@10_0,
+                                                                                       _next@11_0} ->
+                                                                                      '$patina_marker':jump('$patina_label_2',
+                                                                                                            _next@11_0,
+                                                                                                            _c@10_0),
+                                                                                      []
+                                                                              end;
+                                                                          _ ->
+                                                                              case
+                                                                                  nil
+                                                                                  of
+                                                                                  nil ->
+                                                                                      '$patina_marker':jump('$patina_label_1',
+                                                                                                            _iter@4_0,
+                                                                                                            _total@1_0),
+                                                                                      [];
+                                                                                  _value@15_0 =
+                                                                                      {_c@13_0,
+                                                                                       _next@14_0} ->
+                                                                                      '$patina_marker':jump('$patina_label_2',
+                                                                                                            _next@14_0,
+                                                                                                            _c@13_0),
+                                                                                      []
                                                                               end
-                                                                          end,
-                                                                      _iter@5_1 =
-                                                                          _iter@5_0,
-                                                                      _total@1_1 =
-                                                                          _total@1_0,
-                                                                      _branch_value@19_0
-                                                              end
-                                                      end,
-                                                      _$patina_loop(_iter@5_1,
-                                                                    _total@1_1)
-                                              end
-                                      end(_iter@5_0, _total@1_0),
-            {};
-        _ ->
-            _branch_value@20_0 = begin
-                                     _self@2_0 = _s@0_0,
-                                     _self@3_0 = _self@2_0,
-                                     _iter@4_0 = _self@3_0,
-                                     '$patina_marker':jump('$patina_label_3',
-                                                           _iter@4_0),
-                                     []
-                                 end,
-            _total@1_1 = _total@1_0,
-            _branch_value@20_0
-    end,
+                                                                      end
+                                                                  end,
+                                                              _iter@4_1 =
+                                                                  _iter@4_0,
+                                                              _total@1_1 =
+                                                                  _total@1_0,
+                                                              _branch_value@18_0
+                                                      end
+                                              end,
+                                              _$patina_loop(_iter@4_1,
+                                                            _total@1_1)
+                                      end
+                              end(_iter@4_0, _total@1_0),
     _total@1_1.
 
 sum_chars_not_inlined(_s@0_0) ->
     _witness_Iterator@1_0 =
-        'Elixir.Patina.ForStrMatchContext.Chars':'core::Iterator::$patina_witness'(),
+        'Elixir.Patina.ForStrMatchContext.Chars':'core::iter::Iterator::$patina_witness'(),
     _total@2_0 = 0,
     _iter@4_0 = begin _self@3_0 = _s@0_0, _self@3_0 end,
     {_iter@4_1, _total@2_1} = fun _$patina_loop(_iter@4_0,
@@ -151,8 +139,8 @@ sum_chars_not_inlined(_s@0_0) ->
                                               {_iter@4_2, _total@2_2};
                                           _ ->
                                               case
-                                                  'Elixir.Patina.ForStrMatchContext.Chars':'core::Iterator::next'(_witness_Iterator@1_0,
-                                                                                                                  _iter@4_0)
+                                                  'Elixir.Patina.ForStrMatchContext.Chars':'core::iter::Iterator::next'(_witness_Iterator@1_0,
+                                                                                                                        _iter@4_0)
                                                   of
                                                   nil ->
                                                       _branch_value@8_0 = begin

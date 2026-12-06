@@ -1271,6 +1271,9 @@ Ident
 Colon
 Colon
 Ident
+Colon
+Colon
+Ident
 Lt
 Ident
 Gt
@@ -1286,6 +1289,9 @@ Whitespace
 Minus
 Gt
 Whitespace
+Ident
+Colon
+Colon
 Ident
 Colon
 Colon
