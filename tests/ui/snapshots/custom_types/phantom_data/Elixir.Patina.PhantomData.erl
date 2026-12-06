@@ -171,12 +171,7 @@ sum_values(_map@0_0) ->
                                                       _total@2_1 = _total@2_0,
                                                       _branch_value@6_0;
                                                   _value@5_0 = {{_, _value@3_0},
-                                                                _rest@4_0}
-                                                      when
-                                                        erlang:is_tuple(_value@5_0)
-                                                            andalso
-                                                            erlang:tuple_size(_value@5_0)
-                                                                =:= 2 ->
+                                                                _rest@4_0} ->
                                                       _iter@1_1 = _rest@4_0,
                                                       _total@2_1 = _total@2_0 +
                                                                        _value@3_0,
@@ -191,10 +186,7 @@ sum_values(_map@0_0) ->
 first_entry(_iter@0_0) ->
     case 'Elixir.Patina.PhantomData.MapIter':next(_iter@0_0)
         of
-        _value@2_0 = {_entry@1_0, _}
-            when erlang:is_tuple(_value@2_0) andalso
-                     erlang:tuple_size(_value@2_0) =:= 2 ->
-            _entry@1_0;
+        _value@2_0 = {_entry@1_0, _} -> _entry@1_0;
         nil -> nil
     end.
 

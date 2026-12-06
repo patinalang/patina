@@ -27,52 +27,121 @@
 
 work_phone_area_code(_self@0_0) ->
     case [] of
-        {'$patina_label_0', _jump_value@15_0} ->
-            _jump_value@15_0;
+        {'$patina_label_0', _jump_value@23_0} ->
+            _jump_value@23_0;
         _ ->
-            case begin
-                     _self@8_0 = case begin
-                                          _self@1_0 = _self@0_0,
-                                          case _self@1_0 of
-                                              {some, _value@2_0} ->
-                                                  {continue, _value@2_0};
-                                              _value@3_0 = _value@2_0
-                                                  when not
-                                                           (_value@3_0 =:=
-                                                                nil) ->
-                                                  {continue, _value@2_0};
-                                              nil -> {break, nil}
-                                          end
-                                      end
-                                     of
-                                     {break, _residual@4_0} ->
-                                         _jump_value@6_0 = begin
-                                                               __residual@5_0 =
-                                                                   _residual@4_0,
-                                                               nil
-                                                           end,
-                                         '$patina_marker':jump('$patina_label_0',
-                                                               _jump_value@6_0),
-                                         [];
-                                     {continue, _val@7_0} -> _val@7_0
-                                 end,
-                     case _self@8_0 of
-                         _value@10_0 = _value@9_0
-                             when erlang:is_record(_value@10_0,
-                                                   'Elixir.Patina.QuestionMark02.PhoneNumber',
-                                                   'PhoneNumber') ->
-                             {continue, _value@9_0};
-                         nil -> {break, nil}
-                     end
-                 end
-                of
-                {break, _residual@11_0} ->
-                    _jump_value@13_0 = begin
-                                           __residual@12_0 = _residual@11_0, nil
+            case [] of
+                {'$patina_label_3', _residual@20_0} ->
+                    _jump_value@22_0 = begin
+                                           __residual@21_0 = _residual@20_0, nil
                                        end,
                     '$patina_marker':jump('$patina_label_0',
-                                          _jump_value@13_0),
+                                          _jump_value@22_0),
                     [];
-                {continue, _val@14_0} -> _val@14_0
+                _ ->
+                    case [] of
+                        {'$patina_label_4', _val@19_0} -> _val@19_0;
+                        _ ->
+                            _self@12_0 = case [] of
+                                             {'$patina_label_1',
+                                              _residual@9_0} ->
+                                                 _jump_value@11_0 = begin
+                                                                        __residual@10_0 =
+                                                                            _residual@9_0,
+                                                                        nil
+                                                                    end,
+                                                 '$patina_marker':jump('$patina_label_0',
+                                                                       _jump_value@11_0),
+                                                 [];
+                                             _ ->
+                                                 case [] of
+                                                     {'$patina_label_2',
+                                                      _val@8_0} ->
+                                                         _val@8_0;
+                                                     _ ->
+                                                         _self@1_0 = _self@0_0,
+                                                         case _self@1_0 of
+                                                             {some,
+                                                              _value@2_0} ->
+                                                                 case {continue,
+                                                                       _value@2_0}
+                                                                     of
+                                                                     {break,
+                                                                      _residual@4_0} ->
+                                                                         '$patina_marker':jump('$patina_label_1',
+                                                                                               _residual@4_0),
+                                                                         [];
+                                                                     {continue,
+                                                                      _val@5_0} ->
+                                                                         '$patina_marker':jump('$patina_label_2',
+                                                                                               _val@5_0),
+                                                                         []
+                                                                 end;
+                                                             _value@3_0 =
+                                                                 _value@2_0
+                                                                 when not
+                                                                          (_value@3_0
+                                                                               =:=
+                                                                               nil) ->
+                                                                 case {continue,
+                                                                       _value@2_0}
+                                                                     of
+                                                                     {break,
+                                                                      _residual@4_0} ->
+                                                                         '$patina_marker':jump('$patina_label_1',
+                                                                                               _residual@4_0),
+                                                                         [];
+                                                                     {continue,
+                                                                      _val@5_0} ->
+                                                                         '$patina_marker':jump('$patina_label_2',
+                                                                                               _val@5_0),
+                                                                         []
+                                                                 end;
+                                                             nil ->
+                                                                 case {break,
+                                                                       nil}
+                                                                     of
+                                                                     {break,
+                                                                      _residual@6_0} ->
+                                                                         '$patina_marker':jump('$patina_label_1',
+                                                                                               _residual@6_0),
+                                                                         [];
+                                                                     {continue,
+                                                                      _val@7_0} ->
+                                                                         '$patina_marker':jump('$patina_label_2',
+                                                                                               _val@7_0),
+                                                                         []
+                                                                 end
+                                                         end
+                                                 end
+                                         end,
+                            case _self@12_0 of
+                                _value@14_0 = _value@13_0
+                                    when erlang:is_record(_value@14_0,
+                                                          'Elixir.Patina.QuestionMark02.PhoneNumber',
+                                                          'PhoneNumber') ->
+                                    case {continue, _value@13_0} of
+                                        {break, _residual@15_0} ->
+                                            '$patina_marker':jump('$patina_label_3',
+                                                                  _residual@15_0),
+                                            [];
+                                        {continue, _val@16_0} ->
+                                            '$patina_marker':jump('$patina_label_4',
+                                                                  _val@16_0),
+                                            []
+                                    end;
+                                nil ->
+                                    case {break, nil} of
+                                        {break, _residual@17_0} ->
+                                            '$patina_marker':jump('$patina_label_3',
+                                                                  _residual@17_0),
+                                            [];
+                                        {continue, _val@18_0} ->
+                                            '$patina_marker':jump('$patina_label_4',
+                                                                  _val@18_0),
+                                            []
+                                    end
+                            end
+                    end
             end#'Elixir.Patina.QuestionMark02.PhoneNumber':'PhoneNumber'.area_code
     end.

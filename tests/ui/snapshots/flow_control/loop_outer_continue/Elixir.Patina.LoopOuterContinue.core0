@@ -201,7 +201,7 @@ module 'Elixir.Patina.LoopOuterContinue' ['__info__'/1,
 										      in  let <_X_visits@2_1> = _X_visits@2_0
 											  in  <_X_branch_value@4_0,_X_outer@1_1,_X_visits@2_1>
 									  -| ['letrec_goto'] )
-								    in  apply _X_$patina_loop
+								    in  apply '_$patina_loop'/2
 									    (_X_outer@1_1, _X_visits@2_1)
 								-| ['letrec_goto','no_inline'] )
 						  ( <_18,_17> when 'true' ->
@@ -380,7 +380,7 @@ module 'Elixir.Patina.LoopOuterContinue' ['__info__'/1,
 																	<_@patina_other> when 'true' ->
 																	    _@patina_other
 																      end
-																  apply _X_$patina_loop
+																  apply '_$patina_loop'/1
 																      (_X_visits@2_0)
 														  ( <_12> when 'true' ->
 															( primop 'match_fail'
@@ -413,7 +413,7 @@ module 'Elixir.Patina.LoopOuterContinue' ['__info__'/1,
 										      in  let <_X_visits@2_1> = _X_visits@2_0
 											  in  <_X_branch_value@4_0,_X_outer@1_1,_X_visits@2_1>
 									  -| ['letrec_goto'] )
-								    in  apply _X_$patina_loop
+								    in  apply '_$patina_loop'/2
 									    (_X_outer@1_1, _X_visits@2_1)
 								-| ['letrec_goto','no_inline'] )
 						  ( <_21,_20> when 'true' ->

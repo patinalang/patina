@@ -1,0 +1,34 @@
+warning: [{"tests/ui/src/flow_control/match/binary_matching__04.pt",
+           [{13,beam_ssa_bsm,
+             {binary_created,{b_set,#{location =>
+                                          {"tests/ui/src/flow_control/match/binary_matching__04.pt",
+                                           13}},
+                                    {b_var,'_element@4_0'},
+                                    call,
+                                    [{b_remote,{b_literal,io_lib},{b_literal,format},2},
+                                     {b_literal,"~ktp"},
+                                     {b_var,20}]},
+                             true}},
+            {18,beam_ssa_bsm,
+             {binary_created,{b_set,#{location =>
+                                          {"tests/ui/src/flow_control/match/binary_matching__04.pt",
+                                           18}},
+                                    {b_var,'_element@7_0'},
+                                    call,
+                                    [{b_remote,{b_literal,io_lib},{b_literal,format},2},
+                                     {b_literal,"~ktp"},
+                                     {b_var,29}]},
+                             true}},
+            {25,beam_ssa_bsm,
+             {binary_created,{b_set,#{location =>
+                                          {"tests/ui/src/flow_control/match/binary_matching__04.pt",
+                                           25}},
+                                    {b_var,'_element@10_0'},
+                                    call,
+                                    [{b_remote,{b_literal,io_lib},{b_literal,format},2},
+                                     {b_literal,"~ktp"},
+                                     {b_var,39}]},
+                             true}}]}]
+
+warning: 1 warning emitted
+

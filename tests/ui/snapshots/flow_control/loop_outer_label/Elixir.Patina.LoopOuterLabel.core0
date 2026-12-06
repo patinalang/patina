@@ -130,7 +130,7 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 									  <_@patina_other> when 'true' ->
 									      _@patina_other
 									end
-								    apply _X_$patina_loop
+								    apply '_$patina_loop'/1
 									(_X_value@0_0)
 							-| ['letrec_goto','no_inline'] )
 					      ( <_7> when 'true' ->
@@ -241,7 +241,7 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 																			    ({'case_clause',_3})
 																		    -| ['compiler_generated'] )
 																		end
-																		apply _X_$patina_loop
+																		apply '_$patina_loop'/1
 																		    (_X_value@0_1)
 																( <_5> when 'true' ->
 																      primop 'match_fail'
@@ -263,7 +263,7 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 														<_@patina_other> when 'true' ->
 														    _@patina_other
 													      end
-													  apply _X_$patina_loop
+													  apply '_$patina_loop'/1
 													      (_X_value@0_0)
 											  ( <_8> when 'true' ->
 												primop 'match_fail'
@@ -285,7 +285,7 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 									  <_@patina_other> when 'true' ->
 									      _@patina_other
 									end
-								    apply _X_$patina_loop
+								    apply '_$patina_loop'/1
 									(_X_value@0_0)
 							-| ['letrec_goto','no_inline'] )
 					      ( <_12> when 'true' ->
@@ -379,7 +379,7 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 									    <_@patina_other> when 'true' ->
 										_@patina_other
 									  end
-								      apply _X_$patina_loop
+								      apply '_$patina_loop'/1
 									  (_X_value@0_0)
 							  -| ['letrec_goto','no_inline'] )
 						( <_7> when 'true' ->

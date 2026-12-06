@@ -1,6 +1,6 @@
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
-use rustc_hir::{BinarySegmentTy, HirId};
+use rustc_hir::{BinarySegmentTy, HirId, MatchSource};
 use rustc_middle::erl::binary_pattern::{BinaryEndianness, BinarySegmentLayout, BinarySegmentSize};
 use rustc_middle::erl::etir::visit::{Visitor, walk_pat};
 use rustc_middle::erl::etir::{self, ExprId, JoinId, PatId, PatternInput};
@@ -108,7 +108,9 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
             Thir::TryCatch { body, arms, after } => {
                 self.lower_expr_try_catch(expr, *body, arms, *after)
             }
-            Thir::Match { scrutinee, arms, .. } => self.lower_expr_match(expr, *scrutinee, arms),
+            Thir::Match { scrutinee, arms, match_source } => {
+                self.lower_expr_match(expr, *scrutinee, arms, *match_source)
+            }
 
             Thir::Return { value } => self.lower_expr_return(expr, *value),
             Thir::Loop { body } => self.lower_expr_loop(expr, region_scope, *body),
@@ -140,7 +142,7 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
         let value = self.cx.push_expr(etir::ExprKind::Block(exprs.into_boxed_slice()), ty, span);
 
         let join = self.break_joins.remove(&block.region_scope);
-        self.wrap_in_joins(join, value)
+        self.cx.wrap_in_joins(join, value)
     }
 
     fn lower_stmt(&mut self, id: thir::StmtId) -> Option<ExprId> {
@@ -196,6 +198,7 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
             etir::ExprKind::Match {
                 scrutinee: initializer,
                 arms: Box::new([success_arm, else_arm]),
+                match_source: etir::MatchSource::LetElse,
             },
             unit,
             span,
@@ -479,7 +482,8 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
             thir::LogicalOp::Or => (self.bool_expr(span, true), rhs),
         };
 
-        self.ifelse_match_expr(expr, lhs, then_pattern, then_body, else_body)
+        let source = etir::MatchSource::LogicalOp;
+        self.ifelse_match_expr(expr, source, lhs, then_pattern, then_body, else_body)
     }
 
     fn lower_expr_unary_op(
@@ -865,21 +869,22 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
     ) -> ExprId {
         match cond {
             Cond::Test { scrutinee, pattern } => {
-                self.ifelse_match_expr(expr, scrutinee, pattern, then_body, else_body)
+                let source = etir::MatchSource::If;
+                self.ifelse_match_expr(expr, source, scrutinee, pattern, then_body, else_body)
             }
 
             Cond::And(lhs, rhs) => {
                 let join = self.outline_to_join(&mut else_body);
                 let then = self.logical_match_expr(expr, *rhs, then_body, else_body);
                 let value = self.logical_match_expr(expr, *lhs, then, else_body);
-                self.wrap_in_joins(join, value)
+                self.cx.wrap_in_joins(join, value)
             }
 
             Cond::Or(lhs, rhs) => {
                 let join = self.outline_to_join(&mut then_body);
                 let otherwise = self.logical_match_expr(expr, *rhs, then_body, else_body);
                 let value = self.logical_match_expr(expr, *lhs, then_body, otherwise);
-                self.wrap_in_joins(join, value)
+                self.cx.wrap_in_joins(join, value)
             }
 
             Cond::Not(cond) => self.logical_match_expr(expr, *cond, else_body, then_body),
@@ -899,6 +904,7 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
     fn ifelse_match_expr(
         &mut self,
         expr: &thir::Expr<'tcx>,
+        match_source: etir::MatchSource,
         scrutinee: ExprId,
         then_pattern: PatId,
         then_body: ExprId,
@@ -915,7 +921,7 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
             etir::Arm { pattern: then_pattern, guard: None, body: then_body, span: then_span },
             etir::Arm { pattern: else_pattern, guard: None, body: else_body, span: else_span },
         ]);
-        self.cx.push_expr(etir::ExprKind::Match { scrutinee, arms }, expr.ty, span)
+        self.cx.push_expr(etir::ExprKind::Match { scrutinee, arms, match_source }, expr.ty, span)
     }
 
     fn lower_expr_receive(
@@ -938,7 +944,16 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
         expr: &thir::Expr<'tcx>,
         scrutinee: thir::ExprId,
         arms: &[thir::ArmId],
+        match_source: MatchSource,
     ) -> ExprId {
+        let match_source = match match_source {
+            MatchSource::Normal => etir::MatchSource::Normal,
+            MatchSource::Postfix => etir::MatchSource::Postfix,
+            MatchSource::ForLoopDesugar => etir::MatchSource::ForLoopDesugar,
+            MatchSource::TryDesugar(id) => etir::MatchSource::TryDesugar(id),
+            MatchSource::FormatArgs => etir::MatchSource::FormatArgs,
+            MatchSource::AwaitDesugar => span_bug!(expr.span, "AwaitDesugar in Patina"),
+        };
         let scrutinee = self.lower_expr(scrutinee);
 
         let mut joins = Vec::new();
@@ -953,9 +968,12 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
             })
             .collect();
 
-        let value =
-            self.cx.push_expr(etir::ExprKind::Match { scrutinee, arms }, expr.ty, expr.span);
-        self.wrap_in_joins(joins, value)
+        let value = self.cx.push_expr(
+            etir::ExprKind::Match { scrutinee, arms, match_source },
+            expr.ty,
+            expr.span,
+        );
+        self.cx.wrap_in_joins(joins, value)
     }
 
     fn has_or_pattern(&self, pat: PatId) -> bool {
@@ -1058,13 +1076,13 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
         let body = self.lower_expr(body);
         // `continue` results in a Join inside the loop body...
         let continue_join = self.continue_joins.remove(&label);
-        let body = self.wrap_in_joins(continue_join, body);
+        let body = self.cx.wrap_in_joins(continue_join, body);
 
         // ...while `break` builds a Join outside of it.
         let value =
             self.cx.push_expr(etir::ExprKind::Loop { id: loop_id, body }, expr.ty, expr.span);
         let break_join = self.break_joins.remove(&label);
-        self.wrap_in_joins(break_join, value)
+        self.cx.wrap_in_joins(break_join, value)
     }
 
     fn lower_expr_break(

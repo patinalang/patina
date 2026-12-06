@@ -127,33 +127,32 @@ module 'Elixir.Patina.LabeledBlock' ['__info__'/1,
 					    '$patina_forward'/1 =
 						fun (_@patina_jump) ->
 						    _@patina_jump
-					in  let <_X_$patina_loop> = '_$patina_loop'/1
-					    in  let <_X_n@1_1> =
-						    call %% Line 20
-							 ( 'erlang'
-							   -| ['result_not_wanted'] ):%% Line 20
-										      ( '+'
-											-| ['result_not_wanted'] )
-							(( _4
-							   -| ['result_not_wanted'] ), %% Line 20
-										       ( 1
-											 -| ['result_not_wanted'] ))
-						in  do  %% Line 21
-							case ( call ( 'erlang'
-								      -| ['result_not_wanted'] ):( '>'
-												   -| ['result_not_wanted'] )
-								   (_X_n@1_1, ( _0
-										-| [{'function',{'nested',1}}] ))
-							       -| ['result_not_wanted'] ) of
-							  <'true'> when 'true' ->
-							      apply '$patina_forward'/1
-								  ({'$patina_label_0',%% Line 22
-										      _X_n@1_1})
-							  <_13> when 'true' ->
-							      'ok'
-							end
-							apply _X_$patina_loop
-							    (_X_n@1_1)
+					in  let <_X_n@1_1> =
+						call %% Line 20
+						     ( 'erlang'
+						       -| ['result_not_wanted'] ):%% Line 20
+										  ( '+'
+										    -| ['result_not_wanted'] )
+						    (( _4
+						       -| ['result_not_wanted'] ), %% Line 20
+										   ( 1
+										     -| ['result_not_wanted'] ))
+					    in  do  %% Line 21
+						    case ( call ( 'erlang'
+								  -| ['result_not_wanted'] ):( '>'
+											       -| ['result_not_wanted'] )
+							       (_X_n@1_1, ( _0
+									    -| [{'function',{'nested',1}}] ))
+							   -| ['result_not_wanted'] ) of
+						      <'true'> when 'true' ->
+							  apply '$patina_forward'/1
+							      ({'$patina_label_0',%% Line 22
+										  _X_n@1_1})
+						      <_13> when 'true' ->
+							  'ok'
+						    end
+						    apply '_$patina_loop'/1
+							(_X_n@1_1)
 					-| ['letrec_goto','no_inline'] )
 				  -| [{'id',{0,0,'-nested/1-fun-0-'}},'result_not_wanted'] )
 			in  '_$patina_loop'/1

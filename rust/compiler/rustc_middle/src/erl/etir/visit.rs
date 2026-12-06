@@ -249,7 +249,7 @@ macro_rules! make_walkers {
                         visitor.visit_var_id(var);
                     }
                 }
-                Match { scrutinee, arms } => {
+                Match { scrutinee, arms, match_source: _ } => {
                     visitor.visit_expr_id(scrutinee);
                     for arm in arms {
                         visitor.visit_arm(arm);

@@ -266,7 +266,7 @@ receive_run_macro_result(Ref) ->
 
 to_core0(Forms) ->
     %% We stop at `to_core0` specifically, so we can rewrite forms before lambdas get inlined.
-    case compile:noenv_forms(Forms, [to_core0 | ?COMPILE_OPTS]) of
+    case compile:noenv_forms(Forms, compile_opts([to_core0])) of
         {ok, Mod, Core0, Warnings} ->
             {ok, Mod, core_transform(Core0), Warnings};
         {error, Errors, Warnings} ->
@@ -279,7 +279,7 @@ to_core(Forms) ->
 compile_forms(Forms, Opts) ->
     case to_core0(Forms) of
         {ok, _Mod, Core0, Warnings0} ->
-            case compile:noenv_forms(Core0, [from_core | Opts ++ ?COMPILE_OPTS]) of
+            case compile:noenv_forms(Core0, compile_opts([from_core | Opts])) of
                 {ok, Mod, Result, Warnings1} ->
                     {ok, Mod, Result, lists:uniq(Warnings0 ++ Warnings1)};
                 {error, Errors, Warnings1} ->
@@ -287,6 +287,23 @@ compile_forms(Forms, Opts) ->
             end;
         {error, Errors, Warnings} ->
             {error, Errors, Warnings}
+    end.
+
+compile_opts(Extra) ->
+    Extra ++ ?COMPILE_OPTS ++ env_compile_opts("PATINA_ERL_COMPILE_OPTIONS").
+
+env_compile_opts(Key) ->
+    maybe
+        Str = [_ | _] ?= os:getenv(Key),
+        {ok, Tokens, End} ?= erl_scan:string(Str),
+        Parsed = erl_parse:parse_term(Tokens ++ [{dot, End}]),
+        case Parsed of
+            {ok, Opts} when is_list(Opts) -> Opts;
+            {ok, Opt} -> [Opt];
+            _ -> []
+        end
+    else
+        _ -> []
     end.
 
 read_msg(Sock) ->
@@ -591,7 +608,21 @@ rewrite_call(Expr, Table) ->
             Expr
     end.
 
-rewrite_apply(Apply, Table) ->
+rewrite_apply(Apply0, Table) ->
+    Op = cerl:apply_op(Apply0),
+
+    %% In `erlc`'s lowering of a recursive fun, it calls itself not by name, but through a variable
+    %% with the fun inside. This breaks at least the binary matching optimization.
+    %% Rewrite it to call itself by name instead.
+    Apply =
+        case cerl:is_c_var(Op) andalso cerl:var_name(Op) =:= '_$patina_loop' of
+            true ->
+                Args = cerl:apply_args(Apply0),
+                cerl:update_c_apply(Apply0, cerl:c_fname('_$patina_loop', length(Args)), Args);
+            false ->
+                Apply0
+        end,
+
     case get_fact(Table, jump_dispatch, Apply, undefined) of
         undefined -> Apply;
         {Landing, Forward} -> dispatch_on_jump_tuple(Apply, Landing, Forward)

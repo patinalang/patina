@@ -174,25 +174,30 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
         let shape_pat = afb.pat_var(span, shape_var.erl_name);
         let shape_expr = afb.expr_var(span, shape_var.erl_name);
 
-        let shape_guards: SmallVec<[eaf::Expr<'arena>; 1]> = if wraps {
-            guard_shapes
+        let (shape_guards, implied_shape): (SmallVec<[eaf::Expr<'arena>; 1]>, _) = if wraps {
+            let guards = guard_shapes
                 .iter()
                 .map(|shape| match self.guards_for_shape(span, shape_expr, shape) {
                     Some(guard) => afb.expr_unary_op(span, eaf::UnaryOp::Not, guard),
                     None => afb.expr_atom(span, kw::False),
                 })
-                .collect()
+                .collect();
+            (guards, None)
         } else if matches!(adt.input, PatternInput::UntrustedRepresentation) {
             // Translating the payload under `UntrustedRepresentation` already establishes its
             // shape. Another guard is redundant.
-            SmallVec::new()
+            (SmallVec::new(), None)
         } else {
             let shape = self.tcx().erl_variant_discriminating_shape(variant, args, payload.ty);
-            self.guards_for_shape(span, shape_expr, &shape).into_iter().collect()
+            (self.guards_for_shape(span, shape_expr, &shape).into_iter().collect(), Some(shape))
         };
 
         let unwrapped = payload_patterns.into_iter().map(|GuardedPattern(payload, mut guards)| {
-            guards.extend(shape_guards.iter().copied());
+            // Drop guards that are made redundant by the pattern, e.g. `(:some, s)` implies
+            // `is_tuple` & `tuple_size == 2`.
+            if !implied_shape.as_ref().is_some_and(|shape| pattern_implies_shape(&payload, shape)) {
+                guards.extend(shape_guards.iter().copied());
+            }
             GuardedPattern(afb.pat_match(span, shape_pat, payload), guards)
         });
 
@@ -540,5 +545,28 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
         };
 
         Some(guard_expr)
+    }
+}
+
+/// Does every term that `pat` matches have `shape`? `false` when unsure.
+fn pattern_implies_shape(pat: &eaf::Pattern<'_>, shape: &ErlShape) -> bool {
+    use eaf::Pattern as P;
+    match (pat, shape) {
+        (_, ErlShape::Any) => true,
+        (P::Parenthesized(pat), _) => pattern_implies_shape(pat, shape),
+        (P::Match(_, lhs, rhs), _) => {
+            pattern_implies_shape(lhs, shape) || pattern_implies_shape(rhs, shape)
+        }
+        (_, ErlShape::Union(shapes)) => {
+            shapes.iter().any(|shape| pattern_implies_shape(pat, shape))
+        }
+        (P::Tuple(_, elements), ErlShape::Tuple { arity, first }) => {
+            elements.len() == *arity
+                && elements.first().is_none_or(|first_pat| pattern_implies_shape(first_pat, first))
+        }
+        (P::Tuple(..), ErlShape::AnyTuple)
+        | (P::Cons(..) | P::Nil { .. }, ErlShape::List)
+        | (P::Map(..), ErlShape::Map) => true,
+        _ => false,
     }
 }

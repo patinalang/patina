@@ -1,0 +1,44 @@
+warning: [{"tests/ui/src/flow_control/match/binary_matching__05.pt",
+           [{9,beam_ssa_bsm,
+             {binary_created,{b_set,#{location =>
+                                          {"tests/ui/src/flow_control/match/binary_matching__05.pt",
+                                           9}},
+                                    {b_var,'_element@3_0'},
+                                    call,
+                                    [{b_remote,{b_literal,io_lib},{b_literal,format},2},
+                                     {b_literal,"~ktp"},
+                                     {b_var,44}]},
+                             true}},
+            {10,beam_ssa_bsm,
+             {binary_created,{b_set,#{location =>
+                                          {"tests/ui/src/flow_control/match/binary_matching__05.pt",
+                                           10}},
+                                    {b_var,'_element@6_0'},
+                                    call,
+                                    [{b_remote,{b_literal,io_lib},{b_literal,format},2},
+                                     {b_literal,"~ktp"},
+                                     {b_var,56}]},
+                             true}},
+            {18,beam_ssa_bsm,
+             {binary_created,{b_set,#{location =>
+                                          {"tests/ui/src/flow_control/match/binary_matching__05.pt",
+                                           18}},
+                                    {b_var,'_element@10_0'},
+                                    call,
+                                    [{b_remote,{b_literal,io_lib},{b_literal,format},2},
+                                     {b_literal,"~ktp"},
+                                     {b_var,65}]},
+                             true}},
+            {20,beam_ssa_bsm,
+             {binary_created,{b_set,#{location =>
+                                          {"tests/ui/src/flow_control/match/binary_matching__05.pt",
+                                           20}},
+                                    {b_var,'_element@13_0'},
+                                    call,
+                                    [{b_remote,{b_literal,io_lib},{b_literal,format},2},
+                                     {b_literal,"~ktp"},
+                                     {b_var,72}]},
+                             true}}]}]
+
+warning: 1 warning emitted
+

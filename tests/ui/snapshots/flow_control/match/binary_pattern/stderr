@@ -1,0 +1,32 @@
+warning: [{"tests/ui/src/flow_control/match/binary_pattern.pt",
+           [{62,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,15}},true}},
+            {62,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,16}},true}},
+            {70,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,11}},true}},
+            {77,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,11}},true}},
+            {88,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,10}},false}},
+            {102,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,9}},true}},
+            {111,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,10}},false}},
+            {119,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,9}},false}},
+            {127,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,9}},false}},
+            {135,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,9}},false}},
+            {143,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,18}},true}},
+            {152,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,27}},true}},
+            {166,beam_ssa_bsm,{binary_created,{b_ret,#{},{b_var,19}},false}},
+            {169,beam_ssa_bsm,
+             {binary_created,{b_set,#{location =>
+                                          {"tests/ui/src/flow_control/match/binary_pattern.pt",
+                                           169}},
+                                    {b_var,10},
+                                    bs_create_bin,
+                                    [{b_literal,append},
+                                     {b_literal,[8,{segment,1}]},
+                                     {b_var,9},
+                                     {b_literal,all},
+                                     {b_literal,integer},
+                                     {b_literal,[1,{segment,2}]},
+                                     {b_var,7},
+                                     {b_literal,8}]},
+                             false}}]}]
+
+warning: 1 warning emitted
+

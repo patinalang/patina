@@ -27,38 +27,63 @@
 
 next_birthday(_current_age@0_0) ->
     case [] of
-        {'$patina_label_0', _jump_value@11_0} ->
-            _jump_value@11_0;
+        {'$patina_label_0', _jump_value@15_0} ->
+            _jump_value@15_0;
         _ ->
-            _next_age@8_0 = case begin
-                                     _self@1_0 = _current_age@0_0,
-                                     case _self@1_0 of
-                                         _value@3_0 = _value@2_0
-                                             when
-                                               erlang:is_integer(_value@3_0) ->
-                                             {continue, _value@2_0};
-                                         nil -> {break, nil}
+            _next_age@12_0 = case [] of
+                                 {'$patina_label_1', _residual@9_0} ->
+                                     _jump_value@11_0 = begin
+                                                            __residual@10_0 =
+                                                                _residual@9_0,
+                                                            nil
+                                                        end,
+                                     '$patina_marker':jump('$patina_label_0',
+                                                           _jump_value@11_0),
+                                     [];
+                                 _ ->
+                                     case [] of
+                                         {'$patina_label_2', _val@8_0} ->
+                                             _val@8_0;
+                                         _ ->
+                                             _self@1_0 = _current_age@0_0,
+                                             case _self@1_0 of
+                                                 _value@3_0 = _value@2_0
+                                                     when
+                                                       erlang:is_integer(_value@3_0) ->
+                                                     case {continue, _value@2_0}
+                                                         of
+                                                         {break,
+                                                          _residual@4_0} ->
+                                                             '$patina_marker':jump('$patina_label_1',
+                                                                                   _residual@4_0),
+                                                             [];
+                                                         {continue, _val@5_0} ->
+                                                             '$patina_marker':jump('$patina_label_2',
+                                                                                   _val@5_0),
+                                                             []
+                                                     end;
+                                                 nil ->
+                                                     case {break, nil} of
+                                                         {break,
+                                                          _residual@6_0} ->
+                                                             '$patina_marker':jump('$patina_label_1',
+                                                                                   _residual@6_0),
+                                                             [];
+                                                         {continue, _val@7_0} ->
+                                                             '$patina_marker':jump('$patina_label_2',
+                                                                                   _val@7_0),
+                                                             []
+                                                     end
+                                             end
                                      end
-                                 end
-                                of
-                                {break, _residual@4_0} ->
-                                    _jump_value@6_0 = begin
-                                                          __residual@5_0 =
-                                                              _residual@4_0,
-                                                          nil
-                                                      end,
-                                    '$patina_marker':jump('$patina_label_0',
-                                                          _jump_value@6_0),
-                                    [];
-                                {continue, _val@7_0} -> _val@7_0
-                            end
-                                + 1,
-            _0@10_0 = unicode:characters_to_binary(begin
-                                                       _element@9_0 =
+                             end
+                                 + 1,
+            _0@14_0 = unicode:characters_to_binary(begin
+                                                       _element@13_0 =
                                                            io_lib:format("~ktp",
-                                                                         [_next_age@8_0]),
+                                                                         [_next_age@12_0]),
                                                        [<<"Next year I will be "/utf8>>,
-                                                        _element@9_0]
+                                                        _element@13_0]
                                                    end),
-            _0@10_0
+            _0@14_0
     end.

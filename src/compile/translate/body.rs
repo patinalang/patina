@@ -167,7 +167,9 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
                 self.translate_try_catch(span, body, arms, after)
             }
 
-            ExprKind::Match { scrutinee, ref arms } => self.translate_match(span, scrutinee, arms),
+            ExprKind::Match { scrutinee, ref arms, match_source: _ } => {
+                self.translate_match(span, scrutinee, arms)
+            }
 
             ExprKind::Loop { id, body } => self.translate_loop(span, id, body, None),
             ExprKind::Join { join, body } => self.translate_join(span, join, body),

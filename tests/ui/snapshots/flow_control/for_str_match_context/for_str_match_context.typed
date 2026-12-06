@@ -1,0 +1,101 @@
+#![allow(internal_features)]
+#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
+#![attr = NoStd]
+#![attr = NoCore]
+
+#[allow(unused_imports)]
+#[attr = MacroUse {arguments: UseAll}]
+extern pkg core;
+
+#[allow(unused_imports)]
+#[attr = PreludeImport]
+use core::prelude::*;
+
+// A `for` loop over a `str` keeps erlc's binary match context from one step to the next.
+// `StrIter::next` is inlined, and its `match` is folded into the loop's `match` on its result,
+// so the rest of the string is never put into a tuple. `bin_opt_info` makes erlc report it.
+
+fn sum_chars(s: str)
+    ->
+        int ({
+    let mut total = (0 as int);
+    ({
+        let _t =
+            (match ((into_iter as
+                        fn(str) -> <str as core::IntoIterator>::IntoIter {<str as core::IntoIterator>::into_iter})((s
+                        as str)) as core::StrIter) {
+                mut iter =>
+                    (loop {
+                        (match ((next as
+                                    fn(core::StrIter) -> core::option::Option<(<core::StrIter as core::Iterator>::Item, core::StrIter)> {<core::StrIter as core::Iterator>::next})((iter
+                                    as core::StrIter)) as
+                                core::option::Option<(char, core::StrIter)>) {
+                            None {} => (break as !),
+                            Some {  0: (c, next) } => {
+                                (iter = (next as core::StrIter) as core::StrIter);
+                                ({ ((total as int) += ((c as char) as int as int) as int); }
+                                    as ())
+                            }
+                        } as ())
+                    } as ()),
+            } as ());
+        _t
+    } as ());
+    (total as int)
+} as int)
+
+/// Like `StrIter`, but its `next` isn't inlined, so there's nothing to fold: each step returns
+/// `{C, Rest}`, which makes erlc create a sub-binary.
+struct Chars(str);
+
+impl Iterator for Chars {
+    type
+    Item
+    =
+    char;
+
+    fn next(self)
+        ->
+            Option<(char,
+            Chars)> ({
+        (match ((self as Chars).0 as str) {
+            <<c: char, rest @ ..>> =>
+                ((Some as
+                        fn((char, Chars)) -> core::option::Option<(char, Chars)> {core::option::Option::<(char, Chars)>::Some})((((c
+                            as char),
+                        ((Chars as fn(str) -> Chars {Chars})((rest as str)) as
+                            Chars)) as (char, Chars))) as
+                    core::option::Option<(char, Chars)>),
+            _ => (None as core::option::Option<(char, Chars)>),
+        } as core::option::Option<(char, Chars)>)
+    } as core::option::Option<(char, Chars)>)
+}
+
+fn sum_chars_not_inlined(s: str)
+    ->
+        int ({
+    let mut total = (0 as int);
+    ({
+        let _t =
+            (match ((into_iter as
+                        fn(Chars) -> <Chars as core::IntoIterator>::IntoIter {<Chars as core::IntoIterator>::into_iter})(((Chars
+                            as fn(str) -> Chars {Chars})((s as str)) as Chars)) as
+                    Chars) {
+                mut iter =>
+                    (loop {
+                        (match ((next as
+                                    fn(Chars) -> core::option::Option<(<Chars as core::Iterator>::Item, Chars)> {<Chars as core::Iterator>::next})((iter
+                                    as Chars)) as core::option::Option<(char, Chars)>) {
+                            None {} => (break as !),
+                            Some {  0: (c, next) } => {
+                                (iter = (next as Chars) as Chars);
+                                ({ ((total as int) += ((c as char) as int as int) as int); }
+                                    as ())
+                            }
+                        } as ())
+                    } as ()),
+            } as ());
+        _t
+    } as ());
+    (total as int)
+} as int)

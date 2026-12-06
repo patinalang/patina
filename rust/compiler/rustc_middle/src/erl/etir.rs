@@ -2,7 +2,7 @@
 
 use rustc_data_structures::packed::Pu128;
 use rustc_hir::def_id::DefId;
-use rustc_hir::{RangeEnd, TermClass};
+use rustc_hir::{HirId, RangeEnd, TermClass};
 use rustc_index::{IndexVec, newtype_index};
 use rustc_macros::{StableHash, TyDecodable, TyEncodable};
 use rustc_span::{ByteSymbol, Ident, Span, Symbol};
@@ -161,12 +161,34 @@ pub enum ExprKind<'tcx> {
     Fun { fun: ErlFun, forced_extern: bool },
     Assign { lhs: PatId, rhs: ExprId },
     Declare { vars: Box<[VarId]> },
-    Match { scrutinee: ExprId, arms: Box<[Arm]> },
+    Match { scrutinee: ExprId, arms: Box<[Arm]>, match_source: MatchSource },
     Receive { arms: Box<[Arm]>, after: Option<ReceiveAfter> },
     TryCatch { body: ExprId, arms: Box<[CatchArm]>, after: Option<ExprId> },
     Loop { id: LoopId, body: ExprId },
     Join { join: JoinId, body: ExprId },
     Jump { target: JoinId, value: Option<ExprId> },
+}
+
+#[derive(Copy, Clone, Debug, PartialEq, Eq, TyEncodable, TyDecodable, StableHash)]
+pub enum MatchSource {
+    /// A `match _ { .. }`.
+    Normal,
+    /// A `expr.match { .. }`.
+    Postfix,
+    /// A desugared `for _ in _ { .. }` loop.
+    ForLoopDesugar,
+    /// A desugared `?` operator.
+    TryDesugar(HirId),
+    /// A desugared `format_args!()`.
+    FormatArgs,
+    /// A desugared `let ... else`.
+    LetElse,
+    /// A desugared `if`.
+    If,
+    /// A desugared logical operation.
+    LogicalOp,
+    /// A match transformed with `CaseOfCase` optimization pass.
+    CaseOfCase,
 }
 
 #[derive(Copy, Clone, Debug, TyEncodable, TyDecodable, StableHash)]

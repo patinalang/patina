@@ -1,0 +1,14 @@
+warning: [{"tests/ui/src/flow_control/match/binary_matching__01.pt",
+           [{9,beam_ssa_bsm,
+             {binary_created,{b_set,#{location =>
+                                          {"tests/ui/src/flow_control/match/binary_matching__01.pt",
+                                           9}},
+                                    {b_var,'_element@6_0'},
+                                    call,
+                                    [{b_remote,{b_literal,io_lib},{b_literal,format},2},
+                                     {b_literal,"~ktp"},
+                                     {b_var,17}]},
+                             true}}]}]
+
+warning: 1 warning emitted
+

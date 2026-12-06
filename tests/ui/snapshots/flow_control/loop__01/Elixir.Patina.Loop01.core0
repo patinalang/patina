@@ -249,7 +249,7 @@ module 'Elixir.Patina.Loop01' ['__info__'/1,
 													     -| ['compiler_generated'] )
 													 end,_X_count@0_1>
 									    -| ['letrec_goto'] )
-								      in  apply _X_$patina_loop
+								      in  apply '_$patina_loop'/1
 									      (_X_count@0_1)
 								  -| ['letrec_goto','no_inline'] )
 							( <_9> when 'true' ->

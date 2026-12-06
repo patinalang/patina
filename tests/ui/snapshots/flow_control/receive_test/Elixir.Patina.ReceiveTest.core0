@@ -394,7 +394,7 @@ module 'Elixir.Patina.ReceiveTest' ['__info__'/1,
 									      ()
 									  -| ['dialyzer_ignore'] )
 								    -| ['letrec_goto'] )
-							      in  apply _X_$patina_loop
+							      in  apply '_$patina_loop'/1
 								      (_X_total@0_1)
 							  -| ['letrec_goto','no_inline'] )
 						( <_6> when 'true' ->

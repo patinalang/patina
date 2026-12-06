@@ -1,0 +1,43 @@
+#![allow(internal_features)]
+#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![no_std]
+#![no_core]
+
+#[allow(unused_imports)]
+#[macro_use]
+extern pkg core;
+
+#[allow(unused_imports)]
+#[prelude_import]
+use core::prelude::*;
+
+// A `for` loop over a `str` keeps erlc's binary match context from one step to the next.
+// `StrIter::next` is inlined, and its `match` is folded into the loop's `match` on its result,
+// so the rest of the string is never put into a tuple. `bin_opt_info` makes erlc report it.
+
+pub fn sum_chars(s: str) -> int {
+    let mut total = 0;
+    for c in s { total += c as int; }
+    total
+}
+
+/// Like `StrIter`, but its `next` isn't inlined, so there's nothing to fold: each step returns
+/// `{C, Rest}`, which makes erlc create a sub-binary.
+struct Chars(str);
+
+impl Iterator for Chars {
+    type Item = char;
+
+    fn next(self) -> Option<(char, Chars)> {
+        match self.0 {
+            <<c: char, rest @ ..>> => Some((c, Chars(rest))),
+            _ => None,
+        }
+    }
+}
+
+pub fn sum_chars_not_inlined(s: str) -> int {
+    let mut total = 0;
+    for c in Chars(s) { total += c as int; }
+    total
+}

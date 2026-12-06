@@ -21,6 +21,7 @@ macro_rules! with_expr_block {
 }
 
 mod assigned_outer_vars;
+mod case_of_case;
 mod expr;
 mod graft;
 mod inline;
@@ -98,6 +99,17 @@ impl<'tcx> BodyBuildCx<'tcx> {
     fn push_var(&mut self, ident: Ident) -> VarId {
         self.body.vars.push(etir::Var { ident })
     }
+
+    fn wrap_in_joins<I>(&mut self, joins: I, body: ExprId) -> ExprId
+    where
+        I: IntoIterator<Item = JoinId>,
+        <I as IntoIterator>::IntoIter: DoubleEndedIterator,
+    {
+        joins.into_iter().rev().fold(body, |body, join| {
+            let etir::Expr { ty, span, kind: _ } = self.body[body];
+            self.push_expr(etir::ExprKind::Join { join, body }, ty, span)
+        })
+    }
 }
 
 pub(crate) fn etir_body<'tcx>(tcx: TyCtxt<'tcx>, def_id: LocalDefId) -> &'tcx etir::Body<'tcx> {
@@ -119,6 +131,7 @@ pub(crate) fn etir_body<'tcx>(tcx: TyCtxt<'tcx>, def_id: LocalDefId) -> &'tcx et
             let body = tcx.etir_template(def_id).clone();
             let mut cx = BodyBuildCx { tcx, owner, body };
             cx.inline();
+            cx.fold_case_of_case();
             cx.lower_witnesses();
             cx.analyze_assigned_outer_vars();
             cx
@@ -189,7 +202,7 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
             .collect();
 
         let value = cx.lower_expr(root);
-        let value = cx.wrap_in_joins(cx.return_join, value);
+        let value = cx.cx.wrap_in_joins(cx.return_join, value);
 
         (params, value)
     }
@@ -202,17 +215,6 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
     fn push_join(&mut self, body: ExprId, value: Option<VarId>) -> JoinId {
         // `params` are analyzed in a separate pass
         self.cx.body.joins.push(etir::Join { body, value, params: Box::new([]) })
-    }
-
-    fn wrap_in_joins<I>(&mut self, joins: I, body: ExprId) -> ExprId
-    where
-        I: IntoIterator<Item = JoinId>,
-        <I as IntoIterator>::IntoIter: DoubleEndedIterator,
-    {
-        joins.into_iter().rev().fold(body, |body, join| {
-            let etir::Expr { ty, span, kind: _ } = self.cx.body[body];
-            self.cx.push_expr(etir::ExprKind::Join { join, body }, ty, span)
-        })
     }
 
     fn var(&mut self, id: LocalVarId) -> VarId {

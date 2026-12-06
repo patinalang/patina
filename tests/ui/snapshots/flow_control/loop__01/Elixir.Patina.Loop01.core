@@ -95,140 +95,139 @@ module 'Elixir.Patina.Loop01' ['__info__'/1,
 			  '_$patina_loop'/1 =
 			      %% Line 11
 			      ( fun (_8) ->
-				    let <_X_$patina_loop> = '_$patina_loop'/1
-				    in  ( letrec
-					      '$patina_label_1'/1 =
-						  fun (_X_count@0_2) ->
-						      _X_count@0_2
-					  in  let <_18,_X_count@0_1> =
-						  ( letrec
-							'$patina_label_0'/1 =
-							    fun (%% Line 18
-								 _X_count@0_1) ->
-								%% Line 18
-								( <( {}
-								     -| ['result_not_wanted'] ),_X_count@0_1>
-								  -| ['result_not_wanted'] )
-						    in  let <_X_count@0_1> =
-							    call %% Line 12
-								 ( 'erlang'
-								   -| ['result_not_wanted'] ):%% Line 12
-											      ( '+'
-												-| ['result_not_wanted'] )
-								(( _8
-								   -| ['result_not_wanted'] ), %% Line 12
-											       ( 1
-												 -| ['result_not_wanted'] ))
-							in  do  %% Line 14
-								case ( call ( 'erlang'
-									      -| ['result_not_wanted'] ):( '=:='
-													   -| ['result_not_wanted'] )
-									   (_X_count@0_1, ( 3
-											    -| ['result_not_wanted'] ))
-								       -| ['result_not_wanted'] ) of
-								  <'true'> when 'true' ->
+				    ( letrec
+					  '$patina_label_1'/1 =
+					      fun (_X_count@0_2) ->
+						  _X_count@0_2
+				      in  let <_18,_X_count@0_1> =
+					      ( letrec
+						    '$patina_label_0'/1 =
+							fun (%% Line 18
+							     _X_count@0_1) ->
+							    %% Line 18
+							    ( <( {}
+								 -| ['result_not_wanted'] ),_X_count@0_1>
+							      -| ['result_not_wanted'] )
+						in  let <_X_count@0_1> =
+							call %% Line 12
+							     ( 'erlang'
+							       -| ['result_not_wanted'] ):%% Line 12
+											  ( '+'
+											    -| ['result_not_wanted'] )
+							    (( _8
+							       -| ['result_not_wanted'] ), %% Line 12
+											   ( 1
+											     -| ['result_not_wanted'] ))
+						    in  do  %% Line 14
+							    case ( call ( 'erlang'
+									  -| ['result_not_wanted'] ):( '=:='
+												       -| ['result_not_wanted'] )
+								       (_X_count@0_1, ( 3
+											-| ['result_not_wanted'] ))
+								   -| ['result_not_wanted'] ) of
+							      <'true'> when 'true' ->
+								  do  %% Line 15
+								      ( call ( 'io'
+									       -| ['result_not_wanted'] ):( 'put_chars'
+													    -| ['result_not_wanted'] )
+									    (( [[#{#<116>(8,1,'integer',['unsigned'|['big']]),
+										   #<104>(8,1,'integer',['unsigned'|['big']]),
+										   #<114>(8,1,'integer',['unsigned'|['big']]),
+										   #<101>(8,1,'integer',['unsigned'|['big']]),
+										   #<101>(8,1,'integer',['unsigned'|['big']])}#]]
+									       -| ['result_not_wanted'] ))
+									-| ['result_not_wanted'] )
 								      do  %% Line 15
 									  ( call ( 'io'
-										   -| ['result_not_wanted'] ):( 'put_chars'
+										   -| ['result_not_wanted'] ):( 'nl'
 														-| ['result_not_wanted'] )
-										(( [[#{#<116>(8,1,'integer',['unsigned'|['big']]),
-										       #<104>(8,1,'integer',['unsigned'|['big']]),
-										       #<114>(8,1,'integer',['unsigned'|['big']]),
-										       #<101>(8,1,'integer',['unsigned'|['big']]),
-										       #<101>(8,1,'integer',['unsigned'|['big']])}#]]
-										   -| ['result_not_wanted'] ))
+										()
 									    -| ['result_not_wanted'] )
-									  do  %% Line 15
-									      ( call ( 'io'
-										       -| ['result_not_wanted'] ):( 'nl'
-														    -| ['result_not_wanted'] )
-										    ()
-										-| ['result_not_wanted'] )
-									      apply '$patina_label_0'/1
-										  (%% Line 18
-										   _X_count@0_1)
-								  <_15> when 'true' ->
-								      'ok'
-								end
-								let <_X_element@1_0> =
-								    call %% Line 21
-									 ( 'io_lib'
-									   -| ['result_not_wanted'] ):%% Line 21
-												      ( 'format'
-													-| ['result_not_wanted'] )
-									(%% Line 21
-									 ( [126|[107|[116|[112]]]]
-									   -| ['result_not_wanted'] ), %% Line 21
-												       ( [_X_count@0_1|( []
-															 -| ['result_not_wanted'] )]
-													 -| ['result_not_wanted'] ))
-								in  let <_X_element@2_0> =
-									[%% Line 21
-									 _X_element@1_0|%% Line 21
-											( []
-											  -| ['result_not_wanted'] )]
-								    in  do  %% Line 21
+									  apply '$patina_label_0'/1
+									      (%% Line 18
+									       _X_count@0_1)
+							      <_15> when 'true' ->
+								  'ok'
+							    end
+							    let <_X_element@1_0> =
+								call %% Line 21
+								     ( 'io_lib'
+								       -| ['result_not_wanted'] ):%% Line 21
+												  ( 'format'
+												    -| ['result_not_wanted'] )
+								    (%% Line 21
+								     ( [126|[107|[116|[112]]]]
+								       -| ['result_not_wanted'] ), %% Line 21
+												   ( [_X_count@0_1|( []
+														     -| ['result_not_wanted'] )]
+												     -| ['result_not_wanted'] ))
+							    in  let <_X_element@2_0> =
+								    [%% Line 21
+								     _X_element@1_0|%% Line 21
+										    ( []
+										      -| ['result_not_wanted'] )]
+								in  do  %% Line 21
+									( call ( 'io'
+										 -| ['result_not_wanted'] ):( 'put_chars'
+													      -| ['result_not_wanted'] )
+									      (( [_X_element@2_0|( []
+												   -| ['result_not_wanted'] )]
+										 -| ['result_not_wanted'] ))
+									  -| ['result_not_wanted'] )
+									do  %% Line 21
 									    ( call ( 'io'
-										     -| ['result_not_wanted'] ):( 'put_chars'
+										     -| ['result_not_wanted'] ):( 'nl'
 														  -| ['result_not_wanted'] )
-										  (( [_X_element@2_0|( []
-												       -| ['result_not_wanted'] )]
-										     -| ['result_not_wanted'] ))
+										  ()
 									      -| ['result_not_wanted'] )
-									    do  %% Line 21
-										( call ( 'io'
-											 -| ['result_not_wanted'] ):( 'nl'
-														      -| ['result_not_wanted'] )
-										      ()
-										  -| ['result_not_wanted'] )
-										%% Line 23
-										<case ( call ( 'erlang'
-											       -| ['result_not_wanted'] ):( '=:='
-															    -| ['result_not_wanted'] )
-											    (_X_count@0_1, ( 5
-													     -| ['result_not_wanted'] ))
-											-| ['result_not_wanted'] ) of
-										   <'true'> when 'true' ->
+									    %% Line 23
+									    <case ( call ( 'erlang'
+											   -| ['result_not_wanted'] ):( '=:='
+															-| ['result_not_wanted'] )
+											(_X_count@0_1, ( 5
+													 -| ['result_not_wanted'] ))
+										    -| ['result_not_wanted'] ) of
+									       <'true'> when 'true' ->
+										   do  %% Line 24
+										       ( call ( 'io'
+												-| ['result_not_wanted'] ):( 'put_chars'
+															     -| ['result_not_wanted'] )
+											     (( [[#{#<79>(8,1,'integer',['unsigned'|['big']]),
+												    #<75>(8,1,'integer',['unsigned'|['big']]),
+												    #<44>(8,1,'integer',['unsigned'|['big']]),
+												    #<32>(8,1,'integer',['unsigned'|['big']]),
+												    #<116>(8,1,'integer',['unsigned'|['big']]),
+												    #<104>(8,1,'integer',['unsigned'|['big']]),
+												    #<97>(8,1,'integer',['unsigned'|['big']]),
+												    #<116>(8,1,'integer',['unsigned'|['big']]),
+												    #<39>(8,1,'integer',['unsigned'|['big']]),
+												    #<115>(8,1,'integer',['unsigned'|['big']]),
+												    #<32>(8,1,'integer',['unsigned'|['big']]),
+												    #<101>(8,1,'integer',['unsigned'|['big']]),
+												    #<110>(8,1,'integer',['unsigned'|['big']]),
+												    #<111>(8,1,'integer',['unsigned'|['big']]),
+												    #<117>(8,1,'integer',['unsigned'|['big']]),
+												    #<103>(8,1,'integer',['unsigned'|['big']]),
+												    #<104>(8,1,'integer',['unsigned'|['big']])}#]]
+												-| ['result_not_wanted'] ))
+											 -| ['result_not_wanted'] )
 										       do  %% Line 24
 											   ( call ( 'io'
-												    -| ['result_not_wanted'] ):( 'put_chars'
+												    -| ['result_not_wanted'] ):( 'nl'
 																 -| ['result_not_wanted'] )
-												 (( [[#{#<79>(8,1,'integer',['unsigned'|['big']]),
-													#<75>(8,1,'integer',['unsigned'|['big']]),
-													#<44>(8,1,'integer',['unsigned'|['big']]),
-													#<32>(8,1,'integer',['unsigned'|['big']]),
-													#<116>(8,1,'integer',['unsigned'|['big']]),
-													#<104>(8,1,'integer',['unsigned'|['big']]),
-													#<97>(8,1,'integer',['unsigned'|['big']]),
-													#<116>(8,1,'integer',['unsigned'|['big']]),
-													#<39>(8,1,'integer',['unsigned'|['big']]),
-													#<115>(8,1,'integer',['unsigned'|['big']]),
-													#<32>(8,1,'integer',['unsigned'|['big']]),
-													#<101>(8,1,'integer',['unsigned'|['big']]),
-													#<110>(8,1,'integer',['unsigned'|['big']]),
-													#<111>(8,1,'integer',['unsigned'|['big']]),
-													#<117>(8,1,'integer',['unsigned'|['big']]),
-													#<103>(8,1,'integer',['unsigned'|['big']]),
-													#<104>(8,1,'integer',['unsigned'|['big']])}#]]
-												    -| ['result_not_wanted'] ))
+												 ()
 											     -| ['result_not_wanted'] )
-											   do  %% Line 24
-											       ( call ( 'io'
-													-| ['result_not_wanted'] ):( 'nl'
-																     -| ['result_not_wanted'] )
-												     ()
-												 -| ['result_not_wanted'] )
-											       apply '$patina_label_1'/1
-												   (%% Line 27
-												    _X_count@0_1)
-										   <_16> when 'true' ->
-										       ( {}
-											 -| ['result_not_wanted'] )
-										 end,_X_count@0_1>
-						    -| ['letrec_goto'] )
-					      in  apply _X_$patina_loop
-						      (_X_count@0_1)
-					  -| ['letrec_goto','no_inline'] )
+											   apply '$patina_label_1'/1
+											       (%% Line 27
+												_X_count@0_1)
+									       <_16> when 'true' ->
+										   ( {}
+										     -| ['result_not_wanted'] )
+									     end,_X_count@0_1>
+						-| ['letrec_goto'] )
+					  in  apply '_$patina_loop'/1
+						  (_X_count@0_1)
+				      -| ['letrec_goto','no_inline'] )
 				-| [{'id',{0,0,'-main/0-fun-0-'}},'result_not_wanted'] )
 		      in  '_$patina_loop'/1
 		  in  do  %% Line 11

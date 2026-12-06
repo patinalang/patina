@@ -12,6 +12,7 @@ use tempfile::TempDir;
 pub(crate) fn patina_command() -> Command {
     let mut cmd = Command::new(env!("CARGO_BIN_EXE_patina"));
     cmd.env("PATINA_ROOT", install_root());
+    cmd.env("PATINA_ERL_COMPILE_OPTIONS", "bin_opt_info");
     cmd
 }
 

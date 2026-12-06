@@ -32,5 +32,19 @@ LL |         b"a" => 1,
 LL |         "a" => 2,
    |         ^^^ no value can reach this
 
-warning: 4 warnings emitted
+warning: [{"tests/ui/src/primitives/bitstrings.pt",
+           [{72,beam_ssa_bsm,
+             {binary_created,{b_set,#{},{b_var,11},{bif,is_binary},[{b_var,30}]},
+                             false}},
+            {72,beam_ssa_bsm,
+             {binary_created,{b_set,#{},{b_var,13},{bif,is_bitstring},[{b_var,29}]},
+                             false}},
+            {72,beam_ssa_bsm,
+             {binary_created,{b_set,#{},{b_var,20},{bif,is_binary},[{b_var,31}]},
+                             false}},
+            {72,beam_ssa_bsm,
+             {binary_created,{b_set,#{},{b_var,21},{bif,is_bitstring},[{b_var,31}]},
+                             false}}]}]
+
+warning: 5 warnings emitted
 
