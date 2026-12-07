@@ -217,8 +217,30 @@ impl<'sm, 'arena> EafBuilder<'sm, 'arena> {
         elements: impl IntoIterator<Item = eaf::BinElement<'arena, eaf::Expr<'arena>>>,
     ) -> eaf::Expr<'arena> {
         let anno = span.into_anno(self.source_map);
-        let elements = self.arena.alloc_from_iter(elements);
-        eaf::Expr::Bin(anno, elements)
+
+        // Flatten nested binaries if they have default settings.
+        // This most often comes up with a + b + c, which translates
+        // to `<< <<a/binary, b/binary>>/binary, c/binary>>`.
+        // Flattening these helps erlc optimizations later.
+        let elements =
+            elements.into_iter().flat_map(|element| {
+                let (nested, single) = match element {
+                    eaf::BinElement {
+                        anno: _,
+                        value: &eaf::Expr::Bin(_, nested),
+                        size: eaf::BinElemSize::Default,
+                        tsl:
+                            eaf::BinElemTsl::Tsl(
+                                [eaf::Tsl::Binary | eaf::Tsl::Bitstring | eaf::Tsl::Bits],
+                            ),
+                    } => (nested, None),
+                    _ => (&[][..], Some(element)),
+                };
+
+                nested.iter().copied().chain(single)
+            });
+
+        eaf::Expr::Bin(anno, self.arena.alloc_from_iter(elements))
     }
 
     pub(crate) fn expr_binary_op(

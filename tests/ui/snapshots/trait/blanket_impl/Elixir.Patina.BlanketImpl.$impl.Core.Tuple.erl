@@ -31,10 +31,10 @@
         'Elixir.Patina.BlanketImpl.$impl.Core.Int':'blanket_impl::Show::$patina_witness'(),
     _witness_Show@3_0 =
         'Elixir.Patina.BlanketImpl.$impl.Core.Str':'blanket_impl::Show::$patina_witness'(),
-    <<<<('Elixir.Patina.BlanketImpl.$impl.Core.Int':'blanket_impl::Show::show'(_witness_Show@2_0,
-                                                                               erlang:element(1,
-                                                                                              _self@1_0)))/binary,
-        " and "/utf8>>/binary,
+    <<('Elixir.Patina.BlanketImpl.$impl.Core.Int':'blanket_impl::Show::show'(_witness_Show@2_0,
+                                                                             erlang:element(1,
+                                                                                            _self@1_0)))/binary,
+      " and "/utf8,
       ('Elixir.Patina.BlanketImpl.$impl.Core.Str':'blanket_impl::Show::show'(_witness_Show@3_0,
                                                                              erlang:element(2,
                                                                                             _self@1_0)))/binary>>.

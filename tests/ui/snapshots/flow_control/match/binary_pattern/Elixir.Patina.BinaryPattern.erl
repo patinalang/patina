@@ -65,9 +65,7 @@ numbers() ->
     <<(-1):8/integer-signed, 1.5:16/float,
       2.5:32/float-little, 1000:16/integer-little>>.
 
-nested() ->
-    <<<<1:8/integer, 2:8/integer>>/binary, <<>>/binary,
-      3:8/integer>>.
+nested() -> <<1:8/integer, 2:8/integer, 3:8/integer>>.
 
 shifts(_a@0_0) ->
     _shifted@1_0 = _a@0_0 bsl 2,

@@ -42,8 +42,7 @@
                                  _self@1_0))/binary,
       "!"/utf8>>.
 
-wrap(_s@0_0) ->
-    <<<<"<"/utf8, _s@0_0/binary>>/binary, ">"/utf8>>.
+wrap(_s@0_0) -> <<"<"/utf8, _s@0_0/binary, ">"/utf8>>.
 
 describe_generic(_witnesses_where_describe_generic@0_0,
                  _t@1_0) ->

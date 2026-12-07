@@ -80,10 +80,10 @@ show_generic_all(_n@0_0, _s@1_0) ->
         'Elixir.Patina.TupleImpls.$impl.Core.Tuple':'tuple_impls::Show::$patina_witness<(_, _, _)>'(_witnesses_where_Show@13_0),
     _witnesses_where_show_generic@15_0 =
         {_witness_Show@14_0},
-    <<<<(show_generic(_witnesses_where_show_generic@5_0,
-                      {_n@0_0}))/binary,
-        (show_generic(_witnesses_where_show_generic@9_0,
-                      {_n@0_0, _s@1_0}))/binary>>/binary,
+    <<(show_generic(_witnesses_where_show_generic@5_0,
+                    {_n@0_0}))/binary,
+      (show_generic(_witnesses_where_show_generic@9_0,
+                    {_n@0_0, _s@1_0}))/binary,
       (show_generic(_witnesses_where_show_generic@15_0,
                     begin
                         _element@16_0 = {_n@0_0, {}},
