@@ -46,22 +46,23 @@ labeled(_x@0_0) ->
              end,
     _r@5_0 + _y@1_2.
 
+'nested$patina_loop_0'(_n@1_0, _x@0_0) ->
+    _n@1_1 = _n@1_0 + 1,
+    case _n@1_1 > _x@0_0 of
+        true ->
+            '$patina_marker':jump('$patina_label_0', _n@1_1),
+            [];
+        _ -> {}
+    end,
+    'nested$patina_loop_0'(_n@1_1, _x@0_0).
+
 nested(_x@0_0) ->
     _n@1_0 = 0,
     case [] of
         {'$patina_label_0', _n@1_1} -> {};
         _ ->
-            _branch_value@2_0 = fun _$patina_loop(_n@1_0) ->
-                                        _n@1_1 = _n@1_0 + 1,
-                                        case _n@1_1 > _x@0_0 of
-                                            true ->
-                                                '$patina_marker':jump('$patina_label_0',
-                                                                      _n@1_1),
-                                                [];
-                                            _ -> {}
-                                        end,
-                                        _$patina_loop(_n@1_1)
-                                end(_n@1_0),
+            _branch_value@2_0 = 'nested$patina_loop_0'(_n@1_0,
+                                                       _x@0_0),
             _n@1_1 = _n@1_0,
             _branch_value@2_0
     end,

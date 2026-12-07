@@ -27,89 +27,77 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
+'break_outer_loop$patina_loop_1'(_value@0_0) ->
+    _value@0_1 = _value@0_0 + 1,
+    '$patina_marker':jump('$patina_label_0',
+                          _value@0_1,
+                          _value@0_1),
+    [],
+    'break_outer_loop$patina_loop_1'(_value@0_1).
+
+'break_outer_loop$patina_loop_0'(_value@0_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@1_0, _value@0_1} ->
+            {_jump_value@1_0, _value@0_1};
+        _ ->
+            'break_outer_loop$patina_loop_1'(_value@0_0),
+            'break_outer_loop$patina_loop_0'(_value@0_0)
+    end.
+
 break_outer_loop() ->
     _value@0_0 = 0,
-    {_jump_value@2_0, _value@0_1} = fun
-                                        _$patina_loop(_value@0_0) ->
-                                            case [] of
-                                                {'$patina_label_0',
-                                                 _jump_value@1_0,
-                                                 _value@0_1} ->
-                                                    {_jump_value@1_0,
-                                                     _value@0_1};
-                                                _ ->
-                                                    fun
-                                                        _$patina_loop(_value@0_0) ->
-                                                            _value@0_1 =
-                                                                _value@0_0 + 1,
-                                                            '$patina_marker':jump('$patina_label_0',
-                                                                                  _value@0_1,
-                                                                                  _value@0_1),
-                                                            [],
-                                                            _$patina_loop(_value@0_1)
-                                                    end(_value@0_0),
-                                                    _$patina_loop(_value@0_0)
-                                            end
-                                    end(_value@0_0),
+    {_jump_value@2_0, _value@0_1} =
+        'break_outer_loop$patina_loop_0'(_value@0_0),
     _jump_value@2_0.
+
+'break_two_loops$patina_loop_2'(_value@0_0) ->
+    _value@0_1 = _value@0_0 + 1,
+    case _value@0_1 =:= 3 of
+        true ->
+            _jump_value@1_0 = _value@0_1 * 10,
+            '$patina_marker':jump('$patina_label_0',
+                                  _jump_value@1_0,
+                                  _value@0_1),
+            [];
+        _ -> {}
+    end,
+    'break_two_loops$patina_loop_2'(_value@0_1).
+
+'break_two_loops$patina_loop_1'(_value@0_0) ->
+    'break_two_loops$patina_loop_2'(_value@0_0),
+    'break_two_loops$patina_loop_1'(_value@0_0).
+
+'break_two_loops$patina_loop_0'(_value@0_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@2_0, _value@0_1} ->
+            {_jump_value@2_0, _value@0_1};
+        _ ->
+            'break_two_loops$patina_loop_1'(_value@0_0),
+            'break_two_loops$patina_loop_0'(_value@0_0)
+    end.
 
 break_two_loops() ->
     _value@0_0 = 0,
-    {_jump_value@3_0, _value@0_1} = fun
-                                        _$patina_loop(_value@0_0) ->
-                                            case [] of
-                                                {'$patina_label_0',
-                                                 _jump_value@2_0,
-                                                 _value@0_1} ->
-                                                    {_jump_value@2_0,
-                                                     _value@0_1};
-                                                _ ->
-                                                    fun
-                                                        _$patina_loop(_value@0_0) ->
-                                                            fun
-                                                                _$patina_loop(_value@0_0) ->
-                                                                    _value@0_1 =
-                                                                        _value@0_0
-                                                                            + 1,
-                                                                    case
-                                                                        _value@0_1
-                                                                            =:=
-                                                                            3
-                                                                        of
-                                                                        true ->
-                                                                            _jump_value@1_0 =
-                                                                                _value@0_1
-                                                                                    *
-                                                                                    10,
-                                                                            '$patina_marker':jump('$patina_label_0',
-                                                                                                  _jump_value@1_0,
-                                                                                                  _value@0_1),
-                                                                            [];
-                                                                        _ -> {}
-                                                                    end,
-                                                                    _$patina_loop(_value@0_1)
-                                                            end(_value@0_0),
-                                                            _$patina_loop(_value@0_0)
-                                                    end(_value@0_0),
-                                                    _$patina_loop(_value@0_0)
-                                            end
-                                    end(_value@0_0),
+    {_jump_value@3_0, _value@0_1} =
+        'break_two_loops$patina_loop_0'(_value@0_0),
     _jump_value@3_0.
+
+'outer_break_initializes$patina_loop_1'(_value@0_0) ->
+    _value@0_1 = 7,
+    '$patina_marker':jump('$patina_label_0', _value@0_1),
+    [],
+    'outer_break_initializes$patina_loop_1'(_value@0_1).
+
+'outer_break_initializes$patina_loop_0'(_value@0_0) ->
+    case [] of
+        {'$patina_label_0', _value@0_1} -> _value@0_1;
+        _ ->
+            'outer_break_initializes$patina_loop_1'(_value@0_0),
+            'outer_break_initializes$patina_loop_0'(_value@0_0)
+    end.
 
 outer_break_initializes() ->
     _value@0_0 = {},
-    _value@0_1 = fun _$patina_loop(_value@0_0) ->
-                         case [] of
-                             {'$patina_label_0', _value@0_1} -> _value@0_1;
-                             _ ->
-                                 fun _$patina_loop(_value@0_0) ->
-                                         _value@0_1 = 7,
-                                         '$patina_marker':jump('$patina_label_0',
-                                                               _value@0_1),
-                                         [],
-                                         _$patina_loop(_value@0_1)
-                                 end(_value@0_0),
-                                 _$patina_loop(_value@0_0)
-                         end
-                 end(_value@0_0),
+    _value@0_1 =
+        'outer_break_initializes$patina_loop_0'(_value@0_0),
     _value@0_1.

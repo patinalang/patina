@@ -87,57 +87,68 @@ todo_in_let_else(_map@0_0) ->
     end,
     _value@1_1.
 
+'panic_in_loop$patina_loop_0'(_i@1_0, _limit@0_0) ->
+    case _i@1_0 =:= _limit@0_0 of
+        true ->
+            erlang:error('Elixir.Patina.Core.Panic':new(<<"reached the limit"/utf8>>),
+                         none,
+                         [{error_info,
+                           #{module => 'Elixir.Patina.Core.Panic'}}]);
+        _ -> {}
+    end,
+    _i@1_1 = _i@1_0 + 1,
+    'panic_in_loop$patina_loop_0'(_i@1_1, _limit@0_0).
+
 panic_in_loop(_limit@0_0) ->
     _i@1_0 = 0,
-    fun _$patina_loop(_i@1_0) ->
-            case _i@1_0 =:= _limit@0_0 of
+    'panic_in_loop$patina_loop_0'(_i@1_0, _limit@0_0).
+
+'panic_in_nested_loop$patina_loop_1'(_j@2_0, _limit@0_0,
+                                     _i@1_0) ->
+    case [] of
+        {'$patina_label_0', _j@2_2} -> _j@2_2;
+        _ ->
+            case _j@2_0 < _limit@0_0 of
                 true ->
-                    erlang:error('Elixir.Patina.Core.Panic':new(<<"reached the limit"/utf8>>),
-                                 none,
-                                 [{error_info,
-                                   #{module => 'Elixir.Patina.Core.Panic'}}]);
-                _ -> {}
+                    case _i@1_0 =:= _limit@0_0 of
+                        true ->
+                            erlang:error('Elixir.Patina.Core.Panic':new(<<"reached the limit"/utf8>>),
+                                         none,
+                                         [{error_info,
+                                           #{module =>
+                                                 'Elixir.Patina.Core.Panic'}}]);
+                        _ -> {}
+                    end,
+                    _j@2_1 = _j@2_0 + 1,
+                    {};
+                _ ->
+                    _branch_value@3_0 = begin
+                                            '$patina_marker':jump('$patina_label_0',
+                                                                  _j@2_0),
+                                            []
+                                        end,
+                    _j@2_1 = _j@2_0,
+                    _branch_value@3_0
             end,
-            _i@1_1 = _i@1_0 + 1,
-            _$patina_loop(_i@1_1)
-    end(_i@1_0).
+            'panic_in_nested_loop$patina_loop_1'(_j@2_1,
+                                                 _limit@0_0,
+                                                 _i@1_0)
+    end.
+
+'panic_in_nested_loop$patina_loop_0'(_i@1_0,
+                                     _limit@0_0) ->
+    _j@2_0 = 0,
+    _j@2_1 = 'panic_in_nested_loop$patina_loop_1'(_j@2_0,
+                                                  _limit@0_0,
+                                                  _i@1_0),
+    _i@1_1 = _i@1_0 + 1,
+    'panic_in_nested_loop$patina_loop_0'(_i@1_1,
+                                         _limit@0_0).
 
 panic_in_nested_loop(_limit@0_0) ->
     _i@1_0 = 0,
-    fun _$patina_loop(_i@1_0) ->
-            _j@2_0 = 0,
-            _j@2_1 = fun _$patina_loop(_j@2_0) ->
-                             case [] of
-                                 {'$patina_label_0', _j@2_2} -> _j@2_2;
-                                 _ ->
-                                     case _j@2_0 < _limit@0_0 of
-                                         true ->
-                                             case _i@1_0 =:= _limit@0_0 of
-                                                 true ->
-                                                     erlang:error('Elixir.Patina.Core.Panic':new(<<"reached the limit"/utf8>>),
-                                                                  none,
-                                                                  [{error_info,
-                                                                    #{module =>
-                                                                          'Elixir.Patina.Core.Panic'}}]);
-                                                 _ -> {}
-                                             end,
-                                             _j@2_1 = _j@2_0 + 1,
-                                             {};
-                                         _ ->
-                                             _branch_value@3_0 = begin
-                                                                     '$patina_marker':jump('$patina_label_0',
-                                                                                           _j@2_0),
-                                                                     []
-                                                                 end,
-                                             _j@2_1 = _j@2_0,
-                                             _branch_value@3_0
-                                     end,
-                                     _$patina_loop(_j@2_1)
-                             end
-                     end(_j@2_0),
-            _i@1_1 = _i@1_0 + 1,
-            _$patina_loop(_i@1_1)
-    end(_i@1_0).
+    'panic_in_nested_loop$patina_loop_0'(_i@1_0,
+                                         _limit@0_0).
 
 unreachable_without_message() ->
     erlang:error('Elixir.Patina.Core.Panic':new(<<"internal error: entered unreachable "

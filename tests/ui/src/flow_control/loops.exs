@@ -12,7 +12,7 @@ defmodule LoopsTest do
 
   test "generated loop helpers are private in the final BEAM" do
     refute Enum.any?(Loops.module_info(:exports), fn {name, _arity} ->
-             String.contains?(Atom.to_string(name), "_$patina_loop")
+             String.contains?(Atom.to_string(name), "$patina_loop")
            end)
   end
 
@@ -58,7 +58,7 @@ defmodule LoopsTest do
 
   defp loop_helper_parents(module) do
     for {name, _arity} <- module.module_info(:functions),
-        [_, parent] <- [Regex.run(~r"^-(.+)/\d+-_\$patina_loop/\d+-\d+-$", Atom.to_string(name))],
+        [_, parent] <- [Regex.run(~r"^(.+)\$patina_loop_\d+$", Atom.to_string(name))],
         do: parent
   end
 

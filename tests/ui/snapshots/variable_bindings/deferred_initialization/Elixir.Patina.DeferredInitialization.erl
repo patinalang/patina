@@ -56,27 +56,30 @@ initialized_after_diverging_branch(_condition@0_0) ->
             _value@1_2
     end.
 
+'initialized_on_every_loop_exit$patina_loop_0'(_value@1_0,
+                                               _condition@0_0) ->
+    case [] of
+        {'$patina_label_0', _value@1_2} -> _value@1_2;
+        _ ->
+            case _condition@0_0 of
+                true ->
+                    _value@1_1 = 1,
+                    '$patina_marker':jump('$patina_label_0', _value@1_1),
+                    [];
+                _ ->
+                    _value@1_1 = 2,
+                    '$patina_marker':jump('$patina_label_0', _value@1_1),
+                    []
+            end,
+            'initialized_on_every_loop_exit$patina_loop_0'(_value@1_1,
+                                                           _condition@0_0)
+    end.
+
 initialized_on_every_loop_exit(_condition@0_0) ->
     _value@1_0 = {},
-    _value@1_1 = fun _$patina_loop(_value@1_0) ->
-                         case [] of
-                             {'$patina_label_0', _value@1_2} -> _value@1_2;
-                             _ ->
-                                 case _condition@0_0 of
-                                     true ->
-                                         _value@1_1 = 1,
-                                         '$patina_marker':jump('$patina_label_0',
-                                                               _value@1_1),
-                                         [];
-                                     _ ->
-                                         _value@1_1 = 2,
-                                         '$patina_marker':jump('$patina_label_0',
-                                                               _value@1_1),
-                                         []
-                                 end,
-                                 _$patina_loop(_value@1_1)
-                         end
-                 end(_value@1_0),
+    _value@1_1 =
+        'initialized_on_every_loop_exit$patina_loop_0'(_value@1_0,
+                                                       _condition@0_0),
     _value@1_1.
 
 main() ->

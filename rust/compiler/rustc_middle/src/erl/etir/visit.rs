@@ -437,8 +437,11 @@ macro_rules! make_walkers {
             visitor: &mut V,
             loop_: &'etir $($mutability)? Loop,
         ) {
-            let Loop { reassigned } = loop_;
+            let Loop { reassigned, captured } = loop_;
             for var in reassigned {
+                visitor.visit_var_id(var);
+            }
+            for var in captured {
                 visitor.visit_var_id(var);
             }
         }

@@ -208,8 +208,8 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
     }
 
     fn push_loop(&mut self) -> LoopId {
-        // `reassigned` vars are analyzed in a separate pass
-        self.cx.body.loops.push(etir::Loop { reassigned: Box::new([]) })
+        // `reassigned` & `captured` vars are analyzed in a separate pass.
+        self.cx.body.loops.push(etir::Loop { reassigned: Box::new([]), captured: Box::new([]) })
     }
 
     fn push_join(&mut self, body: ExprId, value: Option<VarId>) -> JoinId {

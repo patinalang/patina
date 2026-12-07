@@ -46,6 +46,7 @@ pub(crate) enum DumpStage {
     Erl,
     Core0,
     Core,
+    Asm,
 }
 
 #[derive(Debug, Clone, Copy, clap::ValueEnum)]
@@ -66,6 +67,7 @@ pub(crate) enum Stage {
     Erl,
     Core0,
     Core,
+    Asm,
     Beam,
     Meta,
     App,
@@ -83,6 +85,7 @@ impl From<DumpStage> for Stage {
             DumpStage::Erl => Stage::Erl,
             DumpStage::Core0 => Stage::Core0,
             DumpStage::Core => Stage::Core,
+            DumpStage::Asm => Stage::Asm,
         }
     }
 }

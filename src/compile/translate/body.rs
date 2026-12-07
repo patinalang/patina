@@ -10,8 +10,8 @@ use rustc_middle::span_bug;
 use rustc_middle::ty::{Ty, TyCtxt, TypingEnv};
 use rustc_span::{Span, Symbol, kw, sym};
 
-use crate::compile::translate::Translator;
 use crate::compile::translate::scopes::{PatinaVar, Scope, Scopes};
+use crate::compile::translate::{Function, Translator};
 use crate::erlang::abstract_format as eaf;
 use crate::{not_implemented, span_fatal};
 
@@ -76,6 +76,9 @@ pub(super) struct BodyCx<'a, 'tcx, 'arena> {
     pub etir: &'tcx etir::Body<'tcx>,
     pub scopes: &'a mut Scopes,
     pub typing_env: TypingEnv<'tcx>,
+    pub fn_name: Symbol,
+    /// Functions lifted out of the body so far, innermost first.
+    pub lifted: Vec<Function<'arena>>,
 }
 
 impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
@@ -84,10 +87,11 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
         owner: DefId,
         etir: &'tcx etir::Body<'tcx>,
         scopes: &'a mut Scopes,
+        fn_name: Symbol,
     ) -> Self {
         let tcx = translator.tcx;
         let typing_env = TypingEnv::post_analysis(tcx, tcx.typeck_root_def_id(owner));
-        BodyCx { translator, owner, etir, scopes, typing_env }
+        BodyCx { translator, owner, etir, scopes, typing_env, fn_name, lifted: Vec::new() }
     }
 
     pub(super) fn tcx(&self) -> TyCtxt<'tcx> {

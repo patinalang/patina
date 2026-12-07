@@ -452,6 +452,26 @@ fn run_stages(
         None
     });
 
+    consume_stage!(stages_left, Stage::Asm, {
+        server.with(dcx, |server| {
+            for (_, mod_name, bytes) in &serialized_modules {
+                let mut rendered = server.render_asm(dcx, bytes).unwrap_or_else(|e| {
+                    dcx.fatal(format!("erl backend failed: {}\n{}", e.errors, e.warnings));
+                });
+                if !rendered.ends_with('\n') {
+                    rendered.push('\n');
+                }
+                write_file(out_dir, mod_name.as_str(), "asm", rendered.as_bytes()).unwrap_or_else(
+                    |e| {
+                        dcx.fatal(format!("failed to write asm file: {e}"));
+                    },
+                );
+            }
+        });
+
+        None
+    });
+
     consume_stage!(stages_left, Stage::Beam, {
         let mut work_products = FxIndexMap::default();
         let mut beam_paths = Vec::new();

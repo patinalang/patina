@@ -7,7 +7,7 @@ mod scopes;
 
 use std::path::PathBuf;
 
-use body::{BodyCx, TranslatedBody};
+use body::BodyCx;
 use rustc_arena::DroplessArena;
 use rustc_data_structures::smallvec::SmallVec;
 use rustc_hir::def::DefKind;
@@ -46,7 +46,7 @@ pub(crate) struct ModuleParts<'arena> {
     last_file: Option<PathBuf>,
 }
 
-struct Function<'arena> {
+pub(crate) struct Function<'arena> {
     span: Span,
     name: Symbol,
     clause: eaf::Clause<'arena>,
@@ -61,12 +61,6 @@ pub(super) struct Translator<'tcx, 'arena> {
 impl<'tcx: 'arena, 'arena> Translator<'tcx, 'arena> {
     pub fn new(tcx: TyCtxt<'tcx>, arena: &'arena DroplessArena) -> Translator<'tcx, 'arena> {
         Translator { tcx, afb: EafBuilder::new(tcx.sess.source_map(), arena) }
-    }
-
-    fn translate_body(&self, owner: LocalDefId, scopes: &mut Scopes) -> TranslatedBody<'arena> {
-        let etir = self.tcx.etir_body(owner);
-        let mut cx = BodyCx::new(self, owner.to_def_id(), etir, scopes);
-        cx.translate_body_with_params(&etir.params, etir.value)
     }
 
     pub fn translate(&self, module_id: ErlModuleId) -> eaf::Module<'arena> {
@@ -152,15 +146,23 @@ impl<'tcx: 'arena, 'arena> Translator<'tcx, 'arena> {
 
     fn translate_callable(
         &self,
+        parts: &mut ModuleParts<'arena>,
         owner: LocalDefId,
         name: Symbol,
         span: Span,
         exported: bool,
-    ) -> Function<'arena> {
-        let translated = self.translate_body(owner, &mut Scopes::new());
-        let clause = self.afb.clause(span, translated.params, None, translated.value);
+    ) {
+        let etir = self.tcx.etir_body(owner);
+        let mut scopes = Scopes::new();
+        let mut cx = BodyCx::new(self, owner.to_def_id(), etir, &mut scopes, name);
+        let translated = cx.translate_body_with_params(&etir.params, etir.value);
 
-        Function { span, name, clause, exported }
+        for function in cx.lifted {
+            self.push_function(parts, function);
+        }
+
+        let clause = self.afb.clause(span, translated.params, None, translated.value);
+        self.push_function(parts, Function { span, name, clause, exported });
     }
 
     fn collect_module_fns(
@@ -179,13 +181,13 @@ impl<'tcx: 'arena, 'arena> Translator<'tcx, 'arena> {
             let def_id = item.owner_id.def_id;
             match item.kind {
                 ItemKind::Fn { ref sig, has_body: true, .. } => {
-                    let function = self.translate_callable(
+                    self.translate_callable(
+                        &mut parts,
                         def_id,
                         self.tcx.erl_fn_name(def_id),
                         sig.span,
                         self.tcx.is_erl_exported_fn(module_id, def_id.to_def_id()),
                     );
-                    self.push_function(&mut parts, function);
                 }
                 ItemKind::Trait { .. } => {
                     let tcx = self.tcx;
@@ -193,8 +195,7 @@ impl<'tcx: 'arena, 'arena> Translator<'tcx, 'arena> {
                         if assoc_item.defaultness(tcx).has_value()
                             && !assoc_item.is_impl_trait_in_trait()
                         {
-                            let function = self.translate_assoc_item(module_id, assoc_item);
-                            self.push_function(&mut parts, function);
+                            self.translate_assoc_item(&mut parts, module_id, assoc_item);
                         }
                     }
                 }
@@ -208,9 +209,10 @@ impl<'tcx: 'arena, 'arena> Translator<'tcx, 'arena> {
     /// Translates an associated item that has a value into its Erlang function.
     fn translate_assoc_item(
         &self,
+        parts: &mut ModuleParts<'arena>,
         module_id: ErlModuleId,
         item: &ty::AssocItem,
-    ) -> Function<'arena> {
+    ) {
         let tcx = self.tcx;
         let def_id = item.def_id.expect_local();
 
@@ -226,13 +228,13 @@ impl<'tcx: 'arena, 'arena> Translator<'tcx, 'arena> {
             }
             ty::AssocKind::Fn { .. } | ty::AssocKind::Const { .. } => {
                 let exported = tcx.is_erl_exported_fn(module_id, def_id.to_def_id());
-                self.translate_callable(def_id, tcx.erl_fn_name(def_id), span, exported)
+                self.translate_callable(parts, def_id, tcx.erl_fn_name(def_id), span, exported)
             }
             ty::AssocKind::Type { .. } if item.trait_container(tcx).is_some() => {
                 not_implemented!(tcx, span, "associated type default");
             }
             ty::AssocKind::Type { .. } => {
-                self.translate_callable(def_id, tcx.erl_fn_name(def_id), span, true)
+                self.translate_callable(parts, def_id, tcx.erl_fn_name(def_id), span, true)
             }
         }
     }
@@ -399,16 +401,16 @@ impl<'tcx: 'arena, 'arena> Translator<'tcx, 'arena> {
 
         for &impl_def_id in *impls {
             for impl_fn in tcx.erl_impl_fns(impl_def_id) {
-                let function = match impl_fn {
-                    ErlImplFn::Item(item) => self.translate_assoc_item(module_id, item),
+                match impl_fn {
+                    ErlImplFn::Item(item) => self.translate_assoc_item(parts, module_id, item),
                     ErlImplFn::Witness => self.translate_callable(
+                        parts,
                         impl_def_id,
                         tcx.erl_impl_member_name(impl_def_id.to_def_id(), "$patina_witness"),
                         self.impl_self_ty_span(impl_def_id),
                         true,
                     ),
-                };
-                self.push_function(parts, function);
+                }
             }
         }
     }

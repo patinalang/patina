@@ -112,59 +112,50 @@ assign_coerces_to_var_type() ->
     {_first@0_1, _second@1_1} = {40, 2},
     {_first@0_1, _second@1_1}.
 
+'fibonacci$patina_loop_0'(_i@3_0, _current@1_0,
+                          _next@2_0, _n@0_0) ->
+    case [] of
+        {'$patina_label_0', _i@3_2, _current@1_2, _next@2_2} ->
+            {_i@3_2, _current@1_2, _next@2_2};
+        _ ->
+            case _i@3_0 < _n@0_0 of
+                true ->
+                    {_current@1_1, _next@2_1} = begin
+                                                    _element@4_0 = _current@1_0
+                                                                       +
+                                                                       _next@2_0,
+                                                    {_next@2_0, _element@4_0}
+                                                end,
+                    _i@3_1 = _i@3_0 + 1,
+                    {};
+                _ ->
+                    _branch_value@5_0 = begin
+                                            '$patina_marker':jump('$patina_label_0',
+                                                                  _i@3_0,
+                                                                  _current@1_0,
+                                                                  _next@2_0),
+                                            []
+                                        end,
+                    _current@1_1 = _current@1_0,
+                    _next@2_1 = _next@2_0,
+                    _i@3_1 = _i@3_0,
+                    _branch_value@5_0
+            end,
+            'fibonacci$patina_loop_0'(_i@3_1,
+                                      _current@1_1,
+                                      _next@2_1,
+                                      _n@0_0)
+    end.
+
 fibonacci(_n@0_0) ->
     _current@1_0 = 0,
     _next@2_0 = 1,
     _i@3_0 = 0,
-    {_i@3_1, _current@1_1, _next@2_1} = fun
-                                            _$patina_loop(_i@3_0, _current@1_0,
-                                                          _next@2_0) ->
-                                                case [] of
-                                                    {'$patina_label_0',
-                                                     _i@3_2,
-                                                     _current@1_2,
-                                                     _next@2_2} ->
-                                                        {_i@3_2,
-                                                         _current@1_2,
-                                                         _next@2_2};
-                                                    _ ->
-                                                        case _i@3_0 < _n@0_0 of
-                                                            true ->
-                                                                {_current@1_1,
-                                                                 _next@2_1} =
-                                                                    begin
-                                                                        _element@4_0 =
-                                                                            _current@1_0
-                                                                                +
-                                                                                _next@2_0,
-                                                                        {_next@2_0,
-                                                                         _element@4_0}
-                                                                    end,
-                                                                _i@3_1 = _i@3_0
-                                                                             +
-                                                                             1,
-                                                                {};
-                                                            _ ->
-                                                                _branch_value@5_0 =
-                                                                    begin
-                                                                        '$patina_marker':jump('$patina_label_0',
-                                                                                              _i@3_0,
-                                                                                              _current@1_0,
-                                                                                              _next@2_0),
-                                                                        []
-                                                                    end,
-                                                                _current@1_1 =
-                                                                    _current@1_0,
-                                                                _next@2_1 =
-                                                                    _next@2_0,
-                                                                _i@3_1 = _i@3_0,
-                                                                _branch_value@5_0
-                                                        end,
-                                                        _$patina_loop(_i@3_1,
-                                                                      _current@1_1,
-                                                                      _next@2_1)
-                                                end
-                                        end(_i@3_0, _current@1_0, _next@2_0),
+    {_i@3_1, _current@1_1, _next@2_1} =
+        'fibonacci$patina_loop_0'(_i@3_0,
+                                  _current@1_0,
+                                  _next@2_0,
+                                  _n@0_0),
     _current@1_1.
 
 discard() -> _ = 42.

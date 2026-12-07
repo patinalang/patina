@@ -36,6 +36,98 @@ call(_number@0_0) ->
         _ -> <<"Hi! Who is this again?"/utf8>>
     end.
 
+'main$patina_loop_0'(_iter@24_0) ->
+    case [] of
+        {'$patina_label_0', _iter@24_2} -> _iter@24_2;
+        _ ->
+            case [] of
+                {'$patina_label_1', _iter@24_1} ->
+                    '$patina_marker':jump('$patina_label_0', _iter@24_1),
+                    [];
+                _ ->
+                    case [] of
+                        {'$patina_label_2',
+                         _next@42_0,
+                         _contact@43_0,
+                         _number@44_0} ->
+                            _iter@24_1 = _next@42_0,
+                            io:put_chars(begin
+                                             _element@47_0 = begin
+                                                                 _element@45_0 =
+                                                                     _contact@43_0,
+                                                                 _element@46_0 =
+                                                                     call(_number@44_0),
+                                                                 [<<"Calling "/utf8>>,
+                                                                  _element@45_0,
+                                                                  <<": "/utf8>>,
+                                                                  _element@46_0]
+                                                             end,
+                                             [_element@47_0]
+                                         end),
+                            io:nl(),
+                            {};
+                        _ ->
+                            _branch_value@48_0 = begin
+                                                     _self@25_0 = _iter@24_0,
+                                                     case maps:next(_self@25_0)
+                                                         of
+                                                         {_key@26_0,
+                                                          _value@27_0,
+                                                          _rest@28_0} ->
+                                                             _entry@31_0 = begin
+                                                                               _element@29_0 =
+                                                                                   _key@26_0,
+                                                                               _element@30_0 =
+                                                                                   _value@27_0,
+                                                                               {_element@29_0,
+                                                                                _element@30_0}
+                                                                           end,
+                                                             _0@33_0 = begin
+                                                                           _element@32_0 =
+                                                                               _rest@28_0,
+                                                                           {_entry@31_0,
+                                                                            _element@32_0}
+                                                                       end,
+                                                             case _0@33_0 of
+                                                                 nil ->
+                                                                     '$patina_marker':jump('$patina_label_1',
+                                                                                           _iter@24_0),
+                                                                     [];
+                                                                 _value@37_0 =
+                                                                     {{_contact@34_0,
+                                                                       _number@35_0},
+                                                                      _next@36_0} ->
+                                                                     '$patina_marker':jump('$patina_label_2',
+                                                                                           _next@36_0,
+                                                                                           _contact@34_0,
+                                                                                           _number@35_0),
+                                                                     []
+                                                             end;
+                                                         _ ->
+                                                             case nil of
+                                                                 nil ->
+                                                                     '$patina_marker':jump('$patina_label_1',
+                                                                                           _iter@24_0),
+                                                                     [];
+                                                                 _value@41_0 =
+                                                                     {{_contact@38_0,
+                                                                       _number@39_0},
+                                                                      _next@40_0} ->
+                                                                     '$patina_marker':jump('$patina_label_2',
+                                                                                           _next@40_0,
+                                                                                           _contact@38_0,
+                                                                                           _number@39_0),
+                                                                     []
+                                                             end
+                                                     end
+                                                 end,
+                            _iter@24_1 = _iter@24_0,
+                            _branch_value@48_0
+                    end
+            end,
+            'main$patina_loop_0'(_iter@24_1)
+    end.
+
 main() ->
     _contacts@0_0 = #{<<"Daniel"/utf8>> =>
                           <<"798-1364"/utf8>>,
@@ -111,112 +203,7 @@ main() ->
                                        <<"132-8372"/utf8>>},
     case [] of
         {'$patina_label_3', _iter@24_0} ->
-            _iter@24_1 = fun _$patina_loop(_iter@24_0) ->
-                                 case [] of
-                                     {'$patina_label_0', _iter@24_2} ->
-                                         _iter@24_2;
-                                     _ ->
-                                         case [] of
-                                             {'$patina_label_1', _iter@24_1} ->
-                                                 '$patina_marker':jump('$patina_label_0',
-                                                                       _iter@24_1),
-                                                 [];
-                                             _ ->
-                                                 case [] of
-                                                     {'$patina_label_2',
-                                                      _next@42_0,
-                                                      _contact@43_0,
-                                                      _number@44_0} ->
-                                                         _iter@24_1 =
-                                                             _next@42_0,
-                                                         io:put_chars(begin
-                                                                          _element@47_0 =
-                                                                              begin
-                                                                                  _element@45_0 =
-                                                                                      _contact@43_0,
-                                                                                  _element@46_0 =
-                                                                                      call(_number@44_0),
-                                                                                  [<<"Calling "/utf8>>,
-                                                                                   _element@45_0,
-                                                                                   <<": "/utf8>>,
-                                                                                   _element@46_0]
-                                                                              end,
-                                                                          [_element@47_0]
-                                                                      end),
-                                                         io:nl(),
-                                                         {};
-                                                     _ ->
-                                                         _branch_value@48_0 =
-                                                             begin
-                                                                 _self@25_0 =
-                                                                     _iter@24_0,
-                                                                 case
-                                                                     maps:next(_self@25_0)
-                                                                     of
-                                                                     {_key@26_0,
-                                                                      _value@27_0,
-                                                                      _rest@28_0} ->
-                                                                         _entry@31_0 =
-                                                                             begin
-                                                                                 _element@29_0 =
-                                                                                     _key@26_0,
-                                                                                 _element@30_0 =
-                                                                                     _value@27_0,
-                                                                                 {_element@29_0,
-                                                                                  _element@30_0}
-                                                                             end,
-                                                                         _0@33_0 =
-                                                                             begin
-                                                                                 _element@32_0 =
-                                                                                     _rest@28_0,
-                                                                                 {_entry@31_0,
-                                                                                  _element@32_0}
-                                                                             end,
-                                                                         case
-                                                                             _0@33_0
-                                                                             of
-                                                                             nil ->
-                                                                                 '$patina_marker':jump('$patina_label_1',
-                                                                                                       _iter@24_0),
-                                                                                 [];
-                                                                             _value@37_0 =
-                                                                                 {{_contact@34_0,
-                                                                                   _number@35_0},
-                                                                                  _next@36_0} ->
-                                                                                 '$patina_marker':jump('$patina_label_2',
-                                                                                                       _next@36_0,
-                                                                                                       _contact@34_0,
-                                                                                                       _number@35_0),
-                                                                                 []
-                                                                         end;
-                                                                     _ ->
-                                                                         case
-                                                                             nil
-                                                                             of
-                                                                             nil ->
-                                                                                 '$patina_marker':jump('$patina_label_1',
-                                                                                                       _iter@24_0),
-                                                                                 [];
-                                                                             _value@41_0 =
-                                                                                 {{_contact@38_0,
-                                                                                   _number@39_0},
-                                                                                  _next@40_0} ->
-                                                                                 '$patina_marker':jump('$patina_label_2',
-                                                                                                       _next@40_0,
-                                                                                                       _contact@38_0,
-                                                                                                       _number@39_0),
-                                                                                 []
-                                                                         end
-                                                                 end
-                                                             end,
-                                                         _iter@24_1 =
-                                                             _iter@24_0,
-                                                         _branch_value@48_0
-                                                 end
-                                         end,
-                                         _$patina_loop(_iter@24_1)
-                                 end
-                         end(_iter@24_0),
+            _iter@24_1 = 'main$patina_loop_0'(_iter@24_0),
             {};
         _ ->
             _self@20_0 = _contacts@0_3,

@@ -136,6 +136,13 @@ do_request(Sock, <<"core", _/binary>> = Req, [Eaf]) ->
         {error, Errors, Warnings} ->
             write_msg(Sock, [~"error", Errors, Warnings])
     end;
+do_request(Sock, ~"asm", [Eaf]) ->
+    case compile_forms(binary_to_term(Eaf), [to_asm]) of
+        {ok, _Mod, Asm, _Warnings} ->
+            write_msg(Sock, [~"ok", Asm]);
+        {error, Errors, Warnings} ->
+            write_msg(Sock, [~"error", Errors, Warnings])
+    end;
 do_request(Sock, ~"code_path", Dirs) ->
     Encoding = file:native_name_encoding(),
     code:add_pathsa(lists:reverse([unicode:characters_to_list(Dir, Encoding) || Dir <- Dirs])),
@@ -375,8 +382,8 @@ core_transform(Module0) ->
 %% - `is_frame`: `true` if the expression is a frame.
 %%
 %% - `fun_type`:
-%%   - `{local, NameLabel}` for a local function (letrec's definition that's not a join point),
-%%     where `NameLabel` is the label of its name,
+%%   - `{local, NameLabel}` for a module function, or a local function (letrec's definition
+%%     that's not a join point), where `NameLabel` is the label of its name,
 %%   - `letrec_goto` for a letrec_goto body,
 %%   - `anonymous` for any other fun.
 %%
@@ -385,11 +392,10 @@ core_transform(Module0) ->
 %% - `callee_jump_escapes`: for a local function's name, the `jump_escapes` of its body,
 %%   i.e. the labels it could jump to.
 %%
-%%   Note that the rewriting logic is built with an assumption that only named local funs have
-%%   any escapes - these are loop helpers with `return` or `break`/`continue` to an outer loop.
-%%   Also, no code binds a loop to a variable and calls it through the var, and all loops are built
-%%   as recursive functions (duh, but has to be stated - erlc only emits `letrec` for a local fun
-%%   if it calls itself).
+%%   Note that the rewriting logic is built with an assumption that only named functions have
+%%   any escapes - these are loop functions with `return` or `break`/`continue` to an outer loop,
+%%   lifted out of the function that runs the loop. Gathering goes through module functions in
+%%   order, so a loop function has to come before the functions that call it.
 gather(Module, Table) ->
     cerl_trees:mapfold(fun gather_pre/2, fun gather_post/2, #gather{table = Table}, Module),
     ok.
@@ -403,6 +409,7 @@ gather_pre(Expr, #gather{table = Table, scope_labels = Scopes} = State0) ->
 
     State =
         case cerl:type(Expr) of
+            module -> gather_pre_module(Expr, State1);
             'let' -> gather_pre_let(Expr, State1);
             letrec -> gather_pre_letrec(Expr, State1);
             'case' -> gather_pre_case(Expr, State1);
@@ -412,6 +419,13 @@ gather_pre(Expr, #gather{table = Table, scope_labels = Scopes} = State0) ->
         end,
 
     {Expr, State}.
+
+gather_pre_module(Module, #gather{table = Table} = State) ->
+    lists:foreach(
+        fun({Name, Fun}) -> add_fact(Table, fun_type, Fun, {local, label(Name)}) end,
+        cerl:module_defs(Module)
+    ),
+    State.
 
 gather_pre_let(Let, #gather{table = Table} = State) ->
     maybe
@@ -608,21 +622,7 @@ rewrite_call(Expr, Table) ->
             Expr
     end.
 
-rewrite_apply(Apply0, Table) ->
-    Op = cerl:apply_op(Apply0),
-
-    %% In `erlc`'s lowering of a recursive fun, it calls itself not by name, but through a variable
-    %% with the fun inside. This breaks at least the binary matching optimization.
-    %% Rewrite it to call itself by name instead.
-    Apply =
-        case cerl:is_c_var(Op) andalso cerl:var_name(Op) =:= '_$patina_loop' of
-            true ->
-                Args = cerl:apply_args(Apply0),
-                cerl:update_c_apply(Apply0, cerl:c_fname('_$patina_loop', length(Args)), Args);
-            false ->
-                Apply0
-        end,
-
+rewrite_apply(Apply, Table) ->
     case get_fact(Table, jump_dispatch, Apply, undefined) of
         undefined -> Apply;
         {Landing, Forward} -> dispatch_on_jump_tuple(Apply, Landing, Forward)

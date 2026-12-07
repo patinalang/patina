@@ -235,76 +235,56 @@ if_let_open(_value@0_0) ->
         _ -> other
     end.
 
+'while_let_open$patina_loop_0'(_current@1_0,
+                               _count@2_0) ->
+    case [] of
+        {'$patina_label_0', _current@1_2, _count@2_2} ->
+            {_current@1_2, _count@2_2};
+        _ ->
+            case _current@1_0 of
+                {dynamic, _} ->
+                    _count@2_1 = _count@2_0 + 1,
+                    _current@1_1 = <<"stop"/utf8>>,
+                    {};
+                _value@3_0 = _
+                    when not
+                             ((erlang:is_tuple(_value@3_0) andalso
+                                   erlang:tuple_size(_value@3_0) =:= 2)
+                                  andalso
+                                  erlang:element(1, _value@3_0) =:= dynamic),
+                         not erlang:is_binary(_value@3_0),
+                         not
+                             erlang:is_record(_value@3_0,
+                                              'Elixir.Patina.ReprTransparent.NativeValue',
+                                              'NativeValue'),
+                         not
+                             ((erlang:is_tuple(_value@3_0) andalso
+                                   erlang:tuple_size(_value@3_0) =:= 2)
+                                  andalso
+                                  erlang:element(1, _value@3_0) =:= tagged) ->
+                    _count@2_1 = _count@2_0 + 1,
+                    _current@1_1 = <<"stop"/utf8>>,
+                    {};
+                _ ->
+                    _branch_value@4_0 = begin
+                                            '$patina_marker':jump('$patina_label_0',
+                                                                  _current@1_0,
+                                                                  _count@2_0),
+                                            []
+                                        end,
+                    _count@2_1 = _count@2_0,
+                    _current@1_1 = _current@1_0,
+                    _branch_value@4_0
+            end,
+            'while_let_open$patina_loop_0'(_current@1_1, _count@2_1)
+    end.
+
 while_let_open(_value@0_0) ->
     _current@1_0 = _value@0_0,
     _count@2_0 = 0,
-    {_current@1_1, _count@2_1} = fun
-                                     _$patina_loop(_current@1_0, _count@2_0) ->
-                                         case [] of
-                                             {'$patina_label_0',
-                                              _current@1_2,
-                                              _count@2_2} ->
-                                                 {_current@1_2, _count@2_2};
-                                             _ ->
-                                                 case _current@1_0 of
-                                                     {dynamic, _} ->
-                                                         _count@2_1 = _count@2_0
-                                                                          + 1,
-                                                         _current@1_1 =
-                                                             <<"stop"/utf8>>,
-                                                         {};
-                                                     _value@3_0 = _
-                                                         when not
-                                                                  ((erlang:is_tuple(_value@3_0)
-                                                                        andalso
-                                                                        erlang:tuple_size(_value@3_0)
-                                                                            =:=
-                                                                            2)
-                                                                       andalso
-                                                                       erlang:element(1,
-                                                                                      _value@3_0)
-                                                                           =:=
-                                                                           dynamic),
-                                                              not
-                                                                  erlang:is_binary(_value@3_0),
-                                                              not
-                                                                  erlang:is_record(_value@3_0,
-                                                                                   'Elixir.Patina.ReprTransparent.NativeValue',
-                                                                                   'NativeValue'),
-                                                              not
-                                                                  ((erlang:is_tuple(_value@3_0)
-                                                                        andalso
-                                                                        erlang:tuple_size(_value@3_0)
-                                                                            =:=
-                                                                            2)
-                                                                       andalso
-                                                                       erlang:element(1,
-                                                                                      _value@3_0)
-                                                                           =:=
-                                                                           tagged) ->
-                                                         _count@2_1 = _count@2_0
-                                                                          + 1,
-                                                         _current@1_1 =
-                                                             <<"stop"/utf8>>,
-                                                         {};
-                                                     _ ->
-                                                         _branch_value@4_0 =
-                                                             begin
-                                                                 '$patina_marker':jump('$patina_label_0',
-                                                                                       _current@1_0,
-                                                                                       _count@2_0),
-                                                                 []
-                                                             end,
-                                                         _count@2_1 =
-                                                             _count@2_0,
-                                                         _current@1_1 =
-                                                             _current@1_0,
-                                                         _branch_value@4_0
-                                                 end,
-                                                 _$patina_loop(_current@1_1,
-                                                               _count@2_1)
-                                         end
-                                 end(_current@1_0, _count@2_0),
+    {_current@1_1, _count@2_1} =
+        'while_let_open$patina_loop_0'(_current@1_0,
+                                       _count@2_0),
     _count@2_1.
 
 let_else_open(_value@0_0) ->

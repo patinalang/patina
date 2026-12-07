@@ -150,6 +150,52 @@ module 'Elixir.Patina.LabeledBlock' ['__info__'/1,
 	    end
 	    -| [{'function',{'labeled',1}}] )
       -| [{'function',{'labeled',1}}] )
+'nested$patina_loop_0'/2 =
+    %% Line 19
+    ( fun (_0,_1) ->
+	  ( letrec
+		'$patina_forward'/1 =
+		    fun (_@patina_jump) ->
+			_@patina_jump
+	    in  ( case ( <_0,_1>
+			 -| [{'function',{'nested$patina_loop_0',2}}] ) of
+		    <_X_n@1_0,_X_x@0_0> when 'true' ->
+			let <_X_n@1_1> =
+			    call %% Line 20
+				 ( 'erlang'
+				   -| ['result_not_wanted'] ):%% Line 20
+							      ( '+'
+								-| ['result_not_wanted'] )
+				(%% Line 20
+				 _X_n@1_0, %% Line 20
+					   ( 1
+					     -| ['result_not_wanted'] ))
+			in  do  %% Line 21
+				case call 'erlang':'>'
+					 (_X_n@1_1, _X_x@0_0) of
+				  <'true'> when 'true' ->
+				      apply '$patina_forward'/1
+					  ({'$patina_label_0',%% Line 22
+							      _X_n@1_1})
+				  <_6> when 'true' ->
+				      {}
+				  ( <_3> when 'true' ->
+					primop 'match_fail'
+					    ({'case_clause',_3})
+				    -| ['compiler_generated'] )
+				end
+				apply 'nested$patina_loop_0'/2
+				    (_X_n@1_1, _X_x@0_0)
+		    ( <_5,_4> when 'true' ->
+			  ( primop 'match_fail'
+				(( {'function_clause',_5,_4}
+				   -| [{'function',{'nested$patina_loop_0',2}}] ))
+			    -| [{'function',{'nested$patina_loop_0',2}}] )
+		      -| ['compiler_generated'] )
+		  end
+		  -| [{'function',{'nested$patina_loop_0',2}}] )
+	    -| ['letrec_goto','no_inline'] )
+      -| [{'function',{'nested$patina_loop_0',2}}] )
 'nested'/1 =
     %% Line 16
     ( fun (_0) ->
@@ -157,91 +203,36 @@ module 'Elixir.Patina.LabeledBlock' ['__info__'/1,
 		   -| [{'function',{'nested',1}}] ) of
 	      <_X_x@0_0> when 'true' ->
 		  let <_X_n@1_0> = 0
-		  in  let <_15,_X_n@1_1> =
+		  in  let <_8,_X_n@1_1> =
 			  ( letrec
 				'$patina_label_0'/1 =
 				    fun (%% Line 22
 					 _X_n@1_1) ->
 					%% Line 22
 					<{},_X_n@1_1>
-			    in  let <_6> =
-				    letrec
-					'_$patina_loop'/1 =
-					    %% Line 19
-					    ( fun (_4) ->
-						  ( letrec
-							'$patina_forward'/1 =
-							    fun (_@patina_jump) ->
-								_@patina_jump
-						    in  let <_X_$patina_loop> = '_$patina_loop'/1
-							in  ( case ( _4
-								     -| ['result_not_wanted'] ) of
-								<_12> when 'true' ->
-								    let <_X_n@1_0> = _12
-								    in  let <_X_n@1_1> =
-									    call %% Line 20
-										 ( 'erlang'
-										   -| ['result_not_wanted'] ):%% Line 20
-													      ( '+'
-														-| ['result_not_wanted'] )
-										(%% Line 20
-										 _X_n@1_0, %% Line 20
-											   ( 1
-											     -| ['result_not_wanted'] ))
-									in  do  %% Line 21
-										case ( call ( 'erlang'
-											      -| ['result_not_wanted'] ):( '>'
-															   -| ['result_not_wanted'] )
-											   (_X_n@1_1, _X_x@0_0)
-										       -| ['result_not_wanted'] ) of
-										  <'true'> when 'true' ->
-										      apply '$patina_forward'/1
-											  ({'$patina_label_0',%% Line 22
-													      _X_n@1_1})
-										  <_13> when 'true' ->
-										      ( {}
-											-| ['result_not_wanted'] )
-										  ( <_3> when 'true' ->
-											primop 'match_fail'
-											    ({'case_clause',_3})
-										    -| ['compiler_generated'] )
-										end
-										apply '_$patina_loop'/1
-										    (_X_n@1_1)
-								( <_5> when 'true' ->
-								      ( primop 'match_fail'
-									    (( {'function_clause',_5}
-									       -| ['result_not_wanted'] ))
-									-| ['result_not_wanted'] )
-								  -| ['compiler_generated'] )
-							      end
-							      -| ['result_not_wanted'] )
-						    -| ['letrec_goto','no_inline'] )
-					      -| [{'id',{0,0,'-nested/1-fun-0-'}},'result_not_wanted'] )
-				    in  '_$patina_loop'/1
-				in  let <_X_branch_value@2_0> =
-					let <_@patina_value> =
-					    apply %% Line 19
-						  ( _6
-						    -| ['result_not_wanted'] )
-						(%% Line 19
-						 _X_n@1_0)
-					in  case _@patina_value of
-					      <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
-						  apply '$patina_label_0'/1
-						      (_@patina_arg_1)
-					      <_@patina_other> when 'true' ->
-						  _@patina_other
-					    end
-				    in  let <_X_n@1_1> = _X_n@1_0
-					in  %% Line 18
-					    <_X_branch_value@2_0,_X_n@1_1>
+			    in  let <_X_branch_value@2_0> =
+				    let <_@patina_value> =
+					apply %% Line 19
+					      'nested$patina_loop_0'/2
+					    (%% Line 19
+					     _X_n@1_0, %% Line 19
+						       _X_x@0_0)
+				    in  case _@patina_value of
+					  <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
+					      apply '$patina_label_0'/1
+						  (_@patina_arg_1)
+					  <_@patina_other> when 'true' ->
+					      _@patina_other
+					end
+				in  let <_X_n@1_1> = _X_n@1_0
+				    in  %% Line 18
+					<_X_branch_value@2_0,_X_n@1_1>
 			    -| ['letrec_goto'] )
 		      in  %% Line 26
 			  _X_n@1_1
-	      ( <_10> when 'true' ->
+	      ( <_5> when 'true' ->
 		    ( primop 'match_fail'
-			  (( {'function_clause',_10}
+			  (( {'function_clause',_5}
 			     -| [{'function',{'nested',1}}] ))
 		      -| [{'function',{'nested',1}}] )
 		-| ['compiler_generated'] )

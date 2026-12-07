@@ -1,0 +1,47 @@
+#![allow(internal_features)]
+#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
+#![attr = NoStd]
+#![attr = NoCore]
+
+#[allow(unused_imports)]
+#[attr = MacroUse {arguments: UseAll}]
+extern pkg core;
+
+#[allow(unused_imports)]
+#[attr = PreludeImport]
+use core::prelude::*;
+
+// snapshot: asm
+
+fn repeat(s: bin, n: int)
+    ->
+        bin ({
+    let mut acc = (b"" as bin);
+    ({
+        let _t =
+            (match ((into_iter as
+                        fn(core::range::Range<int>) -> <core::range::Range<int> as core::iter::IntoIterator>::IntoIter {<core::range::Range<int> as core::iter::IntoIterator>::into_iter})((Range {
+                        start: (0 as int), end: (n as int) } as
+                        core::range::Range<int>)) as core::range::Range<int>) {
+                mut iter =>
+                    (loop {
+                        (match ((next as
+                                    fn(core::range::Range<int>) -> core::option::Option<(<core::range::Range<int> as core::iter::Iterator>::Item, core::range::Range<int>)> {<core::range::Range<int> as core::iter::Iterator>::next})((iter
+                                    as core::range::Range<int>)) as
+                                core::option::Option<(int, core::range::Range<int>)>) {
+                            None {} => (break as !),
+                            Some {  0: (_, next) } => {
+                                (iter = (next as core::range::Range<int>) as
+                                    core::range::Range<int>);
+                                ({
+                                    // We expect `private_append` binary operation in the `.asm` snapshot.
+                                    (acc = ((acc as bin) + (s as bin) as bin) as bin);
+                                } as ())
+                            }
+                        } as ())
+                    } as ()),
+            } as ());
+        _t
+    } as ());
+    (acc as bin)
+} as bin)

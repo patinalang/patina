@@ -24,6 +24,7 @@ const OP_RENDER_TERM: &[u8] = b"render_term";
 const OP_ERL: &[u8] = b"erl";
 const OP_CORE0: &[u8] = b"core0";
 const OP_CORE: &[u8] = b"core";
+const OP_ASM: &[u8] = b"asm";
 const OP_CODE_PATH: &[u8] = b"code_path";
 const OP_LOAD_MODULES: &[u8] = b"load_modules";
 const OP_MACRO: &[u8] = b"macro";
@@ -248,6 +249,14 @@ impl CompileServer {
         eaf: &[u8],
     ) -> Result<String, CompileErr> {
         self.compile_and_render(dcx, OP_CORE, eaf)
+    }
+
+    pub(super) fn render_asm(
+        &mut self,
+        dcx: DiagCtxtHandle<'_>,
+        eaf: &[u8],
+    ) -> Result<String, CompileErr> {
+        self.compile_and_render(dcx, OP_ASM, eaf)
     }
 
     fn compile_and_render(

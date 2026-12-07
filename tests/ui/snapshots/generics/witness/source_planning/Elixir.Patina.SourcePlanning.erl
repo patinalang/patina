@@ -95,6 +95,38 @@ early(_witnesses_where_early@0_0, _x@1_0) ->
                                        _x@1_0),
     {_element@8_0, _direct@7_0, _element@9_0}.
 
+'loop_late$patina_loop_0'(_i@9_0, _total@8_0, _n@2_0,
+                          _fn_Value_value@7_0, _witness_Value@5_0, _x@1_0) ->
+    case [] of
+        {'$patina_label_0', _i@9_2, _total@8_2} ->
+            {_i@9_2, _total@8_2};
+        _ ->
+            case _i@9_0 < _n@2_0 of
+                true ->
+                    _total@8_1 = _total@8_0 +
+                                     _fn_Value_value@7_0(_witness_Value@5_0,
+                                                         _x@1_0),
+                    _i@9_1 = _i@9_0 + 1,
+                    {};
+                _ ->
+                    _branch_value@10_0 = begin
+                                             '$patina_marker':jump('$patina_label_0',
+                                                                   _i@9_0,
+                                                                   _total@8_0),
+                                             []
+                                         end,
+                    _total@8_1 = _total@8_0,
+                    _i@9_1 = _i@9_0,
+                    _branch_value@10_0
+            end,
+            'loop_late$patina_loop_0'(_i@9_1,
+                                      _total@8_1,
+                                      _n@2_0,
+                                      _fn_Value_value@7_0,
+                                      _witness_Value@5_0,
+                                      _x@1_0)
+    end.
+
 loop_late(_witnesses_where_loop_late@0_0, _x@1_0,
           _n@2_0) ->
     _witness_Direct@3_0 =
@@ -109,35 +141,12 @@ loop_late(_witnesses_where_loop_late@0_0, _x@1_0,
                                          _vtable_Value@6_0),
     _total@8_0 = 0,
     _i@9_0 = 0,
-    {_i@9_1, _total@8_1} = fun _$patina_loop(_i@9_0,
-                                             _total@8_0) ->
-                                   case [] of
-                                       {'$patina_label_0',
-                                        _i@9_2,
-                                        _total@8_2} ->
-                                           {_i@9_2, _total@8_2};
-                                       _ ->
-                                           case _i@9_0 < _n@2_0 of
-                                               true ->
-                                                   _total@8_1 = _total@8_0 +
-                                                                    _fn_Value_value@7_0(_witness_Value@5_0,
-                                                                                        _x@1_0),
-                                                   _i@9_1 = _i@9_0 + 1,
-                                                   {};
-                                               _ ->
-                                                   _branch_value@10_0 = begin
-                                                                            '$patina_marker':jump('$patina_label_0',
-                                                                                                  _i@9_0,
-                                                                                                  _total@8_0),
-                                                                            []
-                                                                        end,
-                                                   _total@8_1 = _total@8_0,
-                                                   _i@9_1 = _i@9_0,
-                                                   _branch_value@10_0
-                                           end,
-                                           _$patina_loop(_i@9_1, _total@8_1)
-                                   end
-                           end(_i@9_0, _total@8_0),
+    {_i@9_1, _total@8_1} = 'loop_late$patina_loop_0'(_i@9_0,
+                                                     _total@8_0,
+                                                     _n@2_0,
+                                                     _fn_Value_value@7_0,
+                                                     _witness_Value@5_0,
+                                                     _x@1_0),
     _total@8_1 +
         'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Direct::direct'(_witness_Direct@3_0,
                                                                                  _x@1_0).

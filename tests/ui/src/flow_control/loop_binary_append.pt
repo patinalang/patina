@@ -1,0 +1,10 @@
+// snapshot: asm
+
+pub fn repeat(s: bin, n: int) -> bin {
+    let mut acc = b"";
+    for _ in 0..n {
+        // We expect `private_append` binary operation in the `.asm` snapshot.
+        acc = acc + s;
+    }
+    acc
+}

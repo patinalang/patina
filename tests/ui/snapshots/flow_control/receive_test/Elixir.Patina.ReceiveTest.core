@@ -261,91 +261,82 @@ module 'Elixir.Patina.ReceiveTest' ['__info__'/1,
 		  -| ['dialyzer_ignore'] )
 	    -| ['letrec_goto','no_inline'] )
       -| [{'function',{'echo',0}}] )
+'sum_until_stop$patina_loop_0'/1 =
+    %% Line 29
+    ( fun (_0) ->
+	  ( letrec
+		'$patina_label_0'/1 =
+		    fun (_X_total@0_2) ->
+			_X_total@0_2
+	    in  let <_7,_X_total@0_1> =
+		    ( letrec
+			  'recv$^0'/0 =
+			      fun () ->
+				  let <_10,_8> =
+				      primop 'recv_peek_message'
+					  ()
+				  in  case _10 of
+					<'true'> when 'true' ->
+					    %% Line 30
+					    case _8 of
+					      %% Line 31
+					      <_X_n@1_0>
+						  when call 'erlang':'is_integer'
+							(_8) ->
+						  do  primop 'remove_message'
+							  ()
+						      let <_X_total@0_1> =
+							  call ( 'erlang'
+								 -| ['result_not_wanted'] ):( '+'
+											      -| ['result_not_wanted'] )
+							      (( _0
+								 -| [{'function',{'sum_until_stop$patina_loop_0',1}}] ), _X_n@1_0)
+						      in  <{},_X_total@0_1>
+					      %% Line 32
+					      <'stop'> when 'true' ->
+						  do  primop 'remove_message'
+							  ()
+						      apply '$patina_label_0'/1
+							  (( _0
+							     -| [{'function',{'sum_until_stop$patina_loop_0',1}}] ))
+					      ( <Other> when 'true' ->
+						    do  primop 'recv_next'
+							    ()
+							( apply 'recv$^0'/0
+							      ()
+							  -| ['dialyzer_ignore'] )
+						-| ['compiler_generated','dialyzer_ignore'] )
+					    end
+					( <'false'> when 'true' ->
+					      let <_9> =
+						  primop 'recv_wait_timeout'
+						      ('infinity')
+					      in  case _9 of
+						    <'true'> when 'true' ->
+							<'true','true'>
+						    ( <'false'> when 'true' ->
+							  ( apply 'recv$^0'/0
+								()
+							    -| ['dialyzer_ignore'] )
+						      -| ['dialyzer_ignore'] )
+						  end
+					  -| ['dialyzer_ignore'] )
+				      end
+		      in  ( apply 'recv$^0'/0
+				()
+			    -| ['dialyzer_ignore'] )
+		      -| ['letrec_goto'] )
+		in  apply 'sum_until_stop$patina_loop_0'/1
+			(_X_total@0_1)
+	    -| ['letrec_goto','no_inline'] )
+      -| [{'function',{'sum_until_stop$patina_loop_0',1}}] )
 'sum_until_stop'/0 =
     %% Line 27
     ( fun () ->
-	  let <_7> =
-	      letrec
-		  '_$patina_loop'/1 =
-		      %% Line 29
-		      ( fun (_5) ->
-			    ( letrec
-				  '$patina_label_0'/1 =
-				      fun (_X_total@0_2) ->
-					  _X_total@0_2
-			      in  let <_11,_X_total@0_1> =
-				      ( letrec
-					    'recv$^1'/0 =
-						fun () ->
-						    let <_14,_12> =
-							primop 'recv_peek_message'
-							    ()
-						    in  case _14 of
-							  <'true'> when 'true' ->
-							      %% Line 30
-							      case _12 of
-								%% Line 31
-								<_X_n@1_0>
-								    when ( call ( 'erlang'
-									       -| ['result_not_wanted'] ):( 'is_integer'
-													    -| ['result_not_wanted'] )
-									    (_12)
-									-| ['result_not_wanted'] ) ->
-								    do  primop 'remove_message'
-									    ()
-									let <_X_total@0_1> =
-									    call ( 'erlang'
-										   -| ['result_not_wanted'] ):( '+'
-														-| ['result_not_wanted'] )
-										(( _5
-										   -| ['result_not_wanted'] ), _X_n@1_0)
-									in  ( <( {}
-										 -| ['result_not_wanted'] ),_X_total@0_1>
-									      -| ['result_not_wanted'] )
-								%% Line 32
-								<'stop'> when 'true' ->
-								    do  primop 'remove_message'
-									    ()
-									apply '$patina_label_0'/1
-									    (( _5
-									       -| ['result_not_wanted'] ))
-								( <Other> when 'true' ->
-								      do  primop 'recv_next'
-									      ()
-									  ( apply 'recv$^1'/0
-										()
-									    -| ['dialyzer_ignore'] )
-								  -| ['compiler_generated','dialyzer_ignore'] )
-							      end
-							  ( <'false'> when 'true' ->
-								let <_13> =
-								    primop 'recv_wait_timeout'
-									('infinity')
-								in  case _13 of
-								      <'true'> when 'true' ->
-									  <'true','true'>
-								      ( <'false'> when 'true' ->
-									    ( apply 'recv$^1'/0
-										  ()
-									      -| ['dialyzer_ignore'] )
-									-| ['dialyzer_ignore'] )
-								    end
-							    -| ['dialyzer_ignore'] )
-							end
-					in  ( apply 'recv$^1'/0
-						  ()
-					      -| ['dialyzer_ignore'] )
-					-| ['letrec_goto'] )
-				  in  apply '_$patina_loop'/1
-					  (_X_total@0_1)
-			      -| ['letrec_goto','no_inline'] )
-			-| [{'id',{0,0,'-sum_until_stop/0-fun-0-'}},'result_not_wanted'] )
-	      in  '_$patina_loop'/1
-	  in  %% Line 29
-	      apply ( _7
-		      -| ['result_not_wanted'] )
-		  (( 0
-		     -| ['result_not_wanted'] ))
+	  %% Line 29
+	  apply 'sum_until_stop$patina_loop_0'/1
+	      (( 0
+		 -| ['result_not_wanted'] ))
       -| [{'function',{'sum_until_stop',0}}] )
 'unsafe_value'/0 =
     %% Line 38

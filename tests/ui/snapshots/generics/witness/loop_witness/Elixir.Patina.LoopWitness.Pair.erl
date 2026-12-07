@@ -32,6 +32,26 @@
 '$patina_constructor__Pair'(_a@0_0, _b@1_0) ->
     #'Pair'{a = _a@0_0, b = _b@1_0}.
 
+'loop_witness::Score::score$patina_loop_0'(_total@6_0,
+                                           _fn_Score_score@5_0,
+                                           _witness_Score@3_0, _self@1_0) ->
+    case [] of
+        {'$patina_label_0', _total@6_2} -> _total@6_2;
+        _ ->
+            _total@6_1 = _total@6_0 +
+                             (_fn_Score_score@5_0(_witness_Score@3_0,
+                                                  _self@1_0#'Pair'.a)
+                                  +
+                                  _fn_Score_score@5_0(_witness_Score@3_0,
+                                                      _self@1_0#'Pair'.b)),
+            '$patina_marker':jump('$patina_label_0', _total@6_1),
+            [],
+            'loop_witness::Score::score$patina_loop_0'(_total@6_1,
+                                                       _fn_Score_score@5_0,
+                                                       _witness_Score@3_0,
+                                                       _self@1_0)
+    end.
+
 'loop_witness::Score::score'(_witness_Score@0_0,
                              _self@1_0) ->
     _where_Score@2_0 = erlang:element(3,
@@ -43,22 +63,11 @@
     _fn_Score_score@5_0 = erlang:element(1,
                                          _vtable_Score@4_0),
     _total@6_0 = 0,
-    _total@6_1 = fun _$patina_loop(_total@6_0) ->
-                         case [] of
-                             {'$patina_label_0', _total@6_2} -> _total@6_2;
-                             _ ->
-                                 _total@6_1 = _total@6_0 +
-                                                  (_fn_Score_score@5_0(_witness_Score@3_0,
-                                                                       _self@1_0#'Pair'.a)
-                                                       +
-                                                       _fn_Score_score@5_0(_witness_Score@3_0,
-                                                                           _self@1_0#'Pair'.b)),
-                                 '$patina_marker':jump('$patina_label_0',
-                                                       _total@6_1),
-                                 [],
-                                 _$patina_loop(_total@6_1)
-                         end
-                 end(_total@6_0),
+    _total@6_1 =
+        'loop_witness::Score::score$patina_loop_0'(_total@6_0,
+                                                   _fn_Score_score@5_0,
+                                                   _witness_Score@3_0,
+                                                   _self@1_0),
     _total@6_1.
 
 'loop_witness::Score::$patina_witness'(_witnesses_where_Score@0_0) ->

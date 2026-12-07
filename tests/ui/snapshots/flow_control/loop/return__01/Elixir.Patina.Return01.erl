@@ -24,42 +24,29 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
+'main$patina_loop_0'(_counter@0_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@2_0, _counter@0_2} ->
+            {_jump_value@2_0, _counter@0_2};
+        _ ->
+            _counter@0_1 = _counter@0_0 + 1,
+            case _counter@0_1 =:= 10 of
+                true ->
+                    _jump_value@1_0 = _counter@0_1 * 2,
+                    '$patina_marker':jump('$patina_label_0',
+                                          _jump_value@1_0,
+                                          _counter@0_1),
+                    [];
+                _ -> {}
+            end,
+            'main$patina_loop_0'(_counter@0_1)
+    end.
+
 main() ->
     _counter@0_0 = 0,
     _result@4_0 = begin
-                      {_jump_value@3_0, _counter@0_1} = fun
-                                                            _$patina_loop(_counter@0_0) ->
-                                                                case [] of
-                                                                    {'$patina_label_0',
-                                                                     _jump_value@2_0,
-                                                                     _counter@0_2} ->
-                                                                        {_jump_value@2_0,
-                                                                         _counter@0_2};
-                                                                    _ ->
-                                                                        _counter@0_1 =
-                                                                            _counter@0_0
-                                                                                +
-                                                                                1,
-                                                                        case
-                                                                            _counter@0_1
-                                                                                =:=
-                                                                                10
-                                                                            of
-                                                                            true ->
-                                                                                _jump_value@1_0 =
-                                                                                    _counter@0_1
-                                                                                        *
-                                                                                        2,
-                                                                                '$patina_marker':jump('$patina_label_0',
-                                                                                                      _jump_value@1_0,
-                                                                                                      _counter@0_1),
-                                                                                [];
-                                                                            _ ->
-                                                                                {}
-                                                                        end,
-                                                                        _$patina_loop(_counter@0_1)
-                                                                end
-                                                        end(_counter@0_0),
+                      {_jump_value@3_0, _counter@0_1} =
+                          'main$patina_loop_0'(_counter@0_0),
                       _jump_value@3_0
                   end,
     {_left_val@5_0, _right_val@6_0} = {_result@4_0, 20},

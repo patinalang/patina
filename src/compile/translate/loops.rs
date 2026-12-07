@@ -2,9 +2,10 @@ use std::ops::Deref;
 
 use rustc_data_structures::smallvec::SmallVec;
 use rustc_middle::erl::etir::{ExprId, JoinId, LoopId, VarId};
-use rustc_span::{Span, kw, sym};
+use rustc_middle::erl::to_atom_symbol;
+use rustc_span::{Span, Symbol, kw};
 
-use crate::compile::translate::BodyCx;
+use crate::compile::translate::{BodyCx, Function};
 use crate::erlang::abstract_format as eaf;
 
 impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
@@ -16,16 +17,21 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
         exit: Option<JoinId>,
     ) -> eaf::Expr<'arena> {
         let afb = &self.translator.afb;
-        let reassigned = &self.etir[id].reassigned;
+        let name =
+            to_atom_symbol(format!("{}$patina_loop_{}", self.fn_name.unescaped(), id.index()));
 
-        let (loop_body, _) = self.with_scope(|cx| cx.translate_loop_body(span, id, body, exit));
+        let loop_ = &self.etir[id];
+        let params: SmallVec<[_; 2]> =
+            loop_.reassigned.iter().chain(&loop_.captured).copied().collect();
 
-        let loop_fun = afb.expr_named_fun(
-            span,
-            sym::_dollar_patina_loop,
-            [afb.clause(span, self.var_pats(span, reassigned), None, loop_body)],
-        );
-        let call_loop = afb.expr_local_call(span, loop_fun, self.var_exprs(span, reassigned));
+        let (loop_body, _) =
+            self.with_scope(|cx| cx.translate_loop_body(span, id, name, &params, body, exit));
+
+        let clause = afb.clause(span, self.var_pats(span, &params), None, loop_body);
+        self.lifted.push(Function { span, name, clause, exported: false });
+
+        let call_loop =
+            afb.expr_local_call(span, afb.expr_atom(span, name), self.var_exprs(span, &params));
 
         match exit {
             Some(exit) => self.loop_exit_join(span, id, exit, call_loop),
@@ -37,15 +43,16 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
         &mut self,
         span: Span,
         id: LoopId,
+        name: Symbol,
+        params: &[VarId],
         body: ExprId,
         exit: Option<JoinId>,
     ) -> eaf::Expr<'arena> {
         let afb = &self.translator.afb;
-        let reassigned = &self.etir[id].reassigned;
 
         let body = self.translate_expr(body);
-        let self_fun = afb.expr_var(span, sym::_dollar_patina_loop);
-        let recurse = afb.expr_local_call(span, self_fun, self.var_exprs(span, reassigned));
+        let recurse =
+            afb.expr_local_call(span, afb.expr_atom(span, name), self.var_exprs(span, params));
         let body = afb.expr_block(span, [body, recurse]);
 
         match exit {

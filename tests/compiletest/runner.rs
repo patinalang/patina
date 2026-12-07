@@ -7,7 +7,7 @@ use libtest_mimic::Failed;
 use crate::{common, snapshot};
 
 const TEXT_EXTENSIONS: &[&str] =
-    &["tokens", "ast", "expanded", "typed", "erl", "core0", "core", "abstr", "app"];
+    &["tokens", "ast", "expanded", "typed", "erl", "core0", "core", "asm", "abstr", "app"];
 
 const DEPS_DIR: &str = "deps";
 

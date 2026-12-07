@@ -323,6 +323,8 @@ pub struct ReceiveAfter {
 pub struct Loop {
     /// Variables from the outer scope that are assigned to inside the loop.
     pub reassigned: Box<[VarId]>,
+    /// Variables from the outer scope that are only read inside the loop.
+    pub captured: Box<[VarId]>,
 }
 
 #[derive(Clone, Debug, TyEncodable, TyDecodable, StableHash)]
