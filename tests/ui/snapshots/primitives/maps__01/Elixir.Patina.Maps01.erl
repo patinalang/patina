@@ -38,11 +38,11 @@ call(_number@0_0) ->
 
 'main$patina_loop_0'(_iter@24_0) ->
     case [] of
-        {'$patina_label_0', _iter@24_2} -> _iter@24_2;
+        {'$patina_label_0'} -> {};
         _ ->
             case [] of
                 {'$patina_label_1', _iter@24_1} ->
-                    '$patina_marker':jump('$patina_label_0', _iter@24_1),
+                    '$patina_marker':jump('$patina_label_0'),
                     [];
                 _ ->
                     case [] of
@@ -203,7 +203,7 @@ main() ->
                                        <<"132-8372"/utf8>>},
     case [] of
         {'$patina_label_3', _iter@24_0} ->
-            _iter@24_1 = 'main$patina_loop_0'(_iter@24_0),
+            'main$patina_loop_0'(_iter@24_0),
             {};
         _ ->
             _self@20_0 = _contacts@0_3,

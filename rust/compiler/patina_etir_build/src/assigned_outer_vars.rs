@@ -1,4 +1,4 @@
-use rustc_data_structures::fx::{FxHashSet, FxIndexMap, FxIndexSet};
+use rustc_data_structures::fx::{FxHashMap, FxHashSet, FxIndexMap, FxIndexSet};
 use rustc_index::{IndexSlice, IndexVec};
 use rustc_middle::bug;
 use rustc_middle::erl::etir::visit::{self, Visitor};
@@ -19,14 +19,15 @@ impl BodyBuildCx<'_> {
             scope: ScopeFacts::default(),
             loops: IndexVec::from_fn_n(|_| ScopeFacts::default(), body.loops.len()),
             joins: Vec::with_capacity(body.joins.len()),
+            position: 0,
+            last_read: FxHashMap::default(),
         };
         captures.visit_expr_id(&body.value);
-        let Captures { loops, joins, .. } = captures;
+        let Captures { loops, joins, last_read, .. } = captures;
 
         let mut join_params = IndexVec::from_elem_n(None, body.joins.len());
-        // Resolve from outermost join, as inner joins' params depend on outer.
         for (join, facts) in joins.into_iter().rev() {
-            join_params[join] = Some(facts.join_params(&join_params));
+            join_params[join] = Some(facts.join_params(&join_params, &last_read));
         }
         for (loop_, facts) in body.loops.iter_mut().zip(loops) {
             let inputs = facts.resolve_inputs(&join_params);
@@ -48,6 +49,10 @@ struct Captures<'etir, 'tcx> {
     loops: IndexVec<LoopId, ScopeFacts>,
     /// In post-order: a join comes after the joins nested in it.
     joins: Vec<(JoinId, JoinFacts)>,
+    /// The position of the last visited expression or pattern, in visiting order.
+    position: u32,
+    /// The last position each variable is read at.
+    last_read: FxHashMap<VarId, u32>,
 }
 
 #[derive(Default)]
@@ -102,13 +107,21 @@ struct JoinFacts {
     body: ScopeFacts,
     /// The facts of the code the join jumps to.
     landing: ScopeFacts,
+    /// The last position in the join's body.
+    body_end: u32,
 }
 
 impl JoinFacts {
-    fn join_params(self, join_params: &IndexSlice<JoinId, Option<Box<[VarId]>>>) -> Box<[VarId]> {
+    fn join_params(
+        self,
+        join_params: &IndexSlice<JoinId, Option<Box<[VarId]>>>,
+        last_read: &FxHashMap<VarId, u32>,
+    ) -> Box<[VarId]> {
+        let reassigned = reassigned_vars(&self.body.used)
+            .filter(|var| last_read.get(var).is_some_and(|&read| read > self.body_end));
         let inputs = self.landing.resolve_inputs(join_params);
         let read_body_bindings = inputs.into_keys().filter(|var| self.body.bound.contains(var));
-        reassigned_vars(&self.body.used).chain(read_body_bindings).collect()
+        reassigned.chain(read_body_bindings).collect()
     }
 }
 
@@ -128,13 +141,25 @@ impl<'etir, 'tcx: 'etir> Visitor<'etir, 'tcx> for Captures<'etir, 'tcx> {
     }
 
     fn visit_expr(&mut self, _id: ExprId, expr: &'etir Expr<'tcx>) {
+        self.position += 1;
+
         match &expr.kind {
-            ExprKind::Var(var) => self.scope.use_var(*var, false),
+            ExprKind::Var(var) => {
+                self.scope.use_var(*var, false);
+                self.last_read.insert(*var, self.position);
+            }
             ExprKind::Declare { vars } => {
                 self.scope.bound.extend(vars.iter().copied());
             }
             ExprKind::Loop { id, body: _ } => {
                 self.loops[*id] = self.with_scope(|s| visit::walk_expr(s, expr));
+
+                // Fake a read of every touched variable at the end of the loop.
+                // This is corresponding to "let's loop again".
+                self.position += 1;
+                for (&used, _) in &self.loops[*id].used {
+                    self.last_read.insert(used, self.position);
+                }
             }
             ExprKind::Jump { target, value: _ } => {
                 self.scope.jumps.insert(*target);
@@ -142,6 +167,7 @@ impl<'etir, 'tcx: 'etir> Visitor<'etir, 'tcx> for Captures<'etir, 'tcx> {
             }
             ExprKind::Join { join, body } => {
                 let body = self.with_scope(|s| s.visit_expr_id(body));
+                let body_end = self.position;
                 let landing = self.with_scope(|s| {
                     // Nobody cares that Join uses its own fresh var,
                     // but we include it here for completeness.
@@ -153,15 +179,20 @@ impl<'etir, 'tcx: 'etir> Visitor<'etir, 'tcx> for Captures<'etir, 'tcx> {
                 // These jumps are not external from this scope up.
                 self.scope.jumps.shift_remove(join);
 
-                self.joins.push((*join, JoinFacts { body, landing }));
+                self.joins.push((*join, JoinFacts { body, landing, body_end }));
             }
             _ => visit::walk_expr(self, expr),
         }
     }
 
     fn visit_pat(&mut self, _id: PatId, pat: &'etir Pat<'tcx>) {
+        self.position += 1;
+
         match pat.kind {
-            PatKind::Pin { var } => self.scope.use_var(var, false),
+            PatKind::Pin { var } => {
+                self.scope.use_var(var, false);
+                self.last_read.insert(var, self.position);
+            }
             PatKind::Assignee { var } => self.scope.use_var(var, true),
             PatKind::Binding { var, .. } => {
                 self.scope.bound.insert(var);

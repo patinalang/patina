@@ -329,3 +329,70 @@ pub fn loop_in_try(stop: int) -> int {
         } after { note(0); };
     result + 1
 }
+
+pub fn overwrite_after_if_without_else(cond: bool) -> int {
+    let mut x = 0;
+    loop { if cond { x = 1; } x = 2; break; }
+    x
+}
+
+pub fn read_unchanged_vars_after_loop() -> int {
+    let a = 1;
+    let b = 2;
+    let c = 3;
+    loop { break; }
+    a + b + c
+}
+
+fn id(x: int) -> int { x }
+
+pub fn unreachable_read_after_break(x: int) -> int {
+    loop { break; id(x); }
+    0
+}
+
+pub fn break_outer_through_after(exit_outer: bool, seed: int, recipient: term)
+    -> int {
+    let mut total = seed;
+    'outer: loop {
+        total += 1;
+        try { loop { if exit_outer { break 'outer; } break; } }
+            after { erlang::send(recipient, (a"cleanup", total)); }
+        total += 2;
+        break;
+    }
+    total
+}
+
+pub fn loop_in_closure_reads_captures(start: int, limit: int, offset: int)
+    -> int {
+    let run =
+        |start: int|
+            {
+                let mut i = 0;
+                let mut total = start;
+                loop {
+                    if i >= limit { break total + offset; }
+                    i += 1;
+                    total += i;
+                }
+            };
+    run(start)
+}
+
+pub fn binary_size_pins_segment_in_loop(data: bin, add: int) -> int {
+    let mut total = 0;
+    loop {
+        if let <<n: int(size = 8), _bytes: bin(size = ^n)>> = data {
+            total += n + add;
+        }
+        break;
+    }
+    total
+}
+
+pub fn pin_reassigned_var_after_loop(seed: int, actual: int) -> bool {
+    let mut expected = seed;
+    loop { expected += 1; break; }
+    match actual { ^expected => true, _ => false, }
+}

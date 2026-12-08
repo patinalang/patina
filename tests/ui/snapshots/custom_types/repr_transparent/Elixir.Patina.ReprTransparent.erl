@@ -238,8 +238,7 @@ if_let_open(_value@0_0) ->
 'while_let_open$patina_loop_0'(_current@1_0,
                                _count@2_0) ->
     case [] of
-        {'$patina_label_0', _current@1_2, _count@2_2} ->
-            {_current@1_2, _count@2_2};
+        {'$patina_label_0', _count@2_2} -> _count@2_2;
         _ ->
             case _current@1_0 of
                 {dynamic, _} ->
@@ -268,7 +267,6 @@ if_let_open(_value@0_0) ->
                 _ ->
                     _branch_value@4_0 = begin
                                             '$patina_marker':jump('$patina_label_0',
-                                                                  _current@1_0,
                                                                   _count@2_0),
                                             []
                                         end,
@@ -282,7 +280,7 @@ if_let_open(_value@0_0) ->
 while_let_open(_value@0_0) ->
     _current@1_0 = _value@0_0,
     _count@2_0 = 0,
-    {_current@1_1, _count@2_1} =
+    _count@2_1 =
         'while_let_open$patina_loop_0'(_current@1_0,
                                        _count@2_0),
     _count@2_1.

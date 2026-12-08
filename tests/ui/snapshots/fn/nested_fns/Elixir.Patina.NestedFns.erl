@@ -89,8 +89,7 @@ recursive_loop(_n@0_0) ->
 'recursive_loop::sum_to$patina_loop_0'(_iter@3_0,
                                        _total@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@3_2, _total@1_3} ->
-            {_iter@3_2, _total@1_3};
+        {'$patina_label_0', _total@1_3} -> _total@1_3;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@3_1, _total@1_1} ->
@@ -102,7 +101,6 @@ recursive_loop(_n@0_0) ->
                         {'$patina_label_2', _iter@3_1, _total@1_1} ->
                             _branch_value@20_0 = begin
                                                      '$patina_marker':jump('$patina_label_0',
-                                                                           _iter@3_1,
                                                                            _total@1_1),
                                                      []
                                                  end,
@@ -204,7 +202,7 @@ recursive_loop(_n@0_0) ->
                                  _n@0_0},
                     _self@2_0
                 end,
-    {_iter@3_1, _total@1_1} =
+    _total@1_1 =
         'recursive_loop::sum_to$patina_loop_0'(_iter@3_0,
                                                _total@1_0),
     _total@1_1.

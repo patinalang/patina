@@ -76,25 +76,24 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 										       -| ['result_not_wanted'] ))
 		in  apply '$patina_forward'/1
 			({'$patina_label_0',%% Line 9
-					    _X_value@0_1,%% Line 9
-							 _X_value@0_1})
+					    _X_value@0_1})
 	    -| ['letrec_goto','no_inline'] )
       -| [{'function',{'break_outer_loop$patina_loop_1',1}}] )
 'break_outer_loop$patina_loop_0'/1 =
     %% Line 6
     ( fun (_0) ->
 	  ( letrec
-		'$patina_label_0'/2 =
-		    fun (_X_jump_value@1_0,_X_value@0_1) ->
-			{_X_jump_value@1_0,_X_value@0_1}
+		'$patina_label_0'/1 =
+		    fun (_X_jump_value@1_0) ->
+			_X_jump_value@1_0
 	    in  do  case %% Line 7
 			 ( apply 'break_outer_loop$patina_loop_1'/1
 			       (( _0
 				  -| [{'function',{'break_outer_loop$patina_loop_0',1}}] ))
-			   -| [{'label',73}] ) of
-		      <{'$patina_label_0',_@patina_arg_1,_@patina_arg_2}> when 'true' ->
-			  apply '$patina_label_0'/2
-			      (_@patina_arg_1, _@patina_arg_2)
+			   -| [{'label',71}] ) of
+		      <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
+			  apply '$patina_label_0'/1
+			      (_@patina_arg_1)
 		      <_@patina_other> when 'true' ->
 			  'ok'
 		    end
@@ -107,17 +106,9 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
     %% Line 3
     ( fun () ->
 	  %% Line 6
-	  case apply 'break_outer_loop$patina_loop_0'/1
-		   (( 0
-		      -| ['result_not_wanted'] )) of
-	    <{_X_jump_value@2_0,_X_value@0_1}> when 'true' ->
-		%% Line 9
-		_X_jump_value@2_0
-	    ( <_1> when 'true' ->
-		  primop 'match_fail'
-		      ({'badmatch',_1})
-	      -| ['compiler_generated'] )
-	  end
+	  apply 'break_outer_loop$patina_loop_0'/1
+	      (( 0
+		 -| ['result_not_wanted'] ))
       -| [{'function',{'break_outer_loop',0}}] )
 'break_two_loops$patina_loop_2'/1 =
     %% Line 19
@@ -152,8 +143,7 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 						       -| ['result_not_wanted'] ))
 			      in  apply '$patina_forward'/1
 				      ({'$patina_label_0',%% Line 23
-							  _X_jump_value@1_0,%% Line 23
-									    _X_value@0_1})
+							  _X_jump_value@1_0})
 			  <_5> when 'true' ->
 			      'ok'
 			end
@@ -172,8 +162,8 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 			 ( apply 'break_two_loops$patina_loop_2'/1
 			       (( _0
 				  -| [{'function',{'break_two_loops$patina_loop_1',1}}] ))
-			   -| [{'label',137}] ) of
-		      <_@patina_jump = {'$patina_label_0',_@patina_arg_1,_@patina_arg_2}> when 'true' ->
+			   -| [{'label',128}] ) of
+		      <_@patina_jump = {'$patina_label_0',_@patina_arg_1}> when 'true' ->
 			  apply '$patina_forward'/1
 			      (_@patina_jump)
 		      <_@patina_other> when 'true' ->
@@ -188,17 +178,17 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
     %% Line 17
     ( fun (_0) ->
 	  ( letrec
-		'$patina_label_0'/2 =
-		    fun (_X_jump_value@2_0,_X_value@0_1) ->
-			{_X_jump_value@2_0,_X_value@0_1}
+		'$patina_label_0'/1 =
+		    fun (_X_jump_value@2_0) ->
+			_X_jump_value@2_0
 	    in  do  case %% Line 18
 			 ( apply 'break_two_loops$patina_loop_1'/1
 			       (( _0
 				  -| [{'function',{'break_two_loops$patina_loop_0',1}}] ))
-			   -| [{'label',155}] ) of
-		      <{'$patina_label_0',_@patina_arg_1,_@patina_arg_2}> when 'true' ->
-			  apply '$patina_label_0'/2
-			      (_@patina_arg_1, _@patina_arg_2)
+			   -| [{'label',144}] ) of
+		      <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
+			  apply '$patina_label_0'/1
+			      (_@patina_arg_1)
 		      <_@patina_other> when 'true' ->
 			  'ok'
 		    end
@@ -211,17 +201,9 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
     %% Line 14
     ( fun () ->
 	  %% Line 17
-	  case apply 'break_two_loops$patina_loop_0'/1
-		   (( 0
-		      -| ['result_not_wanted'] )) of
-	    <{_X_jump_value@3_0,_X_value@0_1}> when 'true' ->
-		%% Line 23
-		_X_jump_value@3_0
-	    ( <_1> when 'true' ->
-		  primop 'match_fail'
-		      ({'badmatch',_1})
-	      -| ['compiler_generated'] )
-	  end
+	  apply 'break_two_loops$patina_loop_0'/1
+	      (( 0
+		 -| ['result_not_wanted'] ))
       -| [{'function',{'break_two_loops',0}}] )
 'outer_break_initializes$patina_loop_1'/1 =
     %% Line 34
@@ -245,7 +227,7 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 			 ( apply 'outer_break_initializes$patina_loop_1'/1
 			       (( _0
 				  -| [{'function',{'outer_break_initializes$patina_loop_0',1}}] ))
-			   -| [{'label',210}] ) of
+			   -| [{'label',192}] ) of
 		      <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
 			  apply '$patina_label_0'/1
 			      (_@patina_arg_1)

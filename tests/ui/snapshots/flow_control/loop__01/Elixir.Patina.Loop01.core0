@@ -68,9 +68,9 @@ module 'Elixir.Patina.Loop01' ['__info__'/1,
 		   -| [{'function',{'main$patina_loop_0',1}}] ) of
 	      <_X_count@0_0> when 'true' ->
 		  ( letrec
-			'$patina_label_1'/1 =
-			    fun (_X_count@0_2) ->
-				_X_count@0_2
+			'$patina_label_1'/0 =
+			    fun () ->
+				{}
 		    in  let <_14,_X_count@0_1> =
 			    ( letrec
 				  '$patina_label_0'/1 =
@@ -161,9 +161,8 @@ module 'Elixir.Patina.Loop01' ['__info__'/1,
 								     do  %% Line 24
 									 call 'io':'nl'
 									     ()
-									 apply '$patina_label_1'/1
-									     (%% Line 27
-									      _X_count@0_1)
+									 apply '$patina_label_1'/0
+									     ()
 							     <_12> when 'true' ->
 								 {}
 							     ( <_5> when 'true' ->
@@ -223,12 +222,10 @@ module 'Elixir.Patina.Loop01' ['__info__'/1,
 			  do  %% Line 8
 			      call 'io':'nl'
 				  ()
-			      let <_X_count@0_1> =
-				  apply %% Line 11
-					'main$patina_loop_0'/1
-				      (%% Line 11
-				       _X_count@0_0)
-			      in  %% Line 27
+			      do  %% Line 11
+				  apply 'main$patina_loop_0'/1
+				      (_X_count@0_0)
+				  %% Line 27
 				  {}
 	      ( <> when 'true' ->
 		    ( primop 'match_fail'

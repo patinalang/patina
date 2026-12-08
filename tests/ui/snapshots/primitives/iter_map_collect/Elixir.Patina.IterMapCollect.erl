@@ -45,14 +45,11 @@
 
 'doubled$patina_loop_0'(_iter@9_0, _acc@7_0) ->
     case [] of
-        {'$patina_label_0', _iter@9_2, _acc@7_2} ->
-            {_iter@9_2, _acc@7_2};
+        {'$patina_label_0', _acc@7_2} -> _acc@7_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@9_1, _acc@7_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@9_1,
-                                          _acc@7_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@7_1),
                     [];
                 _ ->
                     case [] of
@@ -147,21 +144,17 @@ doubled(_xs@0_0) ->
     _iter@6_0 = _self@5_0,
     _acc@7_0 = [],
     _iter@9_0 = begin _self@8_0 = _iter@6_0, _self@8_0 end,
-    {_iter@9_1, _acc@7_1} =
-        'doubled$patina_loop_0'(_iter@9_0, _acc@7_0),
+    _acc@7_1 = 'doubled$patina_loop_0'(_iter@9_0, _acc@7_0),
     _self@33_0 = _acc@7_1,
     lists:reverse(_self@33_0).
 
 'chained$patina_loop_0'(_iter@12_0, _acc@10_0) ->
     case [] of
-        {'$patina_label_0', _iter@12_2, _acc@10_2} ->
-            {_iter@12_2, _acc@10_2};
+        {'$patina_label_0', _acc@10_2} -> _acc@10_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@12_1, _acc@10_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@12_1,
-                                          _acc@10_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@10_1),
                     [];
                 _ ->
                     case [] of
@@ -296,21 +289,18 @@ chained(_xs@0_0) ->
     _iter@12_0 = begin
                      _self@11_0 = _iter@9_0, _self@11_0
                  end,
-    {_iter@12_1, _acc@10_1} =
-        'chained$patina_loop_0'(_iter@12_0, _acc@10_0),
+    _acc@10_1 = 'chained$patina_loop_0'(_iter@12_0,
+                                        _acc@10_0),
     _self@45_0 = _acc@10_1,
     lists:reverse(_self@45_0).
 
 'range_squares$patina_loop_0'(_iter@8_0, _acc@6_0) ->
     case [] of
-        {'$patina_label_0', _iter@8_2, _acc@6_2} ->
-            {_iter@8_2, _acc@6_2};
+        {'$patina_label_0', _acc@6_2} -> _acc@6_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@8_1, _acc@6_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@8_1,
-                                          _acc@6_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@6_1),
                     [];
                 _ ->
                     case [] of
@@ -419,21 +409,18 @@ range_squares(_n@0_0) ->
     _iter@5_0 = _self@4_0,
     _acc@6_0 = [],
     _iter@8_0 = begin _self@7_0 = _iter@5_0, _self@7_0 end,
-    {_iter@8_1, _acc@6_1} =
-        'range_squares$patina_loop_0'(_iter@8_0, _acc@6_0),
+    _acc@6_1 = 'range_squares$patina_loop_0'(_iter@8_0,
+                                             _acc@6_0),
     _self@33_0 = _acc@6_1,
     lists:reverse(_self@33_0).
 
 'chars_to_list$patina_loop_0'(_iter@6_0, _acc@4_0) ->
     case [] of
-        {'$patina_label_0', _iter@6_2, _acc@4_2} ->
-            {_iter@6_2, _acc@4_2};
+        {'$patina_label_0', _acc@4_2} -> _acc@4_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@6_1, _acc@4_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@6_1,
-                                          _acc@4_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@4_1),
                     [];
                 _ ->
                     case [] of
@@ -497,22 +484,19 @@ chars_to_list(_s@0_0) ->
     _iter@3_0 = _self@2_0,
     _acc@4_0 = [],
     _iter@6_0 = begin _self@5_0 = _iter@3_0, _self@5_0 end,
-    {_iter@6_1, _acc@4_1} =
-        'chars_to_list$patina_loop_0'(_iter@6_0, _acc@4_0),
+    _acc@4_1 = 'chars_to_list$patina_loop_0'(_iter@6_0,
+                                             _acc@4_0),
     _self@21_0 = _acc@4_1,
     lists:reverse(_self@21_0).
 
 'spaces_to_dashes$patina_loop_0'(_iter@14_0,
                                  _acc@12_0) ->
     case [] of
-        {'$patina_label_0', _iter@14_2, _acc@12_2} ->
-            {_iter@14_2, _acc@12_2};
+        {'$patina_label_0', _acc@12_2} -> _acc@12_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@14_1, _acc@12_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@14_1,
-                                          _acc@12_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@12_1),
                     [];
                 _ ->
                     case [] of
@@ -634,9 +618,8 @@ spaces_to_dashes(_s@0_0) ->
                       _iter@14_0 = begin
                                        _self@13_0 = _iter@11_0, _self@13_0
                                    end,
-                      {_iter@14_1, _acc@12_1} =
-                          'spaces_to_dashes$patina_loop_0'(_iter@14_0,
-                                                           _acc@12_0),
+                      _acc@12_1 = 'spaces_to_dashes$patina_loop_0'(_iter@14_0,
+                                                                   _acc@12_0),
                       _self@38_0 = _acc@12_1,
                       lists:reverse(_self@38_0)
                   end,
@@ -644,14 +627,11 @@ spaces_to_dashes(_s@0_0) ->
 
 'join$patina_loop_0'(_iter@9_0, _acc@7_0) ->
     case [] of
-        {'$patina_label_0', _iter@9_2, _acc@7_2} ->
-            {_iter@9_2, _acc@7_2};
+        {'$patina_label_0', _acc@7_2} -> _acc@7_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@9_1, _acc@7_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@9_1,
-                                          _acc@7_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@7_1),
                     [];
                 _ ->
                     case [] of
@@ -718,8 +698,7 @@ join(_parts@0_0) ->
                       _iter@6_0 = _self@5_0,
                       _acc@7_0 = [],
                       _iter@9_0 = begin _self@8_0 = _iter@6_0, _self@8_0 end,
-                      {_iter@9_1, _acc@7_1} = 'join$patina_loop_0'(_iter@9_0,
-                                                                   _acc@7_0),
+                      _acc@7_1 = 'join$patina_loop_0'(_iter@9_0, _acc@7_0),
                       _self@24_0 = _acc@7_1,
                       lists:reverse(_self@24_0)
                   end,
@@ -727,14 +706,11 @@ join(_parts@0_0) ->
 
 'to_map$patina_loop_0'(_iter@13_0, _acc@11_0) ->
     case [] of
-        {'$patina_label_0', _iter@13_2, _acc@11_2} ->
-            {_iter@13_2, _acc@11_2};
+        {'$patina_label_0', _acc@11_2} -> _acc@11_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@13_1, _acc@11_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@13_1,
-                                          _acc@11_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@11_1),
                     [];
                 _ ->
                     case [] of
@@ -837,8 +813,8 @@ to_map(_xs@0_0) ->
                         _iter@13_0 = begin
                                          _self@12_0 = _iter@10_0, _self@12_0
                                      end,
-                        {_iter@13_1, _acc@11_1} =
-                            'to_map$patina_loop_0'(_iter@13_0, _acc@11_0),
+                        _acc@11_1 = 'to_map$patina_loop_0'(_iter@13_0,
+                                                           _acc@11_0),
                         _self@37_0 = _acc@11_1,
                         lists:reverse(_self@37_0)
                     end,
@@ -846,14 +822,11 @@ to_map(_xs@0_0) ->
 
 'mapped_count$patina_loop_0'(_iter@8_0, _cnt@6_0) ->
     case [] of
-        {'$patina_label_0', _iter@8_2, _cnt@6_2} ->
-            {_iter@8_2, _cnt@6_2};
+        {'$patina_label_0', _cnt@6_2} -> _cnt@6_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@8_1, _cnt@6_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@8_1,
-                                          _cnt@6_1),
+                    '$patina_marker':jump('$patina_label_0', _cnt@6_1),
                     [];
                 _ ->
                     case [] of
@@ -945,21 +918,18 @@ mapped_count(_xs@0_0) ->
                 end,
     _cnt@6_0 = 0,
     _iter@8_0 = begin _self@7_0 = _self@5_0, _self@7_0 end,
-    {_iter@8_1, _cnt@6_1} =
-        'mapped_count$patina_loop_0'(_iter@8_0, _cnt@6_0),
+    _cnt@6_1 = 'mapped_count$patina_loop_0'(_iter@8_0,
+                                            _cnt@6_0),
     _cnt@6_1.
 
 'split_on_empty_pattern$patina_loop_0'(_iter@17_0,
                                        _acc@15_0) ->
     case [] of
-        {'$patina_label_1', _iter@17_2, _acc@15_2} ->
-            {_iter@17_2, _acc@15_2};
+        {'$patina_label_1', _acc@15_2} -> _acc@15_2;
         _ ->
             case [] of
                 {'$patina_label_2', _iter@17_1, _acc@15_1} ->
-                    '$patina_marker':jump('$patina_label_1',
-                                          _iter@17_1,
-                                          _acc@15_1),
+                    '$patina_marker':jump('$patina_label_1', _acc@15_1),
                     [];
                 _ ->
                     case [] of
@@ -1095,8 +1065,7 @@ split_on_empty_pattern(_s@0_0) ->
                                                                                           _iter@14_0,
                                                                                       _self@16_0
                                                                                   end,
-                                                                              {_iter@17_1,
-                                                                               _acc@15_1} =
+                                                                              _acc@15_1 =
                                                                                   'split_on_empty_pattern$patina_loop_0'(_iter@17_0,
                                                                                                                          _acc@15_0),
                                                                               _self@41_0 =
@@ -1120,14 +1089,11 @@ split_on_empty_pattern(_s@0_0) ->
 
 'interspersed$patina_loop_0'(_iter@8_0, _acc@6_0) ->
     case [] of
-        {'$patina_label_0', _iter@8_2, _acc@6_2} ->
-            {_iter@8_2, _acc@6_2};
+        {'$patina_label_0', _acc@6_2} -> _acc@6_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@8_1, _acc@6_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@8_1,
-                                          _acc@6_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@6_1),
                     [];
                 _ ->
                     case [] of
@@ -1334,22 +1300,19 @@ interspersed(_xs@0_0) ->
     _iter@5_0 = _self@4_0,
     _acc@6_0 = [],
     _iter@8_0 = begin _self@7_0 = _iter@5_0, _self@7_0 end,
-    {_iter@8_1, _acc@6_1} =
-        'interspersed$patina_loop_0'(_iter@8_0, _acc@6_0),
+    _acc@6_1 = 'interspersed$patina_loop_0'(_iter@8_0,
+                                            _acc@6_0),
     _self@56_0 = _acc@6_1,
     lists:reverse(_self@56_0).
 
 'interspersed_count$patina_loop_0'(_iter@7_0,
                                    _cnt@5_0) ->
     case [] of
-        {'$patina_label_0', _iter@7_2, _cnt@5_2} ->
-            {_iter@7_2, _cnt@5_2};
+        {'$patina_label_0', _cnt@5_2} -> _cnt@5_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@7_1, _cnt@5_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@7_1,
-                                          _cnt@5_1),
+                    '$patina_marker':jump('$patina_label_0', _cnt@5_1),
                     [];
                 _ ->
                     case [] of
@@ -1550,20 +1513,17 @@ interspersed_count(_xs@0_0) ->
                 end,
     _cnt@5_0 = 0,
     _iter@7_0 = begin _self@6_0 = _self@4_0, _self@6_0 end,
-    {_iter@7_1, _cnt@5_1} =
-        'interspersed_count$patina_loop_0'(_iter@7_0, _cnt@5_0),
+    _cnt@5_1 = 'interspersed_count$patina_loop_0'(_iter@7_0,
+                                                  _cnt@5_0),
     _cnt@5_1.
 
 'join_with_comma$patina_loop_0'(_iter@11_0, _acc@9_0) ->
     case [] of
-        {'$patina_label_0', _iter@11_2, _acc@9_2} ->
-            {_iter@11_2, _acc@9_2};
+        {'$patina_label_0', _acc@9_2} -> _acc@9_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@11_1, _acc@9_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@11_1,
-                                          _acc@9_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@9_1),
                     [];
                 _ ->
                     case [] of
@@ -1775,8 +1735,8 @@ join_with_comma(_parts@0_0) ->
                       _iter@11_0 = begin
                                        _self@10_0 = _iter@8_0, _self@10_0
                                    end,
-                      {_iter@11_1, _acc@9_1} =
-                          'join_with_comma$patina_loop_0'(_iter@11_0, _acc@9_0),
+                      _acc@9_1 = 'join_with_comma$patina_loop_0'(_iter@11_0,
+                                                                 _acc@9_0),
                       _self@59_0 = _acc@9_1,
                       lists:reverse(_self@59_0)
                   end,
@@ -1784,14 +1744,11 @@ join_with_comma(_parts@0_0) ->
 
 'spaced_chars$patina_loop_0'(_iter@11_0, _acc@9_0) ->
     case [] of
-        {'$patina_label_0', _iter@11_2, _acc@9_2} ->
-            {_iter@11_2, _acc@9_2};
+        {'$patina_label_0', _acc@9_2} -> _acc@9_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@11_1, _acc@9_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@11_1,
-                                          _acc@9_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@9_1),
                     [];
                 _ ->
                     case [] of
@@ -2001,8 +1958,8 @@ spaced_chars(_s@0_0) ->
                       _iter@11_0 = begin
                                        _self@10_0 = _iter@8_0, _self@10_0
                                    end,
-                      {_iter@11_1, _acc@9_1} =
-                          'spaced_chars$patina_loop_0'(_iter@11_0, _acc@9_0),
+                      _acc@9_1 = 'spaced_chars$patina_loop_0'(_iter@11_0,
+                                                              _acc@9_0),
                       _self@59_0 = _acc@9_1,
                       lists:reverse(_self@59_0)
                   end,
@@ -2011,14 +1968,11 @@ spaced_chars(_s@0_0) ->
 'map_then_intersperse$patina_loop_0'(_iter@11_0,
                                      _acc@9_0) ->
     case [] of
-        {'$patina_label_0', _iter@11_2, _acc@9_2} ->
-            {_iter@11_2, _acc@9_2};
+        {'$patina_label_0', _acc@9_2} -> _acc@9_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@11_1, _acc@9_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@11_1,
-                                          _acc@9_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@9_1),
                     [];
                 _ ->
                     case [] of
@@ -2291,7 +2245,7 @@ map_then_intersperse(_xs@0_0) ->
     _iter@11_0 = begin
                      _self@10_0 = _iter@8_0, _self@10_0
                  end,
-    {_iter@11_1, _acc@9_1} =
+    _acc@9_1 =
         'map_then_intersperse$patina_loop_0'(_iter@11_0,
                                              _acc@9_0),
     _self@77_0 = _acc@9_1,
@@ -2300,14 +2254,11 @@ map_then_intersperse(_xs@0_0) ->
 'intersperse_then_map$patina_loop_0'(_iter@11_0,
                                      _acc@9_0) ->
     case [] of
-        {'$patina_label_0', _iter@11_2, _acc@9_2} ->
-            {_iter@11_2, _acc@9_2};
+        {'$patina_label_0', _acc@9_2} -> _acc@9_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@11_1, _acc@9_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@11_1,
-                                          _acc@9_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@9_1),
                     [];
                 _ ->
                     case [] of
@@ -2508,7 +2459,7 @@ intersperse_then_map(_xs@0_0) ->
     _iter@11_0 = begin
                      _self@10_0 = _iter@8_0, _self@10_0
                  end,
-    {_iter@11_1, _acc@9_1} =
+    _acc@9_1 =
         'intersperse_then_map$patina_loop_0'(_iter@11_0,
                                              _acc@9_0),
     _self@59_0 = _acc@9_1,
@@ -2517,14 +2468,11 @@ intersperse_then_map(_xs@0_0) ->
 'intersperse_twice$patina_loop_0'(_iter@10_0,
                                   _acc@8_0) ->
     case [] of
-        {'$patina_label_0', _iter@10_2, _acc@8_2} ->
-            {_iter@10_2, _acc@8_2};
+        {'$patina_label_0', _acc@8_2} -> _acc@8_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@10_1, _acc@8_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@10_1,
-                                          _acc@8_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@8_1),
                     [];
                 _ ->
                     case [] of
@@ -2931,22 +2879,19 @@ intersperse_twice(_xs@0_0) ->
     _iter@7_0 = _self@6_0,
     _acc@8_0 = [],
     _iter@10_0 = begin _self@9_0 = _iter@7_0, _self@9_0 end,
-    {_iter@10_1, _acc@8_1} =
-        'intersperse_twice$patina_loop_0'(_iter@10_0, _acc@8_0),
+    _acc@8_1 = 'intersperse_twice$patina_loop_0'(_iter@10_0,
+                                                 _acc@8_0),
     _self@106_0 = _acc@8_1,
     lists:reverse(_self@106_0).
 
 'intersperse_state_lookalike_atoms$patina_loop_0'(_iter@9_0,
                                                   _acc@7_0) ->
     case [] of
-        {'$patina_label_0', _iter@9_2, _acc@7_2} ->
-            {_iter@9_2, _acc@7_2};
+        {'$patina_label_0', _acc@7_2} -> _acc@7_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@9_1, _acc@7_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@9_1,
-                                          _acc@7_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@7_1),
                     [];
                 _ ->
                     case [] of
@@ -3607,7 +3552,7 @@ intersperse_state_lookalike_atoms(_xs@0_0,
     _iter@6_0 = _self@5_0,
     _acc@7_0 = [],
     _iter@9_0 = begin _self@8_0 = _iter@6_0, _self@8_0 end,
-    {_iter@9_1, _acc@7_1} =
+    _acc@7_1 =
         'intersperse_state_lookalike_atoms$patina_loop_0'(_iter@9_0,
                                                           _acc@7_0),
     _self@63_0 = _acc@7_1,
@@ -3616,14 +3561,11 @@ intersperse_state_lookalike_atoms(_xs@0_0,
 'intersperse_options$patina_loop_0'(_iter@9_0,
                                     _acc@7_0) ->
     case [] of
-        {'$patina_label_0', _iter@9_2, _acc@7_2} ->
-            {_iter@9_2, _acc@7_2};
+        {'$patina_label_0', _acc@7_2} -> _acc@7_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@9_1, _acc@7_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@9_1,
-                                          _acc@7_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@7_1),
                     [];
                 _ ->
                     case [] of
@@ -4325,7 +4267,7 @@ intersperse_options(_xs@0_0) ->
     _iter@6_0 = _self@5_0,
     _acc@7_0 = [],
     _iter@9_0 = begin _self@8_0 = _iter@6_0, _self@8_0 end,
-    {_iter@9_1, _acc@7_1} =
+    _acc@7_1 =
         'intersperse_options$patina_loop_0'(_iter@9_0,
                                             _acc@7_0),
     _self@63_0 = _acc@7_1,
@@ -4370,11 +4312,7 @@ intersperse_without_inlining(_xs@0_0) ->
 'take_interspersed_and_log_mapped$patina_loop_0'(_left@10_0,
                                                  _iter@8_0, _taken@9_0) ->
     case [] of
-        {'$patina_label_0',
-         _left@10_2,
-         _iter@8_2,
-         _taken@9_2} ->
-            {_left@10_2, _iter@8_2, _taken@9_2};
+        {'$patina_label_0', _taken@9_2} -> _taken@9_2;
         _ ->
             case _left@10_0 > 0 of
                 true ->
@@ -4526,8 +4464,6 @@ intersperse_without_inlining(_xs@0_0) ->
                 _ ->
                     _branch_value@62_0 = begin
                                              '$patina_marker':jump('$patina_label_0',
-                                                                   _left@10_0,
-                                                                   _iter@8_0,
                                                                    _taken@9_0),
                                              []
                                          end,
@@ -4564,7 +4500,7 @@ take_interspersed_and_log_mapped(_xs@0_0, _n@1_0) ->
                 end,
     _taken@9_0 = [],
     _left@10_0 = _n@1_0,
-    {_left@10_1, _iter@8_1, _taken@9_1} =
+    _taken@9_1 =
         'take_interspersed_and_log_mapped$patina_loop_0'(_left@10_0,
                                                          _iter@8_0,
                                                          _taken@9_0),

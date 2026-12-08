@@ -48,4 +48,9 @@ defmodule ForLoopsTest do
     assert ForLoops.countdown(0) == []
     assert ForLoops.bag_count(["x", "y", "z"]) == 3
   end
+
+  test "a for loop can only assign its pattern's binding" do
+    assert ForLoops.only_assign_pattern_binding([1, 2, 3]) == 3
+    assert ForLoops.only_assign_pattern_binding([]) == 0
+  end
 end

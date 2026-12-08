@@ -29,14 +29,11 @@
 
 'sum_chars$patina_loop_0'(_iter@4_0, _total@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@4_2, _total@1_2} ->
-            {_iter@4_2, _total@1_2};
+        {'$patina_label_0', _total@1_2} -> _total@1_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@4_1, _total@1_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@4_1,
-                                          _total@1_1),
+                    '$patina_marker':jump('$patina_label_0', _total@1_1),
                     [];
                 _ ->
                     case [] of
@@ -101,15 +98,14 @@ sum_chars(_s@0_0) ->
                     _self@3_0 = begin _self@2_0 = _s@0_0, _self@2_0 end,
                     _self@3_0
                 end,
-    {_iter@4_1, _total@1_1} =
-        'sum_chars$patina_loop_0'(_iter@4_0, _total@1_0),
+    _total@1_1 = 'sum_chars$patina_loop_0'(_iter@4_0,
+                                           _total@1_0),
     _total@1_1.
 
 'sum_chars_not_inlined$patina_loop_0'(_iter@4_0,
                                       _total@2_0, _witness_Iterator@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@4_2, _total@2_2} ->
-            {_iter@4_2, _total@2_2};
+        {'$patina_label_0', _total@2_2} -> _total@2_2;
         _ ->
             case
                 'Elixir.Patina.ForStrMatchContext.Chars':'core::iter::Iterator::next'(_witness_Iterator@1_0,
@@ -118,7 +114,6 @@ sum_chars(_s@0_0) ->
                 nil ->
                     _branch_value@8_0 = begin
                                             '$patina_marker':jump('$patina_label_0',
-                                                                  _iter@4_0,
                                                                   _total@2_0),
                                             []
                                         end,
@@ -140,7 +135,7 @@ sum_chars_not_inlined(_s@0_0) ->
         'Elixir.Patina.ForStrMatchContext.Chars':'core::iter::Iterator::$patina_witness'(),
     _total@2_0 = 0,
     _iter@4_0 = begin _self@3_0 = _s@0_0, _self@3_0 end,
-    {_iter@4_1, _total@2_1} =
+    _total@2_1 =
         'sum_chars_not_inlined$patina_loop_0'(_iter@4_0,
                                               _total@2_0,
                                               _witness_Iterator@1_0),

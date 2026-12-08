@@ -109,8 +109,7 @@ marker_effect() ->
 'phantom_in_loop_and_closure$patina_loop_0'(_count@1_0,
                                             _last@2_0, _n@0_0) ->
     case [] of
-        {'$patina_label_0', _count@1_2, _last@2_2} ->
-            {_count@1_2, _last@2_2};
+        {'$patina_label_0', _last@2_2} -> _last@2_2;
         _ ->
             case _count@1_0 < _n@0_0 of
                 true ->
@@ -120,7 +119,6 @@ marker_effect() ->
                 _ ->
                     _branch_value@3_0 = begin
                                             '$patina_marker':jump('$patina_label_0',
-                                                                  _count@1_0,
                                                                   _last@2_0),
                                             []
                                         end,
@@ -137,7 +135,7 @@ phantom_in_loop_and_closure(_n@0_0) ->
     _ = 'Elixir.Patina.Core.PhantomData',
     _count@1_0 = 0,
     _last@2_0 = 0,
-    {_count@1_1, _last@2_1} =
+    _last@2_1 =
         'phantom_in_loop_and_closure$patina_loop_0'(_count@1_0,
                                                     _last@2_0,
                                                     _n@0_0),
@@ -149,15 +147,13 @@ map_iter(_map@0_0) ->
 
 'sum_values$patina_loop_0'(_iter@1_0, _total@2_0) ->
     case [] of
-        {'$patina_label_0', _iter@1_2, _total@2_2} ->
-            {_iter@1_2, _total@2_2};
+        {'$patina_label_0', _total@2_2} -> _total@2_2;
         _ ->
             case 'Elixir.Patina.PhantomData.MapIter':next(_iter@1_0)
                 of
                 nil ->
                     _branch_value@6_0 = begin
                                             '$patina_marker':jump('$patina_label_0',
-                                                                  _iter@1_0,
                                                                   _total@2_0),
                                             []
                                         end,
@@ -176,8 +172,8 @@ sum_values(_map@0_0) ->
     _iter@1_0 =
         'Elixir.Patina.PhantomData.MapIter':new(_map@0_0),
     _total@2_0 = 0,
-    {_iter@1_1, _total@2_1} =
-        'sum_values$patina_loop_0'(_iter@1_0, _total@2_0),
+    _total@2_1 = 'sum_values$patina_loop_0'(_iter@1_0,
+                                            _total@2_0),
     _total@2_1.
 
 first_entry(_iter@0_0) ->

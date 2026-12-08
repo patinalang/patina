@@ -1,7 +1,7 @@
 use std::ops::Deref;
 
 use rustc_data_structures::smallvec::SmallVec;
-use rustc_middle::erl::etir::{ExprId, JoinId, LoopId, VarId};
+use rustc_middle::erl::etir::{self, ExprId, JoinId, LoopId, VarId};
 use rustc_middle::erl::to_atom_symbol;
 use rustc_span::{Span, Symbol, kw};
 
@@ -25,7 +25,7 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
             loop_.reassigned.iter().chain(&loop_.captured).copied().collect();
 
         let (loop_body, _) =
-            self.with_scope(|cx| cx.translate_loop_body(span, id, name, &params, body, exit));
+            self.with_scope(|cx| cx.translate_loop_body(span, name, &params, body, exit));
 
         let clause = afb.clause(span, self.var_pats(span, &params), None, loop_body);
         self.lifted.push(Function { span, name, clause, exported: false });
@@ -34,7 +34,7 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
             afb.expr_local_call(span, afb.expr_atom(span, name), self.var_exprs(span, &params));
 
         match exit {
-            Some(exit) => self.loop_exit_join(span, id, exit, call_loop),
+            Some(exit) => self.loop_exit_join(span, exit, call_loop),
             None => call_loop,
         }
     }
@@ -42,7 +42,6 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
     fn translate_loop_body(
         &mut self,
         span: Span,
-        id: LoopId,
         name: Symbol,
         params: &[VarId],
         body: ExprId,
@@ -58,7 +57,7 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
         match exit {
             // Optimization: if we know of an exit from this loop (as is usual), we can hoist it inside
             // the loop, and avoid dispatch cost of a cross-frame jump in patina_compile_server.
-            Some(exit) => self.loop_exit_jump(span, id, exit, body),
+            Some(exit) => self.loop_exit_jump(span, exit, body),
             None => body,
         }
     }
@@ -82,47 +81,43 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
     fn loop_exit_join(
         &mut self,
         span: Span,
-        id: LoopId,
         exit: JoinId,
         call_loop: eaf::Expr<'arena>,
     ) -> eaf::Expr<'arena> {
         let afb = &self.translator.afb;
-        let reassigned = &self.etir[id].reassigned;
+        let etir::Join { value, ref params, .. } = self.etir[exit];
 
-        let state: SmallVec<[eaf::Pattern; 1]> = self.etir[exit]
-            .value
+        let state: SmallVec<[eaf::Pattern; 1]> = value
             .into_iter()
-            .chain(reassigned.iter().copied())
+            .chain(params.iter().copied())
             .map(|var| self.translate_assignee(span, var))
             .collect();
 
-        let pattern = match state.deref() {
-            &[item] => item,
-            _ => afb.pat_tuple(span, state),
+        let match_loop_result = match *state.deref() {
+            [] => call_loop,
+            [item] => afb.expr_match(span, item, call_loop),
+            _ => afb.expr_match(span, afb.pat_tuple(span, state), call_loop),
         };
 
-        let match_loop_result = afb.expr_match(span, pattern, call_loop);
         let result = self.translate_expr(self.etir[exit].body);
-
         afb.expr_block(span, [match_loop_result, result])
     }
 
+    /// Returns the loop's result from the exit: its value, if any, and its params.
     fn loop_exit_jump(
         &mut self,
         span: Span,
-        id: LoopId,
         exit: JoinId,
         loop_body: eaf::Expr<'arena>,
     ) -> eaf::Expr<'arena> {
         let afb = &self.translator.afb;
-        let reassigned = &self.etir[id].reassigned;
 
         let (exit_clause, _) = self.with_scope(|cx| {
             let pattern = cx.bind_join_args(span, exit);
-            let state: SmallVec<[eaf::Expr<'arena>; 1]> = cx.etir[exit]
-                .value
+            let etir::Join { value, ref params, .. } = cx.etir[exit];
+            let state: SmallVec<[eaf::Expr<'arena>; 1]> = value
                 .into_iter()
-                .chain(reassigned.iter().copied())
+                .chain(params.iter().copied())
                 .map(|var| cx.translate_var_ref(span, var))
                 .collect();
 

@@ -25,11 +25,11 @@
 
 'main$patina_loop_0'(_iter@3_0) ->
     case [] of
-        {'$patina_label_0', _iter@3_2} -> _iter@3_2;
+        {'$patina_label_0'} -> {};
         _ ->
             case [] of
                 {'$patina_label_1', _iter@3_1} ->
-                    '$patina_marker':jump('$patina_label_0', _iter@3_1),
+                    '$patina_marker':jump('$patina_label_0'),
                     [];
                 _ ->
                     case [] of
@@ -139,5 +139,5 @@ main() ->
                                 end,
                     _self@2_0
                 end,
-    _iter@3_1 = 'main$patina_loop_0'(_iter@3_0),
+    'main$patina_loop_0'(_iter@3_0),
     {}.

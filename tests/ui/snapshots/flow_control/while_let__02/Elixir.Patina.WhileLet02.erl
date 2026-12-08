@@ -25,7 +25,7 @@
 
 'main$patina_loop_0'(_optional@0_0) ->
     case [] of
-        {'$patina_label_0', _optional@0_2} -> _optional@0_2;
+        {'$patina_label_0'} -> {};
         _ ->
             case _optional@0_0 of
                 _value@2_0 = _i@1_0
@@ -56,8 +56,7 @@
                     end;
                 _ ->
                     _branch_value@6_0 = begin
-                                            '$patina_marker':jump('$patina_label_0',
-                                                                  _optional@0_0),
+                                            '$patina_marker':jump('$patina_label_0'),
                                             []
                                         end,
                     _optional@0_1 = _optional@0_0,
@@ -68,5 +67,5 @@
 
 main() ->
     _optional@0_0 = 0,
-    _optional@0_1 = 'main$patina_loop_0'(_optional@0_0),
+    'main$patina_loop_0'(_optional@0_0),
     {}.

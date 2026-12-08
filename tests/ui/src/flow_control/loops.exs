@@ -132,4 +132,40 @@ defmodule LoopsTest do
     assert Loops.loop_in_try(9) == 51
     assert Process.put(:notes, []) == [0]
   end
+
+  test "a loop takes a variable it reassigns, even if its incoming value is dead" do
+    assert Loops.overwrite_after_if_without_else(true) == 2
+    assert Loops.overwrite_after_if_without_else(false) == 2
+  end
+
+  test "a loop doesn't take the variables that are only read after it" do
+    assert Loops.read_unchanged_vars_after_loop() == 6
+    assert {:"read_unchanged_vars_after_loop$patina_loop_0", 0} in
+             Loops.module_info(:functions)
+  end
+
+  test "after reads the rebound value on both local and outer break paths" do
+    assert Loops.break_outer_through_after(true, 10, self()) == 11
+    assert_received {:cleanup, 11}
+    refute_received {:cleanup, _}
+
+    assert Loops.break_outer_through_after(false, 20, self()) == 23
+    assert_received {:cleanup, 21}
+    refute_received {:cleanup, _}
+  end
+
+  test "a lifted loop sees the closure's parameters and captures" do
+    assert Loops.loop_in_closure_reads_captures(10, 3, 20) == 36
+    assert Loops.loop_in_closure_reads_captures(10, 0, 20) == 30
+  end
+
+  test "a binary size can read a binding from an earlier segment inside a loop" do
+    assert Loops.binary_size_pins_segment_in_loop(<<2, 42, 43>>, 10) == 12
+    assert Loops.binary_size_pins_segment_in_loop(<<2, 42>>, 10) == 0
+  end
+
+  test "a pin is enough to keep the value returned by a loop exit live" do
+    assert Loops.pin_reassigned_var_after_loop(10, 11)
+    refute Loops.pin_reassigned_var_after_loop(10, 10)
+  end
 end

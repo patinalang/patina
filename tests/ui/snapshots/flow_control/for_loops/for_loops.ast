@@ -125,3 +125,9 @@ impl IntoIterator for Bag {
 }
 
 pub fn bag_count(items: [str]) -> int { count(Bag { items: items }) }
+
+pub fn only_assign_pattern_binding(xs: [int]) -> int {
+    let mut count = 0;
+    for mut x in xs { x = 0; count += 1; }
+    count
+}

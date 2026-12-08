@@ -115,8 +115,7 @@ assign_coerces_to_var_type() ->
 'fibonacci$patina_loop_0'(_i@3_0, _current@1_0,
                           _next@2_0, _n@0_0) ->
     case [] of
-        {'$patina_label_0', _i@3_2, _current@1_2, _next@2_2} ->
-            {_i@3_2, _current@1_2, _next@2_2};
+        {'$patina_label_0', _current@1_2} -> _current@1_2;
         _ ->
             case _i@3_0 < _n@0_0 of
                 true ->
@@ -131,9 +130,7 @@ assign_coerces_to_var_type() ->
                 _ ->
                     _branch_value@5_0 = begin
                                             '$patina_marker':jump('$patina_label_0',
-                                                                  _i@3_0,
-                                                                  _current@1_0,
-                                                                  _next@2_0),
+                                                                  _current@1_0),
                                             []
                                         end,
                     _current@1_1 = _current@1_0,
@@ -151,11 +148,10 @@ fibonacci(_n@0_0) ->
     _current@1_0 = 0,
     _next@2_0 = 1,
     _i@3_0 = 0,
-    {_i@3_1, _current@1_1, _next@2_1} =
-        'fibonacci$patina_loop_0'(_i@3_0,
-                                  _current@1_0,
-                                  _next@2_0,
-                                  _n@0_0),
+    _current@1_1 = 'fibonacci$patina_loop_0'(_i@3_0,
+                                             _current@1_0,
+                                             _next@2_0,
+                                             _n@0_0),
     _current@1_1.
 
 discard() -> _ = 42.

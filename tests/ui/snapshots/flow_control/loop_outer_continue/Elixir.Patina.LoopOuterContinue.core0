@@ -119,9 +119,7 @@ module 'Elixir.Patina.LoopOuterContinue' ['__info__'/1,
 									   _X_outer@1_1)
 				    in  apply '$patina_forward'/1
 					    ({'$patina_label_1',%% Line 17
-								_X_jump_value@3_0,%% Line 17
-										  _X_outer@1_1,%% Line 17
-											       _X_visits@2_1})
+								_X_jump_value@3_0})
 		    ( <_9,_8,_7> when 'true' ->
 			  ( primop 'match_fail'
 				(( {'function_clause',_9,_8,_7}
@@ -139,9 +137,9 @@ module 'Elixir.Patina.LoopOuterContinue' ['__info__'/1,
 		   -| [{'function',{'continue_outer_loop$patina_loop_0',3}}] ) of
 	      <_X_outer@1_0,_X_visits@2_0,_X_limit@0_0> when 'true' ->
 		  ( letrec
-			'$patina_label_1'/3 =
-			    fun (_X_jump_value@5_0,_X_outer@1_2,_X_visits@2_2) ->
-				{_X_jump_value@5_0,_X_outer@1_2,_X_visits@2_2}
+			'$patina_label_1'/1 =
+			    fun (_X_jump_value@5_0) ->
+				_X_jump_value@5_0
 		    in  let <_14,_X_outer@1_1,_X_visits@2_1> =
 			    ( letrec
 				  '$patina_label_0'/2 =
@@ -172,9 +170,9 @@ module 'Elixir.Patina.LoopOuterContinue' ['__info__'/1,
 						<{'$patina_label_0',_@patina_arg_1,_@patina_arg_2}> when 'true' ->
 						    apply '$patina_label_0'/2
 							(_@patina_arg_1, _@patina_arg_2)
-						<{'$patina_label_1',_@patina_arg_1,_@patina_arg_2,_@patina_arg_3}> when 'true' ->
-						    apply '$patina_label_1'/3
-							(_@patina_arg_1, _@patina_arg_2, _@patina_arg_3)
+						<{'$patina_label_1',_@patina_arg_1}> when 'true' ->
+						    apply '$patina_label_1'/1
+							(_@patina_arg_1)
 						<_@patina_other> when 'true' ->
 						    _@patina_other
 					      end
@@ -201,17 +199,15 @@ module 'Elixir.Patina.LoopOuterContinue' ['__info__'/1,
 	      <_X_limit@0_0> when 'true' ->
 		  let <_X_outer@1_0> = 0
 		  in  let <_X_visits@2_0> = 0
-		      in  %% Line 7
-			  case apply 'continue_outer_loop$patina_loop_0'/3
-				   (_X_outer@1_0, _X_visits@2_0, _X_limit@0_0) of
-			    <{_X_jump_value@6_0,_X_outer@1_1,_X_visits@2_1}> when 'true' ->
-				%% Line 17
-				_X_jump_value@6_0
-			    ( <_3> when 'true' ->
-				  primop 'match_fail'
-				      ({'badmatch',_3})
-			      -| ['compiler_generated'] )
-			  end
+		      in  let <_X_jump_value@6_0> =
+			      apply %% Line 7
+				    'continue_outer_loop$patina_loop_0'/3
+				  (%% Line 7
+				   _X_outer@1_0, %% Line 7
+						 _X_visits@2_0, %% Line 7
+								_X_limit@0_0)
+			  in  %% Line 17
+			      _X_jump_value@6_0
 	      ( <_4> when 'true' ->
 		    ( primop 'match_fail'
 			  (( {'function_clause',_4}
@@ -278,9 +274,7 @@ module 'Elixir.Patina.LoopOuterContinue' ['__info__'/1,
 									   _X_outer@1_1)
 				    in  apply '$patina_forward'/1
 					    ({'$patina_label_1',%% Line 37
-								_X_jump_value@3_0,%% Line 37
-										  _X_outer@1_1,%% Line 37
-											       _X_visits@2_1})
+								_X_jump_value@3_0})
 		    ( <_9,_8,_7> when 'true' ->
 			  ( primop 'match_fail'
 				(( {'function_clause',_9,_8,_7}
@@ -312,7 +306,7 @@ module 'Elixir.Patina.LoopOuterContinue' ['__info__'/1,
 				  <_@patina_jump = {'$patina_label_0',_@patina_arg_1,_@patina_arg_2}> when 'true' ->
 				      apply '$patina_forward'/1
 					  (_@patina_jump)
-				  <_@patina_jump = {'$patina_label_1',_@patina_arg_1,_@patina_arg_2,_@patina_arg_3}> when 'true' ->
+				  <_@patina_jump = {'$patina_label_1',_@patina_arg_1}> when 'true' ->
 				      apply '$patina_forward'/1
 					  (_@patina_jump)
 				  <_@patina_other> when 'true' ->
@@ -337,9 +331,9 @@ module 'Elixir.Patina.LoopOuterContinue' ['__info__'/1,
 		   -| [{'function',{'continue_two_loops$patina_loop_0',3}}] ) of
 	      <_X_outer@1_0,_X_visits@2_0,_X_limit@0_0> when 'true' ->
 		  ( letrec
-			'$patina_label_1'/3 =
-			    fun (_X_jump_value@5_0,_X_outer@1_2,_X_visits@2_2) ->
-				{_X_jump_value@5_0,_X_outer@1_2,_X_visits@2_2}
+			'$patina_label_1'/1 =
+			    fun (_X_jump_value@5_0) ->
+				_X_jump_value@5_0
 		    in  let <_14,_X_outer@1_1,_X_visits@2_1> =
 			    ( letrec
 				  '$patina_label_0'/2 =
@@ -370,9 +364,9 @@ module 'Elixir.Patina.LoopOuterContinue' ['__info__'/1,
 						<{'$patina_label_0',_@patina_arg_1,_@patina_arg_2}> when 'true' ->
 						    apply '$patina_label_0'/2
 							(_@patina_arg_1, _@patina_arg_2)
-						<{'$patina_label_1',_@patina_arg_1,_@patina_arg_2,_@patina_arg_3}> when 'true' ->
-						    apply '$patina_label_1'/3
-							(_@patina_arg_1, _@patina_arg_2, _@patina_arg_3)
+						<{'$patina_label_1',_@patina_arg_1}> when 'true' ->
+						    apply '$patina_label_1'/1
+							(_@patina_arg_1)
 						<_@patina_other> when 'true' ->
 						    _@patina_other
 					      end
@@ -399,17 +393,15 @@ module 'Elixir.Patina.LoopOuterContinue' ['__info__'/1,
 	      <_X_limit@0_0> when 'true' ->
 		  let <_X_outer@1_0> = 0
 		  in  let <_X_visits@2_0> = 0
-		      in  %% Line 26
-			  case apply 'continue_two_loops$patina_loop_0'/3
-				   (_X_outer@1_0, _X_visits@2_0, _X_limit@0_0) of
-			    <{_X_jump_value@6_0,_X_outer@1_1,_X_visits@2_1}> when 'true' ->
-				%% Line 37
-				_X_jump_value@6_0
-			    ( <_3> when 'true' ->
-				  primop 'match_fail'
-				      ({'badmatch',_3})
-			      -| ['compiler_generated'] )
-			  end
+		      in  let <_X_jump_value@6_0> =
+			      apply %% Line 26
+				    'continue_two_loops$patina_loop_0'/3
+				  (%% Line 26
+				   _X_outer@1_0, %% Line 26
+						 _X_visits@2_0, %% Line 26
+								_X_limit@0_0)
+			  in  %% Line 37
+			      _X_jump_value@6_0
 	      ( <_4> when 'true' ->
 		    ( primop 'match_fail'
 			  (( {'function_clause',_4}

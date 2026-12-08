@@ -26,14 +26,11 @@
 
 'repeat$patina_loop_0'(_iter@4_0, _acc@2_0, _s@0_0) ->
     case [] of
-        {'$patina_label_0', _iter@4_2, _acc@2_2} ->
-            {_iter@4_2, _acc@2_2};
+        {'$patina_label_0', _acc@2_2} -> _acc@2_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@4_1, _acc@2_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@4_1,
-                                          _acc@2_1),
+                    '$patina_marker':jump('$patina_label_0', _acc@2_1),
                     [];
                 _ ->
                     case [] of
@@ -110,6 +107,7 @@ repeat(_s@0_0, _n@1_0) ->
                                  _n@1_0},
                     _self@3_0
                 end,
-    {_iter@4_1, _acc@2_1} =
-        'repeat$patina_loop_0'(_iter@4_0, _acc@2_0, _s@0_0),
+    _acc@2_1 = 'repeat$patina_loop_0'(_iter@4_0,
+                                      _acc@2_0,
+                                      _s@0_0),
     _acc@2_1.

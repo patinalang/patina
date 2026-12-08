@@ -24,7 +24,8 @@
          first_pair_with_sum/2,
          count_skipping_rows/1,
          countdown/1,
-         bag_count/1]).
+         bag_count/1,
+         only_assign_pattern_binding/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -41,14 +42,11 @@
 
 'sum_list$patina_loop_0'(_iter@5_0, _total@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@5_2, _total@1_2} ->
-            {_iter@5_2, _total@1_2};
+        {'$patina_label_0', _total@1_2} -> _total@1_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@5_1, _total@1_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@5_1,
-                                          _total@1_1),
+                    '$patina_marker':jump('$patina_label_0', _total@1_1),
                     [];
                 _ ->
                     case [] of
@@ -111,8 +109,8 @@ sum_list(_xs@0_0) ->
     _total@1_0 = 0,
     case [] of
         {'$patina_label_3', _iter@5_0} ->
-            {_iter@5_1, _total@1_1} =
-                'sum_list$patina_loop_0'(_iter@5_0, _total@1_0),
+            _total@1_1 = 'sum_list$patina_loop_0'(_iter@5_0,
+                                                  _total@1_0),
             {};
         _ ->
             _branch_value@20_0 = begin
@@ -130,14 +128,11 @@ sum_list(_xs@0_0) ->
 
 'sum_twice$patina_loop_0'(_iter@4_0, _total@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@4_2, _total@1_2} ->
-            {_iter@4_2, _total@1_2};
+        {'$patina_label_0', _total@1_2} -> _total@1_2;
         _ ->
             case [] of
                 {'$patina_label_2', _iter@4_1, _total@1_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@4_1,
-                                          _total@1_1),
+                    '$patina_marker':jump('$patina_label_0', _total@1_1),
                     [];
                 _ ->
                     case [] of
@@ -198,14 +193,11 @@ sum_list(_xs@0_0) ->
 
 'sum_twice$patina_loop_1'(_iter@22_0, _total@1_1) ->
     case [] of
-        {'$patina_label_1', _iter@22_2, _total@1_3} ->
-            {_iter@22_2, _total@1_3};
+        {'$patina_label_1', _total@1_3} -> _total@1_3;
         _ ->
             case [] of
                 {'$patina_label_4', _iter@22_1, _total@1_2} ->
-                    '$patina_marker':jump('$patina_label_1',
-                                          _iter@22_1,
-                                          _total@1_2),
+                    '$patina_marker':jump('$patina_label_1', _total@1_2),
                     [];
                 _ ->
                     case [] of
@@ -270,12 +262,12 @@ sum_twice(_xs@0_0) ->
                     _self@3_0 = begin _self@2_0 = _xs@0_0, _self@2_0 end,
                     _self@3_0
                 end,
-    {_iter@4_1, _total@1_1} =
-        'sum_twice$patina_loop_0'(_iter@4_0, _total@1_0),
+    _total@1_1 = 'sum_twice$patina_loop_0'(_iter@4_0,
+                                           _total@1_0),
     case [] of
         {'$patina_label_6', _iter@22_0} ->
-            {_iter@22_1, _total@1_2} =
-                'sum_twice$patina_loop_1'(_iter@22_0, _total@1_1),
+            _total@1_2 = 'sum_twice$patina_loop_1'(_iter@22_0,
+                                                   _total@1_1),
             {};
         _ ->
             _branch_value@37_0 = begin
@@ -293,14 +285,11 @@ sum_twice(_xs@0_0) ->
 
 'sum_range$patina_loop_0'(_iter@4_0, _total@2_0) ->
     case [] of
-        {'$patina_label_0', _iter@4_2, _total@2_2} ->
-            {_iter@4_2, _total@2_2};
+        {'$patina_label_0', _total@2_2} -> _total@2_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@4_1, _total@2_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@4_1,
-                                          _total@2_1),
+                    '$patina_marker':jump('$patina_label_0', _total@2_1),
                     [];
                 _ ->
                     case [] of
@@ -379,21 +368,18 @@ sum_range(_start@0_0, _end@1_0) ->
                                  _end@1_0},
                     _self@3_0
                 end,
-    {_iter@4_1, _total@2_1} =
-        'sum_range$patina_loop_0'(_iter@4_0, _total@2_0),
+    _total@2_1 = 'sum_range$patina_loop_0'(_iter@4_0,
+                                           _total@2_0),
     _total@2_1.
 
 'sum_range_inclusive$patina_loop_0'(_iter@6_0,
                                     _total@2_0) ->
     case [] of
-        {'$patina_label_0', _iter@6_2, _total@2_2} ->
-            {_iter@6_2, _total@2_2};
+        {'$patina_label_0', _total@2_2} -> _total@2_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@6_1, _total@2_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@6_1,
-                                          _total@2_1),
+                    '$patina_marker':jump('$patina_label_0', _total@2_1),
                     [];
                 _ ->
                     case [] of
@@ -477,7 +463,7 @@ sum_range_inclusive(_start@0_0, _end@1_0) ->
                                 end,
                     _self@5_0
                 end,
-    {_iter@6_1, _total@2_1} =
+    _total@2_1 =
         'sum_range_inclusive$patina_loop_0'(_iter@6_0,
                                             _total@2_0),
     _total@2_1.
@@ -485,14 +471,11 @@ sum_range_inclusive(_start@0_0, _end@1_0) ->
 'weighted_map_sum$patina_loop_0'(_iter@6_0,
                                  _total@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@6_2, _total@1_2} ->
-            {_iter@6_2, _total@1_2};
+        {'$patina_label_0', _total@1_2} -> _total@1_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@6_1, _total@1_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@6_1,
-                                          _total@1_1),
+                    '$patina_marker':jump('$patina_label_0', _total@1_1),
                     [];
                 _ ->
                     case [] of
@@ -572,8 +555,8 @@ weighted_map_sum(_map@0_0) ->
     _total@1_0 = 0,
     case [] of
         {'$patina_label_3', _iter@6_0} ->
-            {_iter@6_1, _total@1_1} =
-                'weighted_map_sum$patina_loop_0'(_iter@6_0, _total@1_0),
+            _total@1_1 = 'weighted_map_sum$patina_loop_0'(_iter@6_0,
+                                                          _total@1_0),
             {};
         _ ->
             _branch_value@28_0 = begin
@@ -593,14 +576,11 @@ weighted_map_sum(_map@0_0) ->
 'map_entry_count$patina_loop_0'(_iter@5_0,
                                 _count@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@5_2, _count@1_2} ->
-            {_iter@5_2, _count@1_2};
+        {'$patina_label_0', _count@1_2} -> _count@1_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@5_1, _count@1_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@5_1,
-                                          _count@1_1),
+                    '$patina_marker':jump('$patina_label_0', _count@1_1),
                     [];
                 _ ->
                     case [] of
@@ -677,15 +657,14 @@ map_entry_count(_map@0_0) ->
                                 end,
                     _self@4_0
                 end,
-    {_iter@5_1, _count@1_1} =
-        'map_entry_count$patina_loop_0'(_iter@5_0, _count@1_0),
+    _count@1_1 = 'map_entry_count$patina_loop_0'(_iter@5_0,
+                                                 _count@1_0),
     _count@1_1.
 
 'count$patina_loop_0'(_iter@11_0, _n@10_0,
                       _fn_Iterator_next@9_0, _witness_Iterator@7_0) ->
     case [] of
-        {'$patina_label_0', _iter@11_2, _n@10_2} ->
-            {_iter@11_2, _n@10_2};
+        {'$patina_label_0', _n@10_2} -> _n@10_2;
         _ ->
             case _fn_Iterator_next@9_0(_witness_Iterator@7_0,
                                        _iter@11_0)
@@ -693,7 +672,6 @@ map_entry_count(_map@0_0) ->
                 nil ->
                     _branch_value@14_0 = begin
                                              '$patina_marker':jump('$patina_label_0',
-                                                                   _iter@11_0,
                                                                    _n@10_0),
                                              []
                                          end,
@@ -741,11 +719,10 @@ count(_witnesses_where_count@0_0, _items@1_0) ->
     _iter@11_0 =
         _fn_IntoIterator_into_iter@4_0(_witness_IntoIterator@2_0,
                                        _items@1_0),
-    {_iter@11_1, _n@10_1} =
-        'count$patina_loop_0'(_iter@11_0,
-                              _n@10_0,
-                              _fn_Iterator_next@9_0,
-                              _witness_Iterator@7_0),
+    _n@10_1 = 'count$patina_loop_0'(_iter@11_0,
+                                    _n@10_0,
+                                    _fn_Iterator_next@9_0,
+                                    _witness_Iterator@7_0),
     _n@10_1.
 
 count_list(_xs@0_0) ->
@@ -765,8 +742,7 @@ count_map(_map@0_0) ->
 'total$patina_loop_0'(_iter@11_0, _total@10_0,
                       _fn_Iterator_next@9_0, _witness_Iterator@7_0) ->
     case [] of
-        {'$patina_label_0', _iter@11_2, _total@10_2} ->
-            {_iter@11_2, _total@10_2};
+        {'$patina_label_0', _total@10_2} -> _total@10_2;
         _ ->
             case _fn_Iterator_next@9_0(_witness_Iterator@7_0,
                                        _iter@11_0)
@@ -774,7 +750,6 @@ count_map(_map@0_0) ->
                 nil ->
                     _branch_value@15_0 = begin
                                              '$patina_marker':jump('$patina_label_0',
-                                                                   _iter@11_0,
                                                                    _total@10_0),
                                              []
                                          end,
@@ -813,11 +788,10 @@ total(_witnesses_where_total@0_0, _items@1_0) ->
     _iter@11_0 =
         _fn_IntoIterator_into_iter@4_0(_witness_IntoIterator@2_0,
                                        _items@1_0),
-    {_iter@11_1, _total@10_1} =
-        'total$patina_loop_0'(_iter@11_0,
-                              _total@10_0,
-                              _fn_Iterator_next@9_0,
-                              _witness_Iterator@7_0),
+    _total@10_1 = 'total$patina_loop_0'(_iter@11_0,
+                                        _total@10_0,
+                                        _fn_Iterator_next@9_0,
+                                        _witness_Iterator@7_0),
     _total@10_1.
 
 total_range(_end@0_0) ->
@@ -842,8 +816,7 @@ total_list(_xs@0_0) ->
 'skip_odd_until$patina_loop_0'(_iter@6_0, _total@2_0,
                                _limit@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@6_2, _total@2_2} ->
-            {_iter@6_2, _total@2_2};
+        {'$patina_label_0', _total@2_2} -> _total@2_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@6_1, _total@2_1} -> {};
@@ -851,7 +824,6 @@ total_list(_xs@0_0) ->
                     case [] of
                         {'$patina_label_2', _iter@6_1, _total@2_1} ->
                             '$patina_marker':jump('$patina_label_0',
-                                                  _iter@6_1,
                                                   _total@2_1),
                             [];
                         _ ->
@@ -869,7 +841,6 @@ total_list(_xs@0_0) ->
                                     case _x@19_0 > _limit@1_0 of
                                         true ->
                                             '$patina_marker':jump('$patina_label_0',
-                                                                  _iter@6_1,
                                                                   _total@2_0),
                                             [];
                                         _ -> {}
@@ -939,10 +910,9 @@ skip_odd_until(_xs@0_0, _limit@1_0) ->
     _total@2_0 = 0,
     case [] of
         {'$patina_label_4', _iter@6_0} ->
-            {_iter@6_1, _total@2_1} =
-                'skip_odd_until$patina_loop_0'(_iter@6_0,
-                                               _total@2_0,
-                                               _limit@1_0),
+            _total@2_1 = 'skip_odd_until$patina_loop_0'(_iter@6_0,
+                                                        _total@2_0,
+                                                        _limit@1_0),
             {};
         _ ->
             _branch_value@21_0 = begin
@@ -961,14 +931,11 @@ skip_odd_until(_xs@0_0, _limit@1_0) ->
 'find_index$patina_loop_0'(_iter@6_0, _index@2_0,
                            _target@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@6_2, _index@2_2} ->
-            {_iter@6_2, _index@2_2};
+        {'$patina_label_0'} -> {};
         _ ->
             case [] of
                 {'$patina_label_2', _iter@6_1, _index@2_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@6_1,
-                                          _index@2_1),
+                    '$patina_marker':jump('$patina_label_0'),
                     [];
                 _ ->
                     case [] of
@@ -1038,37 +1005,30 @@ skip_odd_until(_xs@0_0, _limit@1_0) ->
 
 find_index(_xs@0_0, _target@1_0) ->
     case [] of
-        {'$patina_label_1', _jump_value@22_0} ->
-            _jump_value@22_0;
+        {'$patina_label_1', _jump_value@21_0} ->
+            _jump_value@21_0;
         _ ->
             _index@2_0 = 0,
             case [] of
                 {'$patina_label_4', _iter@6_0} ->
-                    {_iter@6_1, _index@2_1} =
-                        'find_index$patina_loop_0'(_iter@6_0,
-                                                   _index@2_0,
-                                                   _target@1_0),
+                    'find_index$patina_loop_0'(_iter@6_0,
+                                               _index@2_0,
+                                               _target@1_0),
                     {};
                 _ ->
-                    _branch_value@21_0 = begin
-                                             _self@3_0 = _xs@0_0,
-                                             _self@4_0 = _self@3_0,
-                                             _iter@5_0 = _self@4_0,
-                                             '$patina_marker':jump('$patina_label_4',
-                                                                   _iter@5_0),
-                                             []
-                                         end,
-                    _index@2_1 = _index@2_0,
-                    _branch_value@21_0
+                    _self@3_0 = _xs@0_0,
+                    _self@4_0 = _self@3_0,
+                    _iter@5_0 = _self@4_0,
+                    '$patina_marker':jump('$patina_label_4', _iter@5_0),
+                    []
             end,
             -1
     end.
 
 'first_pair_with_sum$patina_loop_1'(_iter@23_0,
-                                    _found@2_0, _a@19_0, _sum@1_0, _iter@6_1) ->
+                                    _found@2_0, _a@19_0, _sum@1_0) ->
     case [] of
-        {'$patina_label_1', _iter@23_2, _found@2_2} ->
-            {_iter@23_2, _found@2_2};
+        {'$patina_label_1', _found@2_2} -> _found@2_2;
         _ ->
             case [] of
                 {'$patina_label_2', _iter@23_1, _found@2_1} -> {};
@@ -1076,7 +1036,6 @@ find_index(_xs@0_0, _target@1_0) ->
                     case [] of
                         {'$patina_label_3', _iter@23_1, _found@2_1} ->
                             '$patina_marker':jump('$patina_label_1',
-                                                  _iter@23_1,
                                                   _found@2_1),
                             [];
                         _ ->
@@ -1095,7 +1054,6 @@ find_index(_xs@0_0, _target@1_0) ->
                                         true ->
                                             _found@2_1 = {_a@19_0, _b@36_0},
                                             '$patina_marker':jump('$patina_label_0',
-                                                                  _iter@6_1,
                                                                   _found@2_1),
                                             [];
                                         _ ->
@@ -1160,21 +1118,17 @@ find_index(_xs@0_0, _target@1_0) ->
             'first_pair_with_sum$patina_loop_1'(_iter@23_1,
                                                 _found@2_1,
                                                 _a@19_0,
-                                                _sum@1_0,
-                                                _iter@6_1)
+                                                _sum@1_0)
     end.
 
 'first_pair_with_sum$patina_loop_0'(_iter@6_0,
                                     _found@2_0, _xs@0_0, _sum@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@6_2, _found@2_2} ->
-            {_iter@6_2, _found@2_2};
+        {'$patina_label_0', _found@2_2} -> _found@2_2;
         _ ->
             case [] of
                 {'$patina_label_6', _iter@6_1, _found@2_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@6_1,
-                                          _found@2_1),
+                    '$patina_marker':jump('$patina_label_0', _found@2_1),
                     [];
                 _ ->
                     case [] of
@@ -1182,12 +1136,11 @@ find_index(_xs@0_0, _target@1_0) ->
                             _iter@6_1 = _next@18_0,
                             case [] of
                                 {'$patina_label_5', _iter@23_0} ->
-                                    {_iter@23_1, _found@2_1} =
+                                    _found@2_1 =
                                         'first_pair_with_sum$patina_loop_1'(_iter@23_0,
                                                                             _found@2_0,
                                                                             _a@19_0,
-                                                                            _sum@1_0,
-                                                                            _iter@6_1),
+                                                                            _sum@1_0),
                                     {};
                                 _ ->
                                     _branch_value@39_0 = begin
@@ -1262,7 +1215,7 @@ first_pair_with_sum(_xs@0_0, _sum@1_0) ->
     _found@2_0 = {0, 0},
     case [] of
         {'$patina_label_8', _iter@6_0} ->
-            {_iter@6_1, _found@2_1} =
+            _found@2_1 =
                 'first_pair_with_sum$patina_loop_0'(_iter@6_0,
                                                     _found@2_0,
                                                     _xs@0_0,
@@ -1285,14 +1238,11 @@ first_pair_with_sum(_xs@0_0, _sum@1_0) ->
 'count_skipping_rows$patina_loop_1'(_iter@22_0,
                                     _visited@1_0, _iter@5_1) ->
     case [] of
-        {'$patina_label_1', _iter@22_2, _visited@1_2} ->
-            {_iter@22_2, _visited@1_2};
+        {'$patina_label_1', _visited@1_2} -> _visited@1_2;
         _ ->
             case [] of
                 {'$patina_label_3', _iter@22_1, _visited@1_1} ->
-                    '$patina_marker':jump('$patina_label_1',
-                                          _iter@22_1,
-                                          _visited@1_1),
+                    '$patina_marker':jump('$patina_label_1', _visited@1_1),
                     [];
                 _ ->
                     case [] of
@@ -1364,8 +1314,7 @@ first_pair_with_sum(_xs@0_0, _sum@1_0) ->
 'count_skipping_rows$patina_loop_0'(_iter@5_0,
                                     _visited@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@5_2, _visited@1_2} ->
-            {_iter@5_2, _visited@1_2};
+        {'$patina_label_0', _visited@1_2} -> _visited@1_2;
         _ ->
             case [] of
                 {'$patina_label_2', _iter@5_1, _visited@1_1} -> {};
@@ -1373,7 +1322,6 @@ first_pair_with_sum(_xs@0_0, _sum@1_0) ->
                     case [] of
                         {'$patina_label_6', _iter@5_1, _visited@1_1} ->
                             '$patina_marker':jump('$patina_label_0',
-                                                  _iter@5_1,
                                                   _visited@1_1),
                             [];
                         _ ->
@@ -1382,7 +1330,7 @@ first_pair_with_sum(_xs@0_0, _sum@1_0) ->
                                     _iter@5_1 = _next@17_0,
                                     case [] of
                                         {'$patina_label_5', _iter@22_0} ->
-                                            {_iter@22_1, _visited@1_1} =
+                                            _visited@1_1 =
                                                 'count_skipping_rows$patina_loop_1'(_iter@22_0,
                                                                                     _visited@1_0,
                                                                                     _iter@5_1),
@@ -1464,7 +1412,7 @@ count_skipping_rows(_rows@0_0) ->
     _visited@1_0 = 0,
     case [] of
         {'$patina_label_8', _iter@5_0} ->
-            {_iter@5_1, _visited@1_1} =
+            _visited@1_1 =
                 'count_skipping_rows$patina_loop_0'(_iter@5_0,
                                                     _visited@1_0),
             {};
@@ -1485,8 +1433,7 @@ count_skipping_rows(_rows@0_0) ->
 'countdown$patina_loop_0'(_iter@4_0, _seen@2_0,
                           _witness_Iterator@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@4_2, _seen@2_2} ->
-            {_iter@4_2, _seen@2_2};
+        {'$patina_label_0', _seen@2_2} -> _seen@2_2;
         _ ->
             case
                 'Elixir.Patina.ForLoops.Countdown':'core::iter::Iterator::next'(_witness_Iterator@1_0,
@@ -1495,7 +1442,6 @@ count_skipping_rows(_rows@0_0) ->
                 nil ->
                     _branch_value@8_0 = begin
                                             '$patina_marker':jump('$patina_label_0',
-                                                                  _iter@4_0,
                                                                   _seen@2_0),
                                             []
                                         end,
@@ -1517,10 +1463,9 @@ countdown(_from@0_0) ->
         'Elixir.Patina.ForLoops.Countdown':'core::iter::Iterator::$patina_witness'(),
     _seen@2_0 = [],
     _iter@4_0 = begin _self@3_0 = _from@0_0, _self@3_0 end,
-    {_iter@4_1, _seen@2_1} =
-        'countdown$patina_loop_0'(_iter@4_0,
-                                  _seen@2_0,
-                                  _witness_Iterator@1_0),
+    _seen@2_1 = 'countdown$patina_loop_0'(_iter@4_0,
+                                          _seen@2_0,
+                                          _witness_Iterator@1_0),
     _seen@2_1.
 
 bag_count(_items@0_0) ->
@@ -1529,3 +1474,93 @@ bag_count(_items@0_0) ->
     _witnesses_where_count@2_0 =
         {_witness_IntoIterator@1_0},
     count(_witnesses_where_count@2_0, _items@0_0).
+
+'only_assign_pattern_binding$patina_loop_0'(_iter@5_0,
+                                            _count@1_0) ->
+    case [] of
+        {'$patina_label_0', _count@1_2} -> _count@1_2;
+        _ ->
+            case [] of
+                {'$patina_label_1', _iter@5_1, _count@1_1} ->
+                    '$patina_marker':jump('$patina_label_0', _count@1_1),
+                    [];
+                _ ->
+                    case [] of
+                        {'$patina_label_2', _next@17_0, _x@18_0} ->
+                            _iter@5_1 = _next@17_0,
+                            _x@18_1 = 0,
+                            _count@1_1 = _count@1_0 + 1,
+                            {};
+                        _ ->
+                            _branch_value@19_0 = begin
+                                                     _self@6_0 = _iter@5_0,
+                                                     case _self@6_0 of
+                                                         [_head@8_0
+                                                          | _tail@7_0 = _] ->
+                                                             _0@10_0 = begin
+                                                                           _element@9_0 =
+                                                                               _tail@7_0,
+                                                                           {_head@8_0,
+                                                                            _element@9_0}
+                                                                       end,
+                                                             case _0@10_0 of
+                                                                 nil ->
+                                                                     '$patina_marker':jump('$patina_label_1',
+                                                                                           _iter@5_0,
+                                                                                           _count@1_0),
+                                                                     [];
+                                                                 _value@13_0 =
+                                                                     {_x@11_0,
+                                                                      _next@12_0} ->
+                                                                     '$patina_marker':jump('$patina_label_2',
+                                                                                           _next@12_0,
+                                                                                           _x@11_0),
+                                                                     []
+                                                             end;
+                                                         [] ->
+                                                             case nil of
+                                                                 nil ->
+                                                                     '$patina_marker':jump('$patina_label_1',
+                                                                                           _iter@5_0,
+                                                                                           _count@1_0),
+                                                                     [];
+                                                                 _value@16_0 =
+                                                                     {_x@14_0,
+                                                                      _next@15_0} ->
+                                                                     '$patina_marker':jump('$patina_label_2',
+                                                                                           _next@15_0,
+                                                                                           _x@14_0),
+                                                                     []
+                                                             end
+                                                     end
+                                                 end,
+                            _iter@5_1 = _iter@5_0,
+                            _count@1_1 = _count@1_0,
+                            _branch_value@19_0
+                    end
+            end,
+            'only_assign_pattern_binding$patina_loop_0'(_iter@5_1,
+                                                        _count@1_1)
+    end.
+
+only_assign_pattern_binding(_xs@0_0) ->
+    _count@1_0 = 0,
+    case [] of
+        {'$patina_label_3', _iter@5_0} ->
+            _count@1_1 =
+                'only_assign_pattern_binding$patina_loop_0'(_iter@5_0,
+                                                            _count@1_0),
+            {};
+        _ ->
+            _branch_value@20_0 = begin
+                                     _self@2_0 = _xs@0_0,
+                                     _self@3_0 = _self@2_0,
+                                     _iter@4_0 = _self@3_0,
+                                     '$patina_marker':jump('$patina_label_3',
+                                                           _iter@4_0),
+                                     []
+                                 end,
+            _count@1_1 = _count@1_0,
+            _branch_value@20_0
+    end,
+    _count@1_1.

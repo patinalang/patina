@@ -74,11 +74,11 @@ fizzbuzz(_n@0_0) ->
 
 'fizzbuzz_to$patina_loop_0'(_iter@4_0) ->
     case [] of
-        {'$patina_label_0', _iter@4_2} -> _iter@4_2;
+        {'$patina_label_0'} -> {};
         _ ->
             case [] of
                 {'$patina_label_1', _iter@4_1} ->
-                    '$patina_marker':jump('$patina_label_0', _iter@4_1),
+                    '$patina_marker':jump('$patina_label_0'),
                     [];
                 _ ->
                     case [] of
@@ -156,5 +156,5 @@ fizzbuzz_to(_n@0_0) ->
                                 end,
                     _self@3_0
                 end,
-    _iter@4_1 = 'fizzbuzz_to$patina_loop_0'(_iter@4_0),
+    'fizzbuzz_to$patina_loop_0'(_iter@4_0),
     {}.

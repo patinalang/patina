@@ -25,11 +25,11 @@
 
 'main$patina_loop_0'(_iter@3_0) ->
     case [] of
-        {'$patina_label_0', _iter@3_2} -> _iter@3_2;
+        {'$patina_label_0'} -> {};
         _ ->
             case [] of
                 {'$patina_label_1', _iter@3_1} ->
-                    '$patina_marker':jump('$patina_label_0', _iter@3_1),
+                    '$patina_marker':jump('$patina_label_0'),
                     [];
                 _ ->
                     case [] of
@@ -109,7 +109,7 @@ main() ->
                     _self@2_0 = begin _self@1_0 = _names@0_0, _self@1_0 end,
                     _self@2_0
                 end,
-    _iter@3_1 = 'main$patina_loop_0'(_iter@3_0),
+    'main$patina_loop_0'(_iter@3_0),
     io:put_chars(begin
                      _element@21_0 = begin
                                          _element@20_0 = io_lib:format("~ktp",

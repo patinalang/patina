@@ -588,3 +588,35 @@ fn bag_count(items: [str])
             fn(Bag) -> int {count::<Bag>})((Bag { items: (items as [str]) } as
             Bag)) as int)
 } as int)
+
+fn only_assign_pattern_binding(xs: [int])
+    ->
+        int ({
+    let mut count = (0 as int);
+    ({
+        let _t =
+            (match ((into_iter as
+                        fn([int]) -> <[int] as core::iter::IntoIterator>::IntoIter {<[int] as core::iter::IntoIterator>::into_iter})((xs
+                        as [int])) as core::list::Elements<int>) {
+                mut iter =>
+                    (loop {
+                        (match ((next as
+                                    fn(core::list::Elements<int>) -> core::option::Option<(<core::list::Elements<int> as core::iter::Iterator>::Item, core::list::Elements<int>)> {<core::list::Elements<int> as core::iter::Iterator>::next})((iter
+                                    as core::list::Elements<int>)) as
+                                core::option::Option<(int, core::list::Elements<int>)>) {
+                            None {} => (break as !),
+                            Some {  0: (mut x, next) } => {
+                                (iter = (next as core::list::Elements<int>) as
+                                    core::list::Elements<int>);
+                                ({
+                                    (x = (0 as int) as int);
+                                    ((count as int) += (1 as int) as int);
+                                } as ())
+                            }
+                        } as ())
+                    } as ()),
+            } as ());
+        _t
+    } as ());
+    (count as int)
+} as int)

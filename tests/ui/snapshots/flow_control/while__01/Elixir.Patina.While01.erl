@@ -25,7 +25,7 @@
 
 'main$patina_loop_0'(_n@0_0) ->
     case [] of
-        {'$patina_label_0', _n@0_2} -> _n@0_2;
+        {'$patina_label_0'} -> {};
         _ ->
             case _n@0_0 < 101 of
                 true ->
@@ -66,8 +66,7 @@
                     {};
                 _ ->
                     _branch_value@3_0 = begin
-                                            '$patina_marker':jump('$patina_label_0',
-                                                                  _n@0_0),
+                                            '$patina_marker':jump('$patina_label_0'),
                                             []
                                         end,
                     _n@0_1 = _n@0_0,
@@ -78,5 +77,5 @@
 
 main() ->
     _n@0_0 = 1,
-    _n@0_1 = 'main$patina_loop_0'(_n@0_0),
+    'main$patina_loop_0'(_n@0_0),
     {}.

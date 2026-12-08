@@ -39,17 +39,14 @@ main() ->
 'main::sum_odd_numbers$patina_loop_0'(_iter@3_0,
                                       _acc@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@3_2, _acc@1_2} ->
-            {_iter@3_2, _acc@1_2};
+        {'$patina_label_0', _acc@1_2} -> _acc@1_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@3_1, _acc@1_1} -> {};
                 _ ->
                     case [] of
                         {'$patina_label_2', _iter@3_1, _acc@1_1} ->
-                            '$patina_marker':jump('$patina_label_0',
-                                                  _iter@3_1,
-                                                  _acc@1_1),
+                            '$patina_marker':jump('$patina_label_0', _acc@1_1),
                             [];
                         _ ->
                             case [] of
@@ -142,7 +139,7 @@ main() ->
                                  _up_to@0_0},
                     _self@2_0
                 end,
-    {_iter@3_1, _acc@1_1} =
+    _acc@1_1 =
         'main::sum_odd_numbers$patina_loop_0'(_iter@3_0,
                                               _acc@1_0),
     _acc@1_1.

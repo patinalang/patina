@@ -25,7 +25,7 @@
 
 'main$patina_loop_0'(_count@0_0) ->
     case [] of
-        {'$patina_label_1', _count@0_2} -> _count@0_2;
+        {'$patina_label_1'} -> {};
         _ ->
             case [] of
                 {'$patina_label_0', _count@0_1} -> {};
@@ -54,8 +54,7 @@
                         true ->
                             io:put_chars([[<<"OK, that's enough"/utf8>>]]),
                             io:nl(),
-                            '$patina_marker':jump('$patina_label_1',
-                                                  _count@0_1),
+                            '$patina_marker':jump('$patina_label_1'),
                             [];
                         _ -> {}
                     end
@@ -67,5 +66,5 @@ main() ->
     _count@0_0 = 0,
     io:put_chars([[<<"Let's count until infinity!"/utf8>>]]),
     io:nl(),
-    _count@0_1 = 'main$patina_loop_0'(_count@0_0),
+    'main$patina_loop_0'(_count@0_0),
     {}.

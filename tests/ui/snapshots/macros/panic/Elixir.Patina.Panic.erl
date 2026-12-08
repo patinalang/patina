@@ -106,7 +106,7 @@ panic_in_loop(_limit@0_0) ->
 'panic_in_nested_loop$patina_loop_1'(_j@2_0, _limit@0_0,
                                      _i@1_0) ->
     case [] of
-        {'$patina_label_0', _j@2_2} -> _j@2_2;
+        {'$patina_label_0'} -> {};
         _ ->
             case _j@2_0 < _limit@0_0 of
                 true ->
@@ -123,8 +123,7 @@ panic_in_loop(_limit@0_0) ->
                     {};
                 _ ->
                     _branch_value@3_0 = begin
-                                            '$patina_marker':jump('$patina_label_0',
-                                                                  _j@2_0),
+                                            '$patina_marker':jump('$patina_label_0'),
                                             []
                                         end,
                     _j@2_1 = _j@2_0,
@@ -138,9 +137,9 @@ panic_in_loop(_limit@0_0) ->
 'panic_in_nested_loop$patina_loop_0'(_i@1_0,
                                      _limit@0_0) ->
     _j@2_0 = 0,
-    _j@2_1 = 'panic_in_nested_loop$patina_loop_1'(_j@2_0,
-                                                  _limit@0_0,
-                                                  _i@1_0),
+    'panic_in_nested_loop$patina_loop_1'(_j@2_0,
+                                         _limit@0_0,
+                                         _i@1_0),
     _i@1_1 = _i@1_0 + 1,
     'panic_in_nested_loop$patina_loop_0'(_i@1_1,
                                          _limit@0_0).

@@ -29,16 +29,13 @@
 
 'break_outer_loop$patina_loop_1'(_value@0_0) ->
     _value@0_1 = _value@0_0 + 1,
-    '$patina_marker':jump('$patina_label_0',
-                          _value@0_1,
-                          _value@0_1),
+    '$patina_marker':jump('$patina_label_0', _value@0_1),
     [],
     'break_outer_loop$patina_loop_1'(_value@0_1).
 
 'break_outer_loop$patina_loop_0'(_value@0_0) ->
     case [] of
-        {'$patina_label_0', _jump_value@1_0, _value@0_1} ->
-            {_jump_value@1_0, _value@0_1};
+        {'$patina_label_0', _jump_value@1_0} -> _jump_value@1_0;
         _ ->
             'break_outer_loop$patina_loop_1'(_value@0_0),
             'break_outer_loop$patina_loop_0'(_value@0_0)
@@ -46,7 +43,7 @@
 
 break_outer_loop() ->
     _value@0_0 = 0,
-    {_jump_value@2_0, _value@0_1} =
+    _jump_value@2_0 =
         'break_outer_loop$patina_loop_0'(_value@0_0),
     _jump_value@2_0.
 
@@ -56,8 +53,7 @@ break_outer_loop() ->
         true ->
             _jump_value@1_0 = _value@0_1 * 10,
             '$patina_marker':jump('$patina_label_0',
-                                  _jump_value@1_0,
-                                  _value@0_1),
+                                  _jump_value@1_0),
             [];
         _ -> {}
     end,
@@ -69,8 +65,7 @@ break_outer_loop() ->
 
 'break_two_loops$patina_loop_0'(_value@0_0) ->
     case [] of
-        {'$patina_label_0', _jump_value@2_0, _value@0_1} ->
-            {_jump_value@2_0, _value@0_1};
+        {'$patina_label_0', _jump_value@2_0} -> _jump_value@2_0;
         _ ->
             'break_two_loops$patina_loop_1'(_value@0_0),
             'break_two_loops$patina_loop_0'(_value@0_0)
@@ -78,7 +73,7 @@ break_outer_loop() ->
 
 break_two_loops() ->
     _value@0_0 = 0,
-    {_jump_value@3_0, _value@0_1} =
+    _jump_value@3_0 =
         'break_two_loops$patina_loop_0'(_value@0_0),
     _jump_value@3_0.
 

@@ -509,8 +509,8 @@ ladder(_a@0_0, _b@1_0) ->
 'while_let_chain$patina_loop_0'(_i@1_0, _n@2_0,
                                 _sum@3_0, _limit@0_0) ->
     case [] of
-        {'$patina_label_1', _i@1_2, _n@2_2, _sum@3_2} ->
-            {_i@1_2, _n@2_2, _sum@3_2};
+        {'$patina_label_1', _n@2_2, _sum@3_2} ->
+            {_n@2_2, _sum@3_2};
         _ ->
             case [] of
                 {'$patina_label_0', _i@1_1, _n@2_1, _sum@3_1} -> {};
@@ -518,7 +518,6 @@ ladder(_a@0_0, _b@1_0) ->
                     case [] of
                         {'$patina_label_2', _i@1_1, _n@2_1, _sum@3_1} ->
                             '$patina_marker':jump('$patina_label_1',
-                                                  _i@1_1,
                                                   _n@2_1,
                                                   _sum@3_1),
                             [];
@@ -545,7 +544,6 @@ ladder(_a@0_0, _b@1_0) ->
                                             case _v@4_0 =:= 7 of
                                                 true ->
                                                     '$patina_marker':jump('$patina_label_1',
-                                                                          _i@1_1,
                                                                           _n@2_1,
                                                                           _sum@3_0),
                                                     [];
@@ -590,7 +588,7 @@ while_let_chain(_limit@0_0) ->
     _i@1_0 = 0,
     _n@2_0 = 0,
     _sum@3_0 = 0,
-    {_i@1_1, _n@2_1, _sum@3_1} =
+    {_n@2_1, _sum@3_1} =
         'while_let_chain$patina_loop_0'(_i@1_0,
                                         _n@2_0,
                                         _sum@3_0,
@@ -599,14 +597,11 @@ while_let_chain(_limit@0_0) ->
 
 'in_loop$patina_loop_0'(_i@2_0, _total@1_0, _n@0_0) ->
     case [] of
-        {'$patina_label_0', _i@2_2, _total@1_3} ->
-            {_i@2_2, _total@1_3};
+        {'$patina_label_0', _total@1_3} -> _total@1_3;
         _ ->
             case _i@2_0 >= _n@0_0 of
                 true ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _i@2_0,
-                                          _total@1_0),
+                    '$patina_marker':jump('$patina_label_0', _total@1_0),
                     [];
                 _ -> {}
             end,
@@ -654,9 +649,9 @@ while_let_chain(_limit@0_0) ->
 in_loop(_n@0_0) ->
     _total@1_0 = 0,
     _i@2_0 = 0,
-    {_i@2_1, _total@1_1} = 'in_loop$patina_loop_0'(_i@2_0,
-                                                   _total@1_0,
-                                                   _n@0_0),
+    _total@1_1 = 'in_loop$patina_loop_0'(_i@2_0,
+                                         _total@1_0,
+                                         _n@0_0),
     _total@1_1.
 
 in_closure(_a@0_0) ->

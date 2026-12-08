@@ -85,8 +85,7 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 						 -| ['result_not_wanted'] ))
 			in  apply '$patina_forward'/1
 				({'$patina_label_0',%% Line 9
-						    _X_value@0_1,%% Line 9
-								 _X_value@0_1})
+						    _X_value@0_1})
 		    ( <_2> when 'true' ->
 			  ( primop 'match_fail'
 				(( {'function_clause',_2}
@@ -104,18 +103,18 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 		   -| [{'function',{'break_outer_loop$patina_loop_0',1}}] ) of
 	      <_X_value@0_0> when 'true' ->
 		  ( letrec
-			'$patina_label_0'/2 =
-			    fun (_X_jump_value@1_0,_X_value@0_1) ->
-				{_X_jump_value@1_0,_X_value@0_1}
+			'$patina_label_0'/1 =
+			    fun (_X_jump_value@1_0) ->
+				_X_jump_value@1_0
 		    in  do  let <_@patina_value> =
 				apply %% Line 7
 				      'break_outer_loop$patina_loop_1'/1
 				    (%% Line 7
 				     _X_value@0_0)
 			    in  case _@patina_value of
-				  <{'$patina_label_0',_@patina_arg_1,_@patina_arg_2}> when 'true' ->
-				      apply '$patina_label_0'/2
-					  (_@patina_arg_1, _@patina_arg_2)
+				  <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
+				      apply '$patina_label_0'/1
+					  (_@patina_arg_1)
 				  <_@patina_other> when 'true' ->
 				      _@patina_other
 				end
@@ -138,17 +137,13 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 		   -| [{'function',{'break_outer_loop',0}}] ) of
 	      <> when 'true' ->
 		  let <_X_value@0_0> = 0
-		  in  %% Line 6
-		      case apply 'break_outer_loop$patina_loop_0'/1
-			       (_X_value@0_0) of
-			<{_X_jump_value@2_0,_X_value@0_1}> when 'true' ->
-			    %% Line 9
-			    _X_jump_value@2_0
-			( <_1> when 'true' ->
-			      primop 'match_fail'
-				  ({'badmatch',_1})
-			  -| ['compiler_generated'] )
-		      end
+		  in  let <_X_jump_value@2_0> =
+			  apply %% Line 6
+				'break_outer_loop$patina_loop_0'/1
+			      (%% Line 6
+			       _X_value@0_0)
+		      in  %% Line 9
+			  _X_jump_value@2_0
 	      ( <> when 'true' ->
 		    ( primop 'match_fail'
 			  (( {'function_clause'}
@@ -194,8 +189,7 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 							       -| ['result_not_wanted'] ))
 				      in  apply '$patina_forward'/1
 					      ({'$patina_label_0',%% Line 23
-								  _X_jump_value@1_0,%% Line 23
-										    _X_value@0_1})
+								  _X_jump_value@1_0})
 				  <_5> when 'true' ->
 				      {}
 				  ( <_3> when 'true' ->
@@ -231,7 +225,7 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 				    (%% Line 19
 				     _X_value@0_0)
 			    in  case _@patina_value of
-				  <_@patina_jump = {'$patina_label_0',_@patina_arg_1,_@patina_arg_2}> when 'true' ->
+				  <_@patina_jump = {'$patina_label_0',_@patina_arg_1}> when 'true' ->
 				      apply '$patina_forward'/1
 					  (_@patina_jump)
 				  <_@patina_other> when 'true' ->
@@ -256,18 +250,18 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 		   -| [{'function',{'break_two_loops$patina_loop_0',1}}] ) of
 	      <_X_value@0_0> when 'true' ->
 		  ( letrec
-			'$patina_label_0'/2 =
-			    fun (_X_jump_value@2_0,_X_value@0_1) ->
-				{_X_jump_value@2_0,_X_value@0_1}
+			'$patina_label_0'/1 =
+			    fun (_X_jump_value@2_0) ->
+				_X_jump_value@2_0
 		    in  do  let <_@patina_value> =
 				apply %% Line 18
 				      'break_two_loops$patina_loop_1'/1
 				    (%% Line 18
 				     _X_value@0_0)
 			    in  case _@patina_value of
-				  <{'$patina_label_0',_@patina_arg_1,_@patina_arg_2}> when 'true' ->
-				      apply '$patina_label_0'/2
-					  (_@patina_arg_1, _@patina_arg_2)
+				  <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
+				      apply '$patina_label_0'/1
+					  (_@patina_arg_1)
 				  <_@patina_other> when 'true' ->
 				      _@patina_other
 				end
@@ -290,17 +284,13 @@ module 'Elixir.Patina.LoopOuterLabel' ['__info__'/1,
 		   -| [{'function',{'break_two_loops',0}}] ) of
 	      <> when 'true' ->
 		  let <_X_value@0_0> = 0
-		  in  %% Line 17
-		      case apply 'break_two_loops$patina_loop_0'/1
-			       (_X_value@0_0) of
-			<{_X_jump_value@3_0,_X_value@0_1}> when 'true' ->
-			    %% Line 23
-			    _X_jump_value@3_0
-			( <_1> when 'true' ->
-			      primop 'match_fail'
-				  ({'badmatch',_1})
-			  -| ['compiler_generated'] )
-		      end
+		  in  let <_X_jump_value@3_0> =
+			  apply %% Line 17
+				'break_two_loops$patina_loop_0'/1
+			      (%% Line 17
+			       _X_value@0_0)
+		      in  %% Line 23
+			  _X_jump_value@3_0
 	      ( <> when 'true' ->
 		    ( primop 'match_fail'
 			  (( {'function_clause'}

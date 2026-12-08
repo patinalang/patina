@@ -111,14 +111,11 @@ return_leaves_only_the_copy(_x@0_0) ->
 
 'sum_to$patina_loop_0'(_iter@3_0, _total@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@3_2, _total@1_2} ->
-            {_iter@3_2, _total@1_2};
+        {'$patina_label_0', _total@1_2} -> _total@1_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@3_1, _total@1_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@3_1,
-                                          _total@1_1),
+                    '$patina_marker':jump('$patina_label_0', _total@1_1),
                     [];
                 _ ->
                     case [] of
@@ -197,20 +194,17 @@ sum_to(_n@0_0) ->
                                  _n@0_0},
                     _self@2_0
                 end,
-    {_iter@3_1, _total@1_1} =
-        'sum_to$patina_loop_0'(_iter@3_0, _total@1_0),
+    _total@1_1 = 'sum_to$patina_loop_0'(_iter@3_0,
+                                        _total@1_0),
     _total@1_1.
 
 'inlines_loop$patina_loop_0'(_iter@3_0, _total@1_0) ->
     case [] of
-        {'$patina_label_0', _iter@3_2, _total@1_2} ->
-            {_iter@3_2, _total@1_2};
+        {'$patina_label_0', _total@1_2} -> _total@1_2;
         _ ->
             case [] of
                 {'$patina_label_1', _iter@3_1, _total@1_1} ->
-                    '$patina_marker':jump('$patina_label_0',
-                                          _iter@3_1,
-                                          _total@1_1),
+                    '$patina_marker':jump('$patina_label_0', _total@1_1),
                     [];
                 _ ->
                     case [] of
@@ -290,8 +284,8 @@ inlines_loop() ->
                                  _n@0_0},
                     _self@2_0
                 end,
-    {_iter@3_1, _total@1_1} =
-        'inlines_loop$patina_loop_0'(_iter@3_0, _total@1_0),
+    _total@1_1 = 'inlines_loop$patina_loop_0'(_iter@3_0,
+                                              _total@1_0),
     _total@1_1.
 
 adder(_n@0_0) -> fun (_x@1_0) -> _x@1_0 + _n@0_0 end.

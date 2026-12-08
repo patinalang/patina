@@ -59,9 +59,9 @@ module 'Elixir.Patina.Loop01' ['__info__'/1,
     %% Line 11
     ( fun (_0) ->
 	  ( letrec
-		'$patina_label_1'/1 =
-		    fun (_X_count@0_2) ->
-			_X_count@0_2
+		'$patina_label_1'/0 =
+		    fun () ->
+			{}
 	    in  let <_14,_X_count@0_1> =
 		    ( letrec
 			  '$patina_label_0'/1 =
@@ -148,9 +148,8 @@ module 'Elixir.Patina.Loop01' ['__info__'/1,
 							     do  %% Line 24
 								 call 'io':'nl'
 								     ()
-								 apply '$patina_label_1'/1
-								     (%% Line 27
-								      _X_count@0_1)
+								 apply '$patina_label_1'/0
+								     ()
 						     <_12> when 'true' ->
 							 {}
 						   end,_X_count@0_1>

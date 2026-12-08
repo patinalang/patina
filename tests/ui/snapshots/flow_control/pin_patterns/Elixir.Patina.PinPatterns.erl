@@ -147,14 +147,12 @@ mutable_closure_pin(_actual@0_0, _initial@1_0) ->
 'loop_rebound_pin$patina_loop_0'(_expected@1_0,
                                  _target@0_0) ->
     case [] of
-        {'$patina_label_0', _jump_value@3_0, _expected@1_2} ->
-            {_jump_value@3_0, _expected@1_2};
+        {'$patina_label_0', _jump_value@3_0} -> _jump_value@3_0;
         _ ->
             case _target@0_0 of
                 _expected@1_0 ->
                     _branch_value@2_0 = begin
                                             '$patina_marker':jump('$patina_label_0',
-                                                                  _expected@1_0,
                                                                   _expected@1_0),
                                             []
                                         end,
@@ -168,7 +166,7 @@ mutable_closure_pin(_actual@0_0, _initial@1_0) ->
 
 loop_rebound_pin(_target@0_0) ->
     _expected@1_0 = 1,
-    {_jump_value@4_0, _expected@1_1} =
+    _jump_value@4_0 =
         'loop_rebound_pin$patina_loop_0'(_expected@1_0,
                                          _target@0_0),
     _jump_value@4_0.

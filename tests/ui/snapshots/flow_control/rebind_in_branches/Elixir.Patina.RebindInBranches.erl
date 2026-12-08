@@ -474,8 +474,7 @@ while_or(_n@0_0) ->
 'break_from_condition$patina_loop_0'(_n@2_0,
                                      _cond@0_0) ->
     case [] of
-        {'$patina_label_0', _jump_value@4_0, _n@2_3} ->
-            {_jump_value@4_0, _n@2_3};
+        {'$patina_label_0', _jump_value@4_0} -> _jump_value@4_0;
         _ ->
             case [] of
                 {'$patina_label_1', _n@2_1} -> {};
@@ -485,7 +484,6 @@ while_or(_n@0_0) ->
                             case begin _n@2_1 = _n@2_0 + 3, true end of
                                 true ->
                                     '$patina_marker':jump('$patina_label_0',
-                                                          _n@2_1,
                                                           _n@2_1),
                                     [];
                                 _ ->
@@ -504,16 +502,14 @@ while_or(_n@0_0) ->
                     end
             end,
             _n@2_2 = _n@2_1 + 1,
-            '$patina_marker':jump('$patina_label_0',
-                                  _n@2_2,
-                                  _n@2_2),
+            '$patina_marker':jump('$patina_label_0', _n@2_2),
             [],
             'break_from_condition$patina_loop_0'(_n@2_2, _cond@0_0)
     end.
 
 break_from_condition(_cond@0_0, _seed@1_0) ->
     _n@2_0 = _seed@1_0,
-    {_jump_value@5_0, _n@2_1} =
+    _jump_value@5_0 =
         'break_from_condition$patina_loop_0'(_n@2_0, _cond@0_0),
     _jump_value@5_0.
 
@@ -553,8 +549,7 @@ return_from_condition(_cond@0_0, _seed@1_0) ->
 'break_with_computed_value$patina_loop_0'(_n@2_0,
                                           _cond@0_0) ->
     case [] of
-        {'$patina_label_0', _jump_value@5_0, _n@2_3} ->
-            {_jump_value@5_0, _n@2_3};
+        {'$patina_label_0', _jump_value@5_0} -> _jump_value@5_0;
         _ ->
             case [] of
                 {'$patina_label_1', _n@2_1} -> {};
@@ -565,8 +560,7 @@ return_from_condition(_cond@0_0, _seed@1_0) ->
                                 true ->
                                     _jump_value@3_0 = _n@2_1 * 2,
                                     '$patina_marker':jump('$patina_label_0',
-                                                          _jump_value@3_0,
-                                                          _n@2_1),
+                                                          _jump_value@3_0),
                                     [];
                                 _ ->
                                     '$patina_marker':jump('$patina_label_1',
@@ -584,9 +578,7 @@ return_from_condition(_cond@0_0, _seed@1_0) ->
                     end
             end,
             _n@2_2 = _n@2_1 + 1,
-            '$patina_marker':jump('$patina_label_0',
-                                  _n@2_2,
-                                  _n@2_2),
+            '$patina_marker':jump('$patina_label_0', _n@2_2),
             [],
             'break_with_computed_value$patina_loop_0'(_n@2_2,
                                                       _cond@0_0)
@@ -594,7 +586,7 @@ return_from_condition(_cond@0_0, _seed@1_0) ->
 
 break_with_computed_value(_cond@0_0, _seed@1_0) ->
     _n@2_0 = _seed@1_0,
-    {_jump_value@6_0, _n@2_1} =
+    _jump_value@6_0 =
         'break_with_computed_value$patina_loop_0'(_n@2_0,
                                                   _cond@0_0),
     _jump_value@6_0.

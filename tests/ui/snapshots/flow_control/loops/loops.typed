@@ -511,3 +511,106 @@ fn loop_in_try(stop: int)
             int);
     ((result as int) + (1 as int) as int)
 } as int)
+
+fn overwrite_after_if_without_else(cond: bool)
+    ->
+        int ({
+    let mut x = (0 as int);
+    (loop {
+        (if (cond as bool) { (x = (1 as int) as int); } as ())
+        (x = (2 as int) as int);
+        (break as !);
+    } as ())
+    (x as int)
+} as int)
+
+fn read_unchanged_vars_after_loop()
+    ->
+        int ({
+    let a = (1 as int);
+    let b = (2 as int);
+    let c = (3 as int);
+    (loop { (break as !); } as ())
+    (((a as int) + (b as int) as int) + (c as int) as int)
+} as int)
+
+fn id(x: int) -> int ({ (x as int) } as int)
+
+fn unreachable_read_after_break(x: int)
+    ->
+        int ({
+    (loop { (break as !); ((id as fn(int) -> int {id})((x as int)) as int); }
+        as ())
+    (0 as int)
+} as int)
+
+fn break_outer_through_after(exit_outer: bool, seed: int, recipient: term)
+    ->
+        int ({
+    let mut total = (seed as int);
+    ('outer: loop {
+        ((total as int) += (1 as int) as int);
+        (try ({
+                (loop {
+                    (if (exit_outer as bool) { (break 'outer as !); } as ())
+                    (break as !);
+                } as ())
+            } as ())
+            after ({
+                ((erlang::send as
+                        fn(term, term) -> term)((recipient as term),
+                    (((a"cleanup" as atom), (total as int)) as (atom, int))) as
+                    term);
+            } as ()) as ())
+        ((total as int) += (2 as int) as int);
+        (break as !);
+    } as ())
+    (total as int)
+} as int)
+
+fn loop_in_closure_reads_captures(start: int, limit: int, offset: int)
+    ->
+        int ({
+    let run =
+        (|start: int|
+            ({
+                let mut i = (0 as int);
+                let mut total = (start as int);
+                (loop {
+                    (if ((i as int) >= (limit as int) as bool) {
+                        (break ((total as int) + (offset as int) as int) as !);
+                    } as ())
+                    ((i as int) += (1 as int) as int);
+                    ((total as int) += (i as int) as int);
+                } as int)
+            } as int) as
+            {closure@tests/ui/src/flow_control/loops.pt:502:15: 502:27});
+    ((run as
+            {closure@tests/ui/src/flow_control/loops.pt:502:15: 502:27})((start
+            as int)) as int)
+} as int)
+
+fn binary_size_pins_segment_in_loop(data: bin, add: int)
+    ->
+        int ({
+    let mut total = (0 as int);
+    (loop {
+        (if (let <<n: int(size = (8 as int)), _bytes: bin(size = (n as int))>>
+                = (data as bin) as bool) {
+            ((total as int) += ((n as int) + (add as int) as int) as int);
+        } as ())
+        (break as !);
+    } as ())
+    (total as int)
+} as int)
+
+fn pin_reassigned_var_after_loop(seed: int, actual: int)
+    ->
+        bool ({
+    let mut expected = (seed as int);
+    (loop { ((expected as int) += (1 as int) as int); (break as !); } as ())
+    (match (actual as int) {
+        ^expected => (true as bool),
+        _ => (false as bool),
+    } as bool)
+} as bool)

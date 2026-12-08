@@ -1,0 +1,12 @@
+warning: unreachable statement
+  --> tests/ui/src/flow_control/loops.pt:476:9
+   |
+LL |         break;
+   |         ----- any code following this expression is unreachable
+LL |         id(x);
+   |         ^^^^^^ unreachable statement
+   |
+   = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+
