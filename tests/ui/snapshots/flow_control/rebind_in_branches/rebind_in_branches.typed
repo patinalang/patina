@@ -275,3 +275,62 @@ fn while_or(n: int)
     } as ())
     (((i as int) * (100 as int) as int) + (steps as int) as int)
 } as int)
+
+extern mod erlang;
+
+fn break_from_condition(cond: bool, seed: int)
+    ->
+        int ({
+    let mut n = (seed as int);
+    (loop {
+        (if ((cond as bool) &&
+                ({ ((n as int) += (3 as int) as int); (true as bool) } as
+                    bool) as bool) {
+            (break (n as int) as !);
+        } as ())
+        ((n as int) += (1 as int) as int);
+        (break (n as int) as !);
+    } as int)
+} as int)
+
+fn return_from_condition(cond: bool, seed: int)
+    ->
+        int ({
+    let mut n = (seed as int);
+    (if ((cond as bool) &&
+            ({ ((n as int) += (3 as int) as int); (true as bool) } as bool) as
+            bool) {
+        (return (n as int) as !);
+    } as ())
+    ((n as int) + (1 as int) as int)
+} as int)
+
+fn break_with_computed_value(cond: bool, seed: int)
+    ->
+        int ({
+    let mut n = (seed as int);
+    (loop {
+        (if ((cond as bool) &&
+                ({ ((n as int) += (3 as int) as int); (true as bool) } as
+                    bool) as bool) {
+            (break ((n as int) * (2 as int) as int) as !);
+        } as ())
+        ((n as int) += (1 as int) as int);
+        (break (n as int) as !);
+    } as int)
+} as int)
+
+fn return_after_send(cond: bool, seed: int, recipient: term)
+    ->
+        int ({
+    let mut n = (seed as int);
+    (if ((cond as bool) &&
+            ({ ((n as int) += (3 as int) as int); (true as bool) } as bool) as
+            bool) {
+        ((erlang::send as
+                fn(term, term) -> term)((recipient as term),
+            (a"before_return" as atom)) as term);
+        (return (n as int) as !);
+    } as ())
+    ((n as int) + (1 as int) as int)
+} as int)

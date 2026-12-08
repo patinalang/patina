@@ -101,4 +101,26 @@ defmodule RebindInBranchesTest do
     assert RebindInBranches.while_or(5) == 503
     assert RebindInBranches.while_or(0) == 301
   end
+
+  test "break carries the value from a short-circuit condition that rebinds it" do
+    assert RebindInBranches.break_from_condition(true, 10) == 13
+    assert RebindInBranches.break_from_condition(false, 10) == 11
+  end
+
+  test "return carries the value from a short-circuit condition that rebinds it" do
+    assert RebindInBranches.return_from_condition(true, 10) == 13
+    assert RebindInBranches.return_from_condition(false, 10) == 11
+  end
+
+  test "break can compute its value after a short-circuit condition" do
+    assert RebindInBranches.break_with_computed_value(true, 10) == 26
+    assert RebindInBranches.break_with_computed_value(false, 10) == 11
+  end
+
+  test "return preserves a side effect after a short-circuit condition" do
+    assert RebindInBranches.return_after_send(true, 10, self()) == 13
+    assert_received :before_return
+    assert RebindInBranches.return_after_send(false, 10, self()) == 11
+    refute_received :before_return
+  end
 end

@@ -582,6 +582,7 @@ rewrite(Expr, Table) ->
         case cerl:type(Expr) of
             call -> rewrite_call(Expr, Table);
             seq -> rewrite_seq(Expr);
+            values -> rewrite_values(Expr);
             'case' -> rewrite_case(Expr);
             apply -> rewrite_apply(Expr, Table);
             'try' -> rewrite_try(Expr, Table);
@@ -639,6 +640,31 @@ rewrite_seq(Expr) ->
         %% `do Jump Rest`: `Rest` cannot run.
         true -> cerl:seq_arg(Expr);
         false -> Expr
+    end.
+
+rewrite_values(Expr) ->
+    %% In some cases, Jump can end up in a result, such as `<case Jump, X, Y>`.
+    maybe
+        [Result, _ | _] ?= cerl:values_es(Expr),
+        true ?= never_returns(Result),
+
+        Result
+    else
+        _ -> Expr
+    end.
+
+never_returns(Expr) ->
+    case cerl:type(Expr) of
+        apply -> is_jump(Expr);
+        'case' ->
+            lists:all(
+                fun(Clause) -> never_returns(cerl:clause_body(Clause)) end,
+                cerl:case_clauses(Expr)
+            );
+        'let' -> never_returns(cerl:let_body(Expr));
+        seq -> never_returns(cerl:seq_body(Expr));
+        primop -> cerl:atom_val(cerl:primop_name(Expr)) =:= match_fail;
+        _ -> false
     end.
 
 %% Rewrites a Join's `case` into its body wrapped with a letrec.

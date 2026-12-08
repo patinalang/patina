@@ -245,3 +245,44 @@ pub fn while_or(n: int) -> int {
     }
     i * 100 + steps
 }
+
+extern mod erlang;
+
+pub fn break_from_condition(cond: bool, seed: int) -> int {
+    let mut n = seed;
+    loop {
+        if cond && { n += 3; true } {
+            break n;
+        }
+        n += 1;
+        break n;
+    }
+}
+
+pub fn return_from_condition(cond: bool, seed: int) -> int {
+    let mut n = seed;
+    if cond && { n += 3; true } {
+        return n;
+    }
+    n + 1
+}
+
+pub fn break_with_computed_value(cond: bool, seed: int) -> int {
+    let mut n = seed;
+    loop {
+        if cond && { n += 3; true } {
+            break n * 2;
+        }
+        n += 1;
+        break n;
+    }
+}
+
+pub fn return_after_send(cond: bool, seed: int, recipient: term) -> int {
+    let mut n = seed;
+    if cond && { n += 3; true } {
+        erlang::send(recipient, a"before_return");
+        return n;
+    }
+    n + 1
+}

@@ -27,7 +27,11 @@
          and_or_right/3,
          or_then_and/3,
          and_then_or/3,
-         while_or/1]).
+         while_or/1,
+         break_from_condition/2,
+         return_from_condition/2,
+         break_with_computed_value/2,
+         return_after_send/3]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -466,3 +470,166 @@ while_or(_n@0_0) ->
                                                     _steps@2_0,
                                                     _n@0_0),
     _i@1_1 * 100 + _steps@2_1.
+
+'break_from_condition$patina_loop_0'(_n@2_0,
+                                     _cond@0_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@4_0, _n@2_3} ->
+            {_jump_value@4_0, _n@2_3};
+        _ ->
+            case [] of
+                {'$patina_label_1', _n@2_1} -> {};
+                _ ->
+                    case _cond@0_0 of
+                        true ->
+                            case begin _n@2_1 = _n@2_0 + 3, true end of
+                                true ->
+                                    '$patina_marker':jump('$patina_label_0',
+                                                          _n@2_1,
+                                                          _n@2_1),
+                                    [];
+                                _ ->
+                                    '$patina_marker':jump('$patina_label_1',
+                                                          _n@2_1),
+                                    []
+                            end;
+                        _ ->
+                            _branch_value@3_0 = begin
+                                                    '$patina_marker':jump('$patina_label_1',
+                                                                          _n@2_0),
+                                                    []
+                                                end,
+                            _n@2_1 = _n@2_0,
+                            _branch_value@3_0
+                    end
+            end,
+            _n@2_2 = _n@2_1 + 1,
+            '$patina_marker':jump('$patina_label_0',
+                                  _n@2_2,
+                                  _n@2_2),
+            [],
+            'break_from_condition$patina_loop_0'(_n@2_2, _cond@0_0)
+    end.
+
+break_from_condition(_cond@0_0, _seed@1_0) ->
+    _n@2_0 = _seed@1_0,
+    {_jump_value@5_0, _n@2_1} =
+        'break_from_condition$patina_loop_0'(_n@2_0, _cond@0_0),
+    _jump_value@5_0.
+
+return_from_condition(_cond@0_0, _seed@1_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@4_0} -> _jump_value@4_0;
+        _ ->
+            _n@2_0 = _seed@1_0,
+            case [] of
+                {'$patina_label_1', _n@2_1} -> {};
+                _ ->
+                    case _cond@0_0 of
+                        true ->
+                            case begin _n@2_1 = _n@2_0 + 3, true end of
+                                true ->
+                                    '$patina_marker':jump('$patina_label_0',
+                                                          _n@2_1),
+                                    [];
+                                _ ->
+                                    '$patina_marker':jump('$patina_label_1',
+                                                          _n@2_1),
+                                    []
+                            end;
+                        _ ->
+                            _branch_value@3_0 = begin
+                                                    '$patina_marker':jump('$patina_label_1',
+                                                                          _n@2_0),
+                                                    []
+                                                end,
+                            _n@2_1 = _n@2_0,
+                            _branch_value@3_0
+                    end
+            end,
+            _n@2_1 + 1
+    end.
+
+'break_with_computed_value$patina_loop_0'(_n@2_0,
+                                          _cond@0_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@5_0, _n@2_3} ->
+            {_jump_value@5_0, _n@2_3};
+        _ ->
+            case [] of
+                {'$patina_label_1', _n@2_1} -> {};
+                _ ->
+                    case _cond@0_0 of
+                        true ->
+                            case begin _n@2_1 = _n@2_0 + 3, true end of
+                                true ->
+                                    _jump_value@3_0 = _n@2_1 * 2,
+                                    '$patina_marker':jump('$patina_label_0',
+                                                          _jump_value@3_0,
+                                                          _n@2_1),
+                                    [];
+                                _ ->
+                                    '$patina_marker':jump('$patina_label_1',
+                                                          _n@2_1),
+                                    []
+                            end;
+                        _ ->
+                            _branch_value@4_0 = begin
+                                                    '$patina_marker':jump('$patina_label_1',
+                                                                          _n@2_0),
+                                                    []
+                                                end,
+                            _n@2_1 = _n@2_0,
+                            _branch_value@4_0
+                    end
+            end,
+            _n@2_2 = _n@2_1 + 1,
+            '$patina_marker':jump('$patina_label_0',
+                                  _n@2_2,
+                                  _n@2_2),
+            [],
+            'break_with_computed_value$patina_loop_0'(_n@2_2,
+                                                      _cond@0_0)
+    end.
+
+break_with_computed_value(_cond@0_0, _seed@1_0) ->
+    _n@2_0 = _seed@1_0,
+    {_jump_value@6_0, _n@2_1} =
+        'break_with_computed_value$patina_loop_0'(_n@2_0,
+                                                  _cond@0_0),
+    _jump_value@6_0.
+
+return_after_send(_cond@0_0, _seed@1_0,
+                  _recipient@2_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@5_0} -> _jump_value@5_0;
+        _ ->
+            _n@3_0 = _seed@1_0,
+            case [] of
+                {'$patina_label_1', _n@3_1} -> {};
+                _ ->
+                    case _cond@0_0 of
+                        true ->
+                            case begin _n@3_1 = _n@3_0 + 3, true end of
+                                true ->
+                                    erlang:send(_recipient@2_0, before_return),
+                                    '$patina_marker':jump('$patina_label_0',
+                                                          _n@3_1),
+                                    [];
+                                _ ->
+                                    '$patina_marker':jump('$patina_label_1',
+                                                          _n@3_1),
+                                    []
+                            end;
+                        _ ->
+                            _branch_value@4_0 = begin
+                                                    '$patina_marker':jump('$patina_label_1',
+                                                                          _n@3_0),
+                                                    []
+                                                end,
+                            _n@3_1 = _n@3_0,
+                            _branch_value@4_0
+                    end
+            end,
+            _n@3_1 + 1
+    end.
