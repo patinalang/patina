@@ -38,12 +38,15 @@ main() ->
                                         _element@3_0 = io_lib:format("~ktp",
                                                                      [begin
                                                                           _point@2_0 =
-                                                                              ('Elixir.Patina.Repr08.Point':'__struct__'())#{x
-                                                                                                                                 :=
-                                                                                                                                 1,
-                                                                                                                             y
-                                                                                                                                 :=
-                                                                                                                                 2},
+                                                                              #{'__struct__'
+                                                                                    =>
+                                                                                    'Elixir.Patina.Repr08.Point',
+                                                                                x
+                                                                                    =>
+                                                                                    1,
+                                                                                y
+                                                                                    =>
+                                                                                    2},
                                                                           _point@2_0
                                                                       end]),
                                         [_element@3_0]

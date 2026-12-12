@@ -2,7 +2,7 @@ use rustc_data_structures::smallvec::SmallVec;
 use rustc_hir::def_id::DefId;
 use rustc_middle::erl::etir::{self, AdtRepr, PatternInput};
 use rustc_middle::erl::shape::ErlShape;
-use rustc_middle::erl::{ErlCallKind, ErlCallTarget, ErlModuleResolution};
+use rustc_middle::erl::{ErlCallTarget, ErlModuleResolution};
 use rustc_middle::{span_bug, ty};
 use rustc_span::{Ident, Span, Symbol, kw, sym};
 
@@ -247,28 +247,23 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
     ) -> eaf::Expr<'arena> {
         let afb = &self.translator.afb;
 
-        let base = match adt.base {
-            None => {
-                let fn_atom = afb.expr_atom(expr.span, sym::__struct__);
+        let base = adt.base.map(|base| self.translate_expr(base));
+        let module = self.resolve_module_name(expr.span, adt_def_id, variant);
 
-                match self.resolve_extern_module_name(expr.span, adt_def_id, variant) {
-                    Some(module) => {
-                        let mod_expr = afb.expr_atom(expr.span, module);
-                        afb.expr_remote_call(expr.span, mod_expr, fn_atom, [])
-                    }
-                    None => afb.expr_local_call(expr.span, fn_atom, []),
-                }
-            }
-            Some(base) => self.translate_expr(base),
-        };
-
-        let updates = adt.fields.iter().map(|field| {
+        let fields = adt.fields.iter().map(|field| {
             let value = self.translate_expr(field.value);
             let key = afb.expr_atom(self.etir[field.value].span, field.name);
             (key, value)
         });
 
-        afb.expr_map_update_exact(expr.span, base, updates)
+        match base {
+            None => {
+                let struct_key = afb.expr_atom(expr.span, sym::__struct__);
+                let struct_val = afb.expr_atom(expr.span, module);
+                afb.expr_map(expr.span, std::iter::once((struct_key, struct_val)).chain(fields))
+            }
+            Some(base) => afb.expr_map_update_exact(expr.span, base, fields),
+        }
     }
 
     fn translate_native_record(
@@ -455,26 +450,6 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
             tcx.erl_definition_module(self.owner).map(|module_id| tcx.erl_module_name(module_id));
 
         (current_module != Some(record_module)).then_some(record_module)
-    }
-
-    fn resolve_extern_module_name(
-        &mut self,
-        span: Span,
-        adt_def_id: DefId,
-        variant_def_id: DefId,
-    ) -> Option<Symbol> {
-        let tcx = self.tcx();
-
-        let target =
-            ErlCallTarget::Constructor { nominal_type: adt_def_id, variant: variant_def_id };
-        let call_kind = tcx
-            .erl_module_for_target(self.owner, target)
-            .and_then(|module| tcx.erl_call_kind(self.owner, module, false))
-            .unwrap_or_else(|| span_bug!(span, "adt constructor didn't classify"));
-
-        // adt construction is always local if possible
-        (call_kind == ErlCallKind::Extern)
-            .then(|| self.resolve_module_name(span, adt_def_id, variant_def_id))
     }
 
     /// Shallow Erlang guard tests which recognize `shape`.

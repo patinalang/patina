@@ -47,28 +47,32 @@ fields() ->
     _x@0_0 = 'Elixir.Patina.SideEffects':effect(x, 10),
     _y@1_0 = 'Elixir.Patina.SideEffects':effect(y, 20),
     _z@2_0 = 'Elixir.Patina.SideEffects':effect(z, 30),
-    ('__struct__'())#{x := _x@0_0, y := _y@1_0,
-                      z := _z@2_0}.
+    #{'__struct__' =>
+          'Elixir.Patina.SideEffects.ElixirRecord',
+      x => _x@0_0, y => _y@1_0, z => _z@2_0}.
 
 base() ->
     _field_base@0_0 =
         'Elixir.Patina.SideEffects':effect(base,
-                                           ('__struct__'())#{x := 1, y := 2,
-                                                             z := 3}),
+                                           #{'__struct__' =>
+                                                 'Elixir.Patina.SideEffects.ElixirRecord',
+                                             x => 1, y => 2, z => 3}),
     _field_base@0_0#{}.
 
 update() ->
     _field_base@0_0 =
         'Elixir.Patina.SideEffects':effect(base,
-                                           ('__struct__'())#{x := 1, y := 2,
-                                                             z := 3}),
+                                           #{'__struct__' =>
+                                                 'Elixir.Patina.SideEffects.ElixirRecord',
+                                             x => 1, y => 2, z => 3}),
     _field_base@0_0#{x := 10}.
 
 mixed() ->
     _field_base@0_0 =
         'Elixir.Patina.SideEffects':effect(base,
-                                           ('__struct__'())#{x := 1, y := 2,
-                                                             z := 3}),
+                                           #{'__struct__' =>
+                                                 'Elixir.Patina.SideEffects.ElixirRecord',
+                                             x => 1, y => 2, z => 3}),
     _x@1_0 = 'Elixir.Patina.SideEffects':effect(x, 10),
     _z@2_0 = 'Elixir.Patina.SideEffects':effect(z, 30),
     _field_base@0_0#{x := _x@1_0, z := _z@2_0}.
@@ -76,8 +80,9 @@ mixed() ->
 replace() ->
     _field_base@0_0 =
         'Elixir.Patina.SideEffects':effect(base,
-                                           ('__struct__'())#{x := 1, y := 2,
-                                                             z := 3}),
+                                           #{'__struct__' =>
+                                                 'Elixir.Patina.SideEffects.ElixirRecord',
+                                             x => 1, y => 2, z => 3}),
     _x@1_0 = 'Elixir.Patina.SideEffects':effect(x, 10),
     _y@2_0 = 'Elixir.Patina.SideEffects':effect(y, 20),
     _z@3_0 = 'Elixir.Patina.SideEffects':effect(z, 30),

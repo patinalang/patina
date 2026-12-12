@@ -63,10 +63,9 @@ degrees(_value@0_0) -> _value@0_0.
 integer(_value@0_0) -> _value@0_0.
 
 point(_x@0_0, _y@1_0) ->
-    _0@2_0 =
-        ('Elixir.Patina.ReprTransparent.Point':'__struct__'())#{x
-                                                                    := _x@0_0,
-                                                                y := _y@1_0},
+    _0@2_0 = #{'__struct__' =>
+                   'Elixir.Patina.ReprTransparent.Point',
+               x => _x@0_0, y => _y@1_0},
     _0@2_0.
 
 classify(_value@0_0) ->

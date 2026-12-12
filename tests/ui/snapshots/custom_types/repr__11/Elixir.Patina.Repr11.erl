@@ -27,12 +27,13 @@ main() ->
     io:put_chars(begin
                      _element@1_0 = begin
                                         _element@0_0 = io_lib:format("~ktp",
-                                                                     [('Elixir.Patina.Repr11.Point':'__struct__'())#{x
-                                                                                                                         :=
-                                                                                                                         5.2,
-                                                                                                                     y
-                                                                                                                         :=
-                                                                                                                         4.0e-1}]),
+                                                                     [#{'__struct__'
+                                                                            =>
+                                                                            'Elixir.Patina.Repr11.Point',
+                                                                        x =>
+                                                                            5.2,
+                                                                        y =>
+                                                                            4.0e-1}]),
                                         [_element@0_0]
                                     end,
                      [_element@1_0]

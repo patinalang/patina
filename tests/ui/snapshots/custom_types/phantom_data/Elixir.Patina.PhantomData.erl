@@ -228,9 +228,9 @@ tagged_pair_update(_value@0_0) ->
     erlang:setelement(3, _value@0_0, 99).
 
 elixir_point(_x@0_0, _y@1_0) ->
-    ('Elixir.Patina.PhantomData.ElixirPoint':'__struct__'())#{x
-                                                                  := _x@0_0,
-                                                              y := _y@1_0}.
+    #{'__struct__' =>
+          'Elixir.Patina.PhantomData.ElixirPoint',
+      x => _x@0_0, y => _y@1_0}.
 
 elixir_point_sum(_value@0_0) ->
     #{'__struct__' :=

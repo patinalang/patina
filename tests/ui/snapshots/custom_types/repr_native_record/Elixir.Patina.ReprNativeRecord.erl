@@ -42,7 +42,8 @@ overridden_unit() ->
     'Elixir.Patina.ReprNativeRecord.MixedEnum':'$patina_constructor__RecordUnit'().
 
 elixir_unit() ->
-    ('Elixir.Patina.ReprNativeRecord.ElixirUnit':'__struct__'())#{}.
+    #{'__struct__' =>
+          'Elixir.Patina.ReprNativeRecord.ElixirUnit'}.
 
 record_struct() ->
     'Elixir.Patina.ReprNativeRecord.NativeRecordStruct':'$patina_constructor__NativeRecordStruct'(10,
