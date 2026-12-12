@@ -16,39 +16,40 @@ use core::prelude::*;
 
 extern mod erlang;
 
-#[attr = Repr {reprs: [Tagged], modifiers: [TagStyle(SnakeCase)]}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(Newtype,
+ErlEnumShape {shape: Tagged}), TagStyle(SnakeCase)]}]
 enum TermToBinaryOpts {
     Compressed(int),
-    #[attr = Repr {reprs: [Atom],
-    modifiers: []}]
     Deterministic,
     MinorVersion(int),
-    #[attr = Repr {reprs: [Atom],
-    modifiers: []}]
     Local,
 }
 
 fn main() ({
+    use TermToBinaryOpts::*;
+
     let opts: [TermToBinaryOpts] =
-        ([(Deterministic as {type error}),
-                ((MinorVersion as {type error})((2 as int)) as {type error})]
-            as [{type error}]);
+        ([(Deterministic as TermToBinaryOpts),
+                ((MinorVersion as
+                        fn(int) -> TermToBinaryOpts {TermToBinaryOpts::MinorVersion})((2
+                        as int)) as TermToBinaryOpts)] as [TermToBinaryOpts]);
     // [a"deterministic", (a"minor_version", 2)]
 
     // <<131, 97, 42>>
     ({
         ((::core::io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::debug as
-                                    fn(term) -> term)(((opts as {type error}) as term as
-                                    {type error})) as term)] as [term])] as [[term]])) as term);
+                                    fn(term) -> term)(((opts as [TermToBinaryOpts]) as term as
+                                    term)) as term)] as [term])] as [[term]])) as term);
         ((::core::io::nl as fn() -> term)() as term);
     } as ());
     ({
         ((::core::io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::debug as
                                     fn(term) -> term)(((erlang::term_to_binary as
-                                        fn(term, term) -> term)((42 as int), (opts as {type error}))
-                                    as term)) as term)] as [term])] as [[term]])) as term);
+                                        fn(term, term) -> term)((42 as int),
+                                    (opts as [TermToBinaryOpts])) as term)) as term)] as
+                        [term])] as [[term]])) as term);
         ((::core::io::nl as fn() -> term)() as term);
     } as ());
 } as ())

@@ -1,5 +1,5 @@
 -file("tests/ui/src/custom_types/repr_patina_default.pt",
-      88).
+      76).
 
 -module('Elixir.Patina.ReprPatinaDefault.Unit').
 

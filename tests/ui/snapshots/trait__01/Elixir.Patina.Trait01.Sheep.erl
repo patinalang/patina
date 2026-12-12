@@ -6,10 +6,9 @@
 
 -import(erlang, [is_record/3]).
 
--export_record(['Sheep']).
+-export_record([]).
 
 -export(['__info__'/1,
-         '$patina_constructor__Sheep'/2,
          shear/1,
          'trait__01::Animal::new'/2,
          'trait__01::Animal::name'/2,
@@ -30,12 +29,7 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
--record #'Sheep'{naked, name}.
-
-'$patina_constructor__Sheep'(_naked@0_0, _name@1_0) ->
-    #'Sheep'{naked = _naked@0_0, name = _name@1_0}.
-
-is_naked(_self@0_0) -> _self@0_0#'Sheep'.naked.
+is_naked(_self@0_0) -> erlang:element(2, _self@0_0).
 
 shear(_self@0_0) ->
     _witness_Animal@1_0 =
@@ -57,24 +51,24 @@ shear(_self@0_0) ->
         _ ->
             io:put_chars(begin
                              _element@5_0 = begin
-                                                _element@4_0 =
-                                                    _self@0_0#'Sheep'.name,
+                                                _element@4_0 = erlang:element(3,
+                                                                              _self@0_0),
                                                 [_element@4_0,
                                                  <<" gets a haircut!"/utf8>>]
                                             end,
                              [_element@5_0]
                          end),
             io:nl(),
-            _self@0_0#'Sheep'{naked = true}
+            erlang:setelement(2, _self@0_0, true)
     end.
 
 'trait__01::Animal::new'(_witness_Animal@0_0,
                          _name@1_0) ->
-    #'Sheep'{naked = false, name = _name@1_0}.
+    {'Elixir.Patina.Trait01.Sheep', false, _name@1_0}.
 
 'trait__01::Animal::name'(_witness_Animal@0_0,
                           _self@1_0) ->
-    _self@1_0#'Sheep'.name.
+    erlang:element(3, _self@1_0).
 
 'trait__01::Animal::noise'(_witness_Animal@0_0,
                            _self@1_0) ->
@@ -87,7 +81,8 @@ shear(_self@0_0) ->
                           _self@1_0) ->
     io:put_chars(begin
                      _element@4_0 = begin
-                                        _element@2_0 = _self@1_0#'Sheep'.name,
+                                        _element@2_0 = erlang:element(3,
+                                                                      _self@1_0),
                                         _element@3_0 =
                                             'trait__01::Animal::noise'(_witness_Animal@0_0,
                                                                        _self@1_0),

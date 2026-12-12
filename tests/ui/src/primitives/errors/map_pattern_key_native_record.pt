@@ -1,3 +1,4 @@
+#[repr(native_record)]
 pub struct Point {
     pub x: int,
     pub y: int,

@@ -16,19 +16,16 @@ use core::prelude::*;
 
 extern mod erlang;
 
-#[repr(tagged, tag_style = "snake_case")]
+#[repr(newtype = "tagged", tag_style = "snake_case")]
 pub enum TermToBinaryOpts {
     Compressed(int),
-
-    #[repr(atom)]
     Deterministic,
     MinorVersion(int),
-
-    #[repr(atom)]
     Local,
 }
 
 pub fn main() {
+    use TermToBinaryOpts::*;
     let opts: [TermToBinaryOpts] = [Deterministic, MinorVersion(2)];
     // [a"deterministic", (a"minor_version", 2)]
 

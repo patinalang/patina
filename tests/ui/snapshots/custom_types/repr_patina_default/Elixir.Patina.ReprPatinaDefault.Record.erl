@@ -1,5 +1,5 @@
 -file("tests/ui/src/custom_types/repr_patina_default.pt",
-      90).
+      78).
 
 -module('Elixir.Patina.ReprPatinaDefault.Record').
 
@@ -7,10 +7,9 @@
 
 -import(erlang, [is_record/3]).
 
--export_record(['Record']).
+-export_record([]).
 
--export(['__info__'/1,
-         '$patina_constructor__Record'/2]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -24,8 +23,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
--record #'Record'{value, label}.
-
-'$patina_constructor__Record'(_value@0_0, _label@1_0) ->
-    #'Record'{value = _value@0_0, label = _label@1_0}.

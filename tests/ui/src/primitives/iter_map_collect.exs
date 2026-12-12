@@ -74,7 +74,12 @@ defmodule IterMapCollectTest do
   end
 
   test "intersperse is lazy, but looks one item ahead before a separator" do
-    for {n, taken, mapped} <- [{0, [], []}, {1, [1], [1]}, {2, [1, 0], [1, 2]}, {3, [1, 0, 2], [1, 2]}] do
+    for {n, taken, mapped} <- [
+          {0, [], []},
+          {1, [1], [1]},
+          {2, [1, 0], [1, 2]},
+          {3, [1, 0, 2], [1, 2]}
+        ] do
       Process.get_keys(true) |> Enum.each(&Process.delete/1)
       assert IterMapCollect.take_interspersed_and_log_mapped([1, 2, 3], n) == taken
       assert Enum.sort(Process.get_keys(true)) == mapped

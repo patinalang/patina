@@ -22,7 +22,8 @@ struct StructHTTPStyle {
 #[attr = Repr {reprs: [Tagged], modifiers: [Tag("custom_unit")]}]
 struct Unit;
 
-#[attr = Repr {reprs: [Tagged], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Tagged})]}]
 enum TaggedEnum {
     Unit,
     TupleValue(int),
@@ -35,7 +36,8 @@ enum TaggedEnum {
     AtomOverride,
 }
 
-#[attr = Repr {reprs: [Tagged], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Tagged})]}]
 enum ResultShape<T, E> {
     #[attr = Repr {reprs: [],
     modifiers: [Tag("ok")]}]

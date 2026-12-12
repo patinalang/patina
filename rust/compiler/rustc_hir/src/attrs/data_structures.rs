@@ -172,12 +172,42 @@ pub enum ReprAttr {
     NativeRecord,
 }
 
+#[derive(PartialEq, Eq, Debug, Encodable, Decodable, Copy, Clone, StableHash, PrintAttribute)]
+pub enum ErlEnumShapeKey {
+    /// `unit = "..."`: variants without runtime fields.
+    Unit,
+    /// `newtype = "..."`: variants with a single runtime field.
+    Newtype,
+    /// `multi = "..."`: variants with more than one runtime field.
+    Multi,
+    /// `all = "..."`: every variant; excludes the other keys.
+    All,
+}
+
+impl ErlEnumShapeKey {
+    pub fn name(self) -> &'static str {
+        match self {
+            ErlEnumShapeKey::Unit => "unit",
+            ErlEnumShapeKey::Newtype => "newtype",
+            ErlEnumShapeKey::Multi => "multi",
+            ErlEnumShapeKey::All => "all",
+        }
+    }
+}
+
+#[derive(PartialEq, Debug, Encodable, Decodable, Copy, Clone, StableHash, PrintAttribute)]
+pub struct ErlEnumShape {
+    pub shape: ReprAttr,
+    pub transparent_fallback: Option<ReprAttr>,
+}
+
 #[derive(PartialEq, Debug, Encodable, Decodable, Copy, Clone, StableHash, PrintAttribute)]
 pub enum ReprAttrModifier {
     DynamicWrap,
     Tag(Symbol),
     TagStyle(ErlTagStyle),
     RecordModule(Symbol),
+    EnumShape(ErlEnumShapeKey, ErlEnumShape),
 }
 
 pub enum TransparencyError {

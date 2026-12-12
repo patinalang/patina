@@ -1,0 +1,106 @@
+error: invalid `unit` representation for `enum`
+  --> tests/ui/src/custom_types/errors/repr_enum_shape.pt:8:8
+   |
+LL | #[repr(unit = "transparent", newtype = "atom", multi = "transparent")]
+   |        ^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: valid `unit` representations are `"atom"`, `"tagged"`, and `"native_record"`
+
+error: invalid `newtype` representation for `enum`
+  --> tests/ui/src/custom_types/errors/repr_enum_shape.pt:8:30
+   |
+LL | #[repr(unit = "transparent", newtype = "atom", multi = "transparent")]
+   |                              ^^^^^^^^^^^^^^^^
+   |
+   = help: valid `newtype` representations are `"transparent"`, `"transparent/tagged"`, `"transparent/native_record"`, `"tagged"`, and `"native_record"`
+
+error: invalid `multi` representation for `enum`
+  --> tests/ui/src/custom_types/errors/repr_enum_shape.pt:8:48
+   |
+LL | #[repr(unit = "transparent", newtype = "atom", multi = "transparent")]
+   |                                                ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: valid `multi` representations are `"tagged"` and `"native_record"`
+
+error: invalid `all` representation for `enum`
+  --> tests/ui/src/custom_types/errors/repr_enum_shape.pt:15:8
+   |
+LL | #[repr(all = "transparent/tagged")]
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: valid `all` representations are `"atom"`, `"tagged"`, `"native_record"`, and `"transparent"`
+
+error: invalid `newtype` representation for `enum`
+  --> tests/ui/src/custom_types/errors/repr_enum_shape.pt:20:8
+   |
+LL | #[repr(newtype = "transparent/atom")]
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: valid `newtype` representations are `"transparent"`, `"transparent/tagged"`, `"transparent/native_record"`, `"tagged"`, and `"native_record"`
+
+error: invalid `newtype` representation for `enum`
+  --> tests/ui/src/custom_types/errors/repr_enum_shape.pt:25:8
+   |
+LL | #[repr(newtype = "tagged/native_record")]
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: valid `newtype` representations are `"transparent"`, `"transparent/tagged"`, `"transparent/native_record"`, `"tagged"`, and `"native_record"`
+
+error: invalid `multi` representation for `enum`
+  --> tests/ui/src/custom_types/errors/repr_enum_shape.pt:30:8
+   |
+LL | #[repr(multi = "bogus")]
+   |        ^^^^^^^^^^^^^^^
+   |
+   = help: valid `multi` representations are `"tagged"` and `"native_record"`
+
+error: `enum`'s `unit` representation hint requires a value
+  --> tests/ui/src/custom_types/errors/repr_enum_shape.pt:35:8
+   |
+LL | #[repr(unit)]
+   |        ^^^^
+   |
+   = help: valid values are `"atom"`, `"tagged"`, and `"native_record"`, e.g. `unit = "tagged"`
+
+error[E0539]: malformed `repr` attribute input
+  --> tests/ui/src/custom_types/errors/repr_enum_shape.pt:40:1
+   |
+LL | #[repr(newtype = 1)]
+   | ^^^^^^^^^^^^^^^^^-^^
+   |                  |
+   |                  expected a string literal here
+
+error: this representation hint is not allowed on enums
+  --> tests/ui/src/custom_types/errors/repr_enum_shape.pt:3:8
+   |
+LL |   #[repr(tagged)]
+   |          ^^^^^^ invalid on an enum
+LL | / enum TaggedEnum {
+LL | |     Value(int),
+LL | | }
+   | |_- enum
+   |
+   = help: use `#[repr(all = "tagged")]` for all variants
+   = note: `unit`, `newtype`, and `multi` (instead of `all`) select variants by their number of runtime fields
+   = note: `#[repr(tagged)]` can be applied to individual variants
+
+error[E0517]: attribute should be applied to an enum
+  --> tests/ui/src/custom_types/errors/repr_enum_shape.pt:45:8
+   |
+LL | #[repr(multi = "tagged")]
+   |        ^^^^^^^^^^^^^^^^
+LL | struct OnStruct(int, int);
+   | -------------------------- not an enum
+
+error[E0517]: attribute should be applied to an enum
+  --> tests/ui/src/custom_types/errors/repr_enum_shape.pt:49:12
+   |
+LL |     #[repr(unit = "tagged")]
+   |            ^^^^^^^^^^^^^^^
+LL |     Unit,
+   |     ---- not an enum
+
+error: aborting due to 12 previous errors
+
+Some errors have detailed explanations: E0517, E0539.
+For more information about an error, try `rustc --explain E0517`.

@@ -159,7 +159,8 @@ fn lookup_exact_map_key(map: #{#{int => int} => int}, k: int)
     } as int)
 } as int)
 
-#[attr = Repr {reprs: [Tagged], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Tagged})]}]
 enum Shape { Square(int), Point, }
 
 fn lookup_enum_key(map: #{Shape => int}, side: int)

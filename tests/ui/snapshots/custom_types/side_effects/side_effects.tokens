@@ -195,10 +195,6 @@ Comma
 Whitespace
 CloseBrace
 Whitespace
-Ident
-Whitespace
-Ident
-Whitespace
 CloseBrace
 Whitespace
 LineComment { doc_style: None }
@@ -257,10 +253,6 @@ CloseParen
 Whitespace
 CloseBrace
 Whitespace
-Ident
-Whitespace
-Ident
-Whitespace
 CloseBrace
 Whitespace
 Ident
@@ -322,10 +314,6 @@ CloseBrace
 CloseParen
 Whitespace
 CloseBrace
-Whitespace
-Ident
-Whitespace
-Ident
 Whitespace
 CloseBrace
 Whitespace
@@ -406,10 +394,6 @@ CloseBrace
 CloseParen
 Whitespace
 CloseBrace
-Whitespace
-Ident
-Whitespace
-Ident
 Whitespace
 CloseBrace
 Whitespace
@@ -504,10 +488,6 @@ CloseBrace
 CloseParen
 Whitespace
 CloseBrace
-Whitespace
-Ident
-Whitespace
-Ident
 Whitespace
 CloseBrace
 Whitespace
@@ -639,10 +619,6 @@ CloseParen
 Whitespace
 CloseBrace
 Whitespace
-Ident
-Whitespace
-Ident
-Whitespace
 CloseBrace
 Whitespace
 Ident
@@ -684,10 +660,6 @@ CloseBrace
 CloseParen
 Whitespace
 CloseBrace
-Whitespace
-Ident
-Whitespace
-Ident
 Whitespace
 CloseBrace
 Whitespace
@@ -736,10 +708,6 @@ CloseBrace
 CloseParen
 Whitespace
 CloseBrace
-Whitespace
-Ident
-Whitespace
-Ident
 Whitespace
 CloseBrace
 Whitespace
@@ -794,10 +762,6 @@ CloseBrace
 CloseParen
 Whitespace
 CloseBrace
-Whitespace
-Ident
-Whitespace
-Ident
 Whitespace
 CloseBrace
 Whitespace
@@ -862,10 +826,6 @@ CloseParen
 Whitespace
 CloseBrace
 Whitespace
-Ident
-Whitespace
-Ident
-Whitespace
 CloseBrace
 Whitespace
 CloseBrace
@@ -875,6 +835,10 @@ OpenBracket
 Ident
 OpenParen
 Ident
+Whitespace
+Eq
+Whitespace
+Literal { kind: Str { terminated: true }, suffix_start: 13 }
 CloseParen
 CloseBracket
 Whitespace
@@ -967,10 +931,6 @@ Ident
 CloseParen
 Whitespace
 CloseBrace
-Whitespace
-Ident
-Whitespace
-Ident
 Whitespace
 CloseBrace
 Whitespace

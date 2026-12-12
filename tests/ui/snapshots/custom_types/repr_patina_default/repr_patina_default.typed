@@ -2,7 +2,7 @@
 
 
 
-#![allow(dead_code, private_interfaces)]
+#![allow(dead_code)]
 #![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
 #![attr = NoCore]
@@ -23,8 +23,7 @@ struct AtomBraced {
 #[attr = Repr {reprs: [Atom], modifiers: []}]
 struct AtomTuple();
 
-#[attr = Repr {reprs: [Atom], modifiers: []}]
-enum InheritedAtom {
+enum DefaultAtom {
     Unit,
     Braced {
         },
@@ -47,11 +46,11 @@ enum ExplicitAtom {
 #[attr = Repr {reprs: [Patina], modifiers: []}]
 enum Greedy { First(int), Second(int), Text(str), Nil, }
 
-enum Small<T> { Open(T), Text(str), Nil, Pair(int, int), }
+enum WideFirst { Name(atom), Flag(bool), }
 
-enum Large<T> { Open(T), Text(str), Number(int), Nil, Pair(int, int), }
+enum NarrowFirst { Flag(bool), Name(atom), }
 
-enum MultipleOpen<T, U> { First(T), Second(U), Text(str), }
+enum Open<T> { Open(T), Text(str), Nil, Pair(int, int), }
 
 #[attr = Repr {reprs: [Patina], modifiers: []}]
 enum LaterExplicit {
@@ -61,33 +60,19 @@ enum LaterExplicit {
     Explicit(int),
 }
 
-#[attr = Repr {reprs: [Patina], modifiers: []}]
-enum WrapperConflict<T> {
-    Pair((atom, int)),
-    #[attr = Repr {reprs: [],
-    modifiers: [Tag("open")]}]
-    Open(T),
-}
+// `Pair` comes first and stays transparent, so `Number` falls back to `{number, _}`.
+// That overlaps `Tuple`'s payload, which falls back as well; `Text` stays transparent.
+#[attr = Repr {reprs: [], modifiers: [TagStyle(SnakeCase)]}]
+enum Cascade { Pair(int), Number(int), Tuple((atom, int)), Text(str), }
 
-#[attr = Repr {reprs: [Patina], modifiers: []}]
-enum ReservedWrapper<T, U> {
-    #[attr = Repr {reprs: [Tagged],
-    modifiers: [Tag("open")]}]
-    Reserved(int),
+enum Wrapped<T> {
+    #[attr = Repr {reprs: [Transparent],
+    modifiers: [DynamicWrap,
+    Tag("some")]}]
+    Some(T),
     #[attr = Repr {reprs: [],
-    modifiers: [Tag("open")]}]
-    Open(T),
-    #[attr = Repr {reprs: [],
-    modifiers: [Tag("later")]}]
-    Available(U),
-}
-
-#[attr = Repr {reprs: [NativeRecord], modifiers: []}]
-enum Override {
-    #[attr = Repr {reprs: [Patina],
-    modifiers: []}]
-    Inferred(int),
-    Record(str),
+    modifiers: [Tag("none")]}]
+    None,
 }
 
 struct Unit;
@@ -99,35 +84,32 @@ struct Record {
 
 fn atom_structs()
     ->
-        (term, term,
-        term) ({
-    ((((AtomUnit as AtomUnit) as term as term),
-        ((AtomBraced {  } as AtomBraced) as term as term),
-        (((AtomTuple as fn() -> AtomTuple {AtomTuple})() as AtomTuple) as term
-            as term)) as (term, term, term))
-} as (term, term, term))
+        (AtomUnit, AtomBraced,
+        AtomTuple) ({
+    (((AtomUnit as AtomUnit), (AtomBraced {  } as AtomBraced),
+        ((AtomTuple as fn() -> AtomTuple {AtomTuple})() as AtomTuple)) as
+        (AtomUnit, AtomBraced, AtomTuple))
+} as (AtomUnit, AtomBraced, AtomTuple))
 
-fn inherited_atoms()
+fn default_atoms()
     ->
-        (term, term,
-        term) ({
-    ((((InheritedAtom::Unit as InheritedAtom) as term as term),
-        ((InheritedAtom::Braced {  } as InheritedAtom) as term as term),
-        (((InheritedAtom::Tuple as
-                    fn() -> InheritedAtom {InheritedAtom::Tuple})() as
-                InheritedAtom) as term as term)) as (term, term, term))
-} as (term, term, term))
+        (DefaultAtom, DefaultAtom,
+        DefaultAtom) ({
+    (((DefaultAtom::Unit as DefaultAtom),
+        (DefaultAtom::Braced {  } as DefaultAtom),
+        ((DefaultAtom::Tuple as fn() -> DefaultAtom {DefaultAtom::Tuple})() as
+            DefaultAtom)) as (DefaultAtom, DefaultAtom, DefaultAtom))
+} as (DefaultAtom, DefaultAtom, DefaultAtom))
 
 fn explicit_atoms()
     ->
-        (term, term,
-        term) ({
-    ((((ExplicitAtom::Unit as ExplicitAtom) as term as term),
-        ((ExplicitAtom::Braced {  } as ExplicitAtom) as term as term),
-        (((ExplicitAtom::Tuple as
-                    fn() -> ExplicitAtom {ExplicitAtom::Tuple})() as
-                ExplicitAtom) as term as term)) as (term, term, term))
-} as (term, term, term))
+        (ExplicitAtom, ExplicitAtom,
+        ExplicitAtom) ({
+    (((ExplicitAtom::Unit as ExplicitAtom),
+        (ExplicitAtom::Braced {  } as ExplicitAtom),
+        ((ExplicitAtom::Tuple as fn() -> ExplicitAtom {ExplicitAtom::Tuple})()
+            as ExplicitAtom)) as (ExplicitAtom, ExplicitAtom, ExplicitAtom))
+} as (ExplicitAtom, ExplicitAtom, ExplicitAtom))
 
 fn atom_patterns()
     ->
@@ -137,213 +119,156 @@ fn atom_patterns()
     let AtomBraced {} = (AtomBraced {  } as AtomBraced);
     let AtomTuple() =
         ((AtomTuple as fn() -> AtomTuple {AtomTuple})() as AtomTuple);
-    (((match (InheritedAtom::Unit as InheritedAtom) {
-            InheritedAtom::Unit => (true as bool),
+    (((match (DefaultAtom::Unit as DefaultAtom) {
+            DefaultAtom::Unit => (true as bool),
             _ => (false as bool),
         } as bool),
-        (match ((InheritedAtom::Braced {  } as InheritedAtom)) {
-            InheritedAtom::Braced {} => (true as bool),
+        (match ((DefaultAtom::Braced {  } as DefaultAtom)) {
+            DefaultAtom::Braced {} => (true as bool),
             _ => (false as bool),
         } as bool),
-        (match ((InheritedAtom::Tuple as
-                    fn() -> InheritedAtom {InheritedAtom::Tuple})() as
-                InheritedAtom) {
-            InheritedAtom::Tuple() => (true as bool),
+        (match ((DefaultAtom::Tuple as
+                    fn() -> DefaultAtom {DefaultAtom::Tuple})() as DefaultAtom)
+            {
+            DefaultAtom::Tuple() => (true as bool),
             _ => (false as bool),
         } as bool)) as (bool, bool, bool))
 } as (bool, bool, bool))
 
 fn greedy_first(value: int)
     ->
-        term ({
-    (((Greedy::First as fn(int) -> Greedy {Greedy::First})((value as int)) as
-            Greedy) as term as term)
-} as term)
+        Greedy ({
+    ((Greedy::First as fn(int) -> Greedy {Greedy::First})((value as int)) as
+        Greedy)
+} as Greedy)
 
 fn greedy_second(value: int)
     ->
-        term ({
-    (((Greedy::Second as fn(int) -> Greedy {Greedy::Second})((value as int))
-            as Greedy) as term as term)
-} as term)
+        Greedy ({
+    ((Greedy::Second as fn(int) -> Greedy {Greedy::Second})((value as int)) as
+        Greedy)
+} as Greedy)
 
 fn greedy_text(value: str)
     ->
-        term ({
-    (((Greedy::Text as fn(str) -> Greedy {Greedy::Text})((value as str)) as
-            Greedy) as term as term)
-} as term)
+        Greedy ({
+    ((Greedy::Text as fn(str) -> Greedy {Greedy::Text})((value as str)) as
+        Greedy)
+} as Greedy)
 
-fn greedy_nil()
-    -> term ({ ((Greedy::Nil as Greedy) as term as term) } as term)
+fn greedy_nil() -> Greedy ({ (Greedy::Nil as Greedy) } as Greedy)
 
-fn small_open(value: term)
+fn source_order()
     ->
-        term ({
-    (((Small::<term>::Open as
-                fn(term) -> Small<term> {Small::<term>::Open})((value as
-                term)) as Small<term>) as term as term)
-} as term)
+        (WideFirst, WideFirst, NarrowFirst,
+        NarrowFirst) ({
+    ((((WideFirst::Name as
+                fn(atom) -> WideFirst {WideFirst::Name})((a"x" as atom)) as
+            WideFirst),
+        ((WideFirst::Flag as
+                fn(bool) -> WideFirst {WideFirst::Flag})((true as bool)) as
+            WideFirst),
+        ((NarrowFirst::Flag as
+                fn(bool) -> NarrowFirst {NarrowFirst::Flag})((true as bool))
+            as NarrowFirst),
+        ((NarrowFirst::Name as
+                fn(atom) -> NarrowFirst {NarrowFirst::Name})((a"x" as atom))
+            as NarrowFirst)) as
+        (WideFirst, WideFirst, NarrowFirst, NarrowFirst))
+} as (WideFirst, WideFirst, NarrowFirst, NarrowFirst))
 
-fn small_text(value: str)
+fn open(value: term)
     ->
-        term ({
-    (((Small::<term>::Text as
-                fn(str) -> Small<term> {Small::<term>::Text})((value as str))
-            as Small<term>) as term as term)
-} as term)
+        (Open<term>, Open<term>, Open<term>,
+        Open<term>) ({
+    ((((Open::Open as
+                fn(term) -> Open<term> {Open::<term>::Open})((value as term))
+            as Open<term>),
+        ((Open::Text as
+                fn(str) -> Open<term> {Open::<term>::Text})(("text" as str))
+            as Open<term>), (Open::Nil as Open<term>),
+        ((Open::Pair as
+                fn(int, int) -> Open<term> {Open::<term>::Pair})((1 as int),
+            (2 as int)) as Open<term>)) as
+        (Open<term>, Open<term>, Open<term>, Open<term>))
+} as (Open<term>, Open<term>, Open<term>, Open<term>))
 
-fn small_nil()
-    ->
-        term ({ ((Small::<term>::Nil as Small<term>) as term as term) } as
-    term)
-
-fn classify_small(value: Small<term>)
+fn classify_open(value: Open<term>)
     ->
         atom ({
-    (match (value as Small<term>) {
-        Small::Open(_) => (a"open" as atom),
-        Small::Text(_) => (a"text" as atom),
-        Small::Nil => (a"nil" as atom),
-        Small::Pair(_, _) => (a"pair" as atom),
+    (match (value as Open<term>) {
+        Open::Open(_) => (a"open" as atom),
+        Open::Text(_) => (a"text" as atom),
+        Open::Nil => (a"nil" as atom),
+        Open::Pair(_, _) => (a"pair" as atom),
     } as atom)
 } as atom)
-
-fn large_open(value: term)
-    ->
-        term ({
-    (((Large::<term>::Open as
-                fn(term) -> Large<term> {Large::<term>::Open})((value as
-                term)) as Large<term>) as term as term)
-} as term)
-
-fn large_text(value: str)
-    ->
-        term ({
-    (((Large::<term>::Text as
-                fn(str) -> Large<term> {Large::<term>::Text})((value as str))
-            as Large<term>) as term as term)
-} as term)
-
-fn multiple_first(value: int)
-    ->
-        term ({
-    (((MultipleOpen::<int, str>::First as
-                fn(int) -> MultipleOpen<int, str> {MultipleOpen::<int, str>::First})((value
-                as int)) as MultipleOpen<int, str>) as term as term)
-} as term)
-
-fn multiple_second(value: str)
-    ->
-        term ({
-    (((MultipleOpen::<int, str>::Second as
-                fn(str) -> MultipleOpen<int, str> {MultipleOpen::<int, str>::Second})((value
-                as str)) as MultipleOpen<int, str>) as term as term)
-} as term)
-
-fn multiple_text(value: str)
-    ->
-        term ({
-    (((MultipleOpen::<int, int>::Text as
-                fn(str) -> MultipleOpen<int, int> {MultipleOpen::<int, int>::Text})((value
-                as str)) as MultipleOpen<int, int>) as term as term)
-} as term)
 
 fn later_inferred(value: int)
     ->
-        term ({
-    (((LaterExplicit::Inferred as
-                fn(int) -> LaterExplicit {LaterExplicit::Inferred})((value as
-                int)) as LaterExplicit) as term as term)
-} as term)
+        LaterExplicit ({
+    ((LaterExplicit::Inferred as
+            fn(int) -> LaterExplicit {LaterExplicit::Inferred})((value as
+            int)) as LaterExplicit)
+} as LaterExplicit)
 
 fn later_explicit(value: int)
     ->
-        term ({
-    (((LaterExplicit::Explicit as
-                fn(int) -> LaterExplicit {LaterExplicit::Explicit})((value as
-                int)) as LaterExplicit) as term as term)
-} as term)
+        LaterExplicit ({
+    ((LaterExplicit::Explicit as
+            fn(int) -> LaterExplicit {LaterExplicit::Explicit})((value as
+            int)) as LaterExplicit)
+} as LaterExplicit)
 
-fn wrapper_pair(value: (atom, int))
+fn cascade()
     ->
-        term ({
-    (((WrapperConflict::<term>::Pair as
-                fn((atom, int)) -> WrapperConflict<term> {WrapperConflict::<term>::Pair})((value
-                as (atom, int))) as WrapperConflict<term>) as term as term)
-} as term)
+        (Cascade, Cascade, Cascade,
+        Cascade) ({
+    ((((Cascade::Pair as fn(int) -> Cascade {Cascade::Pair})((1 as int)) as
+            Cascade),
+        ((Cascade::Number as fn(int) -> Cascade {Cascade::Number})((2 as int))
+            as Cascade),
+        ((Cascade::Tuple as
+                fn((atom, int)) -> Cascade {Cascade::Tuple})((((a"pair" as
+                    atom), (3 as int)) as (atom, int))) as Cascade),
+        ((Cascade::Text as
+                fn(str) -> Cascade {Cascade::Text})(("text" as str)) as
+            Cascade)) as (Cascade, Cascade, Cascade, Cascade))
+} as (Cascade, Cascade, Cascade, Cascade))
 
-fn wrapper_open(value: term)
-    ->
-        term ({
-    (((WrapperConflict::<term>::Open as
-                fn(term) -> WrapperConflict<term> {WrapperConflict::<term>::Open})((value
-                as term)) as WrapperConflict<term>) as term as term)
-} as term)
-
-fn classify_wrapper(value: WrapperConflict<term>)
+fn classify_cascade(value: Cascade)
     ->
         atom ({
-    (match (value as WrapperConflict<term>) {
-        WrapperConflict::Pair(_) => (a"pair" as atom),
-        WrapperConflict::Open(_) => (a"open" as atom),
+    (match (value as Cascade) {
+        Cascade::Pair(_) => (a"pair" as atom),
+        Cascade::Number(_) => (a"number" as atom),
+        Cascade::Tuple(_) => (a"tuple" as atom),
+        Cascade::Text(_) => (a"text" as atom),
     } as atom)
 } as atom)
 
-fn reserved_wrapper_reserved(value: int)
+fn wrapped(value: term)
     ->
-        term ({
-    (((ReservedWrapper::<term, term>::Reserved as
-                fn(int) -> ReservedWrapper<term, term> {ReservedWrapper::<term, term>::Reserved})((value
-                as int)) as ReservedWrapper<term, term>) as term as term)
-} as term)
+        (Wrapped<term>,
+        Wrapped<term>) ({
+    ((((Wrapped::Some as
+                fn(term) -> Wrapped<term> {Wrapped::<term>::Some})((value as
+                term)) as Wrapped<term>), (Wrapped::None as Wrapped<term>)) as
+        (Wrapped<term>, Wrapped<term>))
+} as (Wrapped<term>, Wrapped<term>))
 
-fn reserved_wrapper_open(value: term)
-    ->
-        term ({
-    (((ReservedWrapper::<term, term>::Open as
-                fn(term) -> ReservedWrapper<term, term> {ReservedWrapper::<term, term>::Open})((value
-                as term)) as ReservedWrapper<term, term>) as term as term)
-} as term)
-
-fn reserved_wrapper_available(value: term)
-    ->
-        term ({
-    (((ReservedWrapper::<term, term>::Available as
-                fn(term) -> ReservedWrapper<term, term> {ReservedWrapper::<term, term>::Available})((value
-                as term)) as ReservedWrapper<term, term>) as term as term)
-} as term)
-
-fn override_inferred(value: int)
-    ->
-        term ({
-    (((Override::Inferred as
-                fn(int) -> Override {Override::Inferred})((value as int)) as
-            Override) as term as term)
-} as term)
-
-fn override_record(value: str)
-    ->
-        term ({
-    (((Override::Record as
-                fn(str) -> Override {Override::Record})((value as str)) as
-            Override) as term as term)
-} as term)
-
-fn unit() -> term ({ ((Unit as Unit) as term as term) } as term)
+fn unit() -> Unit ({ (Unit as Unit) } as Unit)
 
 fn newtype(value: int)
     ->
-        term ({
-    (((Newtype as fn(int) -> Newtype {Newtype})((value as int)) as Newtype) as
-        term as term)
-} as term)
+        Newtype ({
+    ((Newtype as fn(int) -> Newtype {Newtype})((value as int)) as Newtype)
+} as Newtype)
 
 fn record(value: int, label: str)
     ->
-        term ({
-    ((Record { (value as int), (label as str) } as Record) as term as term)
-} as term)
+        Record ({ (Record { (value as int), (label as str) } as Record) } as
+    Record)
 
 fn record_value(record: Record)
     -> int ({ ((record as Record).value as int) } as int)

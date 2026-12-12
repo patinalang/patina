@@ -28,9 +28,9 @@ main() ->
         'Elixir.Patina.Disambiguating01.Form':'disambiguating__01::UsernameWidget::$patina_witness'(),
     _witness_AgeWidget@1_0 =
         'Elixir.Patina.Disambiguating01.Form':'disambiguating__01::AgeWidget::$patina_witness'(),
-    _form@2_0 =
-        'Elixir.Patina.Disambiguating01.Form':'$patina_constructor__Form'(<<"rustacean"/utf8>>,
-                                                                          28),
+    _form@2_0 = {'Elixir.Patina.Disambiguating01.Form',
+                 <<"rustacean"/utf8>>,
+                 28},
     _username@3_0 =
         'Elixir.Patina.Disambiguating01.Form':'disambiguating__01::UsernameWidget::get'(_witness_UsernameWidget@0_0,
                                                                                         _form@2_0),

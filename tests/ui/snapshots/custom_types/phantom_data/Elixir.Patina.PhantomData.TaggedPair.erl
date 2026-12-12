@@ -1,4 +1,4 @@
--file("tests/ui/src/custom_types/phantom_data.pt", 168).
+-file("tests/ui/src/custom_types/phantom_data.pt", 169).
 
 -module('Elixir.Patina.PhantomData.TaggedPair').
 

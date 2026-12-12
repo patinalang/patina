@@ -15,12 +15,4 @@ defmodule Enum01Test do
            page unloaded
            """ == capture_io(fn -> Patina.Enum01.main() end)
   end
-
-  test "newtype variants are transparent and multi-field variants are records" do
-    Code.ensure_loaded!(WebEvent)
-
-    assert_raise ArgumentError, fn -> :records.get_definition(WebEvent, :KeyPress) end
-    assert_raise ArgumentError, fn -> :records.get_definition(WebEvent, :Paste) end
-    assert {%{is_exported: true}, [:x, :y]} = :records.get_definition(WebEvent, :Click)
-  end
 end

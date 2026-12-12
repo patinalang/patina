@@ -70,14 +70,16 @@ int_options_eq(_a@0_0, _b@1_0) ->
 hand_written_native_eq_lists_eq(_a@0_0, _b@1_0) ->
     _self@3_0 = begin
                     _element@2_0 =
-                        'Elixir.Patina.NativeEq.HandWrittenNativeEq':'$patina_constructor__HandWrittenNativeEq'(_a@0_0,
-                                                                                                                0),
+                        {'Elixir.Patina.NativeEq.HandWrittenNativeEq',
+                         _a@0_0,
+                         0},
                     [_element@2_0]
                 end,
     _other@5_0 = begin
                      _element@4_0 =
-                         'Elixir.Patina.NativeEq.HandWrittenNativeEq':'$patina_constructor__HandWrittenNativeEq'(_b@1_0,
-                                                                                                                 0),
+                         {'Elixir.Patina.NativeEq.HandWrittenNativeEq',
+                          _b@1_0,
+                          0},
                      [_element@4_0]
                  end,
     _self@3_0 =:= _other@5_0.

@@ -11,6 +11,7 @@ extern pkg core;
 #[attr = PreludeImport]
 use core::prelude::*;
 
+#[attr = Repr {reprs: [NativeRecord], modifiers: []}]
 struct Point {
     x: int,
     y: int,

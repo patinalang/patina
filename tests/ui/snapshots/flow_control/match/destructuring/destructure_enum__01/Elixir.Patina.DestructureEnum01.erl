@@ -27,9 +27,10 @@
 
 main() ->
     _color@0_0 =
-        'Elixir.Patina.DestructureEnum01.Color':'$patina_constructor__RGB'(122,
-                                                                           17,
-                                                                           40),
+        {'Elixir.Patina.DestructureEnum01.Color.RGB',
+         122,
+         17,
+         40},
     io:put_chars([[<<"What color is it?"/utf8>>]]),
     io:nl(),
     case _color@0_0 of
@@ -45,10 +46,10 @@ main() ->
             io:put_chars([[<<"The color is Green!"/utf8>>]]),
             io:nl(),
             {};
-        #'Elixir.Patina.DestructureEnum01.Color':'RGB'{'0' =
-                                                           _r@1_0,
-                                                       '1' = _g@2_0,
-                                                       '2' = _b@3_0} ->
+        {'Elixir.Patina.DestructureEnum01.Color.RGB',
+         _r@1_0,
+         _g@2_0,
+         _b@3_0} ->
             io:put_chars(begin
                              _element@7_0 = begin
                                                 _element@4_0 =
@@ -72,10 +73,10 @@ main() ->
                          end),
             io:nl(),
             {};
-        #'Elixir.Patina.DestructureEnum01.Color':'HSV'{'0' =
-                                                           _h@8_0,
-                                                       '1' = _s@9_0,
-                                                       '2' = _v@10_0} ->
+        {'Elixir.Patina.DestructureEnum01.Color.HSV',
+         _h@8_0,
+         _s@9_0,
+         _v@10_0} ->
             io:put_chars(begin
                              _element@14_0 = begin
                                                  _element@11_0 =
@@ -99,10 +100,10 @@ main() ->
                          end),
             io:nl(),
             {};
-        #'Elixir.Patina.DestructureEnum01.Color':'HSL'{'0' =
-                                                           _h@15_0,
-                                                       '1' = _s@16_0,
-                                                       '2' = _l@17_0} ->
+        {'Elixir.Patina.DestructureEnum01.Color.HSL',
+         _h@15_0,
+         _s@16_0,
+         _l@17_0} ->
             io:put_chars(begin
                              _element@21_0 = begin
                                                  _element@18_0 =
@@ -126,10 +127,10 @@ main() ->
                          end),
             io:nl(),
             {};
-        #'Elixir.Patina.DestructureEnum01.Color':'CMY'{'0' =
-                                                           _c@22_0,
-                                                       '1' = _m@23_0,
-                                                       '2' = _y@24_0} ->
+        {'Elixir.Patina.DestructureEnum01.Color.CMY',
+         _c@22_0,
+         _m@23_0,
+         _y@24_0} ->
             io:put_chars(begin
                              _element@28_0 = begin
                                                  _element@25_0 =
@@ -153,11 +154,11 @@ main() ->
                          end),
             io:nl(),
             {};
-        #'Elixir.Patina.DestructureEnum01.Color':'CMYK'{'0' =
-                                                            _c@29_0,
-                                                        '1' = _m@30_0,
-                                                        '2' = _y@31_0,
-                                                        '3' = _k@32_0} ->
+        {'Elixir.Patina.DestructureEnum01.Color.CMYK',
+         _c@29_0,
+         _m@30_0,
+         _y@31_0,
+         _k@32_0} ->
             io:put_chars(begin
                              _element@37_0 = begin
                                                  _element@33_0 =

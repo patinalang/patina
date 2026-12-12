@@ -29,9 +29,10 @@ enum NotJustUnits {
     VariantC(int),
 }
 
-// Explicitly setting `#[repr(atom)]` will ensure that only unit variants
+// Explicitly setting `all = "atom"` will ensure that only unit variants
 // are ever added to an enum.
-#[attr = Repr {reprs: [Atom], modifiers: [TagStyle(SnakeCase)]}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Atom}), TagStyle(SnakeCase)]}]
 enum OnlyUnits { VariantA, VariantB, VariantC, }
 
 fn main() ({

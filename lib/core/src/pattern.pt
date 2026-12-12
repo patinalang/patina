@@ -57,7 +57,7 @@ pub trait ReversePattern: Pattern {
     fn find_suffix_of(self, subject: str) -> Option<str>;
 }
 
-#[repr(transparent)]
+#[repr(newtype = "transparent")]
 pub enum ErlStringPattern {
     #[repr(atom)]
     Empty,
@@ -306,7 +306,7 @@ impl ReversePattern for [char] {
     }
 }
 
-#[repr(transparent)]
+#[repr(newtype = "transparent")]
 pub enum Replacement {
     Static(str),
     Dynamic(fn(str) -> str)

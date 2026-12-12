@@ -23,7 +23,8 @@ enum ExplicitVariant {
     Next(ExplicitVariant),
 }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum Inherited {
     #[attr = Repr {reprs: [Atom],
     modifiers: []}]
@@ -55,7 +56,8 @@ enum RecoveryOverlap {
 }
 
 // Override only the recursive variant; the enum's transparent repr still applies to Value.
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum InheritedWithSibling { Value(int), Next(InheritedWithSibling), }
 
 // Term layout overrides must not disable ordinary field well-formedness or variance checks.

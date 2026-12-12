@@ -1,7 +1,7 @@
--file("tests/ui/src/custom_types/repr_patina_default.pt",
-      51).
+-file("tests/ui/src/custom_types/repr_enum_shape.pt",
+      17).
 
--module('Elixir.Patina.ReprPatinaDefault.MultipleOpen').
+-module('Elixir.Patina.ReprEnumShape.RecordFallback').
 
 -compile([no_auto_import]).
 

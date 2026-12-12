@@ -62,7 +62,7 @@ defmodule ReceiveTest do
   end
 
   test "after is contextual and receive is a raw identifier" do
-    assert Receive.durations() == {2000, 180000}
+    assert Receive.durations() == {2000, 180_000}
     assert Receive.contextual_after() == 4
     assert Receive.raw_identifiers() == 9
   end

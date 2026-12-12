@@ -17,8 +17,7 @@ defmodule ForeignStructsTest do
 
   test "external generic wrappers forward shape dependencies without query cycles" do
     value = ForeignStructs.recursive()
-    assert ForeignStructs.Recursive == :records.get_module(value)
-    assert 17 == :records.get(:"0", value)
+    assert {ForeignStructs.Recursive.Next, 17} == value
     assert 17 == ForeignStructs.unwrap_recursive(value)
   end
 end

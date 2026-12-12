@@ -8,10 +8,9 @@
 
 -import(erlang, [is_record/3]).
 
--export_record(['PhoneNumber']).
+-export_record([]).
 
--export(['__info__'/1,
-         '$patina_constructor__PhoneNumber'/2]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,10 +24,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
--record #'PhoneNumber'{area_code, number}.
-
-'$patina_constructor__PhoneNumber'(_area_code@0_0,
-                                   _number@1_0) ->
-    #'PhoneNumber'{area_code = _area_code@0_0,
-                   number = _number@1_0}.

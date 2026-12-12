@@ -6,10 +6,9 @@
 
 -import(erlang, [is_record/3]).
 
--export_record(['PatinaRecord']).
+-export_record([]).
 
 -export(['__info__'/1,
-         '$patina_constructor__PatinaRecord'/3,
          fields/0,
          base/0,
          update/0,
@@ -29,48 +28,60 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
--record #'PatinaRecord'{x, y, z}.
-
-'$patina_constructor__PatinaRecord'(_x@0_0, _y@1_0,
-                                    _z@2_0) ->
-    #'PatinaRecord'{x = _x@0_0, y = _y@1_0, z = _z@2_0}.
-
 fields() ->
     _x@0_0 = 'Elixir.Patina.SideEffects':effect(x, 10),
     _y@1_0 = 'Elixir.Patina.SideEffects':effect(y, 20),
     _z@2_0 = 'Elixir.Patina.SideEffects':effect(z, 30),
-    #'PatinaRecord'{x = _x@0_0, y = _y@1_0, z = _z@2_0}.
+    {'Elixir.Patina.SideEffects.PatinaRecord',
+     _x@0_0,
+     _y@1_0,
+     _z@2_0}.
 
 base() ->
     _field_base@0_0 =
         'Elixir.Patina.SideEffects':effect(base,
-                                           #'PatinaRecord'{x = 1, y = 2,
-                                                           z = 3}),
-    _field_base@0_0#'PatinaRecord'{}.
+                                           {'Elixir.Patina.SideEffects.PatinaRecord',
+                                            1,
+                                            2,
+                                            3}),
+    _field_base@0_0.
 
 update() ->
     _field_base@0_0 =
         'Elixir.Patina.SideEffects':effect(base,
-                                           #'PatinaRecord'{x = 1, y = 2,
-                                                           z = 3}),
-    _field_base@0_0#'PatinaRecord'{x = 10}.
+                                           {'Elixir.Patina.SideEffects.PatinaRecord',
+                                            1,
+                                            2,
+                                            3}),
+    erlang:setelement(2, _field_base@0_0, 10).
 
 mixed() ->
     _field_base@0_0 =
         'Elixir.Patina.SideEffects':effect(base,
-                                           #'PatinaRecord'{x = 1, y = 2,
-                                                           z = 3}),
+                                           {'Elixir.Patina.SideEffects.PatinaRecord',
+                                            1,
+                                            2,
+                                            3}),
     _x@1_0 = 'Elixir.Patina.SideEffects':effect(x, 10),
     _z@2_0 = 'Elixir.Patina.SideEffects':effect(z, 30),
-    _field_base@0_0#'PatinaRecord'{x = _x@1_0, z = _z@2_0}.
+    erlang:setelement(4,
+                      erlang:setelement(2, _field_base@0_0, _x@1_0),
+                      _z@2_0).
 
 replace() ->
     _field_base@0_0 =
         'Elixir.Patina.SideEffects':effect(base,
-                                           #'PatinaRecord'{x = 1, y = 2,
-                                                           z = 3}),
+                                           {'Elixir.Patina.SideEffects.PatinaRecord',
+                                            1,
+                                            2,
+                                            3}),
     _x@1_0 = 'Elixir.Patina.SideEffects':effect(x, 10),
     _y@2_0 = 'Elixir.Patina.SideEffects':effect(y, 20),
     _z@3_0 = 'Elixir.Patina.SideEffects':effect(z, 30),
-    _field_base@0_0#'PatinaRecord'{x = _x@1_0, y = _y@2_0,
-                                   z = _z@3_0}.
+    erlang:setelement(4,
+                      erlang:setelement(3,
+                                        erlang:setelement(2,
+                                                          _field_base@0_0,
+                                                          _x@1_0),
+                                        _y@2_0),
+                      _z@3_0).

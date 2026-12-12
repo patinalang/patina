@@ -61,8 +61,8 @@ LL |     Next(ExplicitVariant),
 error: transparent representation creates a recursive representation cycle
   --> tests/ui/src/custom_types/errors/repr_recursive.pt:12:8
    |
-LL | #[repr(transparent)]
-   |        ^^^^^^^^^^^ this attribute requires a transparent representation
+LL | #[repr(all = "transparent")]
+   |        ^^^^^^^^^^^^^^^^^^^ this attribute requires a transparent representation
 ...
 LL |     Next(Inherited),
    |          --------- can transparently contain itself
@@ -109,8 +109,8 @@ LL |     Next(RecoveryOverlap),
 error: transparent representation creates a recursive representation cycle
   --> tests/ui/src/custom_types/errors/repr_recursive.pt:39:8
    |
-LL | #[repr(transparent)]
-   |        ^^^^^^^^^^^ this attribute requires a transparent representation
+LL | #[repr(all = "transparent")]
+   |        ^^^^^^^^^^^^^^^^^^^ this attribute requires a transparent representation
 ...
 LL |     Next(InheritedWithSibling),
    |          -------------------- can transparently contain itself

@@ -222,8 +222,9 @@ pair(_a@0_0, _b@1_0) ->
                                                                           _a@0_0,
                                                                       _b@6_0 =
                                                                           _b@1_0,
-                                                                      'Elixir.Patina.LoopWitness.Pair':'$patina_constructor__Pair'(_a@5_0,
-                                                                                                                                   _b@6_0)
+                                                                      {'Elixir.Patina.LoopWitness.Pair',
+                                                                       _a@5_0,
+                                                                       _b@6_0}
                                                                   end).
 
 pair_repeated(_a@0_0, _b@1_0, _times@2_0) ->
@@ -236,8 +237,9 @@ pair_repeated(_a@0_0, _b@1_0, _times@2_0) ->
                                            begin
                                                _a@6_0 = _a@0_0,
                                                _b@7_0 = _b@1_0,
-                                               'Elixir.Patina.LoopWitness.Pair':'$patina_constructor__Pair'(_a@6_0,
-                                                                                                            _b@7_0)
+                                               {'Elixir.Patina.LoopWitness.Pair',
+                                                _a@6_0,
+                                                _b@7_0}
                                            end,
                                            _times@2_0).
 

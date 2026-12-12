@@ -6,7 +6,7 @@ defmodule UnboundedTest do
 
   test "unbounded inherent generics do not require witnesses" do
     assert ~S"""
-           Pair::len(#'Elixir.Patina.Unbounded.Pair':'Pair'{a = 1,b = 2})
+           Pair::len({'Elixir.Patina.Unbounded.Pair',1,2})
            2
            """ == capture_io(fn -> Patina.Unbounded.main() end)
   end

@@ -4,6 +4,36 @@ error[E0566]: conflicting representation hints
 LL | #[repr(tagged, tag = "my_tag", transparent)]
    |        ^^^^^^                  ^^^^^^^^^^^
 
+error[E0566]: conflicting representation hints
+  --> tests/ui/src/custom_types/errors/repr_conflicting.pt:11:8
+   |
+LL | #[repr(all = "tagged", unit = "atom", multi = "native_record")]
+   |        ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^
+
+error[E0566]: conflicting representation hints
+  --> tests/ui/src/custom_types/errors/repr_conflicting.pt:11:8
+   |
+LL | #[repr(all = "tagged", unit = "atom", multi = "native_record")]
+   |        ^^^^^^^^^^^^^^                 ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0566]: conflicting representation hints
+  --> tests/ui/src/custom_types/errors/repr_conflicting.pt:18:8
+   |
+LL | #[repr(all = "tagged", all = "transparent")]
+   |        ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^
+
+error[E0566]: conflicting representation hints
+  --> tests/ui/src/custom_types/errors/repr_conflicting.pt:23:8
+   |
+LL | #[repr(unit = "atom", unit = "tagged")]
+   |        ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+error[E0566]: conflicting representation hints
+  --> tests/ui/src/custom_types/errors/repr_conflicting.pt:28:8
+   |
+LL | #[repr(int, unit = "tagged")]
+   |        ^^^  ^^^^^^^^^^^^^^^
+
 error: the `record_module` repr attribute requires a native-record struct or variant
   --> tests/ui/src/custom_types/errors/repr_conflicting.pt:8:16
    |
@@ -12,6 +42,6 @@ LL | #[repr(tagged, record_module = "external_module")]
 LL | struct NotANativeRecord(int);
    | ----------------------- not a native-record struct or variant
 
-error: aborting due to 2 previous errors
+error: aborting due to 7 previous errors
 
 For more information about this error, try `rustc --explain E0566`.

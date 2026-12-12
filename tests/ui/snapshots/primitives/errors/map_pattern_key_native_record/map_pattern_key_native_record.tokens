@@ -1,3 +1,11 @@
+Pound
+OpenBracket
+Ident
+OpenParen
+Ident
+CloseParen
+CloseBracket
+Whitespace
 Ident
 Whitespace
 Ident

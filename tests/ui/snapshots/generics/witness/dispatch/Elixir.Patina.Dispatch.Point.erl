@@ -6,10 +6,9 @@
 
 -import(erlang, [is_record/3]).
 
--export_record(['Point']).
+-export_record([]).
 
 -export(['__info__'/1,
-         '$patina_constructor__Point'/2,
          'dispatch::Area::area'/2,
          'dispatch::Area::$patina_witness'/0]).
 
@@ -26,11 +25,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
--record #'Point'{x, y}.
-
-'$patina_constructor__Point'(_x@0_0, _y@1_0) ->
-    #'Point'{x = _x@0_0, y = _y@1_0}.
-
 'dispatch::Area::area'(_witness_Area@0_0, _self@1_0) ->
     io:put_chars(begin
                      _element@3_0 = begin
@@ -43,7 +37,8 @@
                      [_element@3_0]
                  end),
     io:nl(),
-    _self@1_0#'Point'.x * _self@1_0#'Point'.y.
+    erlang:element(2, _self@1_0) *
+        erlang:element(3, _self@1_0).
 
 'dispatch::Area::$patina_witness'() ->
     {{fun 'Elixir.Patina.Dispatch.Point':'dispatch::Area::area'/2},

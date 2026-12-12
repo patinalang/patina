@@ -7,10 +7,9 @@
 
 -import(erlang, [is_record/3]).
 
--export_record(['Endless']).
+-export_record([]).
 
--export(['__info__'/1,
-         '$patina_constructor__Endless'/1]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -24,8 +23,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
--record #'Endless'{'0'}.
-
-'$patina_constructor__Endless'(_0@0_0) ->
-    #'Endless'{'0' = _0@0_0}.

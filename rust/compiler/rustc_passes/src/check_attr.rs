@@ -18,8 +18,8 @@ use rustc_errors::{DiagCtxtHandle, IntoDiagArg, MultiSpan, msg};
 use rustc_feature::BUILTIN_ATTRIBUTE_MAP;
 use rustc_hir::attrs::diagnostic::Directive;
 use rustc_hir::attrs::{
-    AttributeKind, DocAttribute, DocInline, EiiDecl, EiiImpl, EiiImplResolution, InlineAttr,
-    ReprAttr, ReprAttrModifier, SanitizerSet,
+    AttributeKind, DocAttribute, DocInline, EiiDecl, EiiImpl, EiiImplResolution, ErlEnumShapeKey,
+    InlineAttr, ReprAttr, ReprAttrModifier, SanitizerSet,
 };
 use rustc_hir::def::{DefKind, Res};
 use rustc_hir::def_id::LocalModDefId;
@@ -1219,14 +1219,36 @@ impl<'tcx> CheckAttrVisitor<'tcx> {
                         });
                     }
                 },
-                ReprAttr::Patina
-                | ReprAttr::Tagged
+                ReprAttr::Patina => match target {
+                    Target::Struct | Target::Enum => continue,
+                    _ => {
+                        self.dcx().emit_err(errors::AttrApplication::StructEnum {
+                            hint_span: *repr_span,
+                            span,
+                        });
+                    }
+                },
+                ReprAttr::Tagged
                 | ReprAttr::Atom
                 | ReprAttr::Transparent
                 | ReprAttr::NativeRecord => match target {
-                    Target::Struct | Target::Enum | Target::Variant => continue,
+                    Target::Struct | Target::Variant => continue,
+                    Target::Enum => {
+                        let hint = match repr {
+                            ReprAttr::Tagged => sym::tagged,
+                            ReprAttr::Atom => sym::atom,
+                            ReprAttr::Transparent => sym::transparent,
+                            ReprAttr::NativeRecord => sym::native_record,
+                            _ => unreachable!(),
+                        };
+                        self.dcx().emit_err(errors::VariantShapeReprOnEnum {
+                            hint,
+                            span: *repr_span,
+                            item_span: span,
+                        });
+                    }
                     _ => {
-                        self.dcx().emit_err(errors::AttrApplication::StructEnumVariant {
+                        self.dcx().emit_err(errors::AttrApplication::StructVariant {
                             hint_span: *repr_span,
                             span,
                         });
@@ -1235,7 +1257,7 @@ impl<'tcx> CheckAttrVisitor<'tcx> {
             };
         }
 
-        for (modifier, modifier_span) in modifiers {
+        for (i, (modifier, modifier_span)) in modifiers.iter().enumerate() {
             match modifier {
                 ReprAttrModifier::RecordModule(..) => match target {
                     Target::Struct | Target::Variant => continue,
@@ -1255,6 +1277,34 @@ impl<'tcx> CheckAttrVisitor<'tcx> {
                         });
                     }
                 },
+                ReprAttrModifier::EnumShape(key, _) => {
+                    if target != Target::Enum {
+                        self.dcx().emit_err(errors::AttrApplication::Enum {
+                            hint_span: *modifier_span,
+                            span,
+                        });
+                    }
+                    if let Some(&(_, int_span)) =
+                        reprs.iter().find(|(repr, _)| *repr == ReprAttr::ReprInt)
+                    {
+                        self.dcx().emit_err(errors::ReprConflicting {
+                            hint_spans: vec![int_span, *modifier_span],
+                        });
+                        continue;
+                    }
+                    for (prev, prev_span) in &modifiers[..i] {
+                        let ReprAttrModifier::EnumShape(other, _) = prev else { continue };
+                        if key == other
+                            || *key == ErlEnumShapeKey::All
+                            || *other == ErlEnumShapeKey::All
+                        {
+                            self.dcx().emit_err(errors::ReprConflicting {
+                                hint_spans: vec![*prev_span, *modifier_span],
+                            });
+                            break;
+                        }
+                    }
+                }
                 ReprAttrModifier::Tag(..) | ReprAttrModifier::TagStyle(..) => match target {
                     Target::Struct | Target::Enum | Target::Variant => continue,
                     _ => {

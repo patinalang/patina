@@ -1,4 +1,4 @@
-use rustc_hir::attrs::{ErlTagStyle, ReprAttr, ReprAttrModifier};
+use rustc_hir::attrs::{ErlEnumShape, ErlEnumShapeKey, ErlTagStyle, ReprAttr, ReprAttrModifier};
 
 use super::prelude::*;
 use crate::session_diagnostics;
@@ -41,6 +41,10 @@ impl CombineAttributeParser for ReprParser {
         "tag = \"...\"",
         "tag_style = \"snake_case\"",
         "record_module = \"...\"",
+        "unit = \"atom\"",
+        "newtype = \"transparent/tagged\"",
+        "multi = \"tagged\"",
+        "all = \"tagged\"",
         "int",
     ]);
 
@@ -113,6 +117,30 @@ fn parse_repr(cx: &mut AcceptContext<'_, '_>, param: &MetaItemParser) -> Option<
             repr_string_value(cx, value).map(|value| ReprItem::Modifier(RecordModule(value)))
         }
         (Some(sym::int), ArgParser::NoArgs) => Some(ReprItem::Repr(ReprInt)),
+        (
+            Some(name @ (sym::unit | sym::newtype | sym::multi | sym::all)),
+            ArgParser::NameValue(value),
+        ) => {
+            let key = enum_shape_key(name);
+            let value = repr_string_value(cx, value)?;
+            let Some(shape) = parse_enum_shape(key, value.as_str()) else {
+                cx.emit_err(session_diagnostics::InvalidEnumShape {
+                    span: param.span(),
+                    key: key.name(),
+                    valid: enum_shape_values(key),
+                });
+                return None;
+            };
+            Some(ReprItem::Modifier(EnumShape(key, shape)))
+        }
+        (Some(name @ (sym::unit | sym::newtype | sym::multi | sym::all)), _) => {
+            cx.emit_err(session_diagnostics::EnumShapeRequiresValue {
+                span: param.span(),
+                name,
+                valid: enum_shape_values(enum_shape_key(name)),
+            });
+            None
+        }
 
         (
             Some(
@@ -150,6 +178,59 @@ fn parse_repr(cx: &mut AcceptContext<'_, '_>, param: &MetaItemParser) -> Option<
         _ => {
             cx.emit_err(session_diagnostics::UnrecognizedReprHint { span: param.span() });
             None
+        }
+    }
+}
+
+fn enum_shape_key(name: Symbol) -> ErlEnumShapeKey {
+    match name {
+        sym::unit => ErlEnumShapeKey::Unit,
+        sym::newtype => ErlEnumShapeKey::Newtype,
+        sym::multi => ErlEnumShapeKey::Multi,
+        _ => ErlEnumShapeKey::All,
+    }
+}
+
+fn parse_enum_shape(key: ErlEnumShapeKey, value: &str) -> Option<ErlEnumShape> {
+    fn shape_value(value: &str) -> Option<ReprAttr> {
+        match value.trim() {
+            "atom" => Some(ReprAttr::Atom),
+            "tagged" => Some(ReprAttr::Tagged),
+            "native_record" => Some(ReprAttr::NativeRecord),
+            "transparent" => Some(ReprAttr::Transparent),
+            _ => None,
+        }
+    }
+
+    let (shape, transparent_fallback) = match value.split_once('/') {
+        Some((shape, fallback)) => (shape_value(shape)?, Some(shape_value(fallback)?)),
+        None => (shape_value(value)?, None),
+    };
+
+    use ReprAttr::*;
+    match (key, shape, transparent_fallback) {
+        (ErlEnumShapeKey::Unit, Atom | Tagged | NativeRecord, None)
+        | (ErlEnumShapeKey::Newtype, Tagged | NativeRecord, None)
+        | (ErlEnumShapeKey::Newtype, Transparent, None | Some(Tagged | NativeRecord))
+        | (ErlEnumShapeKey::Multi, Tagged | NativeRecord, None)
+        | (ErlEnumShapeKey::All, Atom | Tagged | NativeRecord | Transparent, None) => {
+            Some(ErlEnumShape { shape, transparent_fallback })
+        }
+
+        _ => None,
+    }
+}
+
+fn enum_shape_values(key: ErlEnumShapeKey) -> &'static str {
+    match key {
+        ErlEnumShapeKey::Unit => "`\"atom\"`, `\"tagged\"`, and `\"native_record\"`",
+        ErlEnumShapeKey::Newtype => {
+            "`\"transparent\"`, `\"transparent/tagged\"`, `\"transparent/native_record\"`, \
+             `\"tagged\"`, and `\"native_record\"`"
+        }
+        ErlEnumShapeKey::Multi => "`\"tagged\"` and `\"native_record\"`",
+        ErlEnumShapeKey::All => {
+            "`\"atom\"`, `\"tagged\"`, `\"native_record\"`, and `\"transparent\"`"
         }
     }
 }

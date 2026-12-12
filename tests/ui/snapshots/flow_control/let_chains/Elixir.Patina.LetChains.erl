@@ -136,8 +136,7 @@ or_pattern(_kind@0_0, _c@1_0) ->
                  true -> 10;
                  _ ->
                      case _kind@0_0 =:= 1 of
-                         true ->
-                             'Elixir.Patina.LetChains.Shape':'$patina_constructor__B'(20);
+                         true -> {'Elixir.Patina.LetChains.Shape.B', 20};
                          _ -> 'Elixir.Patina.LetChains.Shape.C'
                      end
              end,
@@ -153,7 +152,7 @@ or_pattern(_kind@0_0, _c@1_0) ->
                             '$patina_marker':jump('$patina_label_0'),
                             []
                     end;
-                #'Elixir.Patina.LetChains.Shape':'B'{'0' = _x@3_0} ->
+                {'Elixir.Patina.LetChains.Shape.B', _x@3_0} ->
                     case _c@1_0 of
                         true -> _x@3_0;
                         _ ->

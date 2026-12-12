@@ -1,4 +1,4 @@
--file("tests/ui/src/custom_types/phantom_data.pt", 237).
+-file("tests/ui/src/custom_types/phantom_data.pt", 238).
 
 -module('Elixir.Patina.PhantomData.Sink').
 

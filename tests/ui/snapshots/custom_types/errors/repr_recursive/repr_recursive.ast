@@ -10,7 +10,7 @@ enum ExplicitVariant {
     Next(ExplicitVariant),
 }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 enum Inherited {
 
     #[repr(atom)]
@@ -41,7 +41,7 @@ enum RecoveryOverlap {
 }
 
 // Override only the recursive variant; the enum's transparent repr still applies to Value.
-#[repr(transparent)]
+#[repr(all = "transparent")]
 enum InheritedWithSibling { Value(int), Next(InheritedWithSibling), }
 
 // Term layout overrides must not disable ordinary field well-formedness or variance checks.

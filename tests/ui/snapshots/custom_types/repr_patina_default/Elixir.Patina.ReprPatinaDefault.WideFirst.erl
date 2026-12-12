@@ -1,7 +1,7 @@
 -file("tests/ui/src/custom_types/repr_patina_default.pt",
-      13).
+      35).
 
--module('Elixir.Patina.ReprPatinaDefault.InheritedAtom').
+-module('Elixir.Patina.ReprPatinaDefault.WideFirst').
 
 -compile([no_auto_import]).
 

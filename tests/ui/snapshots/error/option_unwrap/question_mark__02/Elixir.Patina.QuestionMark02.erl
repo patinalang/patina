@@ -34,8 +34,9 @@ main() ->
                                                                          begin
                                                                              _area_code@0_0 =
                                                                                  61,
-                                                                             'Elixir.Patina.QuestionMark02.PhoneNumber':'$patina_constructor__PhoneNumber'(_area_code@0_0,
-                                                                                                                                                           439222222)
+                                                                             {'Elixir.Patina.QuestionMark02.PhoneNumber',
+                                                                              _area_code@0_0,
+                                                                              439222222}
                                                                          end,
                                                                      _0@1_0
                                                                  end,

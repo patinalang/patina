@@ -15,7 +15,7 @@ use core::prelude::*;
 // block: 7/14
 
 // Omitting repr is equivalent to `#[repr(Patina)]`.
-// In a special case of a single-element struct, it's also equivalent to `#[repr(transparent)]`.
+// For single-element structs, it's also equivalent to `#[repr(transparent)]`.
 struct Celsius(float);
 
 pub fn main() {

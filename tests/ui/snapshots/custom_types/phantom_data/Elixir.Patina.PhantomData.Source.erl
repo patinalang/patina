@@ -1,4 +1,4 @@
--file("tests/ui/src/custom_types/phantom_data.pt", 235).
+-file("tests/ui/src/custom_types/phantom_data.pt", 236).
 
 -module('Elixir.Patina.PhantomData.Source').
 

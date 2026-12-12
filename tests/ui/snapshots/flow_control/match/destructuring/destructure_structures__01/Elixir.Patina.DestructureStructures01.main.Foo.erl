@@ -8,9 +8,9 @@
 
 -import(erlang, [is_record/3]).
 
--export_record(['Foo']).
+-export_record([]).
 
--export(['__info__'/1, '$patina_constructor__Foo'/2]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -24,8 +24,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
--record #'Foo'{x, y}.
-
-'$patina_constructor__Foo'(_x@0_0, _y@1_0) ->
-    #'Foo'{x = _x@0_0, y = _y@1_0}.

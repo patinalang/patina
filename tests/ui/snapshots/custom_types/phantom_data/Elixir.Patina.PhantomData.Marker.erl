@@ -1,4 +1,4 @@
--file("tests/ui/src/custom_types/phantom_data.pt", 204).
+-file("tests/ui/src/custom_types/phantom_data.pt", 205).
 
 -module('Elixir.Patina.PhantomData.Marker').
 

@@ -33,15 +33,15 @@ macro_rules! record_cases {
     {
         #[$repr] pub struct $record { x: int, y: int, z: int, } impl $record
         {
-            pub fn fields() -> term
+            pub fn fields() -> Self
             {
                 $record
                 {
                     z: effect(a"z", 30), x: effect(a"x", 10), y:
                     effect(a"y", 20),
 
-                } as term
-            } pub fn base() -> term
+                }
+            } pub fn base() -> Self
             {
                 $record
                 {
@@ -51,8 +51,8 @@ macro_rules! record_cases {
 
                         // More than one field is inherited from the same base call.
                     })
-                } as term
-            } pub fn update() -> term
+                }
+            } pub fn update() -> Self
             {
                 $record
                 {
@@ -62,8 +62,8 @@ macro_rules! record_cases {
                         x: 1, y: 2, z: 3
 
                     })
-                } as term
-            } pub fn mixed() -> term
+                }
+            } pub fn mixed() -> Self
             {
                 $record
                 {
@@ -73,8 +73,8 @@ macro_rules! record_cases {
                         x: 1, y: 2, z: 3
 
                     })
-                } as term
-            } pub fn replace() -> term
+                }
+            } pub fn replace() -> Self
             {
                 $record
                 {
@@ -86,7 +86,7 @@ macro_rules! record_cases {
 
                         // The base call still has effects when none of its fields are inherited.
                     })
-                } as term
+                }
             }
         }
     };
@@ -100,90 +100,86 @@ struct PatinaRecord {
 impl PatinaRecord {
     fn fields()
         ->
-            term ({
-        ((PatinaRecord {
-                z:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"z" as atom),
-                        (30 as int)) as int),
-                x:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"x" as atom),
-                        (10 as int)) as int),
-                y:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"y" as atom),
-                        (20 as int)) as int) } as PatinaRecord) as term as term)
-    } as term)
+            Self ({
+        (PatinaRecord {
+            z:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"z" as atom),
+                    (30 as int)) as int),
+            x:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"x" as atom),
+                    (10 as int)) as int),
+            y:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"y" as atom),
+                    (20 as int)) as int) } as PatinaRecord)
+    } as PatinaRecord)
     fn base()
         ->
-            term ({
-        ((PatinaRecord {
-                ..((effect as
-                            fn(atom, PatinaRecord) -> PatinaRecord {effect::<PatinaRecord>})((a"base"
-                            as atom),
-                        (PatinaRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as PatinaRecord)) as PatinaRecord) } as PatinaRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (PatinaRecord {
+            ..((effect as
+                        fn(atom, PatinaRecord) -> PatinaRecord {effect::<PatinaRecord>})((a"base"
+                        as atom),
+                    (PatinaRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as PatinaRecord)) as PatinaRecord) } as PatinaRecord)
+    } as PatinaRecord)
     fn update()
         ->
-            term ({
-        ((PatinaRecord {
-                x:
-                    (10 as
-                        int),
-                    ..((effect as
-                            fn(atom, PatinaRecord) -> PatinaRecord {effect::<PatinaRecord>})((a"base"
-                            as atom),
-                        (PatinaRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as PatinaRecord)) as PatinaRecord) } as PatinaRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (PatinaRecord {
+            x:
+                (10 as
+                    int),
+                ..((effect as
+                        fn(atom, PatinaRecord) -> PatinaRecord {effect::<PatinaRecord>})((a"base"
+                        as atom),
+                    (PatinaRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as PatinaRecord)) as PatinaRecord) } as PatinaRecord)
+    } as PatinaRecord)
     fn mixed()
         ->
-            term ({
-        ((PatinaRecord {
-                z:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"z" as atom),
-                        (30 as int)) as int),
-                x:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"x" as atom),
-                        (10 as int)) as
-                        int),
-                    ..((effect as
-                            fn(atom, PatinaRecord) -> PatinaRecord {effect::<PatinaRecord>})((a"base"
-                            as atom),
-                        (PatinaRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as PatinaRecord)) as PatinaRecord) } as PatinaRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (PatinaRecord {
+            z:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"z" as atom),
+                    (30 as int)) as int),
+            x:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"x" as atom),
+                    (10 as int)) as
+                    int),
+                ..((effect as
+                        fn(atom, PatinaRecord) -> PatinaRecord {effect::<PatinaRecord>})((a"base"
+                        as atom),
+                    (PatinaRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as PatinaRecord)) as PatinaRecord) } as PatinaRecord)
+    } as PatinaRecord)
     fn replace()
         ->
-            term ({
-        ((PatinaRecord {
-                z:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"z" as atom),
-                        (30 as int)) as int),
-                x:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"x" as atom),
-                        (10 as int)) as int),
-                y:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"y" as atom),
-                        (20 as int)) as
-                        int),
-                    ..((effect as
-                            fn(atom, PatinaRecord) -> PatinaRecord {effect::<PatinaRecord>})((a"base"
-                            as atom),
-                        (PatinaRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as PatinaRecord)) as PatinaRecord) } as PatinaRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (PatinaRecord {
+            z:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"z" as atom),
+                    (30 as int)) as int),
+            x:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"x" as atom),
+                    (10 as int)) as int),
+            y:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"y" as atom),
+                    (20 as int)) as
+                    int),
+                ..((effect as
+                        fn(atom, PatinaRecord) -> PatinaRecord {effect::<PatinaRecord>})((a"base"
+                        as atom),
+                    (PatinaRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as PatinaRecord)) as PatinaRecord) } as PatinaRecord)
+    } as PatinaRecord)
 }
 #[attr = Repr {reprs: [NativeRecord], modifiers: []}]
 struct NativeRecord {
@@ -194,90 +190,86 @@ struct NativeRecord {
 impl NativeRecord {
     fn fields()
         ->
-            term ({
-        ((NativeRecord {
-                z:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"z" as atom),
-                        (30 as int)) as int),
-                x:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"x" as atom),
-                        (10 as int)) as int),
-                y:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"y" as atom),
-                        (20 as int)) as int) } as NativeRecord) as term as term)
-    } as term)
+            Self ({
+        (NativeRecord {
+            z:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"z" as atom),
+                    (30 as int)) as int),
+            x:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"x" as atom),
+                    (10 as int)) as int),
+            y:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"y" as atom),
+                    (20 as int)) as int) } as NativeRecord)
+    } as NativeRecord)
     fn base()
         ->
-            term ({
-        ((NativeRecord {
-                ..((effect as
-                            fn(atom, NativeRecord) -> NativeRecord {effect::<NativeRecord>})((a"base"
-                            as atom),
-                        (NativeRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as NativeRecord)) as NativeRecord) } as NativeRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (NativeRecord {
+            ..((effect as
+                        fn(atom, NativeRecord) -> NativeRecord {effect::<NativeRecord>})((a"base"
+                        as atom),
+                    (NativeRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as NativeRecord)) as NativeRecord) } as NativeRecord)
+    } as NativeRecord)
     fn update()
         ->
-            term ({
-        ((NativeRecord {
-                x:
-                    (10 as
-                        int),
-                    ..((effect as
-                            fn(atom, NativeRecord) -> NativeRecord {effect::<NativeRecord>})((a"base"
-                            as atom),
-                        (NativeRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as NativeRecord)) as NativeRecord) } as NativeRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (NativeRecord {
+            x:
+                (10 as
+                    int),
+                ..((effect as
+                        fn(atom, NativeRecord) -> NativeRecord {effect::<NativeRecord>})((a"base"
+                        as atom),
+                    (NativeRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as NativeRecord)) as NativeRecord) } as NativeRecord)
+    } as NativeRecord)
     fn mixed()
         ->
-            term ({
-        ((NativeRecord {
-                z:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"z" as atom),
-                        (30 as int)) as int),
-                x:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"x" as atom),
-                        (10 as int)) as
-                        int),
-                    ..((effect as
-                            fn(atom, NativeRecord) -> NativeRecord {effect::<NativeRecord>})((a"base"
-                            as atom),
-                        (NativeRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as NativeRecord)) as NativeRecord) } as NativeRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (NativeRecord {
+            z:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"z" as atom),
+                    (30 as int)) as int),
+            x:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"x" as atom),
+                    (10 as int)) as
+                    int),
+                ..((effect as
+                        fn(atom, NativeRecord) -> NativeRecord {effect::<NativeRecord>})((a"base"
+                        as atom),
+                    (NativeRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as NativeRecord)) as NativeRecord) } as NativeRecord)
+    } as NativeRecord)
     fn replace()
         ->
-            term ({
-        ((NativeRecord {
-                z:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"z" as atom),
-                        (30 as int)) as int),
-                x:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"x" as atom),
-                        (10 as int)) as int),
-                y:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"y" as atom),
-                        (20 as int)) as
-                        int),
-                    ..((effect as
-                            fn(atom, NativeRecord) -> NativeRecord {effect::<NativeRecord>})((a"base"
-                            as atom),
-                        (NativeRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as NativeRecord)) as NativeRecord) } as NativeRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (NativeRecord {
+            z:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"z" as atom),
+                    (30 as int)) as int),
+            x:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"x" as atom),
+                    (10 as int)) as int),
+            y:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"y" as atom),
+                    (20 as int)) as
+                    int),
+                ..((effect as
+                        fn(atom, NativeRecord) -> NativeRecord {effect::<NativeRecord>})((a"base"
+                        as atom),
+                    (NativeRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as NativeRecord)) as NativeRecord) } as NativeRecord)
+    } as NativeRecord)
 }
 #[attr = Repr {reprs: [Tagged], modifiers: [Tag("tagged")]}]
 struct TaggedRecord {
@@ -288,90 +280,86 @@ struct TaggedRecord {
 impl TaggedRecord {
     fn fields()
         ->
-            term ({
-        ((TaggedRecord {
-                z:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"z" as atom),
-                        (30 as int)) as int),
-                x:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"x" as atom),
-                        (10 as int)) as int),
-                y:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"y" as atom),
-                        (20 as int)) as int) } as TaggedRecord) as term as term)
-    } as term)
+            Self ({
+        (TaggedRecord {
+            z:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"z" as atom),
+                    (30 as int)) as int),
+            x:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"x" as atom),
+                    (10 as int)) as int),
+            y:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"y" as atom),
+                    (20 as int)) as int) } as TaggedRecord)
+    } as TaggedRecord)
     fn base()
         ->
-            term ({
-        ((TaggedRecord {
-                ..((effect as
-                            fn(atom, TaggedRecord) -> TaggedRecord {effect::<TaggedRecord>})((a"base"
-                            as atom),
-                        (TaggedRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as TaggedRecord)) as TaggedRecord) } as TaggedRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (TaggedRecord {
+            ..((effect as
+                        fn(atom, TaggedRecord) -> TaggedRecord {effect::<TaggedRecord>})((a"base"
+                        as atom),
+                    (TaggedRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as TaggedRecord)) as TaggedRecord) } as TaggedRecord)
+    } as TaggedRecord)
     fn update()
         ->
-            term ({
-        ((TaggedRecord {
-                x:
-                    (10 as
-                        int),
-                    ..((effect as
-                            fn(atom, TaggedRecord) -> TaggedRecord {effect::<TaggedRecord>})((a"base"
-                            as atom),
-                        (TaggedRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as TaggedRecord)) as TaggedRecord) } as TaggedRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (TaggedRecord {
+            x:
+                (10 as
+                    int),
+                ..((effect as
+                        fn(atom, TaggedRecord) -> TaggedRecord {effect::<TaggedRecord>})((a"base"
+                        as atom),
+                    (TaggedRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as TaggedRecord)) as TaggedRecord) } as TaggedRecord)
+    } as TaggedRecord)
     fn mixed()
         ->
-            term ({
-        ((TaggedRecord {
-                z:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"z" as atom),
-                        (30 as int)) as int),
-                x:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"x" as atom),
-                        (10 as int)) as
-                        int),
-                    ..((effect as
-                            fn(atom, TaggedRecord) -> TaggedRecord {effect::<TaggedRecord>})((a"base"
-                            as atom),
-                        (TaggedRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as TaggedRecord)) as TaggedRecord) } as TaggedRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (TaggedRecord {
+            z:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"z" as atom),
+                    (30 as int)) as int),
+            x:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"x" as atom),
+                    (10 as int)) as
+                    int),
+                ..((effect as
+                        fn(atom, TaggedRecord) -> TaggedRecord {effect::<TaggedRecord>})((a"base"
+                        as atom),
+                    (TaggedRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as TaggedRecord)) as TaggedRecord) } as TaggedRecord)
+    } as TaggedRecord)
     fn replace()
         ->
-            term ({
-        ((TaggedRecord {
-                z:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"z" as atom),
-                        (30 as int)) as int),
-                x:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"x" as atom),
-                        (10 as int)) as int),
-                y:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"y" as atom),
-                        (20 as int)) as
-                        int),
-                    ..((effect as
-                            fn(atom, TaggedRecord) -> TaggedRecord {effect::<TaggedRecord>})((a"base"
-                            as atom),
-                        (TaggedRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as TaggedRecord)) as TaggedRecord) } as TaggedRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (TaggedRecord {
+            z:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"z" as atom),
+                    (30 as int)) as int),
+            x:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"x" as atom),
+                    (10 as int)) as int),
+            y:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"y" as atom),
+                    (20 as int)) as
+                    int),
+                ..((effect as
+                        fn(atom, TaggedRecord) -> TaggedRecord {effect::<TaggedRecord>})((a"base"
+                        as atom),
+                    (TaggedRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as TaggedRecord)) as TaggedRecord) } as TaggedRecord)
+    } as TaggedRecord)
 }
 #[attr = Repr {reprs: [Elixir], modifiers: []}]
 struct ElixirRecord {
@@ -382,90 +370,86 @@ struct ElixirRecord {
 impl ElixirRecord {
     fn fields()
         ->
-            term ({
-        ((ElixirRecord {
-                z:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"z" as atom),
-                        (30 as int)) as int),
-                x:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"x" as atom),
-                        (10 as int)) as int),
-                y:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"y" as atom),
-                        (20 as int)) as int) } as ElixirRecord) as term as term)
-    } as term)
+            Self ({
+        (ElixirRecord {
+            z:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"z" as atom),
+                    (30 as int)) as int),
+            x:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"x" as atom),
+                    (10 as int)) as int),
+            y:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"y" as atom),
+                    (20 as int)) as int) } as ElixirRecord)
+    } as ElixirRecord)
     fn base()
         ->
-            term ({
-        ((ElixirRecord {
-                ..((effect as
-                            fn(atom, ElixirRecord) -> ElixirRecord {effect::<ElixirRecord>})((a"base"
-                            as atom),
-                        (ElixirRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as ElixirRecord)) as ElixirRecord) } as ElixirRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (ElixirRecord {
+            ..((effect as
+                        fn(atom, ElixirRecord) -> ElixirRecord {effect::<ElixirRecord>})((a"base"
+                        as atom),
+                    (ElixirRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as ElixirRecord)) as ElixirRecord) } as ElixirRecord)
+    } as ElixirRecord)
     fn update()
         ->
-            term ({
-        ((ElixirRecord {
-                x:
-                    (10 as
-                        int),
-                    ..((effect as
-                            fn(atom, ElixirRecord) -> ElixirRecord {effect::<ElixirRecord>})((a"base"
-                            as atom),
-                        (ElixirRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as ElixirRecord)) as ElixirRecord) } as ElixirRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (ElixirRecord {
+            x:
+                (10 as
+                    int),
+                ..((effect as
+                        fn(atom, ElixirRecord) -> ElixirRecord {effect::<ElixirRecord>})((a"base"
+                        as atom),
+                    (ElixirRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as ElixirRecord)) as ElixirRecord) } as ElixirRecord)
+    } as ElixirRecord)
     fn mixed()
         ->
-            term ({
-        ((ElixirRecord {
-                z:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"z" as atom),
-                        (30 as int)) as int),
-                x:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"x" as atom),
-                        (10 as int)) as
-                        int),
-                    ..((effect as
-                            fn(atom, ElixirRecord) -> ElixirRecord {effect::<ElixirRecord>})((a"base"
-                            as atom),
-                        (ElixirRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as ElixirRecord)) as ElixirRecord) } as ElixirRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (ElixirRecord {
+            z:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"z" as atom),
+                    (30 as int)) as int),
+            x:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"x" as atom),
+                    (10 as int)) as
+                    int),
+                ..((effect as
+                        fn(atom, ElixirRecord) -> ElixirRecord {effect::<ElixirRecord>})((a"base"
+                        as atom),
+                    (ElixirRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as ElixirRecord)) as ElixirRecord) } as ElixirRecord)
+    } as ElixirRecord)
     fn replace()
         ->
-            term ({
-        ((ElixirRecord {
-                z:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"z" as atom),
-                        (30 as int)) as int),
-                x:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"x" as atom),
-                        (10 as int)) as int),
-                y:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"y" as atom),
-                        (20 as int)) as
-                        int),
-                    ..((effect as
-                            fn(atom, ElixirRecord) -> ElixirRecord {effect::<ElixirRecord>})((a"base"
-                            as atom),
-                        (ElixirRecord { x: (1 as int), y: (2 as int), z: (3 as int)
-                            } as ElixirRecord)) as ElixirRecord) } as ElixirRecord) as
-            term as term)
-    } as term)
+            Self ({
+        (ElixirRecord {
+            z:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"z" as atom),
+                    (30 as int)) as int),
+            x:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"x" as atom),
+                    (10 as int)) as int),
+            y:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"y" as atom),
+                    (20 as int)) as
+                    int),
+                ..((effect as
+                        fn(atom, ElixirRecord) -> ElixirRecord {effect::<ElixirRecord>})((a"base"
+                        as atom),
+                    (ElixirRecord { x: (1 as int), y: (2 as int), z: (3 as int)
+                        } as ElixirRecord)) as ElixirRecord) } as ElixirRecord)
+    } as ElixirRecord)
 }
 
 
@@ -477,54 +461,54 @@ struct Transparent {
 impl Transparent {
     fn fields()
         ->
-            term ({
-        ((Transparent {
-                value:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"field" as atom),
-                        (10 as int)) as int) } as Transparent) as term as term)
-    } as term)
+            Self ({
+        (Transparent {
+            value:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"field" as atom),
+                    (10 as int)) as int) } as Transparent)
+    } as Transparent)
 
     fn base()
         ->
-            term ({
-        ((Transparent {
-                ..((effect as
-                            fn(atom, Transparent) -> Transparent {effect::<Transparent>})((a"base"
-                            as atom),
-                        (Transparent { value: (1 as int) } as Transparent)) as
-                        Transparent) } as Transparent) as term as term)
-    } as term)
+            Self ({
+        (Transparent {
+            ..((effect as
+                        fn(atom, Transparent) -> Transparent {effect::<Transparent>})((a"base"
+                        as atom),
+                    (Transparent { value: (1 as int) } as Transparent)) as
+                    Transparent) } as Transparent)
+    } as Transparent)
 
     fn update()
         ->
-            term ({
-        ((Transparent {
-                value:
-                    (10 as
-                        int),
-                    ..((effect as
-                            fn(atom, Transparent) -> Transparent {effect::<Transparent>})((a"base"
-                            as atom),
-                        (Transparent { value: (1 as int) } as Transparent)) as
-                        Transparent) } as Transparent) as term as term)
-    } as term)
+            Self ({
+        (Transparent {
+            value:
+                (10 as
+                    int),
+                ..((effect as
+                        fn(atom, Transparent) -> Transparent {effect::<Transparent>})((a"base"
+                        as atom),
+                    (Transparent { value: (1 as int) } as Transparent)) as
+                    Transparent) } as Transparent)
+    } as Transparent)
 
     fn mixed()
         ->
-            term ({
-        ((Transparent {
-                value:
-                    ((effect as
-                            fn(atom, int) -> int {effect::<int>})((a"field" as atom),
-                        (10 as int)) as
-                        int),
-                    ..((effect as
-                            fn(atom, Transparent) -> Transparent {effect::<Transparent>})((a"base"
-                            as atom),
-                        (Transparent { value: (1 as int) } as Transparent)) as
-                        Transparent) } as Transparent) as term as term)
-    } as term)
+            Self ({
+        (Transparent {
+            value:
+                ((effect as
+                        fn(atom, int) -> int {effect::<int>})((a"field" as atom),
+                    (10 as int)) as
+                    int),
+                ..((effect as
+                        fn(atom, Transparent) -> Transparent {effect::<Transparent>})((a"base"
+                        as atom),
+                    (Transparent { value: (1 as int) } as Transparent)) as
+                    Transparent) } as Transparent)
+    } as Transparent)
 }
 
 // An atom has no fields, but its base expression must still be evaluated.
@@ -535,16 +519,17 @@ struct AtomUnit {
 impl AtomUnit {
     fn base()
         ->
-            term ({
-        ((AtomUnit {
-                ..((effect as
-                            fn(atom, AtomUnit) -> AtomUnit {effect::<AtomUnit>})((a"base"
-                            as atom), (AtomUnit {  } as AtomUnit)) as AtomUnit) } as
-                AtomUnit) as term as term)
-    } as term)
+            Self ({
+        (AtomUnit {
+            ..((effect as
+                        fn(atom, AtomUnit) -> AtomUnit {effect::<AtomUnit>})((a"base"
+                        as atom), (AtomUnit {  } as AtomUnit)) as AtomUnit) } as
+            AtomUnit)
+    } as AtomUnit)
 }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum Dynamic {
     #[attr = Repr {reprs: [],
     modifiers: [DynamicWrap,
@@ -559,13 +544,13 @@ enum Dynamic {
 impl Dynamic {
     fn fields(value: term)
         ->
-            term ({
-        ((Dynamic::Value {
-                value:
-                    ((effect as
-                            fn(atom, term) -> term {effect::<term>})((a"field" as atom),
-                        (value as term)) as term) } as Dynamic) as term as term)
-    } as term)
+            Self ({
+        (Dynamic::Value {
+            value:
+                ((effect as
+                        fn(atom, term) -> term {effect::<term>})((a"field" as atom),
+                    (value as term)) as term) } as Dynamic)
+    } as Dynamic)
 }
 
 mod tuples {

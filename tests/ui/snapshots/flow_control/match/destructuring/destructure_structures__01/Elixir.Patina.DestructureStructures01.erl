@@ -27,14 +27,13 @@
 
 main() ->
     _foo@0_0 =
-        'Elixir.Patina.DestructureStructures01.main.Foo':'$patina_constructor__Foo'({1,
-                                                                                     2},
-                                                                                    3),
+        {'Elixir.Patina.DestructureStructures01.main.Foo',
+         {1, 2},
+         3},
     case _foo@0_0 of
-        #'Elixir.Patina.DestructureStructures01.main.Foo':'Foo'{x
-                                                                    =
-                                                                    {1, _b@1_0},
-                                                                y = _y@2_0} ->
+        {'Elixir.Patina.DestructureStructures01.main.Foo',
+         {1, _b@1_0},
+         _y@2_0} ->
             io:put_chars(begin
                              _element@5_0 = begin
                                                 _element@3_0 =
@@ -53,9 +52,9 @@ main() ->
                          end),
             io:nl(),
             {};
-        #'Elixir.Patina.DestructureStructures01.main.Foo':'Foo'{x
-                                                                    = _i@6_0,
-                                                                y = 2} ->
+        {'Elixir.Patina.DestructureStructures01.main.Foo',
+         _i@6_0,
+         2} ->
             io:put_chars(begin
                              _element@8_0 = begin
                                                 _element@7_0 =
@@ -68,9 +67,9 @@ main() ->
                          end),
             io:nl(),
             {};
-        #'Elixir.Patina.DestructureStructures01.main.Foo':'Foo'{x
-                                                                    = _,
-                                                                y = _y@9_0} ->
+        {'Elixir.Patina.DestructureStructures01.main.Foo',
+         _,
+         _y@9_0} ->
             io:put_chars(begin
                              _element@11_0 = begin
                                                  _element@10_0 =
@@ -86,12 +85,12 @@ main() ->
             {}
     end,
     _faa@12_0 =
-        'Elixir.Patina.DestructureStructures01.main.Foo':'$patina_constructor__Foo'({1,
-                                                                                     2},
-                                                                                    3),
-    #'Elixir.Patina.DestructureStructures01.main.Foo':'Foo'{x
-                                                                = _x0@13_0,
-                                                            y = _y0@14_0} =
+        {'Elixir.Patina.DestructureStructures01.main.Foo',
+         {1, 2},
+         3},
+    {'Elixir.Patina.DestructureStructures01.main.Foo',
+     _x0@13_0,
+     _y0@14_0} =
         _faa@12_0,
     io:put_chars(begin
                      _element@17_0 = begin
@@ -108,11 +107,9 @@ main() ->
                  end),
     io:nl(),
     _bar@18_0 = _faa@12_0,
-    #'Elixir.Patina.DestructureStructures01.main.Foo':'Foo'{x
-                                                                =
-                                                                _nested_x@19_0,
-                                                            y =
-                                                                _nested_y@20_0} =
+    {'Elixir.Patina.DestructureStructures01.main.Foo',
+     _nested_x@19_0,
+     _nested_y@20_0} =
         _bar@18_0,
     io:put_chars(begin
                      _element@23_0 = begin

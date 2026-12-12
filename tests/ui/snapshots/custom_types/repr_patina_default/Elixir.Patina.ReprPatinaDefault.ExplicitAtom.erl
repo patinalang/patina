@@ -1,5 +1,5 @@
 -file("tests/ui/src/custom_types/repr_patina_default.pt",
-      19).
+      18).
 
 -module('Elixir.Patina.ReprPatinaDefault.ExplicitAtom').
 

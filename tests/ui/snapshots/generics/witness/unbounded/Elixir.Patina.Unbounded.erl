@@ -24,9 +24,7 @@
 '__info__'(Key) -> module_info(Key).
 
 main() ->
-    _p@0_0 =
-        'Elixir.Patina.Unbounded.Pair':'$patina_constructor__Pair'(1,
-                                                                   2),
+    _p@0_0 = {'Elixir.Patina.Unbounded.Pair', 1, 2},
     io:put_chars(begin
                      _element@2_0 = begin
                                         _element@1_0 = io_lib:format("~ktp",

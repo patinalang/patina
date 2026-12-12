@@ -27,10 +27,10 @@ enum InvalidVariants {
     Value(int),
 }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 enum InvalidInheritedVariants { Unit, Pair(int, int), }
 
-#[repr(transparent)]
+#[repr(newtype = "transparent")]
 enum SamePrimitiveShape { First(int), Second(int), }
 
 enum OverlappingAtomShapes {
@@ -51,6 +51,16 @@ enum DuplicateTaggedShape {
     Second(str),
 }
 
+enum FallbackCollision {
+    First(int),
+
+    #[repr(tag = "same")]
+    Second(int),
+
+    #[repr(tagged, tag = "same")]
+    Reserved(int),
+}
+
 enum OpenWrapperOverlap<T> {
 
     #[repr(tagged, tag = "same")]
@@ -69,7 +79,7 @@ enum DuplicateOpenWrapperShape<T, U> {
     Second(U),
 }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 enum MultipleOpenShapes<T, U, V> {
 
     #[repr(dynamic_wrap)]
@@ -82,14 +92,14 @@ enum MultipleOpenShapes<T, U, V> {
     Third(V),
 }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 enum Inner<T> {
 
     #[repr(dynamic_wrap)]
     Value(T),
 }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 enum MultipleNestedOpenShapes<T, U> {
 
     #[repr(dynamic_wrap)]
@@ -99,14 +109,21 @@ enum MultipleNestedOpenShapes<T, U> {
     Second(Inner<U>),
 }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 enum MissingDynamicWrap { Open(term), Text(str), }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 enum DynamicWrapOnClosed {
 
     #[repr(dynamic_wrap)]
     Integer(int),
+    Text(str),
+}
+
+enum DynamicWrapOnFallback<T> {
+
+    #[repr(dynamic_wrap)]
+    Open(T),
     Text(str),
 }
 

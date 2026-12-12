@@ -171,7 +171,7 @@ impl Span {
     }
 }
 
-#[repr(atom, tag_style = "snake_case")]
+#[repr(tag_style = "snake_case")]
 pub enum Delimiter {
     Parenthesis,
     Brace,
@@ -179,7 +179,7 @@ pub enum Delimiter {
     None,
 }
 
-#[repr(atom, tag_style = "snake_case")]
+#[repr(tag_style = "snake_case")]
 pub enum Spacing {
     Alone,
     Joint,
@@ -237,7 +237,7 @@ mod bridge {
     }
 
     #[allow(dead_code)]
-    #[repr(tagged, tag_style = "snake_case")]
+    #[repr(unit = "tagged", newtype = "tagged", tag_style = "snake_case")]
     pub enum LitKind {
         Byte,
         Char,
@@ -394,7 +394,7 @@ fn is_reserved(sym: str) -> bool {
     }
 }
 
-#[repr(transparent)]
+#[repr(newtype = "transparent")]
 pub enum TokenTree {
     Group(Group),
     Ident(Ident),

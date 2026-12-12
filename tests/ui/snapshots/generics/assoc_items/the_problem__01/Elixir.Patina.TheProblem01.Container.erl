@@ -8,10 +8,9 @@
 
 -import(erlang, [is_record/3]).
 
--export_record(['Container']).
+-export_record([]).
 
 -export(['__info__'/1,
-         '$patina_constructor__Container'/2,
          'the_problem__01::Contains<int, int>::contains'/4,
          'the_problem__01::Contains<int, int>::first'/2,
          'the_problem__01::Contains<int, int>::last'/2,
@@ -30,24 +29,19 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
--record #'Container'{'0', '1'}.
-
-'$patina_constructor__Container'(_0@0_0, _1@1_0) ->
-    #'Container'{'0' = _0@0_0, '1' = _1@1_0}.
-
 'the_problem__01::Contains<int, int>::contains'(_witness_Contains@0_0,
                                                 _self@1_0, _number_1@2_0,
                                                 _number_2@3_0) ->
-    _self@1_0#'Container'.'0' =:= _number_1@2_0 andalso
-        _self@1_0#'Container'.'1' =:= _number_2@3_0.
+    erlang:element(2, _self@1_0) =:= _number_1@2_0 andalso
+        erlang:element(3, _self@1_0) =:= _number_2@3_0.
 
 'the_problem__01::Contains<int, int>::first'(_witness_Contains@0_0,
                                              _self@1_0) ->
-    _self@1_0#'Container'.'0'.
+    erlang:element(2, _self@1_0).
 
 'the_problem__01::Contains<int, int>::last'(_witness_Contains@0_0,
                                             _self@1_0) ->
-    _self@1_0#'Container'.'1'.
+    erlang:element(3, _self@1_0).
 
 'the_problem__01::Contains<int, int>::$patina_witness'() ->
     {{fun 'Elixir.Patina.TheProblem01.Container':'the_problem__01::Contains<int, int>::contains'/4,

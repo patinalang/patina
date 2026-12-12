@@ -6,10 +6,6 @@
 
 -import(erlang, [is_record/3]).
 
--export_record(['B']).
+-export_record([]).
 
--export(['$patina_constructor__B'/1]).
-
--record #'B'{'0'}.
-
-'$patina_constructor__B'(_0@0_0) -> #'B'{'0' = _0@0_0}.
+-export([]).

@@ -7,6 +7,7 @@ use core::PhantomData;
 
 pub struct PhantomTuple<T>(pub int, pub PhantomData<T>);
 
+#[repr(native_record)]
 pub struct PhantomRecord<T> {
     pub id: int,
     pub marker: PhantomData<T>,

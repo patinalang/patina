@@ -14,10 +14,9 @@ use core::prelude::*;
 // source: patina-by-example/src/custom_types/repr.md
 // block: 13/14
 
-#[repr(transparent)]
 pub enum Option<T> {
 
-    #[repr(dynamic_wrap, tag = "some")]
+    #[repr(transparent, dynamic_wrap, tag = "some")]
     Some(T),
 
     #[repr(atom, tag = "nil")]

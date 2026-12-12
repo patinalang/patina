@@ -3,7 +3,7 @@
 
 const ANSWER: int = 42;
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 pub enum Option<T> {
     #[repr(dynamic_wrap, tag = "some")]
     Some(T),
@@ -11,6 +11,7 @@ pub enum Option<T> {
     None,
 }
 
+#[repr(native_record)]
 pub struct Point { pub x: int, pub y: int }
 pub struct Celsius(float);
 

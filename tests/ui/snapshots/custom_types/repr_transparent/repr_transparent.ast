@@ -12,10 +12,10 @@ pub struct NativeValue {
     value: int,
 }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 pub enum Value { Integer(int), Point(Point), }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 pub enum OpenValue<T> {
 
     #[repr(dynamic_wrap, tag = "dynamic")]
@@ -27,14 +27,14 @@ pub enum OpenValue<T> {
     Tagged(int),
 }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 pub enum Inner<T> {
 
     #[repr(dynamic_wrap, tag = "inner")]
     Inner(T),
 }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 pub enum NestedOpen<T> {
 
     #[repr(dynamic_wrap, tag = "nested")]
@@ -42,13 +42,13 @@ pub enum NestedOpen<T> {
     Text(str),
 }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 pub enum NestedConcrete { Nested(Inner<int>), Text(str), }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 pub enum Solo { Only(int), }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 pub enum TermOpen {
 
     #[repr(dynamic_wrap)]
@@ -71,20 +71,16 @@ pub fn classify(value: Value) -> atom {
     }
 }
 
-pub fn open_dynamic(value: term) -> term {
-    OpenValue::<term>::Dynamic(value) as term
+pub fn open_dynamic(value: term) -> OpenValue<term> {
+    OpenValue::Dynamic(value)
 }
 
-pub fn open_text(value: str) -> term {
-    OpenValue::<term>::Text(value) as term
-}
+pub fn open_text(value: str) -> OpenValue<term> { OpenValue::Text(value) }
 
-pub fn open_tagged(value: int) -> term {
-    OpenValue::<term>::Tagged(value) as term
-}
+pub fn open_tagged(value: int) -> OpenValue<term> { OpenValue::Tagged(value) }
 
-pub fn open_record(value: int) -> term {
-    OpenValue::<term>::Record(NativeValue { value }) as term
+pub fn open_record(value: int) -> OpenValue<term> {
+    OpenValue::Record(NativeValue { value })
 }
 
 pub fn classify_open(value: OpenValue<term>) -> atom {
@@ -96,13 +92,11 @@ pub fn classify_open(value: OpenValue<term>) -> atom {
     }
 }
 
-pub fn nested_open(value: term) -> term {
-    NestedOpen::<term>::Nested(Inner::<term>::Inner(value)) as term
+pub fn nested_open(value: term) -> NestedOpen<term> {
+    NestedOpen::Nested(Inner::Inner(value))
 }
 
-pub fn nested_text(value: str) -> term {
-    NestedOpen::<term>::Text(value) as term
-}
+pub fn nested_text(value: str) -> NestedOpen<term> { NestedOpen::Text(value) }
 
 pub fn classify_nested(value: NestedOpen<term>) -> atom {
     match value {
@@ -111,12 +105,12 @@ pub fn classify_nested(value: NestedOpen<term>) -> atom {
     }
 }
 
-pub fn concrete_nested(value: int) -> term {
-    NestedConcrete::Nested(Inner::<int>::Inner(value)) as term
+pub fn concrete_nested(value: int) -> NestedConcrete {
+    NestedConcrete::Nested(Inner::Inner(value))
 }
 
-pub fn concrete_text(value: str) -> term {
-    NestedConcrete::Text(value) as term
+pub fn concrete_text(value: str) -> NestedConcrete {
+    NestedConcrete::Text(value)
 }
 
 pub fn classify_concrete(value: NestedConcrete) -> atom {
@@ -126,9 +120,9 @@ pub fn classify_concrete(value: NestedConcrete) -> atom {
     }
 }
 
-pub fn term_open(value: term) -> term { TermOpen::Any(value) as term }
+pub fn term_open(value: term) -> TermOpen { TermOpen::Any(value) }
 
-pub fn term_text(value: str) -> term { TermOpen::Text(value) as term }
+pub fn term_text(value: str) -> TermOpen { TermOpen::Text(value) }
 
 pub fn classify_term(value: TermOpen) -> atom {
     match value { TermOpen::Any(_) => a"any", TermOpen::Text(_) => a"text", }
@@ -153,7 +147,7 @@ pub fn let_else_open(value: OpenValue<term>) -> atom {
     a"dynamic"
 }
 
-pub fn inner_open(value: term) -> term { Inner::<term>::Inner(value) as term }
+pub fn inner_open(value: term) -> Inner<term> { Inner::Inner(value) }
 
 pub fn unwrap_inner(Inner::Inner(value): Inner<term>) -> term { value }
 
@@ -162,9 +156,8 @@ pub fn unwrap_inner_let(value: Inner<term>) -> term {
     payload
 }
 
-pub fn nested_wrapper(value: str) -> term {
-    OpenValue::<OpenValue<str>>::Dynamic(OpenValue::<str>::Dynamic(value)) as
-        term
+pub fn nested_wrapper(value: str) -> OpenValue<OpenValue<str>> {
+    OpenValue::Dynamic(OpenValue::Dynamic(value))
 }
 
 pub fn classify_nested_wrapper(value: OpenValue<OpenValue<str>>) -> atom {
@@ -178,15 +171,15 @@ pub fn classify_nested_wrapper(value: OpenValue<OpenValue<str>>) -> atom {
     }
 }
 
-pub fn typed_atom_option(value: atom) -> term {
-    OpenValue::<atom>::Dynamic(value) as term
+pub fn typed_atom_option(value: atom) -> OpenValue<atom> {
+    OpenValue::Dynamic(value)
 }
 
-pub fn typed_int_option(value: int) -> term {
-    OpenValue::<int>::Dynamic(value) as term
+pub fn typed_int_option(value: int) -> OpenValue<int> {
+    OpenValue::Dynamic(value)
 }
 
-pub fn solo(value: int) -> term { Solo::Only(value) as term }
+pub fn solo(value: int) -> Solo { Solo::Only(value) }
 
 pub fn unwrap_solo(Solo::Only(value): Solo) -> int { value }
 

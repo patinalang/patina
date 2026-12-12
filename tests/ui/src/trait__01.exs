@@ -23,8 +23,8 @@ defmodule Trait01Test do
            """ == capture_io(fn -> Patina.Trait01.main() end)
   end
 
-  test "Animal::new builds a Sheep native record" do
-    assert [:naked, :name] = :records.get_field_names(dolly())
+  test "Animal::new builds a Sheep tagged tuple" do
+    assert {Sheep, false, "Dolly"} = dolly()
   end
 
   test "Animal::name returns the name" do
@@ -54,7 +54,9 @@ defmodule Trait01Test do
     assert """
            Dolly pauses briefly... baaaaah?
            """ ==
-             capture_io(fn -> Sheep."trait__01::Animal::talk"(@sheep_witness, sheared_dolly()) end)
+             capture_io(fn ->
+               Sheep."trait__01::Animal::talk"(@sheep_witness, sheared_dolly())
+             end)
   end
 
   test "is_naked/1 is private" do

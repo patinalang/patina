@@ -8,4 +8,16 @@ struct Conflict(int);
 #[repr(tagged, record_module = "external_module")]
 struct NotANativeRecord(int);
 
+#[repr(all = "tagged", unit = "atom", multi = "native_record")]
+enum AllAndKeys { Unit, Value(int), Pair(int, int), }
+
+#[repr(all = "tagged", all = "transparent")]
+enum TwoAlls { Value(int), }
+
+#[repr(unit = "atom", unit = "tagged")]
+enum DuplicateKey { Unit, }
+
+#[repr(int, unit = "tagged")]
+enum IntAndShape { A = 1, }
+
 pub fn main() {}

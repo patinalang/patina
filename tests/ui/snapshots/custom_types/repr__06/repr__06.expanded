@@ -14,7 +14,7 @@ use core::prelude::*;
 // source: patina-by-example/src/custom_types/repr.md
 // block: 6/14
 
-#[repr(tagged, tag_style = "snake_case")]
+#[repr(tag_style = "snake_case")]
 enum SnakeCaseEnum {
 
     #[repr(atom)]

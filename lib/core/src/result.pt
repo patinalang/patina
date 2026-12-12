@@ -2,7 +2,7 @@ use pkg::convert::From;
 use pkg::option::Option::{self, None, Some};
 use pkg::{ControlFlow, FromResidual, Try};
 
-#[repr(tagged)]
+#[repr(newtype = "tagged")]
 #[rustc_diagnostic_item = "Result"]
 pub enum Result<T, E> {
     #[repr(tag = "ok")]

@@ -1,8 +1,8 @@
 error: the `record_module` repr attribute requires a native-record struct or variant
-  --> tests/ui/src/custom_types/errors/repr_record_module_on_enum.pt:1:23
+  --> tests/ui/src/custom_types/errors/repr_record_module_on_enum.pt:1:31
    |
-LL |   #[repr(native_record, record_module = "external_records")]
-   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid `record_module` repr attribute
+LL |   #[repr(all = "native_record", record_module = "external_records")]
+   |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ invalid `record_module` repr attribute
 LL | / enum EnumLevel {
 LL | |     Value(int),
 LL | | }

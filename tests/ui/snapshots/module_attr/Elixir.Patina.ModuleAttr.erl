@@ -25,7 +25,5 @@
 
 main() ->
     __person@0_0 = <<"Patina"/utf8>>,
-    __event@1_0 =
-        module_attr_web_event:'$patina_constructor__Click'(10,
-                                                           20),
+    __event@1_0 = {'module_attr_web_event.Click', 10, 20},
     {}.

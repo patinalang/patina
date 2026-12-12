@@ -13,7 +13,7 @@ extern pkg core;
 #[prelude_import]
 use core::prelude::*;
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 enum Option<T> {
 
     #[repr(dynamic_wrap, tag = "some")]

@@ -569,7 +569,7 @@ partial_ord_impl! { bool int float str atom bin bits term pid port ref }
 #[lang = "structural_peq"]
 pub trait StructuralPartialEq {}
 
-#[repr(tagged, tag_style = "snake_case")]
+#[repr(newtype = "tagged", tag_style = "snake_case")]
 pub enum ControlFlow<B, C = ()> {
     #[lang = "Continue"]
     Continue(C),
@@ -627,7 +627,7 @@ pub enum Timeout {
 }
 
 #[lang = "exception_class"]
-#[repr(tagged, tag_style = "snake_case")]
+#[repr(newtype = "tagged", tag_style = "snake_case")]
 pub enum ExceptionClass {
     Error(term),
     Throw(term),

@@ -56,6 +56,10 @@ OpenBracket
 Ident
 OpenParen
 Ident
+Whitespace
+Eq
+Whitespace
+Literal { kind: Str { terminated: true }, suffix_start: 13 }
 CloseParen
 CloseBracket
 Whitespace
@@ -208,6 +212,10 @@ OpenBracket
 Ident
 OpenParen
 Ident
+Whitespace
+Eq
+Whitespace
+Literal { kind: Str { terminated: true }, suffix_start: 13 }
 CloseParen
 CloseBracket
 Whitespace

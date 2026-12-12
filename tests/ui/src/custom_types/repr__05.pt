@@ -1,7 +1,7 @@
 // source: patina-by-example/src/custom_types/repr.md
 // block: 5/14
 
-#[repr(tagged)]
+#[repr(all = "tagged")]
 enum TaggedEnum {
     Unit,
     TupleStyle(str),
@@ -17,7 +17,7 @@ enum TaggedEnum {
 pub fn main() {
     use TaggedEnum::*;
 
-    // Unit inherits #[repr(tagged)] from the enum setting.
+    // Unit is tagged because of the enum's `all = "tagged"`.
     println!("{:?}", Unit as term);
     // (a"Elixir.Patina.ByExample.TaggedEnum.Unit")
 

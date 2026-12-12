@@ -1,4 +1,4 @@
--file("tests/ui/src/custom_types/phantom_data.pt", 188).
+-file("tests/ui/src/custom_types/phantom_data.pt", 189).
 
 -module('Elixir.Patina.PhantomData.ElixirPoint').
 

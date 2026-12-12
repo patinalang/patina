@@ -140,8 +140,7 @@ defmodule LoopsTest do
 
   test "a loop doesn't take the variables that are only read after it" do
     assert Loops.read_unchanged_vars_after_loop() == 6
-    assert {:"read_unchanged_vars_after_loop$patina_loop_0", 0} in
-             Loops.module_info(:functions)
+    assert {:"read_unchanged_vars_after_loop$patina_loop_0", 0} in Loops.module_info(:functions)
   end
 
   test "after reads the rebound value on both local and outer break paths" do

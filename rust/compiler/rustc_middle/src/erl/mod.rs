@@ -11,7 +11,9 @@ use rustc_abi::{FIRST_VARIANT, FieldIdx};
 use rustc_data_structures::fx::{FxHashMap, FxIndexMap, FxIndexSet};
 use rustc_data_structures::stable_hasher::StableHasher;
 use rustc_hashes::Hash128;
-use rustc_hir::attrs::{AttributeKind, ErlTagStyle, ReprAttr, ReprAttrModifier};
+use rustc_hir::attrs::{
+    AttributeKind, ErlEnumShape, ErlEnumShapeKey, ErlTagStyle, ReprAttr, ReprAttrModifier,
+};
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CrateNum, DefId, LocalDefId};
 use rustc_hir::definitions::DefPathData;
@@ -108,7 +110,7 @@ pub enum ErlReprKind {
 pub struct ErlVariantRepr {
     pub kind: ErlReprKind,
     /// The explicit repr attribute which selected `kind` (including an inherited enum attribute).
-    pub repr_attribute: Option<(ReprAttr, Span)>,
+    pub repr_attribute: Option<(ErlEnumShape, Span)>,
     pub tag: Symbol,
     /// The module of the native record to use for this variant.
     /// This attribute is set even if the variant is not represented as a native record.
@@ -596,7 +598,7 @@ impl<'tcx> TyCtxt<'tcx> {
         self,
         adt: AdtDef<'tcx>,
         variant_def_id: DefId,
-        repr_attribute: Option<(ReprAttr, Span)>,
+        repr_attribute: Option<(ErlEnumShape, Span)>,
         kind: ErlReprKind,
     ) -> ErlVariantRepr {
         let tag = self.erl_variant_tag(variant_def_id, kind);
@@ -609,19 +611,52 @@ impl<'tcx> TyCtxt<'tcx> {
 
     /// Returns the nearest explicit representation attribute, inheriting from an enum when needed.
     /// An absent attribute and an explicit `Patina` both select inference, but remain distinct here.
-    pub fn effective_erl_repr_kind_attr(self, def_id: DefId) -> Option<(ReprAttr, Span)> {
-        if let Some(attribute) = self.find_erl_repr_kind_attr(def_id) {
-            Some(attribute)
+    pub fn effective_erl_repr_kind_attr(self, def_id: DefId) -> Option<(ErlEnumShape, Span)> {
+        if let Some((shape, span)) = self.find_erl_repr_kind_attr(def_id) {
+            Some((ErlEnumShape { shape, transparent_fallback: None }, span))
         } else if self.def_kind(def_id) == DefKind::Variant {
-            self.find_erl_repr_kind_attr(self.parent(def_id))
+            self.find_erl_enum_repr_attr(def_id)
         } else {
             None
         }
     }
 
+    /// The shape of a struct or variant that wants to be transparent, but can't be.
+    fn erl_transparent_fallback(self, def_id: DefId) -> ReprAttr {
+        self.effective_erl_repr_kind_attr(def_id)
+            .and_then(|(shape, _)| shape.transparent_fallback)
+            .unwrap_or(ReprAttr::Tagged)
+    }
+
     fn find_erl_repr_kind_attr(self, def_id: DefId) -> Option<(ReprAttr, Span)> {
         let reprs = rustc_hir::find_attr!(self, def_id, Repr { reprs, .. } => reprs)?;
         reprs.first().copied()
+    }
+
+    /// The representation a variant inherits from its enum.
+    fn find_erl_enum_repr_attr(self, variant_def_id: DefId) -> Option<(ErlEnumShape, Span)> {
+        let enum_def_id = self.parent(variant_def_id);
+        if let Some((ReprAttr::ReprInt, span)) = self.find_erl_repr_kind_attr(enum_def_id) {
+            return Some((
+                ErlEnumShape { shape: ReprAttr::ReprInt, transparent_fallback: None },
+                span,
+            ));
+        }
+
+        let variant = self.adt_def(enum_def_id).variant_with_id(variant_def_id);
+        let key = match self.erl_runtime_field_count(variant) {
+            0 => ErlEnumShapeKey::Unit,
+            1 => ErlEnumShapeKey::Newtype,
+            _ => ErlEnumShapeKey::Multi,
+        };
+
+        rustc_hir::find_attr!(self, enum_def_id, Repr { modifiers, .. } => modifiers)?
+            .iter()
+            .find_map(|(modifier, span)| match modifier {
+                ReprAttrModifier::EnumShape(found, shape) if *found == key => Some((*shape, *span)),
+                ReprAttrModifier::EnumShape(ErlEnumShapeKey::All, shape) => Some((*shape, *span)),
+                _ => None,
+            })
     }
 
     /// Resolves the whole enum: reserve fixed representations first, then assign `transparent`
@@ -631,15 +666,15 @@ impl<'tcx> TyCtxt<'tcx> {
 
         let mut decided =
             SmallVec::<[Option<ErlVariantRepr>; 4]>::from_elem(None, adt.variants().len());
-        let mut open_payload_variant_decided = false;
         let mut reserved_shapes = SmallVec::<[ErlShape; 4]>::new();
 
         // Prevent cyclic newtypes from becoming transparent before inspecting any payload shapes.
         for &index in self.recursive_transparent_variants(adt.did()) {
             let variant = &adt.variants()[index];
             let repr_attribute = self.effective_erl_repr_kind_attr(variant.def_id);
+            let fallback = self.erl_transparent_fallback(variant.def_id);
             let (repr, shape) =
-                self.reserve_erl_variant_repr(adt, variant, repr_attribute, ReprAttr::NativeRecord);
+                self.reserve_erl_variant_repr(adt, variant, repr_attribute, fallback);
             decided[index.index()] = Some(repr);
             reserved_shapes.push(shape);
         }
@@ -656,52 +691,23 @@ impl<'tcx> TyCtxt<'tcx> {
                 Some(repr_attr) => repr_attr,
                 None => match self.erl_runtime_field_count(variant) {
                     0 => ReprAttr::Atom,
-                    1 => continue,
-                    _ => ReprAttr::NativeRecord,
+                    1 => {
+                        // Without `dynamic_wrap`, an open payload is only transparent when alone.
+                        if adt.variants().len() > 1
+                            && let Some((_, field)) = self.erl_single_runtime_field(variant)
+                            && matches!(self.erl_shape_of_ty(field.ty(self, args)), ErlShape::Any)
+                        {
+                            self.erl_transparent_fallback(variant.def_id)
+                        } else {
+                            continue;
+                        }
+                    }
+                    _ => ReprAttr::Tagged,
                 },
             };
 
             let (repr, reserved_shape) =
                 self.reserve_erl_variant_repr(adt, variant, repr_attribute, repr_attr);
-
-            if matches!(repr.kind, ErlReprKind::Transparent { open_payload: true }) {
-                open_payload_variant_decided = true;
-            }
-
-            decided[index.index()] = Some(repr);
-            reserved_shapes.push(reserved_shape);
-        }
-
-        // Decide every open newtype before closed newtypes can claim wrapper shapes. At most one
-        // can be transparent, and only when its wrapper does not overlap an already fixed shape.
-        for (index, variant) in adt.variants().iter_enumerated() {
-            if decided[index.index()].is_some() {
-                continue;
-            }
-
-            let Some((_, field)) = self.erl_single_runtime_field(variant) else {
-                bug!("undecided variant with more than one field: {variant:?}")
-            };
-
-            if !matches!(self.erl_shape_of_ty(field.ty(self, args)), ErlShape::Any) {
-                continue;
-            }
-
-            let (repr, reserved_shape) =
-                if !open_payload_variant_decided && adt.variants().len() <= 4 {
-                    let transparent =
-                        self.reserve_erl_variant_repr(adt, variant, None, ReprAttr::Transparent);
-
-                    if reserved_shapes.iter().any(|shape| transparent.1.overlaps(shape)) {
-                        self.reserve_erl_variant_repr(adt, variant, None, ReprAttr::NativeRecord)
-                    } else {
-                        open_payload_variant_decided = true;
-                        transparent
-                    }
-                } else {
-                    self.reserve_erl_variant_repr(adt, variant, None, ReprAttr::NativeRecord)
-                };
-
             decided[index.index()] = Some(repr);
             reserved_shapes.push(reserved_shape);
         }
@@ -713,15 +719,16 @@ impl<'tcx> TyCtxt<'tcx> {
             }
 
             let Some((_, field)) = self.erl_single_runtime_field(variant) else {
-                bug!("undecided variants must have exactly one field")
+                bug!("undecided variant with more than one field: {variant:?}")
             };
 
             let payload_shape = self.erl_shape_of_ty(field.ty(self, args));
-            if matches!(payload_shape, ErlShape::Any) {
-                bug!("open payload variant left undecided")
-            }
             let overlaps = reserved_shapes.iter().any(|shape| payload_shape.overlaps(shape));
-            let repr_attr = if overlaps { ReprAttr::NativeRecord } else { ReprAttr::Transparent };
+            let repr_attr = if overlaps {
+                self.erl_transparent_fallback(variant.def_id)
+            } else {
+                ReprAttr::Transparent
+            };
             let (repr, reserved_shape) =
                 self.reserve_erl_variant_repr(adt, variant, None, repr_attr);
             decided[index.index()] = Some(repr);
@@ -735,7 +742,7 @@ impl<'tcx> TyCtxt<'tcx> {
         self,
         adt: AdtDef<'tcx>,
         variant: &VariantDef,
-        repr_attribute: Option<(ReprAttr, Span)>,
+        repr_attribute: Option<(ErlEnumShape, Span)>,
         repr_attr: ReprAttr,
     ) -> (ErlVariantRepr, ErlShape) {
         let kind = match repr_attr {
@@ -839,7 +846,7 @@ fn erl_adt_reprs<'tcx>(tcx: TyCtxt<'tcx>, def_id: DefId) -> &'tcx [ErlVariantRep
     let variant = adt.non_enum_variant();
     let repr_attribute = tcx.effective_erl_repr_kind_attr(variant.def_id);
     let repr_attr = if tcx.recursive_transparent_variants(def_id).contains(&FIRST_VARIANT) {
-        ReprAttr::NativeRecord
+        ReprAttr::Tagged
     } else {
         erl_repr_attr(repr_attribute).unwrap_or_else(|| struct_repr_from_arity(tcx, variant))
     };
@@ -1214,10 +1221,13 @@ fn erl_impl_host_name(tcx: TyCtxt<'_>, krate: CrateNum, self_module: Symbol) -> 
     Symbol::intern(&format!("Elixir.Patina.{krate}.$impl.{self_path}"))
 }
 
-fn erl_repr_attr(attribute: Option<(ReprAttr, Span)>) -> Option<ReprAttr> {
-    match attribute.map(|(attribute, _)| attribute) {
-        None | Some(ReprAttr::Patina) => None,
-        Some(attribute) => Some(attribute),
+fn erl_repr_attr(attribute: Option<(ErlEnumShape, Span)>) -> Option<ReprAttr> {
+    match attribute.map(|(shape, _)| shape) {
+        None
+        | Some(ErlEnumShape { shape: ReprAttr::Patina, .. })
+        // A `transparent` that may fall back is decided along with the enum's other newtypes.
+        | Some(ErlEnumShape { transparent_fallback: Some(_), .. }) => None,
+        Some(ErlEnumShape { shape, .. }) => Some(shape),
     }
 }
 
@@ -1225,7 +1235,7 @@ fn struct_repr_from_arity(tcx: TyCtxt<'_>, variant: &VariantDef) -> ReprAttr {
     match tcx.erl_runtime_field_count(variant) {
         0 => ReprAttr::Atom,
         1 => ReprAttr::Transparent,
-        _ => ReprAttr::NativeRecord,
+        _ => ReprAttr::Tagged,
     }
 }
 

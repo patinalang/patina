@@ -6,7 +6,7 @@ defmodule DispatchTest do
 
   test "generic calls dispatch through a witness" do
     assert ~S"""
-           Area::area(#'Elixir.Patina.Dispatch.Point':'Point'{x = 3,y = 4})
+           Area::area({'Elixir.Patina.Dispatch.Point',3,4})
            12
            """ == capture_io(fn -> Patina.Dispatch.main() end)
   end

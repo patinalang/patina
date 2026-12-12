@@ -13,7 +13,8 @@ extern pkg core;
 #[attr = PreludeImport]
 use core::prelude::*;
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum Option<T> {
     #[attr = Repr {reprs: [],
     modifiers: [DynamicWrap,

@@ -216,6 +216,7 @@ fn first_entry(iter: MapIter<str, int>)
 } as core::option::Option<(str, int)>)
 
 // Several runtime fields: a native record without the phantom field.
+#[attr = Repr {reprs: [NativeRecord], modifiers: []}]
 struct Record<T> {
     a: int,
     marker: PhantomData<T>,
@@ -264,7 +265,8 @@ fn record_destructure(value: Record<int>)
 } as int)
 
 // Tagged tuples skip the phantom field, so later fields move up.
-#[attr = Repr {reprs: [Tagged], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Tagged})]}]
 enum Shape<T> { Pair(int, PhantomData<T>, int), }
 
 fn pair(a: int, b: int)

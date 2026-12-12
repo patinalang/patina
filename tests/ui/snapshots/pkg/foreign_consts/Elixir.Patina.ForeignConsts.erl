@@ -41,18 +41,14 @@ local_pairs() ->
 header() -> <<80, 84, 2:16/integer>>.
 
 origin_y() ->
-    _const_ORIGIN@0_0 =
-        'Elixir.Patina.Consts.Point':'$patina_constructor__Point'(0,
-                                                                  0),
-    _const_ORIGIN@0_0#'Elixir.Patina.Consts.Point':'Point'.y.
+    erlang:element(3, {'Elixir.Patina.Consts.Point', 0, 0}).
 
 computed_unit_x() ->
     _const_COMPUTED_UNIT@1_0 = begin
                                    _x@0_0 = 2 - 1,
-                                   'Elixir.Patina.Consts.Point':'$patina_constructor__Point'(_x@0_0,
-                                                                                             1)
+                                   {'Elixir.Patina.Consts.Point', _x@0_0, 1}
                                end,
-    _const_COMPUTED_UNIT@1_0#'Elixir.Patina.Consts.Point':'Point'.x.
+    erlang:element(2, _const_COMPUTED_UNIT@1_0).
 
 foreign_doubled_of_local_impl() ->
     _witness_HasValue@0_0 =

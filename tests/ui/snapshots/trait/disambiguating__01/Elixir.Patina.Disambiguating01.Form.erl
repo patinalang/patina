@@ -6,10 +6,9 @@
 
 -import(erlang, [is_record/3]).
 
--export_record(['Form']).
+-export_record([]).
 
 -export(['__info__'/1,
-         '$patina_constructor__Form'/2,
          'disambiguating__01::UsernameWidget::get'/2,
          'disambiguating__01::UsernameWidget::$patina_witness'/0,
          'disambiguating__01::AgeWidget::get'/2,
@@ -28,14 +27,9 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
--record #'Form'{username, age}.
-
-'$patina_constructor__Form'(_username@0_0, _age@1_0) ->
-    #'Form'{username = _username@0_0, age = _age@1_0}.
-
 'disambiguating__01::UsernameWidget::get'(_witness_UsernameWidget@0_0,
                                           _self@1_0) ->
-    _self@1_0#'Form'.username.
+    erlang:element(2, _self@1_0).
 
 'disambiguating__01::UsernameWidget::$patina_witness'() ->
     {{fun 'Elixir.Patina.Disambiguating01.Form':'disambiguating__01::UsernameWidget::get'/2},
@@ -44,7 +38,7 @@
 
 'disambiguating__01::AgeWidget::get'(_witness_AgeWidget@0_0,
                                      _self@1_0) ->
-    _self@1_0#'Form'.age.
+    erlang:element(3, _self@1_0).
 
 'disambiguating__01::AgeWidget::$patina_witness'() ->
     {{fun 'Elixir.Patina.Disambiguating01.Form':'disambiguating__01::AgeWidget::get'/2},

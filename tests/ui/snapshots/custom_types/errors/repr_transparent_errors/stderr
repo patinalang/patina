@@ -1,5 +1,5 @@
 error[E0517]: attribute should be applied to an enum variant
-  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:105:8
+  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:119:8
    |
 LL |   #[repr(dynamic_wrap)]
    |          ^^^^^^^^^^^^
@@ -8,71 +8,71 @@ LL | |     Value(int),
 LL | | }
    | |_- not an enum variant
 
-error: the `transparent` repr attribute is only allowed on single-field structs and variants
+error: the `transparent` repr attribute is only allowed on structs and variants with exactly one runtime field
   --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:1:8
    |
 LL | #[repr(transparent)]
    |        ^^^^^^^^^^^ invalid `transparent` repr attribute
 LL | struct Unit;
-   | ----------- does not have exactly one field
+   | ----------- does not have exactly one runtime field
 
-error: the `transparent` repr attribute is only allowed on single-field structs and variants
+error: the `transparent` repr attribute is only allowed on structs and variants with exactly one runtime field
   --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:4:8
    |
 LL | #[repr(transparent)]
    |        ^^^^^^^^^^^ invalid `transparent` repr attribute
 LL | struct Pair(int, int);
-   | ----------- does not have exactly one field
+   | ----------- does not have exactly one runtime field
 
-error: the `transparent` repr attribute is only allowed on single-field structs and variants
+error: the `transparent` repr attribute is only allowed on structs and variants with exactly one runtime field
   --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:13:8
    |
 LL | #[repr(transparent)]
    |        ^^^^^^^^^^^ invalid `transparent` repr attribute
 LL | struct OnlyPhantom<T>(PhantomData<T>);
-   | --------------------- does not have exactly one field
+   | --------------------- does not have exactly one runtime field
 
-error: the `transparent` repr attribute is only allowed on single-field structs and variants
+error: the `transparent` repr attribute is only allowed on structs and variants with exactly one runtime field
   --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:16:8
    |
 LL | #[repr(transparent)]
    |        ^^^^^^^^^^^ invalid `transparent` repr attribute
 LL | struct PhantomPair<T>(int, PhantomData<T>, int);
-   | --------------------- does not have exactly one field
+   | --------------------- does not have exactly one runtime field
 
-error: the `transparent` repr attribute is only allowed on single-field structs and variants
+error: the `transparent` repr attribute is only allowed on structs and variants with exactly one runtime field
   --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:21:12
    |
 LL |     #[repr(transparent)]
    |            ^^^^^^^^^^^ invalid `transparent` repr attribute
 LL |     Unit,
-   |     ---- does not have exactly one field
+   |     ---- does not have exactly one runtime field
 
-error: the `transparent` repr attribute is only allowed on single-field structs and variants
+error: the `transparent` repr attribute is only allowed on structs and variants with exactly one runtime field
   --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:23:12
    |
 LL |     #[repr(transparent)]
    |            ^^^^^^^^^^^ invalid `transparent` repr attribute
 LL |     Pair(int, int),
-   |     ---- does not have exactly one field
+   |     ---- does not have exactly one runtime field
 
-error: the `transparent` repr attribute is only allowed on single-field structs and variants
+error: the `transparent` repr attribute is only allowed on structs and variants with exactly one runtime field
   --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:28:8
    |
-LL | #[repr(transparent)]
-   |        ^^^^^^^^^^^ invalid `transparent` repr attribute
+LL | #[repr(all = "transparent")]
+   |        ^^^^^^^^^^^^^^^^^^^ invalid `transparent` repr attribute
 LL | enum InvalidInheritedVariants {
 LL |     Unit,
-   |     ---- does not have exactly one field
+   |     ---- does not have exactly one runtime field
 
-error: the `transparent` repr attribute is only allowed on single-field structs and variants
+error: the `transparent` repr attribute is only allowed on structs and variants with exactly one runtime field
   --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:28:8
    |
-LL | #[repr(transparent)]
-   |        ^^^^^^^^^^^ invalid `transparent` repr attribute
+LL | #[repr(all = "transparent")]
+   |        ^^^^^^^^^^^^^^^^^^^ invalid `transparent` repr attribute
 ...
 LL |     Pair(int, int),
-   |     ---- does not have exactly one field
+   |     ---- does not have exactly one runtime field
 
 error: enum variants have overlapping runtime shapes
   --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:37:5
@@ -107,7 +107,18 @@ LL |     Second(str),
    = note: enum variants must be uniquely distinguishable at runtime
 
 error: enum variants have overlapping runtime shapes
-  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:58:5
+  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:59:5
+   |
+LL |     Second(int),
+   |     ------ variant with an overlapping runtime shape
+LL |     #[repr(tagged, tag = "same")]
+LL |     Reserved(int),
+   |     ^^^^^^^^ this variant's runtime shape overlaps another variant
+   |
+   = note: enum variants must be uniquely distinguishable at runtime
+
+error: enum variants have overlapping runtime shapes
+  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:66:5
    |
 LL |     Tagged(int),
    |     ------ variant with an overlapping runtime shape
@@ -118,7 +129,7 @@ LL |     Open(T),
    = note: enum variants must be uniquely distinguishable at runtime
 
 error: an enum may have only one open-shape transparent variant
-  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:65:12
+  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:73:12
    |
 LL |     First(T),
    |           - `T` also can be any Erlang shape
@@ -129,7 +140,7 @@ LL |     Second(U),
    = note: multiple open-shape transparent variants cannot be distinguished at runtime
 
 error: enum variants have overlapping runtime shapes
-  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:65:5
+  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:73:5
    |
 LL |     First(T),
    |     ----- variant with an overlapping runtime shape
@@ -140,7 +151,7 @@ LL |     Second(U),
    = note: enum variants must be uniquely distinguishable at runtime
 
 error: an enum may have only one open-shape transparent variant
-  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:73:12
+  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:81:12
    |
 LL |     First(T),
    |           - `T` also can be any Erlang shape
@@ -151,7 +162,7 @@ LL |     Second(U),
    = note: multiple open-shape transparent variants cannot be distinguished at runtime
 
 error: an enum may have only one open-shape transparent variant
-  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:75:11
+  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:83:11
    |
 LL |     First(T),
    |           - `T` also can be any Erlang shape
@@ -162,7 +173,7 @@ LL |     Third(V),
    = note: multiple open-shape transparent variants cannot be distinguished at runtime
 
 error: an enum may have only one open-shape transparent variant
-  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:89:12
+  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:97:12
    |
 LL |     First(Inner<T>),
    |           -------- `Inner<T>` also can be any Erlang shape
@@ -173,10 +184,10 @@ LL |     Second(Inner<U>),
    = note: multiple open-shape transparent variants cannot be distinguished at runtime
 
 error: open-shape transparent enum variants require the `dynamic_wrap` repr modifier
-  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:94:10
+  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:102:10
    |
-LL | #[repr(transparent)]
-   |        ----------- this attribute makes the variant transparent
+LL | #[repr(all = "transparent")]
+   |        ------------------- this attribute makes the variant transparent
 LL | enum MissingDynamicWrap {
 LL |     Open(term),
    |          ^^^^ `term` can be any Erlang shape
@@ -188,13 +199,21 @@ LL ~     Open(term),
    |
 
 error: the `dynamic_wrap` repr modifier requires an open-shape transparent enum variant
-  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:100:12
+  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:108:12
    |
 LL |     #[repr(dynamic_wrap)]
    |            ^^^^^^^^^^^^ invalid `dynamic_wrap` repr modifier
 LL |     Integer(int),
    |     ------- this variant has a known set of Erlang shapes
 
-error: aborting due to 20 previous errors
+error: the `dynamic_wrap` repr modifier requires an open-shape transparent enum variant
+  --> tests/ui/src/custom_types/errors/repr_transparent_errors.pt:114:12
+   |
+LL |     #[repr(dynamic_wrap)]
+   |            ^^^^^^^^^^^^ invalid `dynamic_wrap` repr modifier
+LL |     Open(T),
+   |     ---- this variant is not transparent
+
+error: aborting due to 22 previous errors
 
 For more information about this error, try `rustc --explain E0517`.

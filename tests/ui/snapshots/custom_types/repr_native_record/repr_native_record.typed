@@ -11,7 +11,8 @@ extern pkg core;
 #[attr = PreludeImport]
 use core::prelude::*;
 
-#[attr = Repr {reprs: [NativeRecord], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: NativeRecord})]}]
 enum WholeEnum { Unit, }
 
 enum MixedEnum {
@@ -43,15 +44,12 @@ impl NativeRecordStruct {
 }
 
 fn inherited_unit()
-    -> term ({ ((WholeEnum::Unit as WholeEnum) as term as term) } as term)
+    -> WholeEnum ({ (WholeEnum::Unit as WholeEnum) } as WholeEnum)
 
 fn overridden_unit()
-    ->
-        term ({ ((MixedEnum::RecordUnit as MixedEnum) as term as term) } as
-    term)
+    -> MixedEnum ({ (MixedEnum::RecordUnit as MixedEnum) } as MixedEnum)
 
-fn elixir_unit()
-    -> term ({ ((ElixirUnit as ElixirUnit) as term as term) } as term)
+fn elixir_unit() -> ElixirUnit ({ (ElixirUnit as ElixirUnit) } as ElixirUnit)
 
 fn record_struct()
     ->

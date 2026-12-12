@@ -2,14 +2,6 @@ LineComment { doc_style: None }
 Whitespace
 LineComment { doc_style: None }
 Whitespace
-Pound
-OpenBracket
-Ident
-OpenParen
-Ident
-CloseParen
-CloseBracket
-Whitespace
 Ident
 Whitespace
 Ident
@@ -25,6 +17,9 @@ Pound
 OpenBracket
 Ident
 OpenParen
+Ident
+Comma
+Whitespace
 Ident
 Comma
 Whitespace

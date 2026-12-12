@@ -8,10 +8,7 @@ defmodule ModuleAttrTest do
   end
 
   test "module overrides apply to enums" do
-    Code.ensure_loaded!(:module_attr_web_event)
-
-    assert {%{is_exported: true}, [:x, :y]} =
-             :records.get_definition(:module_attr_web_event, :Click)
+    assert {:module, :module_attr_web_event} = Code.ensure_loaded(:module_attr_web_event)
   end
 
   test "module overrides apply to modules" do

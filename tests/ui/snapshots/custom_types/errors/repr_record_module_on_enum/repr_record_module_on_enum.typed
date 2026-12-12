@@ -11,8 +11,8 @@ extern pkg core;
 #[attr = PreludeImport]
 use core::prelude::*;
 
-#[attr = Repr {reprs: [NativeRecord],
-modifiers: [RecordModule("external_records")]}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: NativeRecord}), RecordModule("external_records")]}]
 enum EnumLevel { Value(int), }
 
 enum InvalidVariant {

@@ -25,12 +25,12 @@
 
 main() ->
     _x@0_0 = 'Elixir.Patina.BasicEnum.BasicEnum.Unit',
-    _y@1_0 =
-        'Elixir.Patina.BasicEnum.BasicEnum':'$patina_constructor__Tuple'(1,
-                                                                         <<"hello"/utf8>>),
-    _z@2_0 =
-        'Elixir.Patina.BasicEnum.BasicEnum':'$patina_constructor__Struct'(1,
-                                                                          <<"hello"/utf8>>),
+    _y@1_0 = {'Elixir.Patina.BasicEnum.BasicEnum.Tuple',
+              1,
+              <<"hello"/utf8>>},
+    _z@2_0 = {'Elixir.Patina.BasicEnum.BasicEnum.Struct',
+              1,
+              <<"hello"/utf8>>},
     io:put_chars(begin
                      _element@6_0 = begin
                                         _element@3_0 = io_lib:format("~ktp",

@@ -14,7 +14,8 @@ use core::prelude::*;
 // source: patina-by-example/src/custom_types/repr.md
 // block: 9/14
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(Newtype,
+ErlEnumShape {shape: Transparent})]}]
 enum TransparentWithTags<T> {
     Untagged(str),
 

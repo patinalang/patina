@@ -74,7 +74,7 @@ enum RecordChain {
     Next(RecordChain),
 }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 enum OverriddenChain {
 
     #[repr(atom)]

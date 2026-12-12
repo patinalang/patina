@@ -7,10 +7,9 @@
 
 -import(erlang, [is_record/3]).
 
--export_record(['Container']).
+-export_record([]).
 
 -export(['__info__'/1,
-         '$patina_constructor__Container'/2,
          'types__03::Contains::$patina_type::A'/1,
          'types__03::Contains::$patina_type::B'/1,
          'types__03::Contains::contains'/4,
@@ -31,11 +30,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
--record #'Container'{'0', '1'}.
-
-'$patina_constructor__Container'(_0@0_0, _1@1_0) ->
-    #'Container'{'0' = _0@0_0, '1' = _1@1_0}.
-
 'types__03::Contains::$patina_type::A'(_witness_Contains@0_0) ->
     {}.
 
@@ -44,16 +38,16 @@
 
 'types__03::Contains::contains'(_witness_Contains@0_0,
                                 _self@1_0, _number_1@2_0, _number_2@3_0) ->
-    _self@1_0#'Container'.'0' =:= _number_1@2_0 andalso
-        _self@1_0#'Container'.'1' =:= _number_2@3_0.
+    erlang:element(2, _self@1_0) =:= _number_1@2_0 andalso
+        erlang:element(3, _self@1_0) =:= _number_2@3_0.
 
 'types__03::Contains::first'(_witness_Contains@0_0,
                              _self@1_0) ->
-    _self@1_0#'Container'.'0'.
+    erlang:element(2, _self@1_0).
 
 'types__03::Contains::last'(_witness_Contains@0_0,
                             _self@1_0) ->
-    _self@1_0#'Container'.'1'.
+    erlang:element(3, _self@1_0).
 
 'types__03::Contains::$patina_witness'() ->
     {{fun 'Elixir.Patina.Types03.Container':'types__03::Contains::$patina_type::A'/1,

@@ -34,9 +34,7 @@ main() ->
     _witness_Area@0_0 =
         'Elixir.Patina.Dispatch.Point':'dispatch::Area::$patina_witness'(),
     _witnesses_where_total_area@1_0 = {_witness_Area@0_0},
-    _p@2_0 =
-        'Elixir.Patina.Dispatch.Point':'$patina_constructor__Point'(3,
-                                                                    4),
+    _p@2_0 = {'Elixir.Patina.Dispatch.Point', 3, 4},
     io:put_chars(begin
                      _element@4_0 = begin
                                         _element@3_0 = io_lib:format("~ktp",

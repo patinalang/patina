@@ -61,28 +61,23 @@
 '__info__'(Key) -> module_info(Key).
 
 endless_field(_value@0_0) ->
-    _value@0_0#'Elixir.Patina.ReprRecursive.Endless':'Endless'.'0'.
+    erlang:element(2, _value@0_0).
 
 endless_tuple_field(_value@0_0) ->
-    {_next@1_0, _} =
-        _value@0_0#'Elixir.Patina.ReprRecursive.EndlessTuple':'EndlessTuple'.'0',
+    {_next@1_0, _} = erlang:element(2, _value@0_0),
     _next@1_0.
 
 struct_cycle() ->
-    _0@1_0 = begin
-                 _0@0_0 =
-                     'Elixir.Patina.ReprRecursive.Outer':'$patina_constructor__Outer'('Elixir.Patina.ReprRecursive.Inner.End'),
-                 'Elixir.Patina.ReprRecursive.Inner':'$patina_constructor__Next'(_0@0_0)
-             end,
-    'Elixir.Patina.ReprRecursive.Outer':'$patina_constructor__Outer'(_0@1_0).
+    {'Elixir.Patina.ReprRecursive.Outer',
+     {'Elixir.Patina.ReprRecursive.Inner.Next',
+      {'Elixir.Patina.ReprRecursive.Outer',
+       'Elixir.Patina.ReprRecursive.Inner.End'}}}.
 
 struct_depth(_value@0_0) ->
-    case
-        _value@0_0#'Elixir.Patina.ReprRecursive.Outer':'Outer'.'0'
-        of
+    case erlang:element(2, _value@0_0) of
         'Elixir.Patina.ReprRecursive.Inner.End' -> 0;
-        #'Elixir.Patina.ReprRecursive.Inner':'Next'{'0' =
-                                                        _outer@1_0} ->
+        {'Elixir.Patina.ReprRecursive.Inner.Next',
+         _outer@1_0} ->
             1 + struct_depth(_outer@1_0)
     end.
 
@@ -97,101 +92,99 @@ generic_empty(_value@0_0) -> _value@0_0.
 recursive_void(_value@0_0) -> case _value@0_0 of  end.
 
 list() ->
-    _1@0_0 =
-        'Elixir.Patina.ReprRecursive.List':'$patina_constructor__Cons'(2,
-                                                                       'Elixir.Patina.ReprRecursive.List.Nil'),
-    'Elixir.Patina.ReprRecursive.List':'$patina_constructor__Cons'(1,
-                                                                   _1@0_0).
+    {'Elixir.Patina.ReprRecursive.List.Cons',
+     1,
+     {'Elixir.Patina.ReprRecursive.List.Cons',
+      2,
+      'Elixir.Patina.ReprRecursive.List.Nil'}}.
 
 sum(_value@0_0) ->
     case _value@0_0 of
         'Elixir.Patina.ReprRecursive.List.Nil' -> 0;
-        #'Elixir.Patina.ReprRecursive.List':'Cons'{'0' =
-                                                       _head@1_0,
-                                                   '1' = _tail@2_0} ->
+        {'Elixir.Patina.ReprRecursive.List.Cons',
+         _head@1_0,
+         _tail@2_0} ->
             _head@1_0 + sum(_tail@2_0)
     end.
 
 tree() ->
     _0@0_0 = 3,
     _1@1_0 = 4,
-    'Elixir.Patina.ReprRecursive.Tree':'$patina_constructor__Branch'(_0@0_0,
-                                                                     _1@1_0).
+    {'Elixir.Patina.ReprRecursive.Tree.Branch',
+     _0@0_0,
+     _1@1_0}.
 
 tree_sum(_value@0_0) ->
     case _value@0_0 of
         _value@2_0 = _n@1_0
             when erlang:is_integer(_value@2_0) ->
             _n@1_0;
-        #'Elixir.Patina.ReprRecursive.Tree':'Branch'{'0' =
-                                                         _left@3_0,
-                                                     '1' = _right@4_0} ->
+        {'Elixir.Patina.ReprRecursive.Tree.Branch',
+         _left@3_0,
+         _right@4_0} ->
             tree_sum(_left@3_0) + tree_sum(_right@4_0)
     end.
 
 chain() ->
-    _0@0_0 =
-        'Elixir.Patina.ReprRecursive.Chain':'$patina_constructor__Next'('Elixir.Patina.ReprRecursive.Chain.End'),
-    'Elixir.Patina.ReprRecursive.Chain':'$patina_constructor__Next'(_0@0_0).
+    {'Elixir.Patina.ReprRecursive.Chain.Next',
+     {'Elixir.Patina.ReprRecursive.Chain.Next',
+      'Elixir.Patina.ReprRecursive.Chain.End'}}.
 
 depth(_value@0_0) ->
     case _value@0_0 of
         'Elixir.Patina.ReprRecursive.Chain.End' -> 0;
-        #'Elixir.Patina.ReprRecursive.Chain':'Next'{'0' =
-                                                        _tail@1_0} ->
+        {'Elixir.Patina.ReprRecursive.Chain.Next', _tail@1_0} ->
             1 + depth(_tail@1_0)
     end.
 
 mutual() ->
-    _0@0_0 =
-        'Elixir.Patina.ReprRecursive.Right':'$patina_constructor__Next'('Elixir.Patina.ReprRecursive.Left.End'),
-    'Elixir.Patina.ReprRecursive.Left':'$patina_constructor__Next'(_0@0_0).
+    {'Elixir.Patina.ReprRecursive.Left.Next',
+     {'Elixir.Patina.ReprRecursive.Right.Next',
+      'Elixir.Patina.ReprRecursive.Left.End'}}.
 
 mutual_depth(_value@0_0) ->
     case _value@0_0 of
         'Elixir.Patina.ReprRecursive.Left.End' -> 0;
-        #'Elixir.Patina.ReprRecursive.Left':'Next'{'0' =
-                                                       _right@1_0} ->
+        {'Elixir.Patina.ReprRecursive.Left.Next', _right@1_0} ->
             case _right@1_0 of
                 'Elixir.Patina.ReprRecursive.Right.End' -> 1;
-                #'Elixir.Patina.ReprRecursive.Right':'Next'{'0' =
-                                                                _left@2_0} ->
+                {'Elixir.Patina.ReprRecursive.Right.Next', _left@2_0} ->
                     2 + mutual_depth(_left@2_0)
             end
     end.
 
 reverse_mutual() ->
-    _0@0_0 =
-        'Elixir.Patina.ReprRecursive.LeftLater':'$patina_constructor__Next'('Elixir.Patina.ReprRecursive.RightFirst.End'),
-    'Elixir.Patina.ReprRecursive.RightFirst':'$patina_constructor__Next'(_0@0_0).
+    {'Elixir.Patina.ReprRecursive.RightFirst.Next',
+     {'Elixir.Patina.ReprRecursive.LeftLater.Next',
+      'Elixir.Patina.ReprRecursive.RightFirst.End'}}.
 
 generic() ->
-    _0@1_0 = begin _0@0_0 = 9, _0@0_0 end,
-    'Elixir.Patina.ReprRecursive.Generic':'$patina_constructor__Next'(_0@1_0).
+    _0@0_0 = {'Elixir.Patina.ReprRecursive.Generic.Value',
+              9},
+    {'Elixir.Patina.ReprRecursive.Generic.Next', _0@0_0}.
 
 generic_value(_value@0_0) ->
     case _value@0_0 of
-        _value@2_0 = _n@1_0
-            when erlang:is_integer(_value@2_0) ->
+        {'Elixir.Patina.ReprRecursive.Generic.Value', _n@1_0} ->
             _n@1_0;
-        #'Elixir.Patina.ReprRecursive.Generic':'Next'{'0' =
-                                                          _wrapper@3_0} ->
-            generic_value(_wrapper@3_0)
+        {'Elixir.Patina.ReprRecursive.Generic.Next',
+         _wrapper@2_0} ->
+            generic_value(_wrapper@2_0)
     end.
 
 growing() ->
-    _0@0_0 = [2],
-    'Elixir.Patina.ReprRecursive.Growing':'$patina_constructor__Next'(_0@0_0).
+    {'Elixir.Patina.ReprRecursive.Growing.Next',
+     {'Elixir.Patina.ReprRecursive.Growing.Value', [2]}}.
 
 growing_field(_value@0_0) ->
     case _value@0_0 of
-        _value@1_0 = _ when erlang:is_integer(_value@1_0) -> [];
-        #'Elixir.Patina.ReprRecursive.Growing':'Next'{'0' =
-                                                          _inner@2_0} ->
-            case _inner@2_0 of
-                _value@4_0 = _list@3_0
-                    when erlang:is_list(_value@4_0) ->
-                    _list@3_0;
+        {'Elixir.Patina.ReprRecursive.Growing.Value', _} -> [];
+        {'Elixir.Patina.ReprRecursive.Growing.Next',
+         _inner@1_0} ->
+            case _inner@1_0 of
+                {'Elixir.Patina.ReprRecursive.Growing.Value',
+                 _list@2_0} ->
+                    _list@2_0;
                 _ -> []
             end
     end.

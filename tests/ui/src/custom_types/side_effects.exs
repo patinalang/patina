@@ -24,19 +24,17 @@ defmodule SideEffectsTest do
     assert value == {:tagged, x, y, z}
   end
 
+  defp assert_fields(:patina, value, {x, y, z}) do
+    assert value == {SideEffects.PatinaRecord, x, y, z}
+  end
+
   defp assert_fields(:elixir, value, {x, y, z}) do
     assert value == %SideEffects.ElixirRecord{x: x, y: y, z: z}
   end
 
-  defp assert_fields(representation, value, {x, y, z}) do
-    {module, name} =
-      case representation do
-        :patina -> {SideEffects.PatinaRecord, :PatinaRecord}
-        :native -> {SideEffects.NativeRecord, :NativeRecord}
-      end
-
-    assert :records.get_module(value) == module
-    assert :records.get_name(value) == name
+  defp assert_fields(:native, value, {x, y, z}) do
+    assert :records.get_module(value) == SideEffects.NativeRecord
+    assert :records.get_name(value) == :NativeRecord
     assert :records.get_field_names(value) == [:x, :y, :z]
     assert :records.get(:x, value) == x
     assert :records.get(:y, value) == y

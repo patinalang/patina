@@ -11,6 +11,7 @@ extern pkg core;
 #[prelude_import]
 use core::prelude::*;
 
+#[repr(native_record)]
 pub struct Point {
     pub x: int,
     pub y: int,

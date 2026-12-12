@@ -60,8 +60,9 @@ inspect(_event@0_0) ->
                          end),
             io:nl(),
             {};
-        #'Elixir.Patina.Enum01.WebEvent':'Click'{x = _x@9_0,
-                                                 y = _y@10_0} ->
+        {'Elixir.Patina.Enum01.WebEvent.Click',
+         _x@9_0,
+         _y@10_0} ->
             io:put_chars(begin
                              _element@13_0 = begin
                                                  _element@11_0 =
@@ -85,9 +86,9 @@ inspect(_event@0_0) ->
 main() ->
     _pressed@0_0 = $x,
     _pasted@1_0 = <<"my text"/utf8>>,
-    _click@2_0 =
-        'Elixir.Patina.Enum01.WebEvent':'$patina_constructor__Click'(20,
-                                                                     80),
+    _click@2_0 = {'Elixir.Patina.Enum01.WebEvent.Click',
+                  20,
+                  80},
     _load@3_0 = 'Elixir.Patina.Enum01.WebEvent.PageLoad',
     _unload@4_0 =
         'Elixir.Patina.Enum01.WebEvent.PageUnload',

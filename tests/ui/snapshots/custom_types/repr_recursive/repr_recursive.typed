@@ -74,7 +74,8 @@ enum RecordChain {
     Next(RecordChain),
 }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum OverriddenChain {
     #[attr = Repr {reprs: [Atom],
     modifiers: []}]

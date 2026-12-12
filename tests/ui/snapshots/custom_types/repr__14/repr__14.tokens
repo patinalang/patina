@@ -14,6 +14,10 @@ OpenBracket
 Ident
 OpenParen
 Ident
+Whitespace
+Eq
+Whitespace
+Literal { kind: Str { terminated: true }, suffix_start: 8 }
 Comma
 Whitespace
 Ident
@@ -38,14 +42,6 @@ Ident
 CloseParen
 Comma
 Whitespace
-Pound
-OpenBracket
-Ident
-OpenParen
-Ident
-CloseParen
-CloseBracket
-Whitespace
 Ident
 Comma
 Whitespace
@@ -54,14 +50,6 @@ OpenParen
 Ident
 CloseParen
 Comma
-Whitespace
-Pound
-OpenBracket
-Ident
-OpenParen
-Ident
-CloseParen
-CloseBracket
 Whitespace
 Ident
 Comma
@@ -77,6 +65,14 @@ OpenParen
 CloseParen
 Whitespace
 OpenBrace
+Whitespace
+Ident
+Whitespace
+Ident
+Colon
+Colon
+Star
+Semi
 Whitespace
 Ident
 Whitespace

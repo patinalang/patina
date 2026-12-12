@@ -105,7 +105,7 @@ pub fn lookup_exact_map_key(map: #{#{int => int} => int}, k: int) -> int {
     }
 }
 
-#[repr(tagged)]
+#[repr(all = "tagged")]
 pub enum Shape {
     Square(int),
     Point,

@@ -27,8 +27,7 @@
 
 match_point(_value@0_0) ->
     case _value@0_0 of
-        #'Elixir.Patina.UnsafeMatchFn.Point':'Point'{x = _x@1_0,
-                                                     y = _y@2_0}
+        {'Elixir.Patina.UnsafeMatchFn.Point', _x@1_0, _y@2_0}
             when erlang:is_integer(_x@1_0),
                  erlang:is_integer(_y@2_0) ->
             _x@1_0 + _y@2_0;

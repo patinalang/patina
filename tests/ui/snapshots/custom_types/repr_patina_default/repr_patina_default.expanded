@@ -5,7 +5,7 @@
 
 
 
-#![allow(dead_code, private_interfaces)]
+#![allow(dead_code)]
 #[allow(unused_imports)]
 #[macro_use]
 extern pkg core;
@@ -14,18 +14,17 @@ extern pkg core;
 use core::prelude::*;
 
 #[repr(atom)]
-struct AtomUnit;
+pub struct AtomUnit;
 
 #[repr(atom)]
-struct AtomBraced {}
+pub struct AtomBraced {}
 
 #[repr(atom)]
-struct AtomTuple();
+pub struct AtomTuple();
 
-#[repr(atom)]
-enum InheritedAtom { Unit, Braced {}, Tuple(), }
+pub enum DefaultAtom { Unit, Braced {}, Tuple(), }
 
-enum ExplicitAtom {
+pub enum ExplicitAtom {
 
     #[repr(atom)]
     Unit,
@@ -38,173 +37,126 @@ enum ExplicitAtom {
 }
 
 #[repr(Patina)]
-enum Greedy { First(int), Second(int), Text(str), Nil, }
+pub enum Greedy { First(int), Second(int), Text(str), Nil, }
 
-enum Small<T> { Open(T), Text(str), Nil, Pair(int, int), }
+pub enum WideFirst { Name(atom), Flag(bool), }
 
-enum Large<T> { Open(T), Text(str), Number(int), Nil, Pair(int, int), }
+pub enum NarrowFirst { Flag(bool), Name(atom), }
 
-enum MultipleOpen<T, U> { First(T), Second(U), Text(str), }
+pub enum Open<T> { Open(T), Text(str), Nil, Pair(int, int), }
 
 #[repr(Patina)]
-enum LaterExplicit {
+pub enum LaterExplicit {
     Inferred(int),
 
     #[repr(transparent)]
     Explicit(int),
 }
 
-#[repr(Patina)]
-pub enum WrapperConflict<T> {
-    Pair((atom, int)),
+// `Pair` comes first and stays transparent, so `Number` falls back to `{number, _}`.
+// That overlaps `Tuple`'s payload, which falls back as well; `Text` stays transparent.
+#[repr(tag_style = "snake_case")]
+pub enum Cascade { Pair(int), Number(int), Tuple((atom, int)), Text(str), }
 
-    #[repr(tag = "open")]
-    Open(T),
+pub enum Wrapped<T> {
+
+    #[repr(transparent, dynamic_wrap, tag = "some")]
+    Some(T),
+
+    #[repr(tag = "none")]
+    None,
 }
 
-#[repr(Patina)]
-pub enum ReservedWrapper<T, U> {
-
-    #[repr(tagged, tag = "open")]
-    Reserved(int),
-
-    #[repr(tag = "open")]
-    Open(T),
-
-    #[repr(tag = "later")]
-    Available(U),
-}
-
-#[repr(native_record)]
-enum Override {
-
-    #[repr(Patina)]
-    Inferred(int),
-    Record(str),
-}
-
-struct Unit;
-struct Newtype(int);
-struct Record {
+pub struct Unit;
+pub struct Newtype(int);
+pub struct Record {
     value: int,
     label: str,
 }
 
-pub fn atom_structs() -> (term, term, term) {
-    (AtomUnit as term, AtomBraced {} as term, AtomTuple() as term)
+pub fn atom_structs() -> (AtomUnit, AtomBraced, AtomTuple) {
+    (AtomUnit, AtomBraced {}, AtomTuple())
 }
 
-pub fn inherited_atoms() -> (term, term, term) {
-    (InheritedAtom::Unit as term, InheritedAtom::Braced {} as term,
-        InheritedAtom::Tuple() as term)
+pub fn default_atoms() -> (DefaultAtom, DefaultAtom, DefaultAtom) {
+    (DefaultAtom::Unit, DefaultAtom::Braced {}, DefaultAtom::Tuple())
 }
 
-pub fn explicit_atoms() -> (term, term, term) {
-    (ExplicitAtom::Unit as term, ExplicitAtom::Braced {} as term,
-        ExplicitAtom::Tuple() as term)
+pub fn explicit_atoms() -> (ExplicitAtom, ExplicitAtom, ExplicitAtom) {
+    (ExplicitAtom::Unit, ExplicitAtom::Braced {}, ExplicitAtom::Tuple())
 }
 
 pub fn atom_patterns() -> (bool, bool, bool) {
     let AtomUnit = AtomUnit;
     let AtomBraced {} = AtomBraced {};
     let AtomTuple() = AtomTuple();
-    (match InheritedAtom::Unit { InheritedAtom::Unit => true, _ => false, },
-        match (InheritedAtom::Braced {}) {
-            InheritedAtom::Braced {} => true,
+    (match DefaultAtom::Unit { DefaultAtom::Unit => true, _ => false, },
+        match (DefaultAtom::Braced {}) {
+            DefaultAtom::Braced {} => true,
             _ => false,
         },
-        match InheritedAtom::Tuple() {
-            InheritedAtom::Tuple() => true,
+        match DefaultAtom::Tuple() {
+            DefaultAtom::Tuple() => true,
             _ => false,
         })
 }
 
-pub fn greedy_first(value: int) -> term { Greedy::First(value) as term }
+pub fn greedy_first(value: int) -> Greedy { Greedy::First(value) }
 
-pub fn greedy_second(value: int) -> term { Greedy::Second(value) as term }
+pub fn greedy_second(value: int) -> Greedy { Greedy::Second(value) }
 
-pub fn greedy_text(value: str) -> term { Greedy::Text(value) as term }
+pub fn greedy_text(value: str) -> Greedy { Greedy::Text(value) }
 
-pub fn greedy_nil() -> term { Greedy::Nil as term }
+pub fn greedy_nil() -> Greedy { Greedy::Nil }
 
-pub fn small_open(value: term) -> term { Small::<term>::Open(value) as term }
+pub fn source_order() -> (WideFirst, WideFirst, NarrowFirst, NarrowFirst) {
+    (WideFirst::Name(a"x"), WideFirst::Flag(true), NarrowFirst::Flag(true),
+        NarrowFirst::Name(a"x"))
+}
 
-pub fn small_text(value: str) -> term { Small::<term>::Text(value) as term }
+pub fn open(value: term) -> (Open<term>, Open<term>, Open<term>, Open<term>) {
+    (Open::Open(value), Open::Text("text"), Open::Nil, Open::Pair(1, 2))
+}
 
-pub fn small_nil() -> term { Small::<term>::Nil as term }
-
-pub fn classify_small(value: Small<term>) -> atom {
+pub fn classify_open(value: Open<term>) -> atom {
     match value {
-        Small::Open(_) => a"open",
-        Small::Text(_) => a"text",
-        Small::Nil => a"nil",
-        Small::Pair(_, _) => a"pair",
+        Open::Open(_) => a"open",
+        Open::Text(_) => a"text",
+        Open::Nil => a"nil",
+        Open::Pair(_, _) => a"pair",
     }
 }
 
-pub fn large_open(value: term) -> term { Large::<term>::Open(value) as term }
-
-pub fn large_text(value: str) -> term { Large::<term>::Text(value) as term }
-
-pub fn multiple_first(value: int) -> term {
-    MultipleOpen::<int, str>::First(value) as term
+pub fn later_inferred(value: int) -> LaterExplicit {
+    LaterExplicit::Inferred(value)
 }
 
-pub fn multiple_second(value: str) -> term {
-    MultipleOpen::<int, str>::Second(value) as term
+pub fn later_explicit(value: int) -> LaterExplicit {
+    LaterExplicit::Explicit(value)
 }
 
-pub fn multiple_text(value: str) -> term {
-    MultipleOpen::<int, int>::Text(value) as term
+pub fn cascade() -> (Cascade, Cascade, Cascade, Cascade) {
+    (Cascade::Pair(1), Cascade::Number(2), Cascade::Tuple((a"pair", 3)),
+        Cascade::Text("text"))
 }
 
-pub fn later_inferred(value: int) -> term {
-    LaterExplicit::Inferred(value) as term
-}
-
-pub fn later_explicit(value: int) -> term {
-    LaterExplicit::Explicit(value) as term
-}
-
-pub fn wrapper_pair(value: (atom, int)) -> term {
-    WrapperConflict::<term>::Pair(value) as term
-}
-
-pub fn wrapper_open(value: term) -> term {
-    WrapperConflict::<term>::Open(value) as term
-}
-
-pub fn classify_wrapper(value: WrapperConflict<term>) -> atom {
+pub fn classify_cascade(value: Cascade) -> atom {
     match value {
-        WrapperConflict::Pair(_) => a"pair",
-        WrapperConflict::Open(_) => a"open",
+        Cascade::Pair(_) => a"pair",
+        Cascade::Number(_) => a"number",
+        Cascade::Tuple(_) => a"tuple",
+        Cascade::Text(_) => a"text",
     }
 }
 
-pub fn reserved_wrapper_reserved(value: int) -> term {
-    ReservedWrapper::<term, term>::Reserved(value) as term
+pub fn wrapped(value: term) -> (Wrapped<term>, Wrapped<term>) {
+    (Wrapped::Some(value), Wrapped::None)
 }
 
-pub fn reserved_wrapper_open(value: term) -> term {
-    ReservedWrapper::<term, term>::Open(value) as term
-}
+pub fn unit() -> Unit { Unit }
 
-pub fn reserved_wrapper_available(value: term) -> term {
-    ReservedWrapper::<term, term>::Available(value) as term
-}
+pub fn newtype(value: int) -> Newtype { Newtype(value) }
 
-pub fn override_inferred(value: int) -> term {
-    Override::Inferred(value) as term
-}
-
-pub fn override_record(value: str) -> term { Override::Record(value) as term }
-
-pub fn unit() -> term { Unit as term }
-
-pub fn newtype(value: int) -> term { Newtype(value) as term }
-
-pub fn record(value: int, label: str) -> term {
-    Record { value, label } as term
-}
+pub fn record(value: int, label: str) -> Record { Record { value, label } }
 
 pub fn record_value(record: Record) -> int { record.value }

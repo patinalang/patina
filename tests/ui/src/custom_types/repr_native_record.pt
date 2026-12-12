@@ -1,16 +1,16 @@
-#[repr(native_record)]
-enum WholeEnum {
+#[repr(all = "native_record")]
+pub enum WholeEnum {
     Unit,
 }
 
-enum MixedEnum {
+pub enum MixedEnum {
     AtomUnit,
     #[repr(native_record)]
     RecordUnit,
 }
 
 #[repr(Elixir)]
-struct ElixirUnit;
+pub struct ElixirUnit;
 
 #[repr(native_record)]
 pub struct NativeRecordStruct {
@@ -27,16 +27,16 @@ impl NativeRecordStruct {
     }
 }
 
-pub fn inherited_unit() -> term {
-    WholeEnum::Unit as term
+pub fn inherited_unit() -> WholeEnum {
+    WholeEnum::Unit
 }
 
-pub fn overridden_unit() -> term {
-    MixedEnum::RecordUnit as term
+pub fn overridden_unit() -> MixedEnum {
+    MixedEnum::RecordUnit
 }
 
-pub fn elixir_unit() -> term {
-    ElixirUnit as term
+pub fn elixir_unit() -> ElixirUnit {
+    ElixirUnit
 }
 
 pub fn record_struct() -> NativeRecordStruct {

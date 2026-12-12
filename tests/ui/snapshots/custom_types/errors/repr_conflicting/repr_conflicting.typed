@@ -21,4 +21,22 @@ struct Conflict(int);
 #[attr = Repr {reprs: [Tagged], modifiers: [RecordModule("external_module")]}]
 struct NotANativeRecord(int);
 
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Tagged}), EnumShape(Unit, ErlEnumShape {shape: Atom}),
+EnumShape(Multi, ErlEnumShape {shape: NativeRecord})]}]
+enum AllAndKeys { Unit, Value(int), Pair(int, int), }
+
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Tagged}), EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
+enum TwoAlls { Value(int), }
+
+#[attr = Repr {reprs: [], modifiers: [EnumShape(Unit,
+ErlEnumShape {shape: Atom}), EnumShape(Unit, ErlEnumShape {shape: Tagged})]}]
+enum DuplicateKey { Unit, }
+
+#[attr = Repr {reprs: [ReprInt], modifiers: [EnumShape(Unit,
+ErlEnumShape {shape: Tagged})]}]
+enum IntAndShape { A = (1 as int), }
+
 fn main() ({ } as ())

@@ -99,11 +99,8 @@ nested(_value@0_0) ->
 struct_fields() ->
     _x@0_0 = {},
     _y@1_0 = {},
-    #'Elixir.Patina.AssignmentType.Point':'Point'{x =
-                                                      _x@0_1,
-                                                  y = _y@1_1} =
-        'Elixir.Patina.AssignmentType.Point':'$patina_constructor__Point'(40,
-                                                                          2),
+    {'Elixir.Patina.AssignmentType.Point', _x@0_1, _y@1_1} =
+        {'Elixir.Patina.AssignmentType.Point', 40, 2},
     _x@0_1 + _y@1_1.
 
 assign_coerces_to_var_type() ->
@@ -159,14 +156,12 @@ discard() -> _ = 42.
 parenthesized_struct_in_scrutinee() ->
     _x@0_0 = {},
     _y@1_0 = {},
-    case #'Elixir.Patina.AssignmentType.Point':'Point'{x =
-                                                           _x@0_1,
-                                                       y = _y@1_1} =
-             'Elixir.Patina.AssignmentType.Point':'$patina_constructor__Point'(1,
-                                                                               2)
+    case {'Elixir.Patina.AssignmentType.Point',
+          _x@0_1,
+          _y@1_1} =
+             {'Elixir.Patina.AssignmentType.Point', 1, 2}
         of
-        #'Elixir.Patina.AssignmentType.Point':'Point'{x = 1,
-                                                      y = _} ->
+        {'Elixir.Patina.AssignmentType.Point', 1, _} ->
             _x@0_1 + _y@1_1;
         _ -> 0
     end.

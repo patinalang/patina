@@ -6,7 +6,7 @@ enum AtomVariant {
     NonUnit(int),
 }
 
-#[repr(atom)]
+#[repr(all = "atom")]
 enum InheritedAtom {
     Unit,
     NonUnit(int),

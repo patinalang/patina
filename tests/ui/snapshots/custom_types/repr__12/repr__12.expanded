@@ -14,7 +14,7 @@ use core::prelude::*;
 // source: patina-by-example/src/custom_types/repr.md
 // block: 12/14
 
-#[repr(tagged)]
+#[repr(newtype = "tagged")]
 pub enum Result<T, E> {
 
     #[repr(tag = "ok")]

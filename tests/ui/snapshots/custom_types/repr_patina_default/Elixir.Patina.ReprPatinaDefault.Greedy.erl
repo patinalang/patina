@@ -1,5 +1,5 @@
 -file("tests/ui/src/custom_types/repr_patina_default.pt",
-      29).
+      28).
 
 -module('Elixir.Patina.ReprPatinaDefault.Greedy').
 
@@ -7,11 +7,6 @@
 
 -import(erlang, [is_record/3]).
 
--export_record(['Second']).
+-export_record([]).
 
--export(['$patina_constructor__Second'/1]).
-
--record #'Second'{'0'}.
-
-'$patina_constructor__Second'(_0@0_0) ->
-    #'Second'{'0' = _0@0_0}.
+-export([]).

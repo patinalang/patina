@@ -1,8 +1,7 @@
 // source: patina-by-example/src/flow_control/match/guard.md
 // block: 1/2
 
-#[allow(dead_code)]
-enum Temperature { Celsius(int), Fahrenheit(int), }
+pub enum Temperature { Celsius(int), Fahrenheit(int), }
 
 pub fn main() {
     let temperature = Temperature::Celsius(35);
@@ -22,4 +21,8 @@ pub fn main() {
         Temperature::Fahrenheit(t) =>
             println!("{}F is equal to or below 86 Fahrenheit", t),
     }
+}
+
+pub fn temperatures() -> (Temperature, Temperature) {
+    (Temperature::Celsius(35), Temperature::Fahrenheit(95))
 }

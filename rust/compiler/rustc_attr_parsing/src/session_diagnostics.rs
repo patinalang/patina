@@ -369,11 +369,34 @@ pub(crate) struct ReprIdent {
 #[derive(Diagnostic)]
 #[diag("unrecognized representation hint", code = E0552)]
 #[help(
-    "valid reprs are `Patina`, `Elixir`, `tagged`, `atom`, `transparent`, `native_record`, `tag`, `tag_style`, `record_module`, and `int`"
+    "\
+valid repr opts are `Patina`, `Elixir`, `tagged`, `atom`, `transparent`, \
+`native_record`, `dynamic_wrap`, `tag`, `tag_style`, `record_module`, \
+`unit`, `newtype`, `multi`, `all`, and `int`"
 )]
 pub(crate) struct UnrecognizedReprHint {
     #[primary_span]
     pub span: Span,
+}
+
+#[derive(Diagnostic)]
+#[diag("invalid `{$key}` representation for `enum`")]
+#[help("valid `{$key}` representations are {$valid}")]
+pub(crate) struct InvalidEnumShape {
+    #[primary_span]
+    pub span: Span,
+    pub key: &'static str,
+    pub valid: &'static str,
+}
+
+#[derive(Diagnostic)]
+#[diag("`enum`'s `{$name}` representation hint requires a value")]
+#[help("valid values are {$valid}, e.g. `{$name} = \"tagged\"`")]
+pub(crate) struct EnumShapeRequiresValue {
+    #[primary_span]
+    pub span: Span,
+    pub name: Symbol,
+    pub valid: &'static str,
 }
 
 #[derive(Diagnostic)]

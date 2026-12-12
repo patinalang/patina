@@ -1,0 +1,49 @@
+#![allow(internal_features)]
+#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![no_std]
+#![no_core]
+
+
+
+#![allow(dead_code)]
+#[allow(unused_imports)]
+#[macro_use]
+extern pkg core;
+#[allow(unused_imports)]
+#[prelude_import]
+use core::prelude::*;
+
+#[repr(tagged)]
+enum TaggedEnum { Value(int), }
+
+#[repr(unit = "transparent", newtype = "atom", multi = "transparent")]
+enum InvalidShapes { Unit, Value(int), Pair(int, int), }
+
+#[repr(all = "transparent/tagged")]
+enum AllWithFallback { Value(int), }
+
+#[repr(newtype = "transparent/atom")]
+enum BadFallback { Value(int), }
+
+#[repr(newtype = "tagged/native_record")]
+enum FallbackWithoutTransparent { Value(int), }
+
+#[repr(multi = "bogus")]
+enum UnknownShape { Value(int, int), }
+
+#[repr(unit)]
+enum MissingValue { Unit, }
+
+#[repr(newtype = 1)]
+enum NotAString { Value(int), }
+
+#[repr(multi = "tagged")]
+struct OnStruct(int, int);
+
+enum OnVariant {
+
+    #[repr(unit = "tagged")]
+    Unit,
+}
+
+pub fn main() {}

@@ -1,5 +1,5 @@
 -file("tests/ui/src/flow_control/match/term_match.pt",
-      21).
+      22).
 
 -module('Elixir.Patina.TermMatch.ElixirPoint').
 

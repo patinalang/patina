@@ -60,14 +60,14 @@ recursive() ->
     _0@2_0 = begin
                  _0@1_0 = begin _0@0_0 = 17, _0@0_0 end, _0@1_0
              end,
-    'Elixir.Patina.ForeignStructs.Recursive':'$patina_constructor__Next'(_0@2_0).
+    {'Elixir.Patina.ForeignStructs.Recursive.Next', _0@2_0}.
 
 unwrap_recursive(_value@0_0) ->
     case _value@0_0 of
         _value@2_0 = _n@1_0
             when erlang:is_integer(_value@2_0) ->
             _n@1_0;
-        #'Elixir.Patina.ForeignStructs.Recursive':'Next'{'0' =
-                                                             _wrapper@3_0} ->
+        {'Elixir.Patina.ForeignStructs.Recursive.Next',
+         _wrapper@3_0} ->
             unwrap_recursive(_wrapper@3_0)
     end.

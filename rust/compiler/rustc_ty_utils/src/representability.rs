@@ -2,7 +2,7 @@ use rustc_abi::VariantIdx;
 use rustc_data_structures::fx::{FxHashSet, FxIndexSet};
 use rustc_data_structures::graph::vec_graph::VecGraph;
 use rustc_data_structures::work_queue::WorkQueue;
-use rustc_hir::attrs::ReprAttr;
+use rustc_hir::attrs::{ErlEnumShape, ReprAttr};
 use rustc_hir::def::DefKind;
 use rustc_index::bit_set::DenseBitSet;
 use rustc_middle::query::Providers;
@@ -186,7 +186,8 @@ fn potentially_transparent_payloads<'tcx>(
         let (_, field) = tcx.erl_single_runtime_field(variant)?;
         match tcx.effective_erl_repr_kind_attr(variant.def_id) {
             // Like rustc's representability check, this follows field types as declared.
-            None | Some((ReprAttr::Patina | ReprAttr::Transparent, _)) => {
+            None
+            | Some((ErlEnumShape { shape: ReprAttr::Patina | ReprAttr::Transparent, .. }, _)) => {
                 Some((index, tcx.type_of(field.did).instantiate_identity().skip_normalization()))
             }
             _ => None,

@@ -20,7 +20,8 @@ enum AtomVariant {
     NonUnit(int),
 }
 
-#[attr = Repr {reprs: [Atom], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Atom})]}]
 enum InheritedAtom { Unit, NonUnit(int), }
 
 // `PhantomData` fields don't count.

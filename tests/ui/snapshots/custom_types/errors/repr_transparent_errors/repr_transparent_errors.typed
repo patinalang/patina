@@ -40,10 +40,12 @@ enum InvalidVariants {
     Value(int),
 }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum InvalidInheritedVariants { Unit, Pair(int, int), }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(Newtype,
+ErlEnumShape {shape: Transparent})]}]
 enum SamePrimitiveShape { First(int), Second(int), }
 
 enum OverlappingAtomShapes {
@@ -62,6 +64,16 @@ enum DuplicateTaggedShape {
     #[attr = Repr {reprs: [Tagged],
     modifiers: [Tag("same")]}]
     Second(str),
+}
+
+enum FallbackCollision {
+    First(int),
+    #[attr = Repr {reprs: [],
+    modifiers: [Tag("same")]}]
+    Second(int),
+    #[attr = Repr {reprs: [Tagged],
+    modifiers: [Tag("same")]}]
+    Reserved(int),
 }
 
 enum OpenWrapperOverlap<T> {
@@ -85,7 +97,8 @@ enum DuplicateOpenWrapperShape<T, U> {
     Second(U),
 }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum MultipleOpenShapes<T, U, V> {
     #[attr = Repr {reprs: [],
     modifiers: [DynamicWrap]}]
@@ -98,14 +111,16 @@ enum MultipleOpenShapes<T, U, V> {
     Third(V),
 }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum Inner<T> {
     #[attr = Repr {reprs: [],
     modifiers: [DynamicWrap]}]
     Value(T),
 }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum MultipleNestedOpenShapes<T, U> {
     #[attr = Repr {reprs: [],
     modifiers: [DynamicWrap]}]
@@ -115,14 +130,23 @@ enum MultipleNestedOpenShapes<T, U> {
     Second(Inner<U>),
 }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum MissingDynamicWrap { Open(term), Text(str), }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum DynamicWrapOnClosed {
     #[attr = Repr {reprs: [],
     modifiers: [DynamicWrap]}]
     Integer(int),
+    Text(str),
+}
+
+enum DynamicWrapOnFallback<T> {
+    #[attr = Repr {reprs: [],
+    modifiers: [DynamicWrap]}]
+    Open(T),
     Text(str),
 }
 

@@ -20,7 +20,8 @@ struct Point {
     y: int,
 }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(Newtype,
+ErlEnumShape {shape: Transparent})]}]
 enum TransparentEnum {
     IntVariant(int),
     PointVariant {
@@ -31,7 +32,7 @@ enum TransparentEnum {
 // Compiling this enum will result in an error, as the variants
 // are not uniquely distinguishable at runtime:
 //
-// #[repr(transparent)]
+// #[repr(newtype = "transparent")]
 // enum InvalidTransparentEnum {
 //     MyName,
 //     OrAtom(atom)

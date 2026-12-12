@@ -6,7 +6,7 @@ use rustc_data_structures::unord::{UnordMap, UnordSet};
 use rustc_errors::codes::*;
 use rustc_errors::{Diag, DiagCtxtHandle, Diagnostic, EmissionGuarantee, Level, MultiSpan};
 use rustc_hir as hir;
-use rustc_hir::attrs::ReprAttr;
+use rustc_hir::attrs::{ErlEnumShape, ReprAttr};
 use rustc_hir::def::{CtorKind, DefKind};
 use rustc_hir::{LangItem, Node, find_attr, intravisit};
 use rustc_infer::infer::{RegionVariableOrigin, TyCtxtInferExt};
@@ -1682,6 +1682,7 @@ fn check_erl_repr<'tcx>(tcx: TyCtxt<'tcx>, adt: AdtDef<'tcx>) {
     let args = ty::GenericArgs::identity_for_item(tcx, adt.did());
     let mut first_open_transparent: Option<(Ty<'_>, Span)> = None;
     let recursive_variants = tcx.recursive_transparent_variants(adt.did());
+    let mut reported_variants = vec![];
 
     let payload_field = |variant: &'tcx ty::VariantDef| {
         tcx.erl_single_runtime_field(variant)
@@ -1691,8 +1692,12 @@ fn check_erl_repr<'tcx>(tcx: TyCtxt<'tcx>, adt: AdtDef<'tcx>) {
 
     for (index, variant) in adt.variants().iter_enumerated() {
         let variant_repr = tcx.erl_variant_repr(variant.def_id);
+        let variant_span = tcx.def_span(variant.def_id);
         let recovering_transparent = if recursive_variants.contains(&index)
-            && let Some((ReprAttr::Transparent, span)) = variant_repr.repr_attribute
+            && let Some((
+                ErlEnumShape { shape: ReprAttr::Transparent, transparent_fallback: None },
+                span,
+            )) = variant_repr.repr_attribute
         {
             // Resolve the suggestion from the variant's own attributes, so an inherited
             // enum representation is never replaced.
@@ -1707,7 +1712,6 @@ fn check_erl_repr<'tcx>(tcx: TyCtxt<'tcx>, adt: AdtDef<'tcx>) {
             let (suggestion_span, repr_attribute) = if let Some(span) = transparent_span {
                 (span, "...".to_owned())
             } else {
-                let variant_span = tcx.def_span(variant.def_id);
                 let indentation =
                     tcx.sess.source_map().indentation_before(variant_span).unwrap_or_default();
                 (variant_span.shrink_to_lo(), format!("#[repr(...)]\n{indentation}"))
@@ -1718,13 +1722,13 @@ fn check_erl_repr<'tcx>(tcx: TyCtxt<'tcx>, adt: AdtDef<'tcx>) {
                 suggestion_span,
                 repr_attribute,
             });
+            reported_variants.push(index);
 
             true
         } else {
             false
         };
 
-        let variant_span = tcx.def_span(variant.def_id);
         let repr = variant_repr.kind;
         let open_shape = matches!(repr, ErlReprKind::Transparent { open_payload: true });
         let dynamic_wrap = tcx.find_erl_dynamic_wrap_attr(variant.def_id);
@@ -1734,7 +1738,8 @@ fn check_erl_repr<'tcx>(tcx: TyCtxt<'tcx>, adt: AdtDef<'tcx>) {
             let payload_span = tcx.def_span(payload.did);
             let payload_ty = payload.ty(tcx, args);
 
-            if let Some((ReprAttr::Transparent, transparent_span)) = variant_repr.repr_attribute
+            if let Some((ErlEnumShape { shape: ReprAttr::Transparent, .. }, transparent_span)) =
+                variant_repr.repr_attribute
                 && dynamic_wrap.is_none()
                 && adt.variants().len() > 1
             {
@@ -1766,10 +1771,13 @@ fn check_erl_repr<'tcx>(tcx: TyCtxt<'tcx>, adt: AdtDef<'tcx>) {
             && !recovering_transparent
             && let Some(dynamic_wrap_span) = dynamic_wrap
         {
+            let transparent = matches!(repr, ErlReprKind::Transparent { .. });
             tcx.dcx().emit_err(crate::errors::DynamicWrapRequiresOpenTransparentVariant {
                 span: dynamic_wrap_span,
-                item_span: variant_span,
+                closed_span: transparent.then_some(variant_span),
+                not_transparent_span: (!transparent).then_some(variant_span),
             });
+            reported_variants.push(index);
         }
 
         if let Some((_module, attr_span)) = tcx.find_erl_record_module_attr(variant.def_id)
@@ -1810,17 +1818,11 @@ fn check_erl_repr<'tcx>(tcx: TyCtxt<'tcx>, adt: AdtDef<'tcx>) {
     let variants = adt
         .variants()
         .iter_enumerated()
-        .filter_map(|(index, variant)| {
+        .filter(|(index, _)| !reported_variants.contains(index))
+        .map(|(_, variant)| {
             let span = tcx.def_span(variant.def_id);
             let repr = tcx.erl_variant_repr(variant.def_id);
-            if recursive_variants.contains(&index)
-                && matches!(repr.repr_attribute, Some((ReprAttr::Transparent, _)))
-            {
-                None
-            } else {
-                let shape = tcx.erl_variant_reserved_shape(adt, variant, repr);
-                Some((span, shape))
-            }
+            (span, tcx.erl_variant_reserved_shape(adt, variant, repr))
         })
         .collect::<SmallVec<[_; 4]>>();
 

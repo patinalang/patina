@@ -14,7 +14,8 @@ use core::prelude::*;
 // source: patina-by-example/src/custom_types/repr.md
 // block: 12/14
 
-#[attr = Repr {reprs: [Tagged], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(Newtype,
+ErlEnumShape {shape: Tagged})]}]
 enum Result<T, E> {
     #[attr = Repr {reprs: [],
     modifiers: [Tag("ok")]}]

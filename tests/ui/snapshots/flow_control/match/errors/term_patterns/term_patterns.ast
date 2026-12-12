@@ -1,6 +1,6 @@
 #![deny(unused_parens)]
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 enum Option<T> {
 
     #[repr(dynamic_wrap, tag = "some")]

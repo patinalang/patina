@@ -1,0 +1,51 @@
+#![allow(internal_features)]
+
+
+
+#![allow(dead_code)]
+#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
+#![attr = NoStd]
+#![attr = NoCore]
+#[allow(unused_imports)]
+#[attr = MacroUse {arguments: UseAll}]
+extern pkg core;
+#[allow(unused_imports)]
+#[attr = PreludeImport]
+use core::prelude::*;
+
+#[attr = Repr {reprs: [Tagged], modifiers: []}]
+enum TaggedEnum { Value(int), }
+
+#[attr = Repr {reprs: [], modifiers: []}]
+enum InvalidShapes { Unit, Value(int), Pair(int, int), }
+
+#[attr = Repr {reprs: [], modifiers: []}]
+enum AllWithFallback { Value(int), }
+
+#[attr = Repr {reprs: [], modifiers: []}]
+enum BadFallback { Value(int), }
+
+#[attr = Repr {reprs: [], modifiers: []}]
+enum FallbackWithoutTransparent { Value(int), }
+
+#[attr = Repr {reprs: [], modifiers: []}]
+enum UnknownShape { Value(int, int), }
+
+#[attr = Repr {reprs: [], modifiers: []}]
+enum MissingValue { Unit, }
+
+#[attr = Repr {reprs: [], modifiers: []}]
+enum NotAString { Value(int), }
+
+#[attr = Repr {reprs: [], modifiers: [EnumShape(Multi,
+ErlEnumShape {shape: Tagged})]}]
+struct OnStruct(int, int);
+
+enum OnVariant {
+    #[attr = Repr {reprs: [],
+    modifiers: [EnumShape(Unit,
+    ErlEnumShape {shape: Tagged})]}]
+    Unit,
+}
+
+fn main() ({ } as ())

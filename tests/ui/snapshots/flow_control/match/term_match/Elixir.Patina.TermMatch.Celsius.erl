@@ -1,5 +1,5 @@
 -file("tests/ui/src/flow_control/match/term_match.pt",
-      15).
+      16).
 
 -module('Elixir.Patina.TermMatch.Celsius').
 

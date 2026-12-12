@@ -1,0 +1,66 @@
+#![allow(dead_code)]
+
+#[repr(unit = "tagged", tag_style = "snake_case")]
+pub enum TaggedUnits { First, Second, }
+
+#[repr(newtype = "native_record", multi = "native_record")]
+pub enum Records { Value(int), Pair(int, int), }
+
+// `Second` overlaps `First`, which comes first, so only `Second` takes the fallback.
+#[repr(newtype = "transparent/native_record")]
+pub enum RecordFallback { First(int), Second(int), Text(str), }
+
+#[repr(newtype = "transparent/tagged", tag_style = "snake_case")]
+pub enum TaggedFallback { First(int), Second(int), }
+
+#[repr(Patina, newtype = "tagged", tag_style = "snake_case")]
+pub enum AlwaysTagged { Value(int), }
+
+// Unit variants are atoms by default, so `tag_style` alone is enough.
+#[repr(tag_style = "snake_case")]
+pub enum Styled { FirstThing, SecondThing, }
+
+// Tagged everywhere, except for unit variants, which are atoms by default.
+#[repr(newtype = "tagged", multi = "tagged", tag_style = "snake_case")]
+pub enum MostlyTagged { Unit, Value(int), Pair(int, int), }
+
+#[repr(all = "native_record")]
+pub enum AllRecords { Unit, Value(int), }
+
+pub fn mostly_tagged() -> (MostlyTagged, MostlyTagged, MostlyTagged) {
+    (MostlyTagged::Unit, MostlyTagged::Value(1), MostlyTagged::Pair(2, 3))
+}
+
+pub fn all_records() -> (AllRecords, AllRecords) {
+    (AllRecords::Unit, AllRecords::Value(1))
+}
+
+pub fn tagged_units() -> (TaggedUnits, TaggedUnits) {
+    (TaggedUnits::First, TaggedUnits::Second)
+}
+
+pub fn records() -> (Records, Records) {
+    (Records::Value(1), Records::Pair(2, 3))
+}
+
+pub fn record_fallback() -> (RecordFallback, RecordFallback, RecordFallback) {
+    (RecordFallback::First(1), RecordFallback::Second(2),
+        RecordFallback::Text("text"))
+}
+
+pub fn record_fallback_value(value: RecordFallback) -> int {
+    match value {
+        RecordFallback::First(n) | RecordFallback::Second(n) => n,
+        RecordFallback::Text(_) => -1,
+    }
+}
+
+pub fn tagged_fallback() -> (TaggedFallback, TaggedFallback) {
+    (TaggedFallback::First(1), TaggedFallback::Second(2))
+}
+
+pub fn always_tagged() -> AlwaysTagged { AlwaysTagged::Value(1) }
+
+pub fn styled() -> (Styled, Styled) {
+    (Styled::FirstThing, Styled::SecondThing)
+}

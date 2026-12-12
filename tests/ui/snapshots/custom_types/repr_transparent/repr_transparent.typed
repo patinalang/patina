@@ -25,10 +25,12 @@ struct NativeValue {
     value: int,
 }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum Value { Integer(int), Point(Point), }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum OpenValue<T> {
     #[attr = Repr {reprs: [],
     modifiers: [DynamicWrap,
@@ -41,7 +43,8 @@ enum OpenValue<T> {
     Tagged(int),
 }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum Inner<T> {
     #[attr = Repr {reprs: [],
     modifiers: [DynamicWrap,
@@ -49,7 +52,8 @@ enum Inner<T> {
     Inner(T),
 }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum NestedOpen<T> {
     #[attr = Repr {reprs: [],
     modifiers: [DynamicWrap,
@@ -58,13 +62,16 @@ enum NestedOpen<T> {
     Text(str),
 }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum NestedConcrete { Nested(Inner<int>), Text(str), }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum Solo { Only(int), }
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum TermOpen {
     #[attr = Repr {reprs: [],
     modifiers: [DynamicWrap]}]
@@ -106,36 +113,35 @@ fn classify(value: Value)
 
 fn open_dynamic(value: term)
     ->
-        term ({
-    (((OpenValue::<term>::Dynamic as
-                fn(term) -> OpenValue<term> {OpenValue::<term>::Dynamic})((value
-                as term)) as OpenValue<term>) as term as term)
-} as term)
+        OpenValue<term> ({
+    ((OpenValue::Dynamic as
+            fn(term) -> OpenValue<term> {OpenValue::<term>::Dynamic})((value
+            as term)) as OpenValue<term>)
+} as OpenValue<term>)
 
 fn open_text(value: str)
     ->
-        term ({
-    (((OpenValue::<term>::Text as
-                fn(str) -> OpenValue<term> {OpenValue::<term>::Text})((value
-                as str)) as OpenValue<term>) as term as term)
-} as term)
+        OpenValue<term> ({
+    ((OpenValue::Text as
+            fn(str) -> OpenValue<term> {OpenValue::<term>::Text})((value as
+            str)) as OpenValue<term>)
+} as OpenValue<term>)
 
 fn open_tagged(value: int)
     ->
-        term ({
-    (((OpenValue::<term>::Tagged as
-                fn(int) -> OpenValue<term> {OpenValue::<term>::Tagged})((value
-                as int)) as OpenValue<term>) as term as term)
-} as term)
+        OpenValue<term> ({
+    ((OpenValue::Tagged as
+            fn(int) -> OpenValue<term> {OpenValue::<term>::Tagged})((value as
+            int)) as OpenValue<term>)
+} as OpenValue<term>)
 
 fn open_record(value: int)
     ->
-        term ({
-    (((OpenValue::<term>::Record as
-                fn(NativeValue) -> OpenValue<term> {OpenValue::<term>::Record})((NativeValue {
-                (value as int) } as NativeValue)) as OpenValue<term>) as term
-        as term)
-} as term)
+        OpenValue<term> ({
+    ((OpenValue::Record as
+            fn(NativeValue) -> OpenValue<term> {OpenValue::<term>::Record})((NativeValue {
+            (value as int) } as NativeValue)) as OpenValue<term>)
+} as OpenValue<term>)
 
 fn classify_open(value: OpenValue<term>)
     ->
@@ -150,22 +156,21 @@ fn classify_open(value: OpenValue<term>)
 
 fn nested_open(value: term)
     ->
-        term ({
-    (((NestedOpen::<term>::Nested as
-                fn(Inner<term>) -> NestedOpen<term> {NestedOpen::<term>::Nested})(((Inner::<term>::Inner
-                    as
-                    fn(term) -> Inner<term> {Inner::<term>::Inner})((value as
-                    term)) as Inner<term>)) as NestedOpen<term>) as term as
-        term)
-} as term)
+        NestedOpen<term> ({
+    ((NestedOpen::Nested as
+            fn(Inner<term>) -> NestedOpen<term> {NestedOpen::<term>::Nested})(((Inner::Inner
+                as
+                fn(term) -> Inner<term> {Inner::<term>::Inner})((value as
+                term)) as Inner<term>)) as NestedOpen<term>)
+} as NestedOpen<term>)
 
 fn nested_text(value: str)
     ->
-        term ({
-    (((NestedOpen::<term>::Text as
-                fn(str) -> NestedOpen<term> {NestedOpen::<term>::Text})((value
-                as str)) as NestedOpen<term>) as term as term)
-} as term)
+        NestedOpen<term> ({
+    ((NestedOpen::Text as
+            fn(str) -> NestedOpen<term> {NestedOpen::<term>::Text})((value as
+            str)) as NestedOpen<term>)
+} as NestedOpen<term>)
 
 fn classify_nested(value: NestedOpen<term>)
     ->
@@ -178,21 +183,21 @@ fn classify_nested(value: NestedOpen<term>)
 
 fn concrete_nested(value: int)
     ->
-        term ({
-    (((NestedConcrete::Nested as
-                fn(Inner<int>) -> NestedConcrete {NestedConcrete::Nested})(((Inner::<int>::Inner
-                    as
-                    fn(int) -> Inner<int> {Inner::<int>::Inner})((value as int))
-                as Inner<int>)) as NestedConcrete) as term as term)
-} as term)
+        NestedConcrete ({
+    ((NestedConcrete::Nested as
+            fn(Inner<int>) -> NestedConcrete {NestedConcrete::Nested})(((Inner::Inner
+                as
+                fn(int) -> Inner<int> {Inner::<int>::Inner})((value as int))
+            as Inner<int>)) as NestedConcrete)
+} as NestedConcrete)
 
 fn concrete_text(value: str)
     ->
-        term ({
-    (((NestedConcrete::Text as
-                fn(str) -> NestedConcrete {NestedConcrete::Text})((value as
-                str)) as NestedConcrete) as term as term)
-} as term)
+        NestedConcrete ({
+    ((NestedConcrete::Text as
+            fn(str) -> NestedConcrete {NestedConcrete::Text})((value as str))
+        as NestedConcrete)
+} as NestedConcrete)
 
 fn classify_concrete(value: NestedConcrete)
     ->
@@ -205,17 +210,17 @@ fn classify_concrete(value: NestedConcrete)
 
 fn term_open(value: term)
     ->
-        term ({
-    (((TermOpen::Any as fn(term) -> TermOpen {TermOpen::Any})((value as term))
-            as TermOpen) as term as term)
-} as term)
+        TermOpen ({
+    ((TermOpen::Any as fn(term) -> TermOpen {TermOpen::Any})((value as term))
+        as TermOpen)
+} as TermOpen)
 
 fn term_text(value: str)
     ->
-        term ({
-    (((TermOpen::Text as fn(str) -> TermOpen {TermOpen::Text})((value as str))
-            as TermOpen) as term as term)
-} as term)
+        TermOpen ({
+    ((TermOpen::Text as fn(str) -> TermOpen {TermOpen::Text})((value as str))
+        as TermOpen)
+} as TermOpen)
 
 fn classify_term(value: TermOpen)
     ->
@@ -262,11 +267,11 @@ fn let_else_open(value: OpenValue<term>)
 
 fn inner_open(value: term)
     ->
-        term ({
-    (((Inner::<term>::Inner as
-                fn(term) -> Inner<term> {Inner::<term>::Inner})((value as
-                term)) as Inner<term>) as term as term)
-} as term)
+        Inner<term> ({
+    ((Inner::Inner as
+            fn(term) -> Inner<term> {Inner::<term>::Inner})((value as term))
+        as Inner<term>)
+} as Inner<term>)
 
 fn unwrap_inner(Inner::Inner(value): Inner<term>)
     -> term ({ (value as term) } as term)
@@ -280,14 +285,13 @@ fn unwrap_inner_let(value: Inner<term>)
 
 fn nested_wrapper(value: str)
     ->
-        term ({
-    (((OpenValue::<OpenValue<str>>::Dynamic as
-                fn(OpenValue<str>) -> OpenValue<OpenValue<str>> {OpenValue::<OpenValue<str>>::Dynamic})(((OpenValue::<str>::Dynamic
-                    as
-                    fn(str) -> OpenValue<str> {OpenValue::<str>::Dynamic})((value
-                    as str)) as OpenValue<str>)) as OpenValue<OpenValue<str>>)
-        as term as term)
-} as term)
+        OpenValue<OpenValue<str>> ({
+    ((OpenValue::Dynamic as
+            fn(OpenValue<str>) -> OpenValue<OpenValue<str>> {OpenValue::<OpenValue<str>>::Dynamic})(((OpenValue::Dynamic
+                as
+                fn(str) -> OpenValue<str> {OpenValue::<str>::Dynamic})((value
+                as str)) as OpenValue<str>)) as OpenValue<OpenValue<str>>)
+} as OpenValue<OpenValue<str>>)
 
 fn classify_nested_wrapper(value: OpenValue<OpenValue<str>>)
     ->
@@ -305,26 +309,25 @@ fn classify_nested_wrapper(value: OpenValue<OpenValue<str>>)
 
 fn typed_atom_option(value: atom)
     ->
-        term ({
-    (((OpenValue::<atom>::Dynamic as
-                fn(atom) -> OpenValue<atom> {OpenValue::<atom>::Dynamic})((value
-                as atom)) as OpenValue<atom>) as term as term)
-} as term)
+        OpenValue<atom> ({
+    ((OpenValue::Dynamic as
+            fn(atom) -> OpenValue<atom> {OpenValue::<atom>::Dynamic})((value
+            as atom)) as OpenValue<atom>)
+} as OpenValue<atom>)
 
 fn typed_int_option(value: int)
     ->
-        term ({
-    (((OpenValue::<int>::Dynamic as
-                fn(int) -> OpenValue<int> {OpenValue::<int>::Dynamic})((value
-                as int)) as OpenValue<int>) as term as term)
-} as term)
+        OpenValue<int> ({
+    ((OpenValue::Dynamic as
+            fn(int) -> OpenValue<int> {OpenValue::<int>::Dynamic})((value as
+            int)) as OpenValue<int>)
+} as OpenValue<int>)
 
 fn solo(value: int)
     ->
-        term ({
-    (((Solo::Only as fn(int) -> Solo {Solo::Only})((value as int)) as Solo) as
-        term as term)
-} as term)
+        Solo ({
+    ((Solo::Only as fn(int) -> Solo {Solo::Only})((value as int)) as Solo)
+} as Solo)
 
 fn unwrap_solo(Solo::Only(value): Solo) -> int ({ (value as int) } as int)
 

@@ -688,6 +688,20 @@ pub(crate) enum AttrApplication {
         #[label("not an enum")]
         span: Span,
     },
+    #[diag("attribute should be applied to a struct or enum", code = E0517)]
+    StructEnum {
+        #[primary_span]
+        hint_span: Span,
+        #[label("not a struct or enum")]
+        span: Span,
+    },
+    #[diag("attribute should be applied to a struct or enum variant", code = E0517)]
+    StructVariant {
+        #[primary_span]
+        hint_span: Span,
+        #[label("not a struct or enum variant")]
+        span: Span,
+    },
     #[diag("attribute should be applied to a struct, enum, or enum variant", code = E0517)]
     StructEnumVariant {
         #[primary_span]
@@ -711,6 +725,22 @@ pub(crate) struct ElixirReprRequiresStruct {
     #[label("invalid `Elixir` repr attribute")]
     pub span: Span,
     #[label("not a struct")]
+    pub item_span: Span,
+}
+
+#[derive(Diagnostic)]
+#[diag("this representation hint is not allowed on enums")]
+#[help("use `#[repr(all = \"{$hint}\")]` for all variants")]
+#[note(
+    "`unit`, `newtype`, and `multi` (instead of `all`) select variants by their number of runtime fields"
+)]
+#[note("`#[repr({$hint})]` can be applied to individual variants")]
+pub(crate) struct VariantShapeReprOnEnum {
+    pub hint: Symbol,
+    #[primary_span]
+    #[label("invalid on an enum")]
+    pub span: Span,
+    #[label("enum")]
     pub item_span: Span,
 }
 

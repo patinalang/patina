@@ -16,22 +16,24 @@ mod precise_captures;
 pub(crate) use precise_captures::*;
 
 #[derive(Diagnostic)]
-#[diag("the `atom` repr attribute is only allowed on structs and variants without fields")]
+#[diag("the `atom` repr attribute is only allowed on structs and variants without runtime fields")]
 pub(crate) struct AtomReprRequiresNoFields {
     #[primary_span]
     #[label("invalid `atom` repr attribute")]
     pub span: Span,
-    #[label("has fields")]
+    #[label("has runtime fields")]
     pub item_span: Span,
 }
 
 #[derive(Diagnostic)]
-#[diag("the `transparent` repr attribute is only allowed on single-field structs and variants")]
+#[diag(
+    "the `transparent` repr attribute is only allowed on structs and variants with exactly one runtime field"
+)]
 pub(crate) struct TransparentReprRequiresNewtype {
     #[primary_span]
     #[label("invalid `transparent` repr attribute")]
     pub span: Span,
-    #[label("does not have exactly one field")]
+    #[label("does not have exactly one runtime field")]
     pub item_span: Span,
 }
 
@@ -101,7 +103,9 @@ pub(crate) struct DynamicWrapRequiresOpenTransparentVariant {
     #[label("invalid `dynamic_wrap` repr modifier")]
     pub span: Span,
     #[label("this variant has a known set of Erlang shapes")]
-    pub item_span: Span,
+    pub closed_span: Option<Span>,
+    #[label("this variant is not transparent")]
+    pub not_transparent_span: Option<Span>,
 }
 
 #[derive(Diagnostic)]

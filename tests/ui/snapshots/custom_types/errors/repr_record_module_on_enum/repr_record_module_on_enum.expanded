@@ -11,7 +11,7 @@ extern pkg core;
 #[prelude_import]
 use core::prelude::*;
 
-#[repr(native_record, record_module = "external_records")]
+#[repr(all = "native_record", record_module = "external_records")]
 enum EnumLevel { Value(int), }
 
 enum InvalidVariant {

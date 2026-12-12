@@ -1,5 +1,5 @@
 -file("tests/ui/src/flow_control/match/term_match.pt",
-      18).
+      19).
 
 -module('Elixir.Patina.TermMatch.Tagged').
 

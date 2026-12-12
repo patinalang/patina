@@ -22,7 +22,7 @@ pub struct StructHTTPStyle {
 #[repr(tagged, tag = "custom_unit")]
 pub struct Unit;
 
-#[repr(tagged)]
+#[repr(all = "tagged")]
 pub enum TaggedEnum {
     Unit,
     TupleValue(int),
@@ -35,7 +35,7 @@ pub enum TaggedEnum {
     AtomOverride,
 }
 
-#[repr(tagged)]
+#[repr(all = "tagged")]
 pub enum ResultShape<T, E> {
 
     #[repr(tag = "ok")]

@@ -1,6 +1,6 @@
 -file("tests/ui/src/primitives/errors/map_pattern_ke"
       "y_native_record.pt",
-      1).
+      2).
 
 -module('Elixir.Patina.MapPatternKeyNativeRecord.Point').
 

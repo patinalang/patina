@@ -6,10 +6,9 @@
 
 -import(erlang, [is_record/3]).
 
--export_record(['HandWrittenNativeEq']).
+-export_record([]).
 
 -export(['__info__'/1,
-         '$patina_constructor__HandWrittenNativeEq'/2,
          'core::PartialEq::eq'/3,
          'core::PartialEq::$patina_witness'/0]).
 
@@ -25,12 +24,6 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
--record #'HandWrittenNativeEq'{x, y}.
-
-'$patina_constructor__HandWrittenNativeEq'(_x@0_0,
-                                           _y@1_0) ->
-    #'HandWrittenNativeEq'{x = _x@0_0, y = _y@1_0}.
 
 'core::PartialEq::eq'(_witness_PartialEq@0_0, _self@1_0,
                       _other@2_0) ->

@@ -11,7 +11,7 @@ defmodule Structs01Test do
 
   test "main debug-prints Person struct" do
     assert capture_io(fn -> Patina.Structs01.main() end) =~ ~S"""
-           #'Elixir.Patina.Structs01.Person':'Person'{name = <<"Peter">>,age = 27}
+           {'Elixir.Patina.Structs01.Person',<<"Peter">>,27}
            """
   end
 
@@ -22,16 +22,5 @@ defmodule Structs01Test do
            pair contains 1 and 0.1
            pair contains 1 and 0.1
            """
-  end
-
-  test "multi-field structs export native record definitions" do
-    Code.ensure_all_loaded!([Person, Point, Pair, Rectangle])
-
-    assert {%{is_exported: true}, [:name, :age]} = :records.get_definition(Person, :Person)
-    assert {%{is_exported: true}, [:x, :y]} = :records.get_definition(Point, :Point)
-    assert {%{is_exported: true}, [:"0", :"1"]} = :records.get_definition(Pair, :Pair)
-
-    assert {%{is_exported: true}, [:top_left, :bottom_right]} =
-             :records.get_definition(Rectangle, :Rectangle)
   end
 end

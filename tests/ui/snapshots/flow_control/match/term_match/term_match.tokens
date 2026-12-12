@@ -33,6 +33,10 @@ OpenBracket
 Ident
 OpenParen
 Ident
+Whitespace
+Eq
+Whitespace
+Literal { kind: Str { terminated: true }, suffix_start: 13 }
 CloseParen
 CloseBracket
 Whitespace
@@ -87,6 +91,14 @@ Ident
 Comma
 Whitespace
 CloseBrace
+Whitespace
+Pound
+OpenBracket
+Ident
+OpenParen
+Ident
+CloseParen
+CloseBracket
 Whitespace
 Ident
 Whitespace

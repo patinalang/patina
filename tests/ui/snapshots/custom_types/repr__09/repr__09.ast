@@ -1,7 +1,7 @@
 // source: patina-by-example/src/custom_types/repr.md
 // block: 9/14
 
-#[repr(transparent)]
+#[repr(newtype = "transparent")]
 enum TransparentWithTags<T> {
     Untagged(str),
 

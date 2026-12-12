@@ -1,0 +1,6 @@
+[{attribute,{36,1},file,{"tests/ui/src/custom_types/repr_enum_shape.pt",36}},
+ {attribute,{36,1},module,'Elixir.Patina.ReprEnumShape.Styled'},
+ {attribute,{36,1},compile,[no_auto_import]},
+ {attribute,{36,1},import,{erlang,[{is_record,3}]}},
+ {attribute,{36,1},export_record,[]},
+ {attribute,{36,1},export,[]}]

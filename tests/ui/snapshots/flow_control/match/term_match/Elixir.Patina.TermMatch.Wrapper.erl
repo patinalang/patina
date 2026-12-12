@@ -1,5 +1,5 @@
 -file("tests/ui/src/flow_control/match/term_match.pt",
-      24).
+      25).
 
 -module('Elixir.Patina.TermMatch.Wrapper').
 

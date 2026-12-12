@@ -120,6 +120,7 @@ pub fn first_entry(iter: MapIter<str, int>) -> Option<(str, int)> {
 }
 
 // Several runtime fields: a native record without the phantom field.
+#[repr(native_record)]
 pub struct Record<T> {
     pub a: int,
     pub marker: PhantomData<T>,
@@ -149,7 +150,7 @@ pub fn record_destructure(value: Record<int>) -> int {
 }
 
 // Tagged tuples skip the phantom field, so later fields move up.
-#[repr(tagged)]
+#[repr(all = "tagged")]
 pub enum Shape<T> {
     Pair(int, PhantomData<T>, int),
 }

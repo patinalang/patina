@@ -9,7 +9,7 @@
 
 -export_record([]).
 
--export(['__info__'/1, main/0]).
+-export(['__info__'/1, main/0, temperatures/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -55,8 +55,7 @@ main() ->
                          end),
             io:nl(),
             {};
-        #'Elixir.Patina.Guard01.Temperature':'Fahrenheit'{'0' =
-                                                              _t@9_0}
+        {'Elixir.Patina.Guard01.Temperature.Fahrenheit', _t@9_0}
             when _t@9_0 > 86 ->
             io:put_chars(begin
                              _element@11_0 = begin
@@ -70,8 +69,8 @@ main() ->
                          end),
             io:nl(),
             {};
-        #'Elixir.Patina.Guard01.Temperature':'Fahrenheit'{'0' =
-                                                              _t@12_0} ->
+        {'Elixir.Patina.Guard01.Temperature.Fahrenheit',
+         _t@12_0} ->
             io:put_chars(begin
                              _element@14_0 = begin
                                                  _element@13_0 =
@@ -85,3 +84,8 @@ main() ->
             io:nl(),
             {}
     end.
+
+temperatures() ->
+    _element@0_0 = 35,
+    {_element@0_0,
+     {'Elixir.Patina.Guard01.Temperature.Fahrenheit', 95}}.

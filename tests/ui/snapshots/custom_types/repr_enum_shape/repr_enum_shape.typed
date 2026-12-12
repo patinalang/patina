@@ -1,0 +1,147 @@
+#![allow(internal_features)]
+
+
+
+#![allow(dead_code)]
+#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
+#![attr = NoStd]
+#![attr = NoCore]
+#[allow(unused_imports)]
+#[attr = MacroUse {arguments: UseAll}]
+extern pkg core;
+#[allow(unused_imports)]
+#[attr = PreludeImport]
+use core::prelude::*;
+
+#[attr = Repr {reprs: [], modifiers: [EnumShape(Unit,
+ErlEnumShape {shape: Tagged}), TagStyle(SnakeCase)]}]
+enum TaggedUnits { First, Second, }
+
+#[attr = Repr {reprs: [], modifiers: [EnumShape(Newtype,
+ErlEnumShape {shape: NativeRecord}), EnumShape(Multi,
+ErlEnumShape {shape: NativeRecord})]}]
+enum Records { Value(int), Pair(int, int), }
+
+// `Second` overlaps `First`, which comes first, so only `Second` takes the fallback.
+#[attr = Repr {reprs: [], modifiers: [EnumShape(Newtype,
+ErlEnumShape {shape: Transparent, transparent_fallback: NativeRecord})]}]
+enum RecordFallback { First(int), Second(int), Text(str), }
+
+#[attr = Repr {reprs: [], modifiers: [EnumShape(Newtype,
+ErlEnumShape {shape: Transparent, transparent_fallback: Tagged}),
+TagStyle(SnakeCase)]}]
+enum TaggedFallback { First(int), Second(int), }
+
+#[attr = Repr {reprs: [Patina], modifiers: [EnumShape(Newtype,
+ErlEnumShape {shape: Tagged}), TagStyle(SnakeCase)]}]
+enum AlwaysTagged { Value(int), }
+
+// Unit variants are atoms by default, so `tag_style` alone is enough.
+#[attr = Repr {reprs: [], modifiers: [TagStyle(SnakeCase)]}]
+enum Styled { FirstThing, SecondThing, }
+
+// Tagged everywhere, except for unit variants, which are atoms by default.
+#[attr = Repr {reprs: [], modifiers: [EnumShape(Newtype,
+ErlEnumShape {shape: Tagged}), EnumShape(Multi, ErlEnumShape {shape: Tagged}),
+TagStyle(SnakeCase)]}]
+enum MostlyTagged { Unit, Value(int), Pair(int, int), }
+
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: NativeRecord})]}]
+enum AllRecords { Unit, Value(int), }
+
+fn mostly_tagged()
+    ->
+        (MostlyTagged, MostlyTagged,
+        MostlyTagged) ({
+    (((MostlyTagged::Unit as MostlyTagged),
+        ((MostlyTagged::Value as
+                fn(int) -> MostlyTagged {MostlyTagged::Value})((1 as int)) as
+            MostlyTagged),
+        ((MostlyTagged::Pair as
+                fn(int, int) -> MostlyTagged {MostlyTagged::Pair})((2 as int),
+            (3 as int)) as MostlyTagged)) as
+        (MostlyTagged, MostlyTagged, MostlyTagged))
+} as (MostlyTagged, MostlyTagged, MostlyTagged))
+
+fn all_records()
+    ->
+        (AllRecords,
+        AllRecords) ({
+    (((AllRecords::Unit as AllRecords),
+        ((AllRecords::Value as
+                fn(int) -> AllRecords {AllRecords::Value})((1 as int)) as
+            AllRecords)) as (AllRecords, AllRecords))
+} as (AllRecords, AllRecords))
+
+fn tagged_units()
+    ->
+        (TaggedUnits,
+        TaggedUnits) ({
+    (((TaggedUnits::First as TaggedUnits),
+        (TaggedUnits::Second as TaggedUnits)) as (TaggedUnits, TaggedUnits))
+} as (TaggedUnits, TaggedUnits))
+
+fn records()
+    ->
+        (Records,
+        Records) ({
+    ((((Records::Value as fn(int) -> Records {Records::Value})((1 as int)) as
+            Records),
+        ((Records::Pair as
+                fn(int, int) -> Records {Records::Pair})((2 as int),
+            (3 as int)) as Records)) as (Records, Records))
+} as (Records, Records))
+
+fn record_fallback()
+    ->
+        (RecordFallback, RecordFallback,
+        RecordFallback) ({
+    ((((RecordFallback::First as
+                fn(int) -> RecordFallback {RecordFallback::First})((1 as int))
+            as RecordFallback),
+        ((RecordFallback::Second as
+                fn(int) -> RecordFallback {RecordFallback::Second})((2 as
+                int)) as RecordFallback),
+        ((RecordFallback::Text as
+                fn(str) -> RecordFallback {RecordFallback::Text})(("text" as
+                str)) as RecordFallback)) as
+        (RecordFallback, RecordFallback, RecordFallback))
+} as (RecordFallback, RecordFallback, RecordFallback))
+
+fn record_fallback_value(value: RecordFallback)
+    ->
+        int ({
+    (match (value as RecordFallback) {
+        RecordFallback::First(n) | RecordFallback::Second(n) => (n as int),
+        RecordFallback::Text(_) => (-(1 as int) as int),
+    } as int)
+} as int)
+
+fn tagged_fallback()
+    ->
+        (TaggedFallback,
+        TaggedFallback) ({
+    ((((TaggedFallback::First as
+                fn(int) -> TaggedFallback {TaggedFallback::First})((1 as int))
+            as TaggedFallback),
+        ((TaggedFallback::Second as
+                fn(int) -> TaggedFallback {TaggedFallback::Second})((2 as
+                int)) as TaggedFallback)) as (TaggedFallback, TaggedFallback))
+} as (TaggedFallback, TaggedFallback))
+
+fn always_tagged()
+    ->
+        AlwaysTagged ({
+    ((AlwaysTagged::Value as
+            fn(int) -> AlwaysTagged {AlwaysTagged::Value})((1 as int)) as
+        AlwaysTagged)
+} as AlwaysTagged)
+
+fn styled()
+    ->
+        (Styled,
+        Styled) ({
+    (((Styled::FirstThing as Styled), (Styled::SecondThing as Styled)) as
+        (Styled, Styled))
+} as (Styled, Styled))

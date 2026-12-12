@@ -49,8 +49,9 @@ main() ->
     _number_1@2_0 = 3,
     _number_2@3_0 = 10,
     _container@4_0 =
-        'Elixir.Patina.TheProblem01.Container':'$patina_constructor__Container'(_number_1@2_0,
-                                                                                _number_2@3_0),
+        {'Elixir.Patina.TheProblem01.Container',
+         _number_1@2_0,
+         _number_2@3_0},
     io:put_chars(begin
                      _element@8_0 = begin
                                         _element@5_0 = io_lib:format("~ktp",

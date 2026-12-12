@@ -6,9 +6,8 @@ defmodule QuestionMark02Test do
   alias Patina.QuestionMark02.{Person, PhoneNumber}
 
   # `Person` and `Job` are transparent, so a `Person` is an `Option<Option<PhoneNumber>>`:
-  # `Some(Some(phone))` is the bare record, `Some(None)` is `{:some, nil}` and `None` is `nil`.
-  defp phone(area_code),
-    do: PhoneNumber."$patina_constructor__PhoneNumber"(area_code, 439_222_222)
+  # `Some(Some(phone))` is the bare tuple, `Some(None)` is `{:some, nil}` and `None` is `nil`.
+  defp phone(area_code), do: {PhoneNumber, area_code, 439_222_222}
 
   test "main's assert_eq! passes" do
     assert {} == Patina.QuestionMark02.main()

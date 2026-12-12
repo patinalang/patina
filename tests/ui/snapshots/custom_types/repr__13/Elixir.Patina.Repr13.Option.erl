@@ -1,4 +1,4 @@
--file("tests/ui/src/custom_types/repr__13.pt", 5).
+-file("tests/ui/src/custom_types/repr__13.pt", 4).
 
 -module('Elixir.Patina.Repr13.Option').
 

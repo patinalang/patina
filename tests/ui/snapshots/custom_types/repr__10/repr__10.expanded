@@ -14,7 +14,7 @@ use core::prelude::*;
 // source: patina-by-example/src/custom_types/repr.md
 // block: 10/14
 
-#[repr(native_record)]
+#[repr(all = "native_record")]
 enum NativeRecordEnum {
     Point(int, int),
 

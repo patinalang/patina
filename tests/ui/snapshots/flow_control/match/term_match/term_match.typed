@@ -16,7 +16,8 @@ use core::prelude::*;
 
 const ANSWER: int = (42 as int);
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum Option<T> {
     #[attr = Repr {reprs: [],
     modifiers: [DynamicWrap,
@@ -27,6 +28,7 @@ enum Option<T> {
     None,
 }
 
+#[attr = Repr {reprs: [NativeRecord], modifiers: []}]
 struct Point {
     x: int,
     y: int,
@@ -123,9 +125,9 @@ fn inferred_class_scrutinee()
                 int(_) => (true as bool),
                 _ => (false as bool),
             } as bool) as
-            {closure@tests/ui/src/flow_control/match/term_match.pt:78:19: 78:26});
+            {closure@tests/ui/src/flow_control/match/term_match.pt:79:19: 79:26});
     ((matcher as
-            {closure@tests/ui/src/flow_control/match/term_match.pt:78:19: 78:26})((1
+            {closure@tests/ui/src/flow_control/match/term_match.pt:79:19: 79:26})((1
             as int)) as bool)
 } as bool)
 
@@ -153,9 +155,9 @@ fn closure_term(value: term)
                 [_, ..] => (true as bool),
                 _ => (false as bool),
             } as bool) as
-            {closure@tests/ui/src/flow_control/match/term_match.pt:92:19: 92:21});
+            {closure@tests/ui/src/flow_control/match/term_match.pt:93:19: 93:21});
     ((matcher as
-            {closure@tests/ui/src/flow_control/match/term_match.pt:92:19: 92:21})()
+            {closure@tests/ui/src/flow_control/match/term_match.pt:93:19: 93:21})()
         as bool)
 } as bool)
 

@@ -14,8 +14,7 @@ use core::prelude::*;
 // source: patina-by-example/src/flow_control/match/guard.md
 // block: 1/2
 
-#[allow(dead_code)]
-enum Temperature { Celsius(int), Fahrenheit(int), }
+pub enum Temperature { Celsius(int), Fahrenheit(int), }
 
 pub fn main() {
     let temperature = Temperature::Celsius(35);
@@ -24,6 +23,7 @@ pub fn main() {
     match temperature {
         Temperature::Celsius(t) if t > 30 =>
             // The `if condition` part ^ is a guard
+
 
             {
             ::core::io::put_chars([[::core::patina_fmt::display(t),
@@ -46,4 +46,7 @@ pub fn main() {
             ::core::io::nl();
         }
     }
+}
+pub fn temperatures() -> (Temperature, Temperature) {
+    (Temperature::Celsius(35), Temperature::Fahrenheit(95))
 }

@@ -14,7 +14,8 @@ use core::prelude::*;
 // source: patina-by-example/src/flow_control/receive/unsafe_receive.md
 // block: 1/1
 
-#[attr = Repr {reprs: [Transparent], modifiers: []}]
+#[attr = Repr {reprs: [], modifiers: [EnumShape(All,
+ErlEnumShape {shape: Transparent})]}]
 enum Option<T> {
     #[attr = Repr {reprs: [],
     modifiers: [DynamicWrap,

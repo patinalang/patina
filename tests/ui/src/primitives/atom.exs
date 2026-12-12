@@ -10,7 +10,7 @@ defmodule AtomTest do
     assert Atom.named() == :named
     assert Atom.escaped() == :"line\nbreak"
     assert Atom.raw() == :"no \\escapes"
-    assert Atom.unicode() == :"zażółć"
+    assert Atom.unicode() == :zażółć
   end
 
   test "atoms support comparison and literal patterns" do

@@ -7,6 +7,10 @@ OpenBracket
 Ident
 OpenParen
 Ident
+Whitespace
+Eq
+Whitespace
+Literal { kind: Str { terminated: true }, suffix_start: 8 }
 CloseParen
 CloseBracket
 Whitespace

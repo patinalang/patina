@@ -19,42 +19,42 @@ macro_rules! record_cases {
         }
 
         impl $record {
-            pub fn fields() -> term {
+            pub fn fields() -> Self {
                 $record {
                     z: effect(a"z", 30),
                     x: effect(a"x", 10),
                     y: effect(a"y", 20),
-                } as term
+                }
             }
 
             // More than one field is inherited from the same base call.
-            pub fn base() -> term {
-                $record { ..effect(a"base", $record { x: 1, y: 2, z: 3 }) } as term
+            pub fn base() -> Self {
+                $record { ..effect(a"base", $record { x: 1, y: 2, z: 3 }) }
             }
 
-            pub fn update() -> term {
+            pub fn update() -> Self {
                 $record {
                     x: 10,
                     ..effect(a"base", $record { x: 1, y: 2, z: 3 })
-                } as term
+                }
             }
 
-            pub fn mixed() -> term {
+            pub fn mixed() -> Self {
                 $record {
                     z: effect(a"z", 30),
                     x: effect(a"x", 10),
                     ..effect(a"base", $record { x: 1, y: 2, z: 3 })
-                } as term
+                }
             }
 
             // The base call still has effects when none of its fields are inherited.
-            pub fn replace() -> term {
+            pub fn replace() -> Self {
                 $record {
                     z: effect(a"z", 30),
                     x: effect(a"x", 10),
                     y: effect(a"y", 20),
                     ..effect(a"base", $record { x: 1, y: 2, z: 3 })
-                } as term
+                }
             }
         }
     };
@@ -71,23 +71,23 @@ pub struct Transparent {
 }
 
 impl Transparent {
-    pub fn fields() -> term {
-        Transparent { value: effect(a"field", 10) } as term
+    pub fn fields() -> Self {
+        Transparent { value: effect(a"field", 10) }
     }
 
-    pub fn base() -> term {
-        Transparent { ..effect(a"base", Transparent { value: 1 }) } as term
+    pub fn base() -> Self {
+        Transparent { ..effect(a"base", Transparent { value: 1 }) }
     }
 
-    pub fn update() -> term {
-        Transparent { value: 10, ..effect(a"base", Transparent { value: 1 }) } as term
+    pub fn update() -> Self {
+        Transparent { value: 10, ..effect(a"base", Transparent { value: 1 }) }
     }
 
-    pub fn mixed() -> term {
+    pub fn mixed() -> Self {
         Transparent {
             value: effect(a"field", 10),
             ..effect(a"base", Transparent { value: 1 })
-        } as term
+        }
     }
 }
 
@@ -96,12 +96,12 @@ impl Transparent {
 pub struct AtomUnit {}
 
 impl AtomUnit {
-    pub fn base() -> term {
-        AtomUnit { ..effect(a"base", AtomUnit {}) } as term
+    pub fn base() -> Self {
+        AtomUnit { ..effect(a"base", AtomUnit {}) }
     }
 }
 
-#[repr(transparent)]
+#[repr(all = "transparent")]
 pub enum Dynamic {
     #[repr(dynamic_wrap, tag = "dynamic")]
     Value { value: term },
@@ -110,8 +110,8 @@ pub enum Dynamic {
 
 // Enum variants have field expressions but do not support struct updates.
 impl Dynamic {
-    pub fn fields(value: term) -> term {
-        Dynamic::Value { value: effect(a"field", value) } as term
+    pub fn fields(value: term) -> Self {
+        Dynamic::Value { value: effect(a"field", value) }
     }
 }
 
