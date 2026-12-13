@@ -2,7 +2,7 @@
 
 use rustc_data_structures::packed::Pu128;
 use rustc_hir::def_id::DefId;
-use rustc_hir::{HirId, RangeEnd, TermClass};
+use rustc_hir::{RangeEnd, TermClass};
 use rustc_index::{IndexVec, newtype_index};
 use rustc_macros::{StableHash, TyDecodable, TyEncodable};
 use rustc_span::{ByteSymbol, Ident, Span, Symbol};
@@ -178,7 +178,7 @@ pub enum MatchSource {
     /// A desugared `for _ in _ { .. }` loop.
     ForLoopDesugar,
     /// A desugared `?` operator.
-    TryDesugar(HirId),
+    TryDesugar,
     /// A desugared `format_args!()`.
     FormatArgs,
     /// A desugared `let ... else`.

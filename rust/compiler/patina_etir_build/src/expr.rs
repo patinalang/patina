@@ -950,7 +950,7 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
             MatchSource::Normal => etir::MatchSource::Normal,
             MatchSource::Postfix => etir::MatchSource::Postfix,
             MatchSource::ForLoopDesugar => etir::MatchSource::ForLoopDesugar,
-            MatchSource::TryDesugar(id) => etir::MatchSource::TryDesugar(id),
+            MatchSource::TryDesugar(_) => etir::MatchSource::TryDesugar,
             MatchSource::FormatArgs => etir::MatchSource::FormatArgs,
             MatchSource::AwaitDesugar => span_bug!(expr.span, "AwaitDesugar in Patina"),
         };

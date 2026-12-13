@@ -57,7 +57,7 @@ impl<'tcx> BodyBuildCx<'tcx> {
             if let ExprKind::Match {
                 scrutinee,
                 ref arms,
-                match_source: MatchSource::ForLoopDesugar | MatchSource::TryDesugar(_),
+                match_source: MatchSource::ForLoopDesugar | MatchSource::TryDesugar,
             } = *kind
                 && let leaves = Leaves::collect(self, scrutinee)
                 && !leaves.known.is_empty()
