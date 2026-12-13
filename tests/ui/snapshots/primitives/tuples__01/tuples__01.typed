@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/primitives/tuples.md
 // block: 1/1
 
@@ -49,76 +40,76 @@ fn main() ({
 
 
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("Long tuple first value: " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)(((long_tuple as
                                         (int, float, char, bool, str, bin)).0 as int)) as term)] as
                         [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("Long tuple second value: " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)(((long_tuple as
                                         (int, float, char, bool, str, bin)).1 as float)) as term)]
                         as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     let tuple_of_tuples =
         (((((1 as int), (2 as int), (3 as int)) as (int, int, int)),
             (((4.0 as float), (-(1 as int) as int)) as (float, int)),
             (-(2 as int) as int)) as ((int, int, int), (float, int), int));
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("tuple of tuples: " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((tuple_of_tuples as
                                     ((int, int, int), (float, int), int))) as term)] as [term])]
                 as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     let pair = (((1 as int), (true as bool)) as (int, bool));
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("Pair is " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((pair as (int, bool))) as term)] as
                         [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("The reversed pair is " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)(((reverse as
                                         fn((int, bool)) -> (bool, int) {reverse})((pair as
                                         (int, bool))) as (bool, int))) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("One element tuple: " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((((5 as int),) as (int,))) as term)] as
                         [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("Just an integer: " as str),
                             ((::core::patina_fmt::debug as fn(term) -> term)((5 as int))
                                 as term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     let tuple =
         (((1 as int), ("hello" as str), (4.5 as float), (true as bool)) as
             (int, str, float, bool));
     let (a, b, c, d) = (tuple as (int, str, float, bool));
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::debug as
                                     fn(term) -> term)((a as int)) as term), (", " as str),
                             ((::core::patina_fmt::debug as fn(term) -> term)((b as str))
@@ -128,7 +119,7 @@ fn main() ({
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((d as bool)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     let matrix =
         ((Matrix as
@@ -136,10 +127,10 @@ fn main() ({
                 float), (1.2 as float), (2.1 as float), (2.2 as float)) as
             Matrix);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::debug as
                                     fn(term) -> term)((matrix as Matrix)) as term)] as [term])]
                 as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

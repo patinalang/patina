@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/mod/visibility.md
 // block: 1/1
 
@@ -86,23 +77,23 @@ mod my_mod {
         //my_mod::private_nested::restricted_function();
         // TODO ^ Try uncommenting this line
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("called `my_mod::private_function()`"
                                     as str)] as [str])] as [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
     } as ())
     fn function() ({
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("called `my_mod::function()`" as
                                     str)] as [str])] as [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
     } as ())
     fn indirect_access() ({
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([("called `my_mod::indirect_access()`, that\n> "
                             as str)] as [str])) as term);
         } as ());
@@ -111,24 +102,24 @@ mod my_mod {
     mod nested {
         fn function() ({
             ({
-                ((::core::io::put_chars as
+                ((io::put_chars as
                         fn(term) -> term)(([([("called `my_mod::nested::function()`"
                                         as str)] as [str])] as [[str]])) as term);
-                ((::core::io::nl as fn() -> term)() as term);
+                ((io::nl as fn() -> term)() as term);
             } as ());
         } as ())
         #[allow(dead_code)]
         fn private_function() ({
             ({
-                ((::core::io::put_chars as
+                ((io::put_chars as
                         fn(term) -> term)(([([("called `my_mod::nested::private_function()`"
                                         as str)] as [str])] as [[str]])) as term);
-                ((::core::io::nl as fn() -> term)() as term);
+                ((io::nl as fn() -> term)() as term);
             } as ());
         } as ())
         fn public_function_in_my_mod() ({
             ({
-                ((::core::io::put_chars as
+                ((io::put_chars as
                         fn(term) -> term)(([("called `my_mod::nested::public_function_in_my_mod()`, that\n> "
                                 as str)] as [str])) as term);
             } as ());
@@ -137,71 +128,71 @@ mod my_mod {
         } as ())
         fn public_function_in_nested() ({
             ({
-                ((::core::io::put_chars as
+                ((io::put_chars as
                         fn(term) -> term)(([([("called `my_mod::nested::public_function_in_nested()`"
                                         as str)] as [str])] as [[str]])) as term);
-                ((::core::io::nl as fn() -> term)() as term);
+                ((io::nl as fn() -> term)() as term);
             } as ());
         } as ())
         fn public_function_in_super_mod() ({
             ({
-                ((::core::io::put_chars as
+                ((io::put_chars as
                         fn(term) -> term)(([([("called `my_mod::nested::public_function_in_super_mod()`"
                                         as str)] as [str])] as [[str]])) as term);
-                ((::core::io::nl as fn() -> term)() as term);
+                ((io::nl as fn() -> term)() as term);
             } as ());
         } as ())
     }
     fn call_public_function_in_my_mod() ({
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([("called `my_mod::call_public_function_in_my_mod()`, that\n> "
                             as str)] as [str])) as term);
         } as ());
         ((nested::public_function_in_my_mod as
                 fn() {my_mod::nested::public_function_in_my_mod})() as ());
         ({
-            ((::core::io::put_chars as
-                    fn(term) -> term)(([("> " as str)] as [str])) as term);
+            ((io::put_chars as fn(term) -> term)(([("> " as str)] as [str]))
+                as term);
         } as ());
         ((nested::public_function_in_super_mod as
                 fn() {my_mod::nested::public_function_in_super_mod})() as ());
     } as ())
     fn public_function_in_pkg() ({
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("called `my_mod::public_function_in_pkg()`"
                                     as str)] as [str])] as [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
     } as ())
     mod private_nested {
         #[allow(dead_code)]
         fn function() ({
             ({
-                ((::core::io::put_chars as
+                ((io::put_chars as
                         fn(term) -> term)(([([("called `my_mod::private_nested::function()`"
                                         as str)] as [str])] as [[str]])) as term);
-                ((::core::io::nl as fn() -> term)() as term);
+                ((io::nl as fn() -> term)() as term);
             } as ());
         } as ())
         #[allow(dead_code)]
         fn restricted_function() ({
             ({
-                ((::core::io::put_chars as
+                ((io::put_chars as
                         fn(term) -> term)(([([("called `my_mod::private_nested::restricted_function()`"
                                         as str)] as [str])] as [[str]])) as term);
-                ((::core::io::nl as fn() -> term)() as term);
+                ((io::nl as fn() -> term)() as term);
             } as ());
         } as ())
     }
 }
 fn function() ({
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("called `function()`" as str)] as
                         [str])] as [[str]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 fn main() ({

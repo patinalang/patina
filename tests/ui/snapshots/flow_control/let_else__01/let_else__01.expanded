@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/let_else.md
 // block: 1/1
 
@@ -26,7 +18,7 @@ fn get_count_item(s: str) -> (int, str) {
             second) else {
 
             unsafe {
-                ::core::erlang::error(::core::Panic::new("Can't segment count item pair: '{s}'"),
+                erlang::error(Panic::new("Can't segment count item pair: '{s}'"),
                         a"none",
                         [(a"error_info",
                                     #{a"module" =>
@@ -36,7 +28,7 @@ fn get_count_item(s: str) -> (int, str) {
     let Ok(count) =
         int::from_str(count_str) else {
             unsafe {
-                ::core::erlang::error(::core::Panic::new("Can't parse integer: '{count_str}'"),
+                erlang::error(Panic::new("Can't parse integer: '{count_str}'"),
                         a"none",
                         [(a"error_info",
                                     #{a"module" =>
@@ -50,8 +42,8 @@ pub fn main() {
         (left_val, right_val) => {
             if !(left_val == right_val) {
                 unsafe {
-                    ::core::erlang::error(::core::Panic::new(unsafe {
-                                    ::core::unicode::characters_to_binary(["assertion `left == right` failed",
+                    erlang::error(Panic::new(unsafe {
+                                    unicode::characters_to_binary(["assertion `left == right` failed",
                                                     ::core::patina_fmt::display(""), "\n  left: ",
                                                     ::core::patina_fmt::debug(left_val), "\n right: ",
                                                     ::core::patina_fmt::debug(right_val)]).cast_unchecked::<str>()

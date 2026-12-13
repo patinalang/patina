@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 extern mod erlang;
 
 mod backtick_ident {
@@ -71,10 +62,10 @@ fn keyword_extern()
 fn `exists?`(x: int) -> bool ({ ((x as int) > (0 as int) as bool) } as bool)
 fn `save!`() ({
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("saved!" as str)] as [str])] as
                 [[str]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 fn `a{b}`() -> int ({ (1 as int) } as int)
@@ -131,25 +122,25 @@ fn main() ({
     ((`exists?` as fn(int) -> bool {`exists?`})((1 as int)) as bool);
     ((`save!` as fn() {`save!`})() as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(("`a{b}`" as str)) as term)] as [term])]
                 as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)((`value?` as bool)) as term)] as [term])]
                 as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)((`type` as int)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     let _ = ((`a{b}` as fn() -> int {`a{b}`})() as int);
 } as ())

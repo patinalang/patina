@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/multiple_error_types/option_result.md
 // block: 2/2
 
@@ -41,7 +32,7 @@ fn main() ({
     let strings = ([("tofu" as str), ("93" as str), ("18" as str)] as [str]);
 
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("The first doubled is " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)(((double_first as
@@ -49,10 +40,10 @@ fn main() ({
                                         as [str])) as
                                     core::result::Result<core::option::Option<int>, {type error}>))
                                 as term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("The first doubled is " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)(((double_first as
@@ -60,10 +51,10 @@ fn main() ({
                                         as [str])) as
                                     core::result::Result<core::option::Option<int>, {type error}>))
                                 as term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("The first doubled is " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)(((double_first as
@@ -71,6 +62,6 @@ fn main() ({
                                         as [str])) as
                                     core::result::Result<core::option::Option<int>, {type error}>))
                                 as term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

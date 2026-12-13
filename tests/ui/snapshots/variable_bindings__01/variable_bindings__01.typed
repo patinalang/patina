@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/variable_bindings.md
 // block: 1/1
 
@@ -28,28 +19,28 @@ fn main() ({
 
     // FIXME ^ Prefix with an underscore to suppress the warning
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("An integer: " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((copied_integer as int)) as term)] as
                         [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("A boolean: " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((a_boolean as bool)) as term)] as [term])]
                 as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("Meet the unit value: " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((unit as ())) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     let _unused_variable = (3 as int);
     let noisy_unused_variable = (2 as int);

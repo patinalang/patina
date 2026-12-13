@@ -7,7 +7,7 @@ use pkg::result::Result::{self, Err, Ok};
 use pkg::range::{Range, RangeFrom, RangeInclusive, RangeTo, SliceIndex};
 use pkg::bin::Bytes;
 use pkg::iter::{FromIterator, IntoIterator, Iterator};
-use pkg::{NativeEq, PartialEq, erlang};
+use pkg::{NativeEq, PartialEq, erlang, unreachable};
 use pkg::util::cached;
 
 extern mod binary;

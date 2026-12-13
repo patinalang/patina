@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // Name resolution errors involving other packages. They are not reported once
 // proc macro expansion has failed, so they cannot share a file with
 // `proc_macros.pt`.
@@ -35,18 +27,9 @@ pub fn spans() {
     // `marker`, but `inner` inside the group still points at itself.
 
     // A path that does not resolve in another package is an ordinary error.
-    {
-        ::core::io::put_chars([[::core::patina_fmt::display(local)]]);
-        ::core::io::nl();
-    };
-    {
-        ::core::io::put_chars([[::core::patina_fmt::display(local)]]);
-        ::core::io::nl();
-    };
-    {
-        ::core::io::put_chars([[::core::patina_fmt::display(local)]]);
-        ::core::io::nl();
-    };
+    { io::put_chars([[::core::patina_fmt::display(local)]]); io::nl(); };
+    { io::put_chars([[::core::patina_fmt::display(local)]]); io::nl(); };
+    { io::put_chars([[::core::patina_fmt::display(local)]]); io::nl(); };
     let _a = (missing_open, missing_close, missing_entire);
     let _b =
         (missing_open, missing_close, missing_entire, missing_tree, inner);

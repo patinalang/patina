@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/if_else.md
 // block: 1/1
 
@@ -26,38 +18,29 @@ pub fn main() {
         // TODO ^ Try suppressing this expression with a semicolon.
         //   ^ Don't forget to put a semicolon here! All `let` bindings need it.
 
-        {
-            ::core::io::put_chars([::core::patina_fmt::display(n),
-                        " is negative"]);
-        };
+        { io::put_chars([::core::patina_fmt::display(n), " is negative"]); };
     } else if n > 0 {
-        {
-            ::core::io::put_chars([::core::patina_fmt::display(n),
-                        " is positive"]);
-        };
+        { io::put_chars([::core::patina_fmt::display(n), " is positive"]); };
     } else {
-        {
-            ::core::io::put_chars([::core::patina_fmt::display(n),
-                        " is zero"]);
-        };
+        { io::put_chars([::core::patina_fmt::display(n), " is zero"]); };
     }
     let big_n =
         if n < 10 && n > -10 {
             {
-                ::core::io::put_chars([[", and is a small number, increase ten-fold"]]);
-                ::core::io::nl();
+                io::put_chars([[", and is a small number, increase ten-fold"]]);
+                io::nl();
             };
             10 * n
         } else {
             {
-                ::core::io::put_chars([[", and is a big number, halve the number"]]);
-                ::core::io::nl();
+                io::put_chars([[", and is a big number, halve the number"]]);
+                io::nl();
             };
             n / 2
         };
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(n), " -> ",
+        io::put_chars([[::core::patina_fmt::display(n), " -> ",
                             ::core::patina_fmt::display(big_n)]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

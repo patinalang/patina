@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/match/destructuring/destructure_list.md
 // block: 1/1
 
@@ -33,33 +25,30 @@ pub fn main() {
 
             // We have to include a catch-all for match exhaustiveness.
             {
-            ::core::io::put_chars([["list[0] = 0, list[1] = ",
+            io::put_chars([["list[0] = 0, list[1] = ",
                                 ::core::patina_fmt::display(second), ", list[2] = ",
                                 ::core::patina_fmt::display(third)]]);
-            ::core::io::nl();
+            io::nl();
         }
         [1, _, third] => {
-            ::core::io::put_chars([["list[0] = 1, list[2] = ",
+            io::put_chars([["list[0] = 1, list[2] = ",
                                 ::core::patina_fmt::display(third),
                                 " and list[1] was ignored"]]);
-            ::core::io::nl();
+            io::nl();
         }
         [-1, second, ..] => {
-            ::core::io::put_chars([["list[0] = -1, list[1] = ",
+            io::put_chars([["list[0] = -1, list[1] = ",
                                 ::core::patina_fmt::display(second),
                                 " and all the other ones were ignored"]]);
-            ::core::io::nl();
+            io::nl();
         }
         [3, second, tail @ ..] => {
-            ::core::io::put_chars([["list[0] = 3, list[1] = ",
+            io::put_chars([["list[0] = 3, list[1] = ",
                                 ::core::patina_fmt::display(second),
                                 " and the other elements were ",
                                 ::core::patina_fmt::debug(tail)]]);
-            ::core::io::nl();
+            io::nl();
         }
-        _ => {
-            ::core::io::put_chars([["no list pattern matched"]]);
-            ::core::io::nl();
-        }
+        _ => { io::put_chars([["no list pattern matched"]]); io::nl(); }
     }
 }

@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 extern mod used;
 extern mod unused;
 extern mod erlang;
@@ -23,8 +15,8 @@ mod inner {
 pub fn main() {
     used::ping();
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(used::foo::bar)]]);
-        ::core::io::nl();
+        io::put_chars([[::core::patina_fmt::debug(used::foo::bar)]]);
+        io::nl();
     };
     io::foo::bar(1, 2);
     io::a::b::c::d(1);

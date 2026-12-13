@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/trait/dyn.md
 // block: 1/1
 
@@ -42,8 +34,8 @@ pub fn main() {
     let random_number = 0.234;
     let animal = random_animal(random_number);
     {
-        ::core::io::put_chars([["You\'ve randomly chosen an animal, and it says ",
+        io::put_chars([["You\'ve randomly chosen an animal, and it says ",
                             ::core::patina_fmt::display(animal.noise())]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

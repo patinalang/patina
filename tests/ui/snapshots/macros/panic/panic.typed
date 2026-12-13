@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 fn explicit_panic()
     ->
         int ({
@@ -24,8 +15,8 @@ fn explicit_panic()
 
 
     (unsafe {
-        (((::core::erlang::error as
-                    fn(term, term, term) -> term)(((::core::Panic::new as
+        (((erlang::error as
+                    fn(term, term, term) -> term)(((Panic::new as
                         fn(str) -> core::Panic {core::Panic::new})(("explicit panic"
                         as str)) as core::Panic), (a"none" as atom),
                 ([(((a"error_info" as atom),
@@ -39,8 +30,8 @@ fn panic_with_message()
     ->
         int ({
     (unsafe {
-        (((::core::erlang::error as
-                    fn(term, term, term) -> term)(((::core::Panic::new as
+        (((erlang::error as
+                    fn(term, term, term) -> term)(((Panic::new as
                         fn(str) -> core::Panic {core::Panic::new})(("unexpected value"
                         as str)) as core::Panic), (a"none" as atom),
                 ([(((a"error_info" as atom),
@@ -54,8 +45,8 @@ fn todo_without_message()
     ->
         int ({
     (unsafe {
-        (((::core::erlang::error as
-                    fn(term, term, term) -> term)(((::core::Panic::new as
+        (((erlang::error as
+                    fn(term, term, term) -> term)(((Panic::new as
                         fn(str) -> core::Panic {core::Panic::new})(("not yet implemented"
                         as str)) as core::Panic), (a"none" as atom),
                 ([(((a"error_info" as atom),
@@ -69,8 +60,8 @@ fn todo_with_message()
     ->
         int ({
     (unsafe {
-        (((::core::erlang::error as
-                    fn(term, term, term) -> term)(((::core::Panic::new as
+        (((erlang::error as
+                    fn(term, term, term) -> term)(((Panic::new as
                         fn(str) -> core::Panic {core::Panic::new})(("not yet implemented: handle the value"
                         as str)) as core::Panic), (a"none" as atom),
                 ([(((a"error_info" as atom),
@@ -86,8 +77,8 @@ fn panic_in_let_else(map: #{int => int})
     let #{(1 as int) => value, ..} = (map as #{int => int}) else
         {
         (unsafe {
-            (((::core::erlang::error as
-                        fn(term, term, term) -> term)(((::core::Panic::new as
+            (((erlang::error as
+                        fn(term, term, term) -> term)(((Panic::new as
                             fn(str) -> core::Panic {core::Panic::new})(("missing key" as
                             str)) as core::Panic), (a"none" as atom),
                     ([(((a"error_info" as atom),
@@ -105,8 +96,8 @@ fn todo_in_let_else(map: #{int => int})
     let #{(1 as int) => value, ..} = (map as #{int => int}) else
         {
         (unsafe {
-            (((::core::erlang::error as
-                        fn(term, term, term) -> term)(((::core::Panic::new as
+            (((erlang::error as
+                        fn(term, term, term) -> term)(((Panic::new as
                             fn(str) -> core::Panic {core::Panic::new})(("not yet implemented"
                             as str)) as core::Panic), (a"none" as atom),
                     ([(((a"error_info" as atom),
@@ -125,8 +116,8 @@ fn panic_in_loop(limit: int)
     (loop {
         (if ((i as int) == (limit as int) as bool) {
             (unsafe {
-                (((::core::erlang::error as
-                            fn(term, term, term) -> term)(((::core::Panic::new as
+                (((erlang::error as
+                            fn(term, term, term) -> term)(((Panic::new as
                                 fn(str) -> core::Panic {core::Panic::new})(("reached the limit"
                                 as str)) as core::Panic), (a"none" as atom),
                         ([(((a"error_info" as atom),
@@ -149,8 +140,8 @@ fn panic_in_nested_loop(limit: int)
             (if ((j as int) < (limit as int) as bool) {
                 (if ((i as int) == (limit as int) as bool) {
                     (unsafe {
-                        (((::core::erlang::error as
-                                    fn(term, term, term) -> term)(((::core::Panic::new as
+                        (((erlang::error as
+                                    fn(term, term, term) -> term)(((Panic::new as
                                         fn(str) -> core::Panic {core::Panic::new})(("reached the limit"
                                         as str)) as core::Panic), (a"none" as atom),
                                 ([(((a"error_info" as atom),
@@ -170,8 +161,8 @@ fn unreachable_without_message()
     ->
         int ({
     (unsafe {
-        (((::core::erlang::error as
-                    fn(term, term, term) -> term)(((::core::Panic::new as
+        (((erlang::error as
+                    fn(term, term, term) -> term)(((Panic::new as
                         fn(str) -> core::Panic {core::Panic::new})(("internal error: entered unreachable code"
                         as str)) as core::Panic), (a"none" as atom),
                 ([(((a"error_info" as atom),
@@ -185,8 +176,8 @@ fn unreachable_with_message()
     ->
         int ({
     (unsafe {
-        (((::core::erlang::error as
-                    fn(term, term, term) -> term)(((::core::Panic::new as
+        (((erlang::error as
+                    fn(term, term, term) -> term)(((Panic::new as
                         fn(str) -> core::Panic {core::Panic::new})(("internal error: entered unreachable code: value was checked"
                         as str)) as core::Panic), (a"none" as atom),
                 ([(((a"error_info" as atom),

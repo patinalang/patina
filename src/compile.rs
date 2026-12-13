@@ -11,7 +11,6 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
-use rustc_ast::Crate;
 use rustc_ast_pretty::pprust;
 use rustc_data_structures::fx::{FxHashSet, FxIndexMap, FxIndexSet};
 use rustc_errors::DiagCtxtHandle;
@@ -22,34 +21,17 @@ use rustc_interface::{interface, passes};
 use rustc_middle::bug;
 use rustc_middle::dep_graph::{DepKind, DepNode, WorkProduct, WorkProductId};
 use rustc_middle::ty::{TyCtxt, TypeckResults};
-use rustc_parse::lexer::StripTokens;
-use rustc_parse::{new_parser_from_source_str, unwrap_or_emit_fatal};
 use rustc_session::config::{Externs, PanicStrategy};
 use rustc_session::search_paths::{PathKind, SearchPath};
-use rustc_session::{Session, config, lint};
+use rustc_session::{config, lint};
 use rustc_span::def_id::LOCAL_CRATE;
-use rustc_span::{ErrorGuaranteed, FileName, RealFileName, RemapPathScopeComponents};
+use rustc_span::{RealFileName, RemapPathScopeComponents};
 
 use crate::Stage;
 use crate::compile::compile_server::SyncServer;
 use crate::package::PackageInfo;
 
 static INTERNAL_FEATURES: AtomicBool = AtomicBool::new(false);
-
-const PRELUDE: &str = r#"
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
-#![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
-extern pkg core;
-
-#[allow(unused_imports)]
-#[prelude_import]
-use core::prelude::*;
-"#;
 
 struct NoAnn;
 impl pprust::PpAnn for NoAnn {}
@@ -137,7 +119,7 @@ pub(crate) fn compile(
     opts: &CompileOptions,
     server: &Arc<SyncServer>,
 ) {
-    let CompileOptions { out_dir, package: pkg, .. } = opts;
+    let CompileOptions { out_dir, .. } = opts;
     let filename_stem = filename
         .file_stem()
         .expect("filename to have a stem")
@@ -163,7 +145,7 @@ pub(crate) fn compile(
     consume_stage!(stages_left, Stage::Ast, {
         let config = make_config(filename, opts.clone(), server);
         interface::run_compiler(config, |compiler| {
-            let krate = parse_with_prelude(&compiler.sess, "");
+            let krate = passes::parse(&compiler.sess);
 
             let ast = pprust::print_crate(
                 compiler.sess.source_map(),
@@ -183,18 +165,15 @@ pub(crate) fn compile(
     });
 
     let config = make_config(filename, opts.clone(), server);
-    let prelude = if pkg.is_core() { "" } else { PRELUDE };
 
     interface::run_compiler(config, |compiler| {
-        let krate = parse_with_prelude(&compiler.sess, prelude);
-        let input_src =
-            if prelude.is_empty() { src.to_string() } else { format!("{prelude}\n{src}") };
+        let krate = passes::parse(&compiler.sess);
 
         let crate_hash = passes::create_and_enter_global_ctxt(compiler, krate, |tcx| {
             // Only a build that emits beams keeps its session for the next build.
             // Any other session is left unfinished and deleted.
             let work_products =
-                run_stages(&mut stages_left, filename_stem, input_src, opts, server, tcx)?;
+                run_stages(&mut stages_left, filename_stem, src, opts, server, tcx)?;
 
             tcx.sess.dcx().has_errors_or_delayed_bugs().is_none().then(|| {
                 rustc_incremental::save_work_product_index(tcx.sess, &tcx.dep_graph, work_products);
@@ -259,7 +238,7 @@ impl<'a> StagedOutDir<'a> {
 fn run_stages(
     stages_left: &mut FxHashSet<&Stage>,
     filename_stem: &str,
-    input_src: String,
+    src: &str,
     opts: &CompileOptions,
     server: &Arc<SyncServer>,
     tcx: TyCtxt<'_>,
@@ -280,7 +259,7 @@ fn run_stages(
             tcx.sess.source_map(),
             &tcx.resolver_for_lowering().borrow().1,
             tcx.sess.io.input.file_name(tcx.sess),
-            input_src.clone(),
+            src.to_string(),
             &NoAnn,
             true,
             tcx.sess.edition(),
@@ -307,7 +286,7 @@ fn run_stages(
             tcx.sess.source_map(),
             tcx.hir_root_module(),
             tcx.sess.io.input.file_name(tcx.sess),
-            input_src,
+            src.to_string(),
             &|id| tcx.hir_attrs(id),
             &TypedAnn { tcx, maybe_typeck_results: Cell::new(None) },
         );
@@ -686,35 +665,6 @@ fn render_tokens(src: &str) -> String {
         .map(|token| format!("{:?}", token.kind))
         .collect::<Vec<_>>()
         .join("\n")
-}
-
-fn parse_with_prelude(sess: &Session, prelude: &str) -> Crate {
-    if prelude.is_empty() {
-        return passes::parse(sess);
-    }
-
-    let mut parser = unwrap_or_emit_fatal(new_parser_from_source_str(
-        &sess.psess,
-        FileName::Custom("patina-prelude".to_string()),
-        prelude.to_string(),
-        StripTokens::Nothing,
-    ));
-    let prelude_krate = parser.parse_crate_mod().unwrap_or_else(|err| {
-        let guar: ErrorGuaranteed = err.emit();
-        guar.raise_fatal();
-    });
-
-    let mut krate = passes::parse(sess);
-
-    let mut user_attrs = std::mem::take(&mut krate.attrs);
-    krate.attrs = prelude_krate.attrs;
-    krate.attrs.append(&mut user_attrs);
-
-    let mut user_items = std::mem::take(&mut krate.items);
-    krate.items = prelude_krate.items;
-    krate.items.append(&mut user_items);
-
-    krate
 }
 
 fn write_file(

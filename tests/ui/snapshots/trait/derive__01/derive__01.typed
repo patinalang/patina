@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/trait/derive.md
 // block: 1/1
 
@@ -54,12 +45,12 @@ fn main() ({
 
 
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("One foot equals " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((foot as Inches)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     let meter =
         ((Centimeters as
@@ -71,12 +62,12 @@ fn main() ({
             ("smaller" as str)
         } else { ("bigger" as str) } as {type error});
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("One foot is " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)((cmp as {type error})) as term),
                             (" than one meter." as str)] as [term])] as [[term]])) as
             term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

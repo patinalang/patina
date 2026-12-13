@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 enum E { A(!, int), B(int), C, }
 
 pub fn option_none_first() -> int {
@@ -42,7 +34,7 @@ pub fn construct_some() -> Option<!> {
     Some(
 
         unsafe {
-            ::core::erlang::error(::core::Panic::new("boom"), a"none",
+            erlang::error(Panic::new("boom"), a"none",
                     [(a"error_info",
                                 #{a"module" =>
                                         a"Elixir.Patina.Core.Panic"})]).cast_unchecked::<!>()

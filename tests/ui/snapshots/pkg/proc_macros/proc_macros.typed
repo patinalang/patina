@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 use ::{};
 use macros::braces;
 use macros::call_site_by_set_span;
@@ -103,28 +94,28 @@ fn bang() ({
     // Every variant keeps its payload when moved: an identifier, punctuation,
     // a literal and a group with its contents.
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((1 as int) + (2 as int) as int)) as
                                 term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((4 as int) + (1 as int) as int)) as
                                 term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((5 as int) + (2 as int) as int)) as
                                 term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((identity as fn() -> int {identity})() as
                                     int)) as term), (" " as str),
@@ -136,26 +127,26 @@ fn bang() ({
                                     fn(term) -> term)(((nested_identity as
                                         fn() -> int {nested_identity})() as int)) as term)] as
                         [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)((42 as int)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 fn attribute() ({
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((answer as fn() -> int {answer})() as
                                     int)) as term), (" " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)(((from_attr as fn() -> int {from_attr})()
                                     as int)) as term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 struct KeywordDerived {
@@ -164,7 +155,7 @@ struct KeywordDerived {
 fn derive() ({
     let point = (Point { x: (1 as int), y: (2 as int) } as Point);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)((((point as Point).x as int) +
                                     ((point as Point).y as int) as int)) as term), (" " as str),
@@ -175,7 +166,7 @@ fn derive() ({
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)(((type_name as fn() -> str {type_name})()
                                     as str)) as term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 #[doc = " An outer doc comment reaches the macro as tokens, where it is a `#` punct"]
@@ -195,7 +186,7 @@ fn round_trip() ({
             int);
     let c = ({ ((1 as int) + (2 as int) as int) } as int);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)((a as int)) as term), (" " as str),
                             ((::core::patina_fmt::display as
@@ -203,7 +194,7 @@ fn round_trip() ({
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)((c as int)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 fn token_zoo() ({
@@ -242,7 +233,7 @@ fn token_zoo() ({
             as bool);
     let neg = (-(5 as int) as int);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)((shifted as int)) as term), (" " as str),
                             ((::core::patina_fmt::display as
@@ -265,10 +256,10 @@ fn token_zoo() ({
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)((neg as int)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((documented as
                                         fn() -> int {documented})() as int)) as term), (" " as str),
@@ -276,35 +267,35 @@ fn token_zoo() ({
                                     fn(term) -> term)(((documented::value as
                                         fn() -> int {documented::value})() as int)) as term)] as
                         [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 fn forwarded() ({
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((1 as int) + (2 as int) as int)) as
                                 term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 fn rebuilt() ({
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((((1 as int) + (2 as int) as int)) *
                                     (3 as int) as int)) as term)] as [term])] as [[term]])) as
             term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 fn built_streams() ({
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((1 as int) + (2 as int) as int)) as
                                 term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     let (list, product) =
         ((([(1 as int), (2 as int)] as [int]),
@@ -312,7 +303,7 @@ fn built_streams() ({
             ([int], int));
     (match (list as [int]) {
         [a, b] => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([((::core::patina_fmt::display as
                                         fn(term) -> term)((a as int)) as term), (" " as str),
                                 ((::core::patina_fmt::display as
@@ -320,23 +311,23 @@ fn built_streams() ({
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)((product as int)) as term)] as [term])] as
                     [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
         _ => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("unexpected" as str)] as [str])] as
                     [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
     } as ())
 } as ())
 fn rendered() ({
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(("`x` += f(1, \"q\\n\") r#\"raw\"# a\"at\" \'c\' #[z] a.b if (y) m! (1) if ! w receive (v) `if`(u) fn(t) pkg :: s `pkg` :: r"
                                     as str)) as term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 macro_rules! discard { ($($t:tt)*) => {}; }
@@ -346,7 +337,7 @@ fn constructors() ({
             (0.25 as float), ("s" as str), (a"a" as atom)) as
             (char, int, int, float, str, atom));
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)((c as char)) as term), (" " as str),
                             ((::core::patina_fmt::display as
@@ -360,7 +351,7 @@ fn constructors() ({
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)((a as atom)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 fn escaped() ({
@@ -369,7 +360,7 @@ fn escaped() ({
             ('\"' as char), ('\u{17c}' as char), (a"x \"y\"" as atom)) as
             (str, char, char, char, char, atom));
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)((s as str)) as term), (" " as str),
                             ((::core::patina_fmt::display as
@@ -385,44 +376,44 @@ fn escaped() ({
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)((a as atom)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 fn call_site() ({
     let local = (5 as int);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)((local as int)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 fn raw_identifier() ({
     let x = (7 as int);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)((x as int)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 fn set_span() ({
     let local = (5 as int);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)((local as int)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)((((local as int) + (1 as int) as int) -
                                     ((local as int) * (2 as int) as int) as int)) as term)] as
                         [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

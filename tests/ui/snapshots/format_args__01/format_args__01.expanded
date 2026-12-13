@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // Exercises the partial `format_args!` implementation: literal text, `{}` (Display)
 // and `{:?}` (Debug), positional and captured arguments.
 
@@ -19,21 +11,20 @@ pub fn main() {
     let n: int = 42;
 
     {
-        ::core::io::put_chars([["hello, ", ::core::patina_fmt::display(name),
-                            "!"]]);
-        ::core::io::nl();
+        io::put_chars([["hello, ", ::core::patina_fmt::display(name), "!"]]);
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(name), " = ",
+        io::put_chars([[::core::patina_fmt::display(name), " = ",
                             ::core::patina_fmt::debug(n)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(name), " and ",
+        io::put_chars([[::core::patina_fmt::display(name), " and ",
                             ::core::patina_fmt::debug(n)]]);
-        ::core::io::nl();
+        io::nl();
     };
-    { ::core::io::put_chars(["no "]); };
-    { ::core::io::put_chars(["newline"]); };
-    { ::core::io::nl(); };
+    { io::put_chars(["no "]); };
+    { io::put_chars(["newline"]); };
+    { io::nl(); };
 }

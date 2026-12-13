@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/custom_types/repr.md
 // block: 9/14
 
@@ -48,40 +39,40 @@ fn main() ({
     // ...but a term that looks like another variant is wrapped, too.
     // (a"othertag", (a"othertag", 1))
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::debug as
                                     fn(term) -> term)((((MaybeUntagged as
                                             fn(str) -> TransparentWithTags<str> {TransparentWithTags::<str>::MaybeUntagged})(("hello"
                                             as str)) as TransparentWithTags<str>) as term as term)) as
                                 term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::debug as
                                     fn(term) -> term)((((MaybeUntagged as
                                             fn(int) -> TransparentWithTags<int> {TransparentWithTags::<int>::MaybeUntagged})((42
                                             as int)) as TransparentWithTags<int>) as term as term)) as
                                 term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::debug as
                                     fn(term) -> term)((((MaybeUntagged as
                                             fn(term) -> TransparentWithTags<term> {TransparentWithTags::<term>::MaybeUntagged})(((a"hi"
                                                 as atom) as term as term)) as TransparentWithTags<term>) as
                                     term as term)) as term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::debug as
                                     fn(term) -> term)((((MaybeUntagged as
                                             fn(term) -> TransparentWithTags<term> {TransparentWithTags::<term>::MaybeUntagged})(((((a"othertag"
                                                     as atom), (1 as int)) as (atom, int)) as term as term)) as
                                         TransparentWithTags<term>) as term as term)) as term)] as
                         [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/custom_types/enum.md
 // block: 1/3
 
@@ -46,29 +38,29 @@ fn inspect(event: WebEvent) {
 
 
             {
-            ::core::io::put_chars([["page loaded"]]);
-            ::core::io::nl();
+            io::put_chars([["page loaded"]]);
+            io::nl();
         }
         WebEvent::PageUnload => {
-            ::core::io::put_chars([["page unloaded"]]);
-            ::core::io::nl();
+            io::put_chars([["page unloaded"]]);
+            io::nl();
         }
         WebEvent::KeyPress(c) => {
-            ::core::io::put_chars([["pressed \'",
-                                ::core::patina_fmt::display(c), "\'."]]);
-            ::core::io::nl();
+            io::put_chars([["pressed \'", ::core::patina_fmt::display(c),
+                                "\'."]]);
+            io::nl();
         }
         WebEvent::Paste(s) => {
-            ::core::io::put_chars([["pasted \"",
-                                ::core::patina_fmt::display(s), "\"."]]);
-            ::core::io::nl();
+            io::put_chars([["pasted \"", ::core::patina_fmt::display(s),
+                                "\"."]]);
+            io::nl();
         }
         WebEvent::Click { x, y } => {
             {
-                ::core::io::put_chars([["clicked at x=",
+                io::put_chars([["clicked at x=",
                                     ::core::patina_fmt::display(x), ", y=",
                                     ::core::patina_fmt::display(y), "."]]);
-                ::core::io::nl();
+                io::nl();
             };
         }
     }

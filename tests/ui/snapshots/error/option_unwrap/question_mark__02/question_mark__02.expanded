@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/option_unwrap/question_mark.md
 // block: 2/2
 
@@ -53,8 +45,8 @@ pub fn main() {
         (left_val, right_val) => {
             if !(left_val == right_val) {
                 unsafe {
-                    ::core::erlang::error(::core::Panic::new(unsafe {
-                                    ::core::unicode::characters_to_binary(["assertion `left == right` failed",
+                    erlang::error(Panic::new(unsafe {
+                                    unicode::characters_to_binary(["assertion `left == right` failed",
                                                     ::core::patina_fmt::display(""), "\n  left: ",
                                                     ::core::patina_fmt::debug(left_val), "\n right: ",
                                                     ::core::patina_fmt::debug(right_val)]).cast_unchecked::<str>()

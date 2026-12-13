@@ -16,7 +16,7 @@ LL |     let (it, first) = it.next();
    |                          ^^^^
    |
 help: there is a method `ne` with a similar name, but with different arguments
-  --> $PATINA_ROOT/patina_core/src/core.pt:481:5
+  --> $PATINA_ROOT/patina_core/src/core.pt:459:5
    |
 LL |     fn ne(self, other: Rhs) -> bool {
    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -30,7 +30,7 @@ LL |     let Ok(count) = int::from_str(count_str) else {
    = help: items from traits can only be used if the trait is in scope
 help: trait `FromStr` which provides `from_str` is implemented but not in scope; perhaps you want to import it
    |
-LL + use pkg::core::str::FromStr;
+LL + use core::str::FromStr;
    |
 help: there is an associated function `from` with a similar name
    |

@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/variable_bindings/mut.md
 // block: 1/1
 
@@ -30,15 +22,15 @@ pub fn main() {
 
     // You must define a new variable to modify it inside your closure
     {
-        ::core::io::put_chars([["Before mutating the binding: ",
+        io::put_chars([["Before mutating the binding: ",
                             ::core::patina_fmt::display(mutable_binding)]]);
-        ::core::io::nl();
+        io::nl();
     };
     mutable_binding += 1;
     {
-        ::core::io::put_chars([["After mutating the binding: ",
+        io::put_chars([["After mutating the binding: ",
                             ::core::patina_fmt::display(mutable_binding)]]);
-        ::core::io::nl();
+        io::nl();
     };
     _immutable_binding += 1;
     let my_fun =
@@ -48,10 +40,10 @@ pub fn main() {
                 let mut inner_mutable_binding = mutable_binding;
                 inner_mutable_binding += 1;
                 {
-                    ::core::io::put_chars([[::core::patina_fmt::display(inner_mutable_binding),
+                    io::put_chars([[::core::patina_fmt::display(inner_mutable_binding),
                                         " == ", ::core::patina_fmt::display(mutable_binding),
                                         " + 1"]]);
-                    ::core::io::nl();
+                    io::nl();
                 };
             };
 }

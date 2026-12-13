@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/match/binding.md
 // block: 2/2
 
@@ -32,14 +24,14 @@ pub fn main() {
             // Match any other number.
             // Match anything else (`None` variant).
             {
-            ::core::io::put_chars([["The Answer: ",
-                                ::core::patina_fmt::display(n), "!"]]);
-            ::core::io::nl();
+            io::put_chars([["The Answer: ", ::core::patina_fmt::display(n),
+                                "!"]]);
+            io::nl();
         }
         Some(n) => {
-            ::core::io::put_chars([["Not interesting... ",
+            io::put_chars([["Not interesting... ",
                                 ::core::patina_fmt::display(n)]]);
-            ::core::io::nl();
+            io::nl();
         }
         _ => (),
     }

@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/primitives/maps.md
 // block: 1/1
 
@@ -47,19 +38,19 @@ fn main() ({
 
             // `for` will iterate over the (key, value) pairs in arbitrary order.
             {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("Calling Daniel: " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)(((call as
                                             fn(str) -> str {call})((number as str)) as str)) as term)]
                             as [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
         _ => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("Don\'t have Daniel\'s number." as
                                     str)] as [str])] as [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
     } as ())
     (contacts =
@@ -69,19 +60,19 @@ fn main() ({
     (match ((contacts as #{str => str}).get(("Ashley" as str)) as
             core::option::Option<str>) {
         Some(number) => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("Calling Ashley: " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)(((call as
                                             fn(str) -> str {call})((number as str)) as str)) as term)]
                             as [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
         _ => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("Don\'t have Ashley\'s number." as
                                     str)] as [str])] as [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
     } as ())
     (contacts =
@@ -109,7 +100,7 @@ fn main() ({
                                     core::map::KeyValues<str, str>);
                                 ({
                                     ({
-                                        ((::core::io::put_chars as
+                                        ((io::put_chars as
                                                 fn(term) -> term)(([([("Calling " as str),
                                                             ((::core::patina_fmt::display as
                                                                     fn(term) -> term)((contact as str)) as term), (": " as str),
@@ -117,7 +108,7 @@ fn main() ({
                                                                     fn(term) -> term)(((call as
                                                                         fn(str) -> str {call})((number as str)) as str)) as term)]
                                                         as [term])] as [[term]])) as term);
-                                        ((::core::io::nl as fn() -> term)() as term);
+                                        ((io::nl as fn() -> term)() as term);
                                     } as ());
                                 } as ())
                             }

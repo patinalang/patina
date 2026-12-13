@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 struct UnboundContainer;
 struct BoundContainer;
 struct NestedContainer;
@@ -34,9 +26,9 @@ impl Marker for Marked {
 
 
         {
-            ::core::io::put_chars([["Marker::value(",
-                                ::core::patina_fmt::debug(self), ")"]]);
-            ::core::io::nl();
+            io::put_chars([["Marker::value(", ::core::patina_fmt::debug(self),
+                                ")"]]);
+            io::nl();
         };
         self.value
     }
@@ -48,11 +40,11 @@ trait Contains<A, B> {
 impl<T> Contains<int, T> for UnboundContainer {
     fn contains(self, a: int, b: T) -> bool {
         {
-            ::core::io::put_chars([["UnboundContainer::contains(",
+            io::put_chars([["UnboundContainer::contains(",
                                 ::core::patina_fmt::debug(self), ", ",
                                 ::core::patina_fmt::debug(a), ", ",
                                 ::core::patina_fmt::debug(b), ")"]]);
-            ::core::io::nl();
+            io::nl();
         };
         true
     }
@@ -60,11 +52,11 @@ impl<T> Contains<int, T> for UnboundContainer {
 impl<T: Marker> Contains<int, T> for BoundContainer {
     fn contains(self, a: int, value: T) -> bool {
         {
-            ::core::io::put_chars([["BoundContainer::contains(",
+            io::put_chars([["BoundContainer::contains(",
                                 ::core::patina_fmt::debug(self), ", ",
                                 ::core::patina_fmt::debug(a), ", ",
                                 ::core::patina_fmt::debug(value), ")"]]);
-            ::core::io::nl();
+            io::nl();
         };
         value.value() > 0
     }
@@ -72,29 +64,29 @@ impl<T: Marker> Contains<int, T> for BoundContainer {
 impl<T> Contains<int, Wrapped<T>> for NestedContainer {
     fn contains(self, a: int, wrapped: Wrapped<T>) -> bool {
         {
-            ::core::io::put_chars([["NestedContainer::contains(",
+            io::put_chars([["NestedContainer::contains(",
                                 ::core::patina_fmt::debug(self), ", ",
                                 ::core::patina_fmt::debug(a), ", ",
                                 ::core::patina_fmt::debug(wrapped), ")"]]);
-            ::core::io::nl();
+            io::nl();
         };
         true
     }
 }
 pub fn main() {
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(UnboundContainer.contains(1,
+        io::put_chars([[::core::patina_fmt::display(UnboundContainer.contains(1,
                                     false))]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(BoundContainer.contains(1,
+        io::put_chars([[::core::patina_fmt::display(BoundContainer.contains(1,
                                     Marked { value: 2 }))]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(NestedContainer.contains(1,
+        io::put_chars([[::core::patina_fmt::display(NestedContainer.contains(1,
                                     Wrapped { value: false }))]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/expression.md
 // block: 3/3
 
@@ -32,16 +24,7 @@ pub fn main() {
             2 * x;
         };
 
-    {
-        ::core::io::put_chars([["x is ", ::core::patina_fmt::debug(x)]]);
-        ::core::io::nl();
-    };
-    {
-        ::core::io::put_chars([["y is ", ::core::patina_fmt::debug(y)]]);
-        ::core::io::nl();
-    };
-    {
-        ::core::io::put_chars([["z is ", ::core::patina_fmt::debug(z)]]);
-        ::core::io::nl();
-    };
+    { io::put_chars([["x is ", ::core::patina_fmt::debug(x)]]); io::nl(); };
+    { io::put_chars([["y is ", ::core::patina_fmt::debug(y)]]); io::nl(); };
+    { io::put_chars([["z is ", ::core::patina_fmt::debug(z)]]); io::nl(); };
 }

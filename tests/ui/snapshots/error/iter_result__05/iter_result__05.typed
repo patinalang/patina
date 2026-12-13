@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/iter_result.md
 // block: 5/5
 
@@ -44,19 +35,19 @@ fn main() ({
                 core::iter::Map<core::list::Elements<{type error}>, {type error}>).collect()
             as [{type error}]);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("Numbers: " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((numbers as [{type error}])) as term)] as
                         [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("Errors: " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((errors as [{type error}])) as term)] as
                         [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

@@ -1,6 +1,6 @@
 use pkg::convert::From;
 use pkg::option::Option::{self, None, Some};
-use pkg::{ControlFlow, FromResidual, Try};
+use pkg::{ControlFlow, FromResidual, Try, panic};
 
 #[repr(newtype = "tagged")]
 #[rustc_diagnostic_item = "Result"]

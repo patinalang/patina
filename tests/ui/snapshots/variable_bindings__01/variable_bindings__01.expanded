@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/variable_bindings.md
 // block: 1/1
 
@@ -28,19 +20,19 @@ pub fn main() {
 
     // FIXME ^ Prefix with an underscore to suppress the warning
     {
-        ::core::io::put_chars([["An integer: ",
+        io::put_chars([["An integer: ",
                             ::core::patina_fmt::debug(copied_integer)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([["A boolean: ",
+        io::put_chars([["A boolean: ",
                             ::core::patina_fmt::debug(a_boolean)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([["Meet the unit value: ",
+        io::put_chars([["Meet the unit value: ",
                             ::core::patina_fmt::debug(unit)]]);
-        ::core::io::nl();
+        io::nl();
     };
     let _unused_variable = 3;
     let noisy_unused_variable = 2;

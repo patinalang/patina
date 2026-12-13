@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/fn/parameters.md
 // block: 2/2
 
@@ -36,27 +28,16 @@ pub fn main() {
 
                 // won't print anything
 
-                {
-                    ::core::io::put_chars([["fx evaluated!"]]);
-                    ::core::io::nl();
-                };
+                { io::put_chars([["fx evaluated!"]]); io::nl(); };
                 3
             };
-    let fy =
-        ||
-            {
-                {
-                    ::core::io::put_chars([["fy evaluated!"]]);
-                    ::core::io::nl();
-                };
-                5
-            };
+    let fy = || { { io::put_chars([["fy evaluated!"]]); io::nl(); }; 5 };
     let lazy_result = lazy_add(fx, fy);
     let op = choose_op(MathOp::Add);
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(3), " op ",
+        io::put_chars([[::core::patina_fmt::display(3), " op ",
                             ::core::patina_fmt::display(5), " = ",
                             ::core::patina_fmt::display(op(3, 5))]]);
-        ::core::io::nl();
+        io::nl();
     }
 }

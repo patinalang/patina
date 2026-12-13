@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 pub struct StructWithNew {
     value: int,
 }
@@ -75,8 +67,5 @@ pub fn main() {
     let _ = self::priv_main();
     // remote call (redundant `#[extern_call]` warning)
     let s = #[extern_call] StructWithNew::new(42);
-    {
-        ::core::io::put_chars([[::core::patina_fmt::display(s.value)]]);
-        ::core::io::nl();
-    };
+    { io::put_chars([[::core::patina_fmt::display(s.value)]]); io::nl(); };
 }

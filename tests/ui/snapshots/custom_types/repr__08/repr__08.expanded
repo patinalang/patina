@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/custom_types/repr.md
 // block: 8/14
 
@@ -43,14 +35,13 @@ pub fn main() {
 
     // #{ a"__struct__" => a"Elixir.Patina.ByExample.Point", a"x" => 1, a"y" => 2 }
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(IntVariant(200) as
-                                    term)]]);
-        ::core::io::nl();
+        io::put_chars([[::core::patina_fmt::debug(IntVariant(200) as term)]]);
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(PointVariant {
+        io::put_chars([[::core::patina_fmt::debug(PointVariant {
                                         point: Point { x: 1, y: 2 },
                                     } as term)]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

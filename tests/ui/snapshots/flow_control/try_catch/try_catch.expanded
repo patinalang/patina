@@ -1,15 +1,7 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
-#![no_std]
-#![no_core]
-
-
-
+#![feature(prelude_import)]
 #![deny(unused_unsafe)]
-#[allow(unused_imports)]
-#[macro_use]
+#![no_std]
 extern pkg core;
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
 

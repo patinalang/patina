@@ -1,15 +1,6 @@
-#![allow(internal_features)]
-
-
-
 #![allow(dead_code)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
 
@@ -24,12 +15,12 @@ impl <T> Pair<T> {
             int ({
 
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("Pair::len(" as str),
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((self as Pair<T>)) as term), (")" as str)]
                             as [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
         (2 as int)
     } as int)
@@ -37,10 +28,10 @@ impl <T> Pair<T> {
 fn main() ({
     let p = (Pair { a: (1 as int), b: (2 as int) } as Pair<int>);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((p as Pair<int>).len() as int)) as term)]
                         as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

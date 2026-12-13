@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 fn opt(x: int)
     ->
         Option<int> ({
@@ -234,31 +225,31 @@ fn big_else(a:
 
 
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("in range " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)((v as int)) as term)] as [term])] as
                     [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
     } else {
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("out of range" as str)] as [str])] as
                     [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("not between 2 and 9" as str)] as
                             [str])] as [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("or missing" as str)] as [str])] as
                     [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
     } as ())
 } as ())

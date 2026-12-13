@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/fn/diverging.md
 // block: 2/4
 
@@ -19,7 +11,7 @@ fn some_fn() { () }
 pub fn main() {
     let _a: () = some_fn();
     {
-        ::core::io::put_chars([["This function returns and you can see this line."]]);
-        ::core::io::nl();
+        io::put_chars([["This function returns and you can see this line."]]);
+        io::nl();
     };
 }

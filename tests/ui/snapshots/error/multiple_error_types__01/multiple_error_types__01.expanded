@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/multiple_error_types.md
 // block: 1/1
 
@@ -29,18 +21,18 @@ pub fn main() {
 
     // Error 2: the element doesn't parse to a number
     {
-        ::core::io::put_chars([["The first doubled is ",
+        io::put_chars([["The first doubled is ",
                             ::core::patina_fmt::display(double_first(numbers))]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([["The first doubled is ",
+        io::put_chars([["The first doubled is ",
                             ::core::patina_fmt::display(double_first(empty))]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([["The first doubled is ",
+        io::put_chars([["The first doubled is ",
                             ::core::patina_fmt::display(double_first(strings))]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

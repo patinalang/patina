@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/primitives/maps.md
 // block: 1/1
 
@@ -43,35 +35,28 @@ pub fn main() {
 
             // `for` will iterate over the (key, value) pairs in arbitrary order.
             {
-            ::core::io::put_chars([["Calling Daniel: ",
+            io::put_chars([["Calling Daniel: ",
                                 ::core::patina_fmt::display(call(number))]]);
-            ::core::io::nl();
+            io::nl();
         }
-        _ => {
-            ::core::io::put_chars([["Don\'t have Daniel\'s number."]]);
-            ::core::io::nl();
-        }
+        _ => { io::put_chars([["Don\'t have Daniel\'s number."]]); io::nl(); }
     }
     contacts = contacts.insert("Daniel", "164-6743");
     match contacts.get("Ashley") {
         Some(number) => {
-            ::core::io::put_chars([["Calling Ashley: ",
+            io::put_chars([["Calling Ashley: ",
                                 ::core::patina_fmt::display(call(number))]]);
-            ::core::io::nl();
+            io::nl();
         }
-        _ => {
-            ::core::io::put_chars([["Don\'t have Ashley\'s number."]]);
-            ::core::io::nl();
-        }
+        _ => { io::put_chars([["Don\'t have Ashley\'s number."]]); io::nl(); }
     }
     contacts = contacts.remove("Ashley");
     contacts = #{"Laura" => "132-8372", ..contacts};
     for (contact, number) in contacts {
         {
-            ::core::io::put_chars([["Calling ",
-                                ::core::patina_fmt::display(contact), ": ",
-                                ::core::patina_fmt::display(call(number))]]);
-            ::core::io::nl();
+            io::put_chars([["Calling ", ::core::patina_fmt::display(contact),
+                                ": ", ::core::patina_fmt::display(call(number))]]);
+            io::nl();
         };
     }
 }

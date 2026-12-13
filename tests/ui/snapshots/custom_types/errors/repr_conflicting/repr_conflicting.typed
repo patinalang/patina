@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // A `#[repr(...)]` can only pick a single runtime representation.
 // The `tag` modifier is not at fault, so it is not part of the error span.
 #[attr = Repr {reprs: [Tagged, Transparent], modifiers: [Tag("my_tag")]}]

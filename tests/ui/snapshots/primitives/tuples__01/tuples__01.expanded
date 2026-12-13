@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/primitives/tuples.md
 // block: 1/1
 
@@ -44,54 +36,50 @@ pub fn main() {
 
 
     {
-        ::core::io::put_chars([["Long tuple first value: ",
+        io::put_chars([["Long tuple first value: ",
                             ::core::patina_fmt::display(long_tuple.0)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([["Long tuple second value: ",
+        io::put_chars([["Long tuple second value: ",
                             ::core::patina_fmt::display(long_tuple.1)]]);
-        ::core::io::nl();
+        io::nl();
     };
     let tuple_of_tuples = ((1, 2, 3), (4.0, -1), -2);
     {
-        ::core::io::put_chars([["tuple of tuples: ",
+        io::put_chars([["tuple of tuples: ",
                             ::core::patina_fmt::debug(tuple_of_tuples)]]);
-        ::core::io::nl();
+        io::nl();
     };
     let pair = (1, true);
     {
-        ::core::io::put_chars([["Pair is ",
-                            ::core::patina_fmt::debug(pair)]]);
-        ::core::io::nl();
+        io::put_chars([["Pair is ", ::core::patina_fmt::debug(pair)]]);
+        io::nl();
     };
     {
-        ::core::io::put_chars([["The reversed pair is ",
+        io::put_chars([["The reversed pair is ",
                             ::core::patina_fmt::debug(reverse(pair))]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([["One element tuple: ",
+        io::put_chars([["One element tuple: ",
                             ::core::patina_fmt::debug((5,))]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([["Just an integer: ",
+        io::put_chars([["Just an integer: ",
                             ::core::patina_fmt::debug((5))]]);
-        ::core::io::nl();
+        io::nl();
     };
     let tuple = (1, "hello", 4.5, true);
     let (a, b, c, d) = tuple;
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(a), ", ",
+        io::put_chars([[::core::patina_fmt::debug(a), ", ",
                             ::core::patina_fmt::debug(b), ", ",
                             ::core::patina_fmt::debug(c), ", ",
                             ::core::patina_fmt::debug(d)]]);
-        ::core::io::nl();
+        io::nl();
     };
     let matrix = Matrix(1.1, 1.2, 2.1, 2.2);
-    {
-        ::core::io::put_chars([[::core::patina_fmt::debug(matrix)]]);
-        ::core::io::nl();
-    };
+    { io::put_chars([[::core::patina_fmt::debug(matrix)]]); io::nl(); };
 }

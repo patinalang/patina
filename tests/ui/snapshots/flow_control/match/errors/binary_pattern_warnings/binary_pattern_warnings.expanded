@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // Literals that don't fit their binary pattern segments.
 
 pub fn main() {
@@ -22,8 +14,8 @@ pub fn main() {
             <<256: int(size = 8), -1: int(size = 8)>> =>
             // These are truncated, or encoded as infinity.
             {
-            ::core::io::put_chars([["never"]]);
-            ::core::io::nl();
+            io::put_chars([["never"]]);
+            io::nl();
         }
         <<-1: int(size = 8, signed), 128: int(size = 8, signed), -129:
             int(size = 8, signed)>> => {}
@@ -32,10 +24,9 @@ pub fn main() {
         _ => {}
     }
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(<<300:
-                                        int(size = 8), -1: int(size = 8), 255: int(size = 8),
-                                        1.0e10: float(size = 16), b'\x80':
-                                        int(size = 8, signed)>>)]]);
-        ::core::io::nl();
+        io::put_chars([[::core::patina_fmt::debug(<<300: int(size = 8), -1:
+                                        int(size = 8), 255: int(size = 8), 1.0e10: float(size = 16),
+                                        b'\x80': int(size = 8, signed)>>)]]);
+        io::nl();
     };
 }

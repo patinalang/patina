@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/custom_types/repr.md
 // block: 6/14
 
@@ -30,20 +21,20 @@ fn main() ({
 
     // (a"struct_http_style", 200, "hi")
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::debug as
                                     fn(term) -> term)(((SnakeCaseEnum::UnitVariant as
                                         SnakeCaseEnum) as term as term)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::debug as
                                     fn(term) -> term)(((SnakeCaseEnum::StructHTTPStyle {
                                         code: (200 as int), body: ("hi" as str) } as SnakeCaseEnum)
                                     as term as term)) as term)] as [term])] as [[term]])) as
             term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

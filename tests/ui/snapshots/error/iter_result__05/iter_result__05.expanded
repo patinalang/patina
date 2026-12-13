@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/iter_result.md
 // block: 5/5
 
@@ -22,13 +14,11 @@ pub fn main() {
     let numbers: [_] = numbers.into_iter().map(Result::unwrap).collect();
     let errors: [_] = errors.into_iter().map(Result::unwrap_err).collect();
     {
-        ::core::io::put_chars([["Numbers: ",
-                            ::core::patina_fmt::debug(numbers)]]);
-        ::core::io::nl();
+        io::put_chars([["Numbers: ", ::core::patina_fmt::debug(numbers)]]);
+        io::nl();
     };
     {
-        ::core::io::put_chars([["Errors: ",
-                            ::core::patina_fmt::debug(errors)]]);
-        ::core::io::nl();
+        io::put_chars([["Errors: ", ::core::patina_fmt::debug(errors)]]);
+        io::nl();
     };
 }

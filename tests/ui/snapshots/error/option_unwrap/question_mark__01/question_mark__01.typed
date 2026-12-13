@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/option_unwrap/question_mark.md
 // block: 1/2
 
@@ -36,7 +27,7 @@ fn next_birthday(current_age: Option<int>)
     ((Some as
             fn(str) -> core::option::Option<str> {core::option::Option::<str>::Some})((unsafe
             {
-            (((::core::unicode::characters_to_binary as
+            (((unicode::characters_to_binary as
                         fn(term) -> term)(([("Next year I will be " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)((next_age as int)) as term)] as [term]))

@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/hello.md
 // block: 1/1
 
@@ -29,5 +21,5 @@ pub fn main() {
     // Statements here are executed when the compiled binary is called.
 
     // Print text to the console.
-    { ::core::io::put_chars([["Hello World!"]]); ::core::io::nl(); };
+    { io::put_chars([["Hello World!"]]); io::nl(); };
 }

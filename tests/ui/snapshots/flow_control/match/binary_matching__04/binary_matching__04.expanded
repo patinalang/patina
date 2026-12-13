@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/match/binary_matching.md
 // block: 4/6
 
@@ -28,32 +20,24 @@ pub fn main() {
 
             // The shorthand form can also be used with literals. 
             {
-            ::core::io::put_chars([["text rest ",
-                                ::core::patina_fmt::debug(rest)]]);
-            ::core::io::nl();
+            io::put_chars([["text rest ", ::core::patina_fmt::debug(rest)]]);
+            io::nl();
         }
-        _ => { ::core::io::put_chars([["unknown text"]]); ::core::io::nl(); }
+        _ => { io::put_chars([["unknown text"]]); io::nl(); }
     }
     match bytes {
         <<b"PNG", '!', rest @ ..>> => {
-            ::core::io::put_chars([["png data ",
-                                ::core::patina_fmt::debug(rest)]]);
-            ::core::io::nl();
+            io::put_chars([["png data ", ::core::patina_fmt::debug(rest)]]);
+            io::nl();
         }
-        _ => {
-            ::core::io::put_chars([["unknown binary"]]);
-            ::core::io::nl();
-        }
+        _ => { io::put_chars([["unknown binary"]]); io::nl(); }
     }
     match packet {
         <<b"PT", '!', "ok", 5: int(size = 3), rest @ ..>> => {
-            ::core::io::put_chars([["packet tail ",
+            io::put_chars([["packet tail ",
                                 ::core::patina_fmt::debug(rest)]]);
-            ::core::io::nl();
+            io::nl();
         }
-        _ => {
-            ::core::io::put_chars([["unknown packet"]]);
-            ::core::io::nl();
-        }
+        _ => { io::put_chars([["unknown packet"]]); io::nl(); }
     }
 }

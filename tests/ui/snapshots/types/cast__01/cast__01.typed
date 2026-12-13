@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/types/cast.md
 // block: 1/1
 
@@ -43,7 +34,7 @@ fn main() ({
     // byte can be cast to an integer, but not the other way around!
     // Error! Byte cannot be cast from an arbitrary integer
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("Casting: " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)((decimal as float)) as term),
@@ -54,7 +45,7 @@ fn main() ({
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)((character as char)) as term)] as [term])]
                 as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     let string = ("hello" as str);
     let binary = ((string as str) as bin as bin);

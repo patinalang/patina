@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/match/binary_matching.md
 // block: 1/6
 
@@ -22,7 +13,7 @@ fn main() ({
         <<prefix: int(size = (16 as int)), tag: int(size = (8 as int)), rest @
             ..>> =>
             {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("prefix = " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)((prefix as int)) as term),
@@ -33,13 +24,13 @@ fn main() ({
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((rest as bin)) as term)] as [term])] as
                     [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
         _ => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("did not match" as str)] as [str])]
                     as [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
     } as ())
 } as ())

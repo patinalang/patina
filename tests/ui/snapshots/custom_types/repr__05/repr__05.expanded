@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/custom_types/repr.md
 // block: 5/14
 
@@ -45,30 +37,27 @@ pub fn main() {
 
     // You can set a custom tag by specifying it with `#[repr(tag = "...")]`.
     // (a"custom_tag", 42)
+    { io::put_chars([[::core::patina_fmt::debug(Unit as term)]]); io::nl(); };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(Unit as term)]]);
-        ::core::io::nl();
+        io::put_chars([[::core::patina_fmt::debug(UnitWithAtomOverride as
+                                    term)]]);
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(UnitWithAtomOverride
+        io::put_chars([[::core::patina_fmt::debug(TaggedEnum::TupleStyle("hello")
                                     as term)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(TaggedEnum::TupleStyle("hello")
-                                    as term)]]);
-        ::core::io::nl();
-    };
-    {
-        ::core::io::put_chars([[::core::patina_fmt::debug(TaggedEnum::StructStyle {
+        io::put_chars([[::core::patina_fmt::debug(TaggedEnum::StructStyle {
                                         x: 1,
                                         y: 2,
                                     } as term)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(TaggedEnum::WithCustomTag(42)
+        io::put_chars([[::core::patina_fmt::debug(TaggedEnum::WithCustomTag(42)
                                     as term)]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/option_unwrap/defaults.md
 // block: 2/4
 
@@ -25,8 +17,8 @@ pub fn main() {
                 // Providing kiwi as fallback
                 // first_available_fruit: Some(Kiwi)
                 {
-                    ::core::io::put_chars([["Providing kiwi as fallback"]]);
-                    ::core::io::nl();
+                    io::put_chars([["Providing kiwi as fallback"]]);
+                    io::nl();
                 };
                 Some(Fruit::Kiwi)
             };
@@ -34,16 +26,16 @@ pub fn main() {
         ||
             {
                 {
-                    ::core::io::put_chars([["Providing lemon as fallback"]]);
-                    ::core::io::nl();
+                    io::put_chars([["Providing lemon as fallback"]]);
+                    io::nl();
                 };
                 Some(Fruit::Lemon)
             };
     let first_available_fruit =
         no_fruit.or_else(get_kiwi_as_fallback).or_else(get_lemon_as_fallback);
     {
-        ::core::io::put_chars([["first_available_fruit: ",
+        io::put_chars([["first_available_fruit: ",
                             ::core::patina_fmt::debug(first_available_fruit)]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

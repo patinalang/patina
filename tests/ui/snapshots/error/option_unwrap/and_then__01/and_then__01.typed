@@ -1,18 +1,9 @@
-#![allow(internal_features)]
-
-
-
 // source: patina-by-example/src/error/option_unwrap/and_then.md
 // block: 1/1
 
 #![allow(dead_code)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
 
@@ -96,7 +87,7 @@ fn eat(food: Food,
         Some(food) =>
 
             {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("Yay! On " as str),
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((day as Day)) as term),
@@ -104,16 +95,16 @@ fn eat(food: Food,
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((food as Food)) as term), ("." as str)] as
                             [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
         None => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("Oh no. We don\'t get to eat on " as
                                     str),
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((day as Day)) as term), ("?" as str)] as
                             [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
     } as ())
 } as ())

@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/custom_types/repr.md
 // block: 14/14
 
@@ -30,13 +22,10 @@ pub fn main() {
     // [a"deterministic", (a"minor_version", 2)]
 
     // <<131, 97, 42>>
+    { io::put_chars([[::core::patina_fmt::debug(opts as term)]]); io::nl(); };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(opts as term)]]);
-        ::core::io::nl();
-    };
-    {
-        ::core::io::put_chars([[::core::patina_fmt::debug(erlang::term_to_binary(42,
+        io::put_chars([[::core::patina_fmt::debug(erlang::term_to_binary(42,
                                     opts))]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

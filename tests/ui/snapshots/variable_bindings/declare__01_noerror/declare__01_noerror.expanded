@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 pub fn main() {
     // Declare a variable binding
     let a_binding;
@@ -26,15 +18,15 @@ pub fn main() {
 
 
     {
-        ::core::io::put_chars([["a binding: ",
+        io::put_chars([["a binding: ",
                             ::core::patina_fmt::display(a_binding)]]);
-        ::core::io::nl();
+        io::nl();
     };
     let another_binding;
     another_binding = 1;
     {
-        ::core::io::put_chars([["another binding: ",
+        io::put_chars([["another binding: ",
                             ::core::patina_fmt::display(another_binding)]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

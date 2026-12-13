@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/trait/supertraits.md
 // block: 1/1
 
@@ -47,7 +39,7 @@ fn comp_sci_student_greeting(student: dyn CompSciStudent) -> str {
 
 
     unsafe {
-        ::core::unicode::characters_to_binary(["My name is ",
+        unicode::characters_to_binary(["My name is ",
                         ::core::patina_fmt::display(student.name()),
                         " and I attend ",
                         ::core::patina_fmt::display(student.university()),
@@ -84,8 +76,5 @@ pub fn main() {
             git_username: "alice_codes",
         };
     let greeting = comp_sci_student_greeting(student);
-    {
-        ::core::io::put_chars([[::core::patina_fmt::display(greeting)]]);
-        ::core::io::nl();
-    };
+    { io::put_chars([[::core::patina_fmt::display(greeting)]]); io::nl(); };
 }

@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/mod/use.md
 // block: 2/2
 
@@ -29,25 +21,25 @@ fn function() {
     // shadowing of `function()` is only in this block.
 
 
-    { ::core::io::put_chars([["called `function()`"]]); ::core::io::nl(); };
+    { io::put_chars([["called `function()`"]]); io::nl(); };
 }
 mod deeply {
     pub mod nested {
         pub fn function() {
             {
-                ::core::io::put_chars([["called `deeply::nested::function()`"]]);
-                ::core::io::nl();
+                io::put_chars([["called `deeply::nested::function()`"]]);
+                io::nl();
             };
         }
     }
 }
 pub fn main() {
     other_function();
-    { ::core::io::put_chars([["Entering block"]]); ::core::io::nl(); };
+    { io::put_chars([["Entering block"]]); io::nl(); };
     {
         use pkg::deeply::nested::function;
         function();
-        { ::core::io::put_chars([["Leaving block"]]); ::core::io::nl(); };
+        { io::put_chars([["Leaving block"]]); io::nl(); };
     }
     function();
 }

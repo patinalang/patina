@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 struct GenVal<T> {
     gen_val: T,
 }
@@ -28,8 +20,8 @@ pub fn main() {
     let b = GenVal { gen_val: "hi" };
 
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(a.value()), " ",
+        io::put_chars([[::core::patina_fmt::display(a.value()), " ",
                             ::core::patina_fmt::display(b.value(0))]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

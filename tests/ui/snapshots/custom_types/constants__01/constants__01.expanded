@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/custom_types/constants.md
 // block: 1/1
 
@@ -28,16 +20,16 @@ pub fn main() {
 
     // Error! Cannot modify a `const`.
     {
-        ::core::io::put_chars([["The threshold is ",
+        io::put_chars([["The threshold is ",
                             ::core::patina_fmt::display(THRESHOLD)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(n), " is ",
+        io::put_chars([[::core::patina_fmt::display(n), " is ",
                             ::core::patina_fmt::display(if is_big(n) {
                                     "big"
                                 } else { "small" })]]);
-        ::core::io::nl();
+        io::nl();
     };
     THRESHOLD = 5;
 }

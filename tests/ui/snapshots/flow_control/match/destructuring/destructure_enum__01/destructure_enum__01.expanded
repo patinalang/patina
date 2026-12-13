@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/match/destructuring/destructure_enum.md
 // block: 1/1
 
@@ -38,50 +30,44 @@ pub fn main() {
 
     // An `enum` can be destructured using a `match`.
     // Don't need another arm because all variants have been examined
-    { ::core::io::put_chars([["What color is it?"]]); ::core::io::nl(); };
+    { io::put_chars([["What color is it?"]]); io::nl(); };
     match color {
-        Color::Red => {
-            ::core::io::put_chars([["The color is Red!"]]);
-            ::core::io::nl();
-        }
-        Color::Blue => {
-            ::core::io::put_chars([["The color is Blue!"]]);
-            ::core::io::nl();
-        }
+        Color::Red => { io::put_chars([["The color is Red!"]]); io::nl(); }
+        Color::Blue => { io::put_chars([["The color is Blue!"]]); io::nl(); }
         Color::Green => {
-            ::core::io::put_chars([["The color is Green!"]]);
-            ::core::io::nl();
+            io::put_chars([["The color is Green!"]]);
+            io::nl();
         }
         Color::RGB(r, g, b) => {
-            ::core::io::put_chars([["Red: ", ::core::patina_fmt::display(r),
+            io::put_chars([["Red: ", ::core::patina_fmt::display(r),
                                 ", green: ", ::core::patina_fmt::display(g), ", and blue: ",
                                 ::core::patina_fmt::display(b), "!"]]);
-            ::core::io::nl();
+            io::nl();
         }
         Color::HSV(h, s, v) => {
-            ::core::io::put_chars([["Hue: ", ::core::patina_fmt::display(h),
+            io::put_chars([["Hue: ", ::core::patina_fmt::display(h),
                                 ", saturation: ", ::core::patina_fmt::display(s),
                                 ", value: ", ::core::patina_fmt::display(v), "!"]]);
-            ::core::io::nl();
+            io::nl();
         }
         Color::HSL(h, s, l) => {
-            ::core::io::put_chars([["Hue: ", ::core::patina_fmt::display(h),
+            io::put_chars([["Hue: ", ::core::patina_fmt::display(h),
                                 ", saturation: ", ::core::patina_fmt::display(s),
                                 ", lightness: ", ::core::patina_fmt::display(l), "!"]]);
-            ::core::io::nl();
+            io::nl();
         }
         Color::CMY(c, m, y) => {
-            ::core::io::put_chars([["Cyan: ", ::core::patina_fmt::display(c),
+            io::put_chars([["Cyan: ", ::core::patina_fmt::display(c),
                                 ", magenta: ", ::core::patina_fmt::display(m), ", yellow: ",
                                 ::core::patina_fmt::display(y), "!"]]);
-            ::core::io::nl();
+            io::nl();
         }
         Color::CMYK(c, m, y, k) => {
-            ::core::io::put_chars([["Cyan: ", ::core::patina_fmt::display(c),
+            io::put_chars([["Cyan: ", ::core::patina_fmt::display(c),
                                 ", magenta: ", ::core::patina_fmt::display(m), ", yellow: ",
                                 ::core::patina_fmt::display(y), ", key (black): ",
                                 ::core::patina_fmt::display(k), "!"]]);
-            ::core::io::nl();
+            io::nl();
         }
     }
 }

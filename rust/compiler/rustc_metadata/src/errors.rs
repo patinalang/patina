@@ -169,14 +169,6 @@ pub(crate) struct CrateNotPanicRuntime {
 }
 
 #[derive(Diagnostic)]
-#[diag(
-    "the package `{$crate_name}` resolved as `compiler_builtins` but is not `#![compiler_builtins]`"
-)]
-pub(crate) struct CrateNotCompilerBuiltins {
-    pub crate_name: Symbol,
-}
-
-#[derive(Diagnostic)]
 #[diag("the package `{$crate_name}` does not have the panic strategy `{$strategy}`")]
 pub(crate) struct NoPanicStrategy {
     pub crate_name: Symbol,

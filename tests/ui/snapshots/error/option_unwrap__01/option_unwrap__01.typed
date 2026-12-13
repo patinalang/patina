@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/option_unwrap.md
 // block: 1/1
 
@@ -31,23 +22,23 @@ fn give_adult(drink:
 
 
             {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("Yuck! Too sugary." as str)] as
                             [str])] as [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
         Some(inner) => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([((::core::patina_fmt::display as
                                         fn(term) -> term)((inner as str)) as term),
                                 ("? How nice." as str)] as [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
         None => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("No drink? Oh well." as str)] as
                             [str])] as [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
     } as ())
 } as ())
@@ -56,8 +47,8 @@ fn drink(drink:
     let inside = ((drink as core::option::Option<str>).unwrap() as str);
     (if ((inside as str) == ("lemonade" as str) as bool) {
         (unsafe {
-            (((::core::erlang::error as
-                        fn(term, term, term) -> term)(((::core::Panic::new as
+            (((erlang::error as
+                        fn(term, term, term) -> term)(((Panic::new as
                             fn(str) -> core::Panic {core::Panic::new})(("AAAaaaaa!!!!"
                             as str)) as core::Panic), (a"none" as atom),
                     ([(((a"error_info" as atom),
@@ -68,12 +59,12 @@ fn drink(drink:
         } as !);
     } as ())
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("I love " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)((inside as str)) as term),
                             ("s!!!!!" as str)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
 fn main() ({

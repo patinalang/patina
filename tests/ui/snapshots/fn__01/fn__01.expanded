@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/fn.md
 // block: 1/1
 
@@ -35,16 +27,13 @@ fn fizzbuzz(n: int) -> () {
 
         // When a function returns `()`, the return type can be omitted from the
         // signature
-        { ::core::io::put_chars([["fizzbuzz"]]); ::core::io::nl(); };
+        { io::put_chars([["fizzbuzz"]]); io::nl(); };
     } else if is_divisible_by(n, 3) {
-        { ::core::io::put_chars([["fizz"]]); ::core::io::nl(); };
+        { io::put_chars([["fizz"]]); io::nl(); };
     } else if is_divisible_by(n, 5) {
-        { ::core::io::put_chars([["buzz"]]); ::core::io::nl(); };
+        { io::put_chars([["buzz"]]); io::nl(); };
     } else {
-        {
-            ::core::io::put_chars([[::core::patina_fmt::display(n)]]);
-            ::core::io::nl();
-        };
+        { io::put_chars([[::core::patina_fmt::display(n)]]); io::nl(); };
     }
 }
 fn fizzbuzz_to(n: int) { for n in 1..=n { fizzbuzz(n); } }

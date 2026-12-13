@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/match/destructuring/destructure_structures.md
 // block: 1/1
 
@@ -39,31 +30,31 @@ fn main() ({
             // Destructuring works with nested structs as well:
 
             {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("First of x is 1, b = " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)((b as int)) as term), (",  y = " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)((y as int)) as term), (" " as str)] as
                             [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
         Foo {  y: 2,  x: i } => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("y is 2, i = " as str),
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((i as (int, int))) as term)] as [term])]
                     as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
         Foo {  y, .. } => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("y = " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)((y as int)) as term),
                                 (", we don\'t care about x" as str)] as [term])] as
                     [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
     } as ())
     let faa =
@@ -71,7 +62,7 @@ fn main() ({
             main::Foo);
     let Foo {  x: x0,  y: y0 } = (faa as main::Foo);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("Outside: x0 = " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((x0 as (int, int))) as term),
@@ -79,7 +70,7 @@ fn main() ({
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)((y0 as int)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     struct Bar {
         foo: Foo,
@@ -87,7 +78,7 @@ fn main() ({
     let bar = (Bar { foo: (faa as main::Foo) } as main::Bar);
     let Bar {  foo: Foo {  x: nested_x,  y: nested_y } } = (bar as main::Bar);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("Nested: nested_x = " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((nested_x as (int, int))) as term),
@@ -95,6 +86,6 @@ fn main() ({
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((nested_y as int)) as term)] as [term])]
                 as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

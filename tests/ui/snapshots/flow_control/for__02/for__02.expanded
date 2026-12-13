@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/for.md
 // block: 2/3
 
@@ -18,16 +10,13 @@ pub fn main() {
     // `n` will take the values: 1, 2, ..., 100 in each iteration
     for n in 1..=100 {
         if n % 15 == 0 {
-            { ::core::io::put_chars([["fizzbuzz"]]); ::core::io::nl(); };
+            { io::put_chars([["fizzbuzz"]]); io::nl(); };
         } else if n % 3 == 0 {
-            { ::core::io::put_chars([["fizz"]]); ::core::io::nl(); };
+            { io::put_chars([["fizz"]]); io::nl(); };
         } else if n % 5 == 0 {
-            { ::core::io::put_chars([["buzz"]]); ::core::io::nl(); };
+            { io::put_chars([["buzz"]]); io::nl(); };
         } else {
-            {
-                ::core::io::put_chars([[::core::patina_fmt::display(n)]]);
-                ::core::io::nl();
-            };
+            { io::put_chars([[::core::patina_fmt::display(n)]]); io::nl(); };
         }
     }
 }

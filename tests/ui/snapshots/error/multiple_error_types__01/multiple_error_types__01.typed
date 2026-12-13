@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/multiple_error_types.md
 // block: 1/1
 
@@ -35,30 +26,30 @@ fn main() ({
 
     // Error 2: the element doesn't parse to a number
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("The first doubled is " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)(((double_first as
                                         fn([str]) -> int {double_first})((numbers as [str])) as
                                     int)) as term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("The first doubled is " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)(((double_first as
                                         fn([str]) -> int {double_first})((empty as [str])) as int))
                                 as term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("The first doubled is " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)(((double_first as
                                         fn([str]) -> int {double_first})((strings as [str])) as
                                     int)) as term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/trait.md
 // block: 1/1
 
@@ -48,14 +39,14 @@ trait Animal {
         // TODO ^ Try removing the type annotations.
 
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([((::core::patina_fmt::display as
                                         fn(term) -> term)(((self as Self).name() as str)) as term),
                                 (" says " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)(((self as Self).noise() as str)) as term)]
                             as [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
     } as ())
 }
@@ -66,22 +57,22 @@ impl Sheep {
             Self ({
         (if ((self as Sheep).is_naked() as bool) {
             ({
-                ((::core::io::put_chars as
+                ((io::put_chars as
                         fn(term) -> term)(([([((::core::patina_fmt::display as
                                             fn(term) -> term)(((self as Sheep).name() as str)) as term),
                                     (" is already naked..." as str)] as [term])] as [[term]]))
                     as term);
-                ((::core::io::nl as fn() -> term)() as term);
+                ((io::nl as fn() -> term)() as term);
             } as ());
             (self as Sheep)
         } else {
             ({
-                ((::core::io::put_chars as
+                ((io::put_chars as
                         fn(term) -> term)(([([((::core::patina_fmt::display as
                                             fn(term) -> term)(((self as Sheep).name as str)) as term),
                                     (" gets a haircut!" as str)] as [term])] as [[term]])) as
                     term);
-                ((::core::io::nl as fn() -> term)() as term);
+                ((io::nl as fn() -> term)() as term);
             } as ());
             (Sheep { naked: (true as bool), ..(self as Sheep) } as Sheep)
         } as Sheep)
@@ -103,14 +94,14 @@ impl Animal for Sheep {
     } as str)
     fn talk(self) ({
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([((::core::patina_fmt::display as
                                         fn(term) -> term)(((self as Sheep).name as str)) as term),
                                 (" pauses briefly... " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)(((self as Sheep).noise() as str)) as
                                     term)] as [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
     } as ())
 }

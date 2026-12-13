@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/hello/comment.md
 // block: 1/1
 
@@ -49,8 +41,8 @@ pub fn main() {
     // Block comments can also be used within expressions:
     let x = 5 + /* 90 + */ 5;
     {
-        ::core::io::put_chars([["Is `x` 10 or 100? x = ",
+        io::put_chars([["Is `x` 10 or 100? x = ",
                             ::core::patina_fmt::display(x)]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

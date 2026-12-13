@@ -1,19 +1,9 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/result.md
 // block: 2/3
 
-pub fn main() {
-    { ::core::io::put_chars([["Hello World!"]]); ::core::io::nl(); };
-}
+pub fn main() { { io::put_chars([["Hello World!"]]); io::nl(); }; }

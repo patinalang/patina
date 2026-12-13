@@ -29,7 +29,6 @@ LL | type Result<T> = Std::Result::Result<T, dyn Error::Error>;
    |                  ^^^ use of undeclared type `Std`
    |
 help: consider importing this enum
-  --> <patina-prelude>:11:1
    |
 LL + use core::prelude::Result;
    |

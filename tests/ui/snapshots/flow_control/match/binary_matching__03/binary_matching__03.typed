@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/match/binary_matching.md
 // block: 3/6
 
@@ -31,7 +22,7 @@ fn main() ({
             // After an 8-bit header, the rest of a `bits` is a `bits`.
 
             {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("kind = " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)((kind as int)) as term),
@@ -42,11 +33,11 @@ fn main() ({
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((rest as bin)) as term)] as [term])] as
                     [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
         <<kind: int(size = (8 as int)), len: int(size = (8 as int)), payload:
             bin(size = ((len as int) / (2 as int) as int)), rest @ ..>> => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("kind = " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)((kind as int)) as term),
@@ -57,13 +48,13 @@ fn main() ({
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((rest as bin)) as term)] as [term])] as
                     [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
         _ => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("invalid packet" as str)] as [str])]
                     as [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
     } as ())
     let packet: bits =
@@ -72,7 +63,7 @@ fn main() ({
             as bits);
     (match (packet as bits) {
         <<header: int(size = (8 as int)), tail @ ..>> => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("header = " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)((header as int)) as term),
@@ -80,13 +71,13 @@ fn main() ({
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((tail as bits)) as term)] as [term])] as
                     [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
         _ => {
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("did not match" as str)] as [str])]
                     as [[str]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         }
     } as ())
 } as ())

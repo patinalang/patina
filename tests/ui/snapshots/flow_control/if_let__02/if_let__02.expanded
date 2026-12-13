@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/if_let.md
 // block: 2/4
 
@@ -33,39 +25,36 @@ pub fn main() {
         // alternate failure branch should be taken:
         // The condition evaluated false. This branch is the default:
         {
-            ::core::io::put_chars([["Matched ", ::core::patina_fmt::debug(i),
-                                "!"]]);
-            ::core::io::nl();
+            io::put_chars([["Matched ", ::core::patina_fmt::debug(i), "!"]]);
+            io::nl();
         };
     }
     if let Some(i) = letter {
         {
-            ::core::io::put_chars([["Matched ", ::core::patina_fmt::debug(i),
-                                "!"]]);
-            ::core::io::nl();
+            io::put_chars([["Matched ", ::core::patina_fmt::debug(i), "!"]]);
+            io::nl();
         };
     } else {
         {
-            ::core::io::put_chars([["Didn\'t match a number. Let\'s go with a letter!"]]);
-            ::core::io::nl();
+            io::put_chars([["Didn\'t match a number. Let\'s go with a letter!"]]);
+            io::nl();
         };
     }
     let i_like_letters = false;
     if let Some(i) = emoticon {
         {
-            ::core::io::put_chars([["Matched ", ::core::patina_fmt::debug(i),
-                                "!"]]);
-            ::core::io::nl();
+            io::put_chars([["Matched ", ::core::patina_fmt::debug(i), "!"]]);
+            io::nl();
         };
     } else if i_like_letters {
         {
-            ::core::io::put_chars([["Didn\'t match a number. Let\'s go with a letter!"]]);
-            ::core::io::nl();
+            io::put_chars([["Didn\'t match a number. Let\'s go with a letter!"]]);
+            io::nl();
         };
     } else {
         {
-            ::core::io::put_chars([["I don\'t like letters. Let\'s go with an emoticon :)!"]]);
-            ::core::io::nl();
+            io::put_chars([["I don\'t like letters. Let\'s go with an emoticon :)!"]]);
+            io::nl();
         };
     }
 }

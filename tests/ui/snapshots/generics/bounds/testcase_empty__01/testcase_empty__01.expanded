@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/generics/bounds/testcase_empty.md
 // block: 1/1
 
@@ -39,13 +31,13 @@ pub fn main() {
     //println!("A turkey is {}", red(_turkey));
     // ^ TODO: Try uncommenting this line.
     {
-        ::core::io::put_chars([["A cardinal is ",
+        io::put_chars([["A cardinal is ",
                             ::core::patina_fmt::display(red(cardinal))]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([["A blue jay is ",
+        io::put_chars([["A blue jay is ",
                             ::core::patina_fmt::display(blue(blue_jay))]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

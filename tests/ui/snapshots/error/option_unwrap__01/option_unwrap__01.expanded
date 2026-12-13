@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/option_unwrap.md
 // block: 1/1
 
@@ -29,34 +21,31 @@ fn give_adult(drink: Option<str>) {
 
 
             {
-            ::core::io::put_chars([["Yuck! Too sugary."]]);
-            ::core::io::nl();
+            io::put_chars([["Yuck! Too sugary."]]);
+            io::nl();
         }
         Some(inner) => {
-            ::core::io::put_chars([[::core::patina_fmt::display(inner),
+            io::put_chars([[::core::patina_fmt::display(inner),
                                 "? How nice."]]);
-            ::core::io::nl();
+            io::nl();
         }
-        None => {
-            ::core::io::put_chars([["No drink? Oh well."]]);
-            ::core::io::nl();
-        }
+        None => { io::put_chars([["No drink? Oh well."]]); io::nl(); }
     }
 }
 fn drink(drink: Option<str>) {
     let inside = drink.unwrap();
     if inside == "lemonade" {
         unsafe {
-            ::core::erlang::error(::core::Panic::new("AAAaaaaa!!!!"), a"none",
+            erlang::error(Panic::new("AAAaaaaa!!!!"), a"none",
                     [(a"error_info",
                                 #{a"module" =>
                                         a"Elixir.Patina.Core.Panic"})]).cast_unchecked::<!>()
         };
     }
     {
-        ::core::io::put_chars([["I love ",
-                            ::core::patina_fmt::display(inside), "s!!!!!"]]);
-        ::core::io::nl();
+        io::put_chars([["I love ", ::core::patina_fmt::display(inside),
+                            "s!!!!!"]]);
+        io::nl();
     };
 }
 pub fn main() {

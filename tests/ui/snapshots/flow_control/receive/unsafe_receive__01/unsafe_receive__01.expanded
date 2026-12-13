@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/receive/unsafe_receive.md
 // block: 1/1
 
@@ -28,28 +20,24 @@ pub fn main() {
     unsafe {
         receive {
             int(n) => {
-                ::core::io::put_chars([["got integer ",
+                io::put_chars([["got integer ",
                                     ::core::patina_fmt::debug(n)]]);
-                ::core::io::nl();
+                io::nl();
             }
             atom(a) => {
-                ::core::io::put_chars([["got atom ",
-                                    ::core::patina_fmt::debug(a)]]);
-                ::core::io::nl();
+                io::put_chars([["got atom ", ::core::patina_fmt::debug(a)]]);
+                io::nl();
             }
             Option::<str>::None => {
-                ::core::io::put_chars([["got an empty string option"]]);
-                ::core::io::nl();
+                io::put_chars([["got an empty string option"]]);
+                io::nl();
             }
             Option::<int>::None => {
-                ::core::io::put_chars([["got an empty integer option"]]);
-                ::core::io::nl();
+                io::put_chars([["got an empty integer option"]]);
+                io::nl();
             }
-            _ => {
-                ::core::io::put_chars([["got something else"]]);
-                ::core::io::nl();
-            }
+            _ => { io::put_chars([["got something else"]]); io::nl(); }
         } after Timeout::from_seconds(5)
-            { { ::core::io::put_chars([["timeout"]]); ::core::io::nl(); } }
+            { { io::put_chars([["timeout"]]); io::nl(); } }
     }
 }

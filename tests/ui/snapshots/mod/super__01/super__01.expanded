@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/mod/super.md
 // block: 1/1
 
@@ -32,35 +24,24 @@ fn function() {
     // This will bind to the `cool::function` in the *pkg* scope.
     // In this case the pkg scope is the outermost scope.
 
-    { ::core::io::put_chars([["called `function()`"]]); ::core::io::nl(); };
+    { io::put_chars([["called `function()`"]]); io::nl(); };
 }
 mod cool {
     pub fn function() {
-        {
-            ::core::io::put_chars([["called `cool::function()`"]]);
-            ::core::io::nl();
-        };
+        { io::put_chars([["called `cool::function()`"]]); io::nl(); };
     }
 }
 mod my {
     fn function() {
-        {
-            ::core::io::put_chars([["called `my::function()`"]]);
-            ::core::io::nl();
-        };
+        { io::put_chars([["called `my::function()`"]]); io::nl(); };
     }
     mod cool {
         pub fn function() {
-            {
-                ::core::io::put_chars([["called `my::cool::function()`"]]);
-                ::core::io::nl();
-            };
+            { io::put_chars([["called `my::cool::function()`"]]); io::nl(); };
         }
     }
     pub fn indirect_call() {
-        {
-            ::core::io::put_chars(["called `my::indirect_call()`, that\n> "]);
-        };
+        { io::put_chars(["called `my::indirect_call()`, that\n> "]); };
         self::function();
         function();
         self::cool::function();

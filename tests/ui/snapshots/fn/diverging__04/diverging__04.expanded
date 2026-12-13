@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/fn/diverging.md
 // block: 4/4
 
@@ -36,8 +28,8 @@ pub fn main() {
         acc
     }
     {
-        ::core::io::put_chars([["Sum of odd numbers up to 9 (excluding): ",
+        io::put_chars([["Sum of odd numbers up to 9 (excluding): ",
                             ::core::patina_fmt::display(sum_odd_numbers(9))]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

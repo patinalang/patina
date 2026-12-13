@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/result.md
 // block: 1/3
 
@@ -25,14 +17,12 @@ pub fn main() {
     let twenty = multiply("10", "2");
 
     {
-        ::core::io::put_chars([["double is ",
-                            ::core::patina_fmt::display(twenty)]]);
-        ::core::io::nl();
+        io::put_chars([["double is ", ::core::patina_fmt::display(twenty)]]);
+        io::nl();
     };
     let tt = multiply("t", "2");
     {
-        ::core::io::put_chars([["double is ",
-                            ::core::patina_fmt::display(tt)]]);
-        ::core::io::nl();
+        io::put_chars([["double is ", ::core::patina_fmt::display(tt)]]);
+        io::nl();
     };
 }

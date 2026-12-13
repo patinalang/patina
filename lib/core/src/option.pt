@@ -1,6 +1,6 @@
 use Option::{None, Some};
 use pkg::result::Result::{self, Err, Ok};
-use pkg::{ControlFlow, FromResidual, NativeEq, PartialEq, Try};
+use pkg::{ControlFlow, FromResidual, NativeEq, PartialEq, Try, matches, panic};
 
 #[lang = "Option"]
 pub enum Option<T> {

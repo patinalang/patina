@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 use reexports::{Hello, Wrapper, identity};
 
 pub struct Relayed {
@@ -22,16 +14,12 @@ pub fn proc_macros() {
     let relayed = Relayed { value: 3 };
 
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(relayed.value +
-                                    1), " ",
+        io::put_chars([[::core::patina_fmt::display(relayed.value + 1), " ",
                             ::core::patina_fmt::display(hello_from_derive())]]);
-        ::core::io::nl();
+        io::nl();
     };
 }
 pub fn wrapper() {
     let w = Wrapper(9);
-    {
-        ::core::io::put_chars([[::core::patina_fmt::display(w.0)]]);
-        ::core::io::nl();
-    };
+    { io::put_chars([[::core::patina_fmt::display(w.0)]]); io::nl(); };
 }

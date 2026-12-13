@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/trait.md
 // block: 1/1
 
@@ -48,9 +40,9 @@ trait Animal {
         // TODO ^ Try removing the type annotations.
 
         {
-            ::core::io::put_chars([[::core::patina_fmt::display(self.name()),
+            io::put_chars([[::core::patina_fmt::display(self.name()),
                                 " says ", ::core::patina_fmt::display(self.noise())]]);
-            ::core::io::nl();
+            io::nl();
         };
     }
 }
@@ -59,16 +51,16 @@ impl Sheep {
     fn shear(self) -> Self {
         if self.is_naked() {
             {
-                ::core::io::put_chars([[::core::patina_fmt::display(self.name()),
+                io::put_chars([[::core::patina_fmt::display(self.name()),
                                     " is already naked..."]]);
-                ::core::io::nl();
+                io::nl();
             };
             self
         } else {
             {
-                ::core::io::put_chars([[::core::patina_fmt::display(self.name),
+                io::put_chars([[::core::patina_fmt::display(self.name),
                                     " gets a haircut!"]]);
-                ::core::io::nl();
+                io::nl();
             };
             Sheep { naked: true, ..self }
         }
@@ -82,10 +74,10 @@ impl Animal for Sheep {
     }
     fn talk(self) {
         {
-            ::core::io::put_chars([[::core::patina_fmt::display(self.name),
+            io::put_chars([[::core::patina_fmt::display(self.name),
                                 " pauses briefly... ",
                                 ::core::patina_fmt::display(self.noise())]]);
-            ::core::io::nl();
+            io::nl();
         };
     }
 }

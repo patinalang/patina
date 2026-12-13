@@ -900,12 +900,25 @@ pub static DEFAULT_QUERY_PROVIDERS: LazyLock<Providers> = LazyLock::new(|| {
 
 pub fn create_and_enter_global_ctxt<T, F: for<'tcx> FnOnce(TyCtxt<'tcx>) -> T>(
     compiler: &Compiler,
-    krate: rustc_ast::Crate,
+    mut krate: rustc_ast::Crate,
     f: F,
 ) -> T {
     let sess = &compiler.sess;
 
-    let pre_configured_attrs = rustc_expand::config::pre_configure_attrs(sess, &krate.attrs);
+    let mut pre_configured_attrs = rustc_expand::config::pre_configure_attrs(sess, &krate.attrs);
+
+    // Temporary implicit `no_std` until we ship the `std` pkg.
+    if !ast::attr::contains_name(&pre_configured_attrs, sym::no_std) {
+        let no_std = ast::attr::mk_attr_word(
+            &sess.psess.attr_id_generator,
+            ast::AttrStyle::Inner,
+            ast::Safety::Default,
+            sym::no_std,
+            DUMMY_SP,
+        );
+        krate.attrs.push(no_std.clone());
+        pre_configured_attrs.push(no_std);
+    }
 
     let crate_name = get_crate_name(sess);
     let crate_types = collect_crate_types(

@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 struct UnboundContainer;
 struct BoundContainer;
 struct NestedContainer;
@@ -36,12 +27,12 @@ impl Marker for Marked {
 
 
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("Marker::value(" as str),
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((self as Marked)) as term), (")" as str)]
                             as [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
         ((self as Marked).value as int)
     } as int)
@@ -55,7 +46,7 @@ impl <T> Contains<int, T> for UnboundContainer {
         ->
             bool ({
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("UnboundContainer::contains(" as
                                     str),
                                 ((::core::patina_fmt::debug as
@@ -65,7 +56,7 @@ impl <T> Contains<int, T> for UnboundContainer {
                                     as term), (", " as str),
                                 ((::core::patina_fmt::debug as fn(term) -> term)((b as T))
                                     as term), (")" as str)] as [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
         (true as bool)
     } as bool)
@@ -75,7 +66,7 @@ impl <T> Contains<int, T> for BoundContainer where T: Marker {
         ->
             bool ({
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("BoundContainer::contains(" as str),
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((self as BoundContainer)) as term),
@@ -85,7 +76,7 @@ impl <T> Contains<int, T> for BoundContainer where T: Marker {
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((value as T)) as term), (")" as str)] as
                             [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
         (((value as T).value() as int) > (0 as int) as bool)
     } as bool)
@@ -95,7 +86,7 @@ impl <T> Contains<int, Wrapped<T>> for NestedContainer {
         ->
             bool ({
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("NestedContainer::contains(" as str),
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((self as NestedContainer)) as term),
@@ -105,36 +96,36 @@ impl <T> Contains<int, Wrapped<T>> for NestedContainer {
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((wrapped as Wrapped<T>)) as term),
                                 (")" as str)] as [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
         (true as bool)
     } as bool)
 }
 fn main() ({
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((UnboundContainer as
                                         UnboundContainer).contains((1 as int), (false as bool)) as
                                     bool)) as term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((BoundContainer as
                                         BoundContainer).contains((1 as int),
                                     (Marked { value: (2 as int) } as Marked)) as bool)) as
                                 term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((NestedContainer as
                                         NestedContainer).contains((1 as int),
                                     (Wrapped { value: (false as bool) } as Wrapped<bool>)) as
                                     bool)) as term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

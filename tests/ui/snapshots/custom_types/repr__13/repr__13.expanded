@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/custom_types/repr.md
 // block: 13/14
 
@@ -38,38 +30,38 @@ pub fn main() {
     // (a"some", a"nil")
     // a"nil"
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(Option::<int>::Some(42)
-                                    as term)]]);
-        ::core::io::nl();
+        io::put_chars([[::core::patina_fmt::debug(Option::<int>::Some(42) as
+                                    term)]]);
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(Option::<int>::None
-                                    as term)]]);
-        ::core::io::nl();
+        io::put_chars([[::core::patina_fmt::debug(Option::<int>::None as
+                                    term)]]);
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(Option::<atom>::Some(a"hi")
+        io::put_chars([[::core::patina_fmt::debug(Option::<atom>::Some(a"hi")
                                     as term)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(Option::<atom>::Some(a"nil")
+        io::put_chars([[::core::patina_fmt::debug(Option::<atom>::Some(a"nil")
                                     as term)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(Option::<Option<int>>::Some(Option::Some(42))
+        io::put_chars([[::core::patina_fmt::debug(Option::<Option<int>>::Some(Option::Some(42))
                                     as term)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(Option::<Option<int>>::Some(Option::None)
+        io::put_chars([[::core::patina_fmt::debug(Option::<Option<int>>::Some(Option::None)
                                     as term)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(Option::<Option<int>>::None
+        io::put_chars([[::core::patina_fmt::debug(Option::<Option<int>>::None
                                     as term)]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

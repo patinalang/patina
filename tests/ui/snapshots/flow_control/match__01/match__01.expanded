@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/match.md
 // block: 1/1
 
@@ -32,39 +24,36 @@ pub fn main() {
 
     // You can use the pin operator (^) to match against bound variables
     {
-        ::core::io::put_chars([["Tell me about ",
+        io::put_chars([["Tell me about ",
                             ::core::patina_fmt::display(number)]]);
-        ::core::io::nl();
+        io::nl();
     };
     match number {
-        1 => { ::core::io::put_chars([["One!"]]); ::core::io::nl(); }
+        1 => { io::put_chars([["One!"]]); io::nl(); }
         2 | 3 | 5 | 7 | 11 => {
-            ::core::io::put_chars([["This is a prime"]]);
-            ::core::io::nl();
+            io::put_chars([["This is a prime"]]);
+            io::nl();
         }
-        13..=19 => { ::core::io::put_chars([["A teen"]]); ::core::io::nl(); }
-        _ => {
-            ::core::io::put_chars([["Ain\'t special"]]);
-            ::core::io::nl();
-        }
+        13..=19 => { io::put_chars([["A teen"]]); io::nl(); }
+        _ => { io::put_chars([["Ain\'t special"]]); io::nl(); }
     }
     let boolean = true;
     let binary = match boolean { false => 0, true => 1, };
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(boolean), " -> ",
+        io::put_chars([[::core::patina_fmt::display(boolean), " -> ",
                             ::core::patina_fmt::display(binary)]]);
-        ::core::io::nl();
+        io::nl();
     };
     let expected_value = 42;
     match 123 {
         ^expected_value => {
-            ::core::io::put_chars([["found expected value"]]);
-            ::core::io::nl();
+            io::put_chars([["found expected value"]]);
+            io::nl();
         }
         value => {
-            ::core::io::put_chars([["found unexpected value ",
+            io::put_chars([["found unexpected value ",
                                 ::core::patina_fmt::display(value)]]);
-            ::core::io::nl();
+            io::nl();
         }
     }
 }

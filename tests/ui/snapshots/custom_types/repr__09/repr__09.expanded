@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/custom_types/repr.md
 // block: 9/14
 
@@ -43,23 +35,23 @@ pub fn main() {
     // ...but a term that looks like another variant is wrapped, too.
     // (a"othertag", (a"othertag", 1))
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(MaybeUntagged("hello")
-                                    as term)]]);
-        ::core::io::nl();
-    };
-    {
-        ::core::io::put_chars([[::core::patina_fmt::debug(MaybeUntagged(42) as
+        io::put_chars([[::core::patina_fmt::debug(MaybeUntagged("hello") as
                                     term)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(MaybeUntagged(a"hi"
-                                            as term) as term)]]);
-        ::core::io::nl();
+        io::put_chars([[::core::patina_fmt::debug(MaybeUntagged(42) as
+                                    term)]]);
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(MaybeUntagged((a"othertag",
+        io::put_chars([[::core::patina_fmt::debug(MaybeUntagged(a"hi" as term)
+                                    as term)]]);
+        io::nl();
+    };
+    {
+        io::put_chars([[::core::patina_fmt::debug(MaybeUntagged((a"othertag",
                                                 1) as term) as term)]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

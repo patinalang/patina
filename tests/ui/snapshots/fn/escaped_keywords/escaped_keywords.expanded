@@ -1,15 +1,7 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
-#![no_std]
-#![no_core]
-
-
-
+#![feature(prelude_import)]
 #![feature(macro_metavar_expr_concat)]
-#[allow(unused_imports)]
-#[macro_use]
+#![no_std]
 extern pkg core;
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
 
@@ -19,16 +11,7 @@ fn `type`() -> int { 1 }
 
 pub fn print() {
     let `type` = `type`();
-    {
-        ::core::io::put_chars([[::core::patina_fmt::display(`type`)]]);
-        ::core::io::nl();
-    };
-    {
-        ::core::io::put_chars([[::core::patina_fmt::display(2)]]);
-        ::core::io::nl();
-    };
-    {
-        ::core::io::put_chars([[::core::patina_fmt::display(3)]]);
-        ::core::io::nl();
-    };
+    { io::put_chars([[::core::patina_fmt::display(`type`)]]); io::nl(); };
+    { io::put_chars([[::core::patina_fmt::display(2)]]); io::nl(); };
+    { io::put_chars([[::core::patina_fmt::display(3)]]); io::nl(); };
 }

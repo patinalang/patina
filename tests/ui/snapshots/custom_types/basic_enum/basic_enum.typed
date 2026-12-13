@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 enum BasicEnum {
     Unit,
     Tuple(int, str),
@@ -30,7 +21,7 @@ fn main() ({
         (BasicEnum::Struct { x: (1 as int), y: ("hello" as str) } as
             BasicEnum);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::debug as
                                     fn(term) -> term)((x as BasicEnum)) as term), ("\n" as str),
                             ((::core::patina_fmt::debug as
@@ -38,6 +29,6 @@ fn main() ({
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((z as BasicEnum)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

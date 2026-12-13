@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/option_unwrap/question_mark.md
 // block: 2/2
 
@@ -92,10 +83,10 @@ fn main() ({
                         (right_val as core::option::Option<int>) as bool)) as bool)
                 {
                 (unsafe {
-                    (((::core::erlang::error as
-                                fn(term, term, term) -> term)(((::core::Panic::new as
+                    (((erlang::error as
+                                fn(term, term, term) -> term)(((Panic::new as
                                     fn(str) -> core::Panic {core::Panic::new})((unsafe {
-                                    (((::core::unicode::characters_to_binary as
+                                    (((unicode::characters_to_binary as
                                                 fn(term) -> term)(([("assertion `left == right` failed" as
                                                         str),
                                                     ((::core::patina_fmt::display as

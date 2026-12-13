@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/fn/methods.md
 // block: 1/1
 
@@ -83,14 +75,14 @@ pub fn main() {
     // `mut` keyword lets us rebind the variable in the next statement.
 
     {
-        ::core::io::put_chars([["Rectangle perimeter: ",
+        io::put_chars([["Rectangle perimeter: ",
                             ::core::patina_fmt::display(rectangle.perimeter())]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([["Rectangle area: ",
+        io::put_chars([["Rectangle area: ",
                             ::core::patina_fmt::display(rectangle.area())]]);
-        ::core::io::nl();
+        io::nl();
     };
     let mut square =
         Rectangle { p1: Point::origin(), p2: Point::new(1.0, 1.0) };

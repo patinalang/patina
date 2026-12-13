@@ -1078,44 +1078,6 @@ impl CStore {
         }
     }
 
-    /// Inject the `compiler_builtins` crate if it is not already in the graph.
-    fn inject_compiler_builtins(&mut self, tcx: TyCtxt<'_>, krate: &ast::Crate) {
-        // `compiler_builtins` does not get extern builtins, nor do `#![no_core]` crates
-        if attr::contains_name(&krate.attrs, sym::compiler_builtins)
-            || attr::contains_name(&krate.attrs, sym::no_core)
-        {
-            info!("`compiler_builtins` unneeded");
-            return;
-        }
-
-        // If a `#![compiler_builtins]` crate already exists, avoid injecting it twice. This is
-        // the common case since usually it appears as a dependency of `std` or `alloc`.
-        for (cnum, cmeta) in self.iter_crate_data() {
-            if cmeta.is_compiler_builtins() {
-                info!("`compiler_builtins` already exists (cnum = {cnum}); skipping injection");
-                return;
-            }
-        }
-
-        // `compiler_builtins` is not yet in the graph; inject it. Error on resolution failure.
-        let Some(cnum) = self.resolve_crate(
-            tcx,
-            sym::compiler_builtins,
-            krate.spans.inner_span.shrink_to_lo(),
-            CrateDepKind::Unconditional,
-            CrateOrigin::Injected,
-        ) else {
-            info!("`compiler_builtins` not resolved");
-            return;
-        };
-
-        // Sanity check that the loaded crate is `#![compiler_builtins]`
-        let cdata = self.get_crate_data(cnum);
-        if !cdata.is_compiler_builtins() {
-            tcx.dcx().emit_err(errors::CrateNotCompilerBuiltins { crate_name: cdata.name() });
-        }
-    }
-
     fn report_unused_deps_in_crate(&mut self, tcx: TyCtxt<'_>, krate: &ast::Crate) {
         // Make a point span rather than covering the whole file
         let span = krate.spans.inner_span.shrink_to_lo();
@@ -1186,7 +1148,6 @@ impl CStore {
     }
 
     pub fn postprocess(&mut self, tcx: TyCtxt<'_>, krate: &ast::Crate) {
-        self.inject_compiler_builtins(tcx, krate);
         // Run before injecting forced externs, which marks them as used.
         self.report_unused_deps_in_crate(tcx, krate);
         self.inject_forced_externs(tcx);

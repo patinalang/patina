@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/panic.md
 // block: 1/1
 
@@ -20,16 +12,16 @@ fn drink(beverage: str) {
 
 
         unsafe {
-            ::core::erlang::error(::core::Panic::new("AAAaaaaa!!!!"), a"none",
+            erlang::error(Panic::new("AAAaaaaa!!!!"), a"none",
                     [(a"error_info",
                                 #{a"module" =>
                                         a"Elixir.Patina.Core.Panic"})]).cast_unchecked::<!>()
         };
     }
     {
-        ::core::io::put_chars([["Some refreshing ",
+        io::put_chars([["Some refreshing ",
                             ::core::patina_fmt::display(beverage), " is all I need."]]);
-        ::core::io::nl();
+        io::nl();
     };
 }
 pub fn main() { drink("water"); drink("lemonade"); drink("still water"); }

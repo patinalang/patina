@@ -49,18 +49,8 @@ pub fn inject(
 
     let root = (edition == Edition2015).then_some(kw::PathRoot);
 
-    let import_path = root
-        .iter()
-        .chain(&[name, sym::prelude])
-        .chain(&[match edition {
-            Edition2015 => sym::rust_2015,
-            Edition2018 => sym::rust_2018,
-            Edition2021 => sym::rust_2021,
-            Edition2024 => sym::rust_2024,
-            EditionFuture => sym::rust_future,
-        }])
-        .map(|&symbol| Ident::new(symbol, span))
-        .collect();
+    let import_path =
+        root.iter().chain(&[name, sym::prelude]).map(|&symbol| Ident::new(symbol, span)).collect();
 
     // Inject the relevant crate's prelude.
     let use_item = cx.item(

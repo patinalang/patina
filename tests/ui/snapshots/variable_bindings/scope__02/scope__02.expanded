@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/variable_bindings/scope.md
 // block: 2/2
 
@@ -24,26 +16,26 @@ pub fn main() {
 
         // This binding *shadows* the previous binding
         {
-            ::core::io::put_chars([["before being shadowed: ",
+            io::put_chars([["before being shadowed: ",
                                 ::core::patina_fmt::display(shadowed_binding)]]);
-            ::core::io::nl();
+            io::nl();
         };
         let shadowed_binding = "abc";
         {
-            ::core::io::put_chars([["shadowed in inner block: ",
+            io::put_chars([["shadowed in inner block: ",
                                 ::core::patina_fmt::display(shadowed_binding)]]);
-            ::core::io::nl();
+            io::nl();
         };
     }
     {
-        ::core::io::put_chars([["outside inner block: ",
+        io::put_chars([["outside inner block: ",
                             ::core::patina_fmt::display(shadowed_binding)]]);
-        ::core::io::nl();
+        io::nl();
     };
     let shadowed_binding = 2;
     {
-        ::core::io::put_chars([["shadowed in outer block: ",
+        io::put_chars([["shadowed in outer block: ",
                             ::core::patina_fmt::display(shadowed_binding)]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

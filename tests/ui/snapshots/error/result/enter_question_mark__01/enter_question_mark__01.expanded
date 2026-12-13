@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/result/enter_question_mark.md
 // block: 1/1
 
@@ -28,14 +20,12 @@ fn print(result: Result<int, ParseIntError>) {
     match result {
         Ok(n) =>
             {
-            ::core::io::put_chars([["n is ",
-                                ::core::patina_fmt::display(n)]]);
-            ::core::io::nl();
+            io::put_chars([["n is ", ::core::patina_fmt::display(n)]]);
+            io::nl();
         }
         Err(e) => {
-            ::core::io::put_chars([["Error: ",
-                                ::core::patina_fmt::display(e)]]);
-            ::core::io::nl();
+            io::put_chars([["Error: ", ::core::patina_fmt::display(e)]]);
+            io::nl();
         }
     }
 }

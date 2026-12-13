@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/option_unwrap/defaults.md
 // block: 2/4
 
@@ -25,10 +16,10 @@ fn main() ({
                 // Providing kiwi as fallback
                 // first_available_fruit: Some(Kiwi)
                 ({
-                    ((::core::io::put_chars as
+                    ((io::put_chars as
                             fn(term) -> term)(([([("Providing kiwi as fallback" as str)]
                                     as [str])] as [[str]])) as term);
-                    ((::core::io::nl as fn() -> term)() as term);
+                    ((io::nl as fn() -> term)() as term);
                 } as ());
                 ((Some as
                         fn(Fruit) -> core::option::Option<Fruit> {core::option::Option::<Fruit>::Some})((Fruit::Kiwi
@@ -39,10 +30,10 @@ fn main() ({
         (||
             ({
                 ({
-                    ((::core::io::put_chars as
+                    ((io::put_chars as
                             fn(term) -> term)(([([("Providing lemon as fallback" as
                                             str)] as [str])] as [[str]])) as term);
-                    ((::core::io::nl as fn() -> term)() as term);
+                    ((io::nl as fn() -> term)() as term);
                 } as ());
                 ((Some as
                         fn(Fruit) -> core::option::Option<Fruit> {core::option::Option::<Fruit>::Some})((Fruit::Lemon
@@ -59,12 +50,12 @@ fn main() ({
                 {closure@tests/ui/src/error/option_unwrap/defaults__02.pt:13:33: 13:35}))
             as core::option::Option<Fruit>);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("first_available_fruit: " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((first_available_fruit as
                                     core::option::Option<Fruit>)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

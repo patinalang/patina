@@ -1,15 +1,6 @@
-#![allow(internal_features)]
-
-
-
 #![allow(dead_code)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
 
@@ -35,12 +26,12 @@ impl Bound for Number {
 
 
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("Bound::b(" as str),
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((self as Number)) as term), (")" as str)]
                             as [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
         ((self as Number).n as int)
     } as int)
@@ -54,12 +45,12 @@ impl <T> Tr for Holder<T> where T: Bound {
         ->
             int ({
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("Tr::method(" as str),
                                 ((::core::patina_fmt::debug as
                                         fn(term) -> term)((self as Holder<T>)) as term),
                                 (")" as str)] as [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
         (((self as Holder<T>).value as T).b() as int)
     } as int)
@@ -71,12 +62,12 @@ fn main() ({
         (Holder { value: (Number { n: (5 as int) } as Number) } as
             Holder<Number>);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([((::core::patina_fmt::display as
                                     fn(term) -> term)(((call as
                                         fn(Holder<Number>) -> int {call::<Number>})((h as
                                         Holder<Number>)) as int)) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

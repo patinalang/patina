@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/receive.md
 // block: 1/1
 
@@ -20,31 +12,27 @@ pub fn main() {
             // like in `match`, literals can also be used
 
             {
-            ::core::io::put_chars([["received integer ",
+            io::put_chars([["received integer ",
                                 ::core::patina_fmt::debug(n)]]);
-            ::core::io::nl();
+            io::nl();
         }
-        a"ping" => {
-            ::core::io::put_chars([["received ping"]]);
-            ::core::io::nl();
-        }
+        a"ping" => { io::put_chars([["received ping"]]); io::nl(); }
         atom(a) => {
-            ::core::io::put_chars([["received atom ",
-                                ::core::patina_fmt::debug(a)]]);
-            ::core::io::nl();
+            io::put_chars([["received atom ", ::core::patina_fmt::debug(a)]]);
+            io::nl();
         }
     } after Timeout::from_seconds(5)
         {
         {
-            ::core::io::put_chars([["timeout (5 seconds with no matching message)"]]);
-            ::core::io::nl();
+            io::put_chars([["timeout (5 seconds with no matching message)"]]);
+            io::nl();
         }
     }
     receive {
         val => {
-            ::core::io::put_chars([["received any message ",
+            io::put_chars([["received any message ",
                                 ::core::patina_fmt::debug(val)]]);
-            ::core::io::nl();
+            io::nl();
         }
     }
 }

@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/try_catch_after.md
 // block: 2/2
 
@@ -25,8 +17,5 @@ pub fn main() {
                 error((a"badmatch", int(n))) => n,
         };
 
-    {
-        ::core::io::put_chars([[::core::patina_fmt::display(value)]]);
-        ::core::io::nl();
-    };
+    { io::put_chars([[::core::patina_fmt::display(value)]]); io::nl(); };
 }

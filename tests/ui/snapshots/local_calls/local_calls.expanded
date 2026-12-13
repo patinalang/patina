@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 struct Years(int);
 
 impl Years {
@@ -23,8 +15,8 @@ pub fn main() {
     let age = Years::new(25);
     let age_value = get_age(age);
     {
-        ::core::io::put_chars([["Age ", ::core::patina_fmt::debug(age),
-                            " is ", ::core::patina_fmt::display(age_value)]]);
-        ::core::io::nl();
+        io::put_chars([["Age ", ::core::patina_fmt::debug(age), " is ",
+                            ::core::patina_fmt::display(age_value)]]);
+        io::nl();
     };
 }

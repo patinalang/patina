@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/for.md
 // block: 3/3
 
@@ -21,19 +13,18 @@ pub fn main() {
         match name {
             "Ferris" =>
                 {
-                ::core::io::put_chars([["There is a rustacean among us!"]]);
-                ::core::io::nl();
+                io::put_chars([["There is a rustacean among us!"]]);
+                io::nl();
             }
             _ => {
-                ::core::io::put_chars([["Hello ",
+                io::put_chars([["Hello ",
                                     ::core::patina_fmt::display(name)]]);
-                ::core::io::nl();
+                io::nl();
             }
         }
     }
     {
-        ::core::io::put_chars([["names: ",
-                            ::core::patina_fmt::debug(names)]]);
-        ::core::io::nl();
+        io::put_chars([["names: ", ::core::patina_fmt::debug(names)]]);
+        io::nl();
     };
 }

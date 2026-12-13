@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 mod inaccessible {
 
 
@@ -18,23 +10,23 @@ mod inaccessible {
     #[allow(dead_code)]
     pub fn public_function() {
         {
-            ::core::io::put_chars([["called `my_mod::inaccessible::public_function()`"]]);
-            ::core::io::nl();
+            io::put_chars([["called `my_mod::inaccessible::public_function()`"]]);
+            io::nl();
         };
     }
 }
 pub mod nested {
     pub fn function() {
         {
-            ::core::io::put_chars([["called `my_mod::nested::function()`"]]);
-            ::core::io::nl();
+            io::put_chars([["called `my_mod::nested::function()`"]]);
+            io::nl();
         };
     }
     #[allow(dead_code)]
     fn private_function() {
         {
-            ::core::io::put_chars([["called `my_mod::nested::private_function()`"]]);
-            ::core::io::nl();
+            io::put_chars([["called `my_mod::nested::private_function()`"]]);
+            io::nl();
         };
     }
 }

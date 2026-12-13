@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/generics/new_types.md
 // block: 1/2
 
@@ -47,22 +38,22 @@ fn main() ({
     let age_days = ((age as Years).to_days() as Days);
     // println!("Is an adult? {}", is_adult(age_days));
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("Is an adult? " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)(((is_adult as
                                         fn(Years) -> bool {is_adult})((age as Years)) as bool)) as
                                 term)] as [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("Is an adult? " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)(((is_adult as
                                         fn(Years) -> bool {is_adult})(((age_days as Days).to_years()
                                         as Years)) as bool)) as term)] as [term])] as [[term]])) as
             term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

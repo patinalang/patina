@@ -1,5 +1,6 @@
 use pkg::iter::Iterator;
 use pkg::option::Option::{self, None, Some};
+use pkg::panic;
 use self::sealed::Sealed;
 
 pub(pkg) mod sealed {

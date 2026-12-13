@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 fn initialized_in_branches(condition: bool) -> int {
     let value;
 
@@ -38,15 +30,15 @@ fn initialized_on_every_loop_exit(condition: bool) -> int {
 
 pub fn main() {
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(initialized_in_branches(true))]]);
-        ::core::io::nl();
+        io::put_chars([[::core::patina_fmt::display(initialized_in_branches(true))]]);
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(initialized_after_diverging_branch(false))]]);
-        ::core::io::nl();
+        io::put_chars([[::core::patina_fmt::display(initialized_after_diverging_branch(false))]]);
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::display(initialized_on_every_loop_exit(true))]]);
-        ::core::io::nl();
+        io::put_chars([[::core::patina_fmt::display(initialized_on_every_loop_exit(true))]]);
+        io::nl();
     };
 }

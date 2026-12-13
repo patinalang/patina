@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/custom_types/repr.md
 // block: 6/14
 
@@ -30,15 +22,15 @@ pub fn main() {
 
     // (a"struct_http_style", 200, "hi")
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(SnakeCaseEnum::UnitVariant
+        io::put_chars([[::core::patina_fmt::debug(SnakeCaseEnum::UnitVariant
                                     as term)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([[::core::patina_fmt::debug(SnakeCaseEnum::StructHTTPStyle {
+        io::put_chars([[::core::patina_fmt::debug(SnakeCaseEnum::StructHTTPStyle {
                                         code: 200,
                                         body: "hi",
                                     } as term)]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

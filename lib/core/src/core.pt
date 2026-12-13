@@ -16,47 +16,41 @@
 #![no_core]
 #![rustc_coherence_is_core]
 
-#[macro_export]
-macro_rules! panic {
-    () => { $pkg::panic!(@raise "explicit panic") };
-    ($msg:literal) => { $pkg::panic!(@raise $msg) };
+pub macro panic {
+    () => { panic!(@raise "explicit panic") },
+    ($msg:literal) => { panic!(@raise $msg) },
     (@raise $msg:expr) => {
         unsafe {
-            $pkg::erlang::error(
-                $pkg::Panic::new($msg),
+            erlang::error(
+                Panic::new($msg),
                 a"none",
                 [(a"error_info", #{a"module" => a"Elixir.Patina.Core.Panic"})],
             )
             .cast_unchecked::<!>()
         }
-    };
+    },
 }
 
-#[macro_export]
-macro_rules! todo {
-    () => { $pkg::panic!(@raise "not yet implemented") };
-    ($msg:literal) => { $pkg::panic!(@raise $pkg::concat!("not yet implemented: ", $msg)) };
+pub macro todo {
+    () => { panic!(@raise "not yet implemented") },
+    ($msg:literal) => { panic!(@raise concat!("not yet implemented: ", $msg)) },
 }
 
-#[macro_export]
-macro_rules! unreachable {
-    () => { $pkg::panic!(@raise "internal error: entered unreachable code") };
+pub macro unreachable {
+    () => { panic!(@raise "internal error: entered unreachable code") },
     ($msg:literal) => {
-        $pkg::panic!(@raise $pkg::concat!("internal error: entered unreachable code: ", $msg))
-    };
+        panic!(@raise concat!("internal error: entered unreachable code: ", $msg))
+    },
 }
 
-#[macro_export]
 #[rustc_diagnostic_item = "matches_macro"]
 #[allow_internal_unstable(non_exhaustive_omitted_patterns_lint, stmt_expr_attributes)]
-macro_rules! matches {
-    ($expression:expr, $pattern:pat $(if $guard:expr)? $(,)?) => {
-        #[allow(non_exhaustive_omitted_patterns)]
-        match $expression {
-            $pattern $(if $guard)? => true,
-            _ => false
-        }
-    };
+pub macro matches($expression:expr, $pattern:pat $(if $guard:expr)? $(,)?) {
+    #[allow(non_exhaustive_omitted_patterns)]
+    match $expression {
+        $pattern $(if $guard)? => true,
+        _ => false
+    }
 }
 
 pub mod bin;
@@ -75,60 +69,44 @@ pub mod result;
 pub mod str;
 mod util;
 
-pub extern mod erlang;
-pub extern mod io;
+extern mod erlang;
+extern mod io;
 pub extern mod patina_fmt;
-pub extern mod unicode;
+extern mod unicode;
 
-#[macro_export]
 #[rustc_builtin_macro]
-macro_rules! stringify {
-    () => {};
-}
+pub macro stringify($($arg:tt)*) {}
 
-#[macro_export]
 #[rustc_builtin_macro]
-macro_rules! concat {
-    () => {};
-}
+pub macro concat($($arg:tt)*) {}
 
-#[macro_export]
 #[rustc_builtin_macro]
-macro_rules! format_args {
-    () => {};
-}
+pub macro format_args($($arg:tt)*) {}
 
 #[rustc_builtin_macro]
 pub macro derive($item:item) {}
 
-#[macro_export]
-macro_rules! print {
-    ($($arg:tt)*) => {{ $pkg::io::put_chars($pkg::format_args!($($arg)*)); }};
+pub macro print($($arg:tt)*) {{
+    io::put_chars(format_args!($($arg)*));
+}}
+
+pub macro println {
+    () => {{ io::nl(); }},
+    ($($arg:tt)*) => {{ io::put_chars([format_args!($($arg)*)]); io::nl(); }},
 }
 
-#[macro_export]
-macro_rules! println {
-    () => {{ $pkg::io::nl(); }};
-    ($($arg:tt)*) => {{ $pkg::io::put_chars([$pkg::format_args!($($arg)*)]); $pkg::io::nl(); }};
+pub macro format($($arg:tt)*) {
+    unsafe {
+        unicode::characters_to_binary(format_args!($($arg)*)).cast_unchecked::<str>()
+    }
 }
 
-#[macro_export]
-macro_rules! format {
-    ($($arg:tt)*) => {
-        unsafe {
-            $pkg::unicode::characters_to_binary($pkg::format_args!($($arg)*))
-                .cast_unchecked::<str>()
-        }
-    };
-}
-
-#[macro_export]
-macro_rules! assert_eq {
+pub macro assert_eq {
     (@impl $left:expr, $right:expr, $message:expr) => {
         match ($left, $right) {
             (left_val, right_val) => {
                 if !(left_val == right_val) {
-                    $pkg::panic!(@raise $pkg::format!(
+                    panic!(@raise format!(
                         "assertion `left == right` failed{}\n  left: {:?}\n right: {:?}",
                         $message,
                         left_val,
@@ -137,13 +115,13 @@ macro_rules! assert_eq {
                 }
             }
         }
-    };
+    },
     ($left:expr, $right:expr $(,)?) => {
-        $pkg::assert_eq!(@impl $left, $right, "")
-    };
+        assert_eq!(@impl $left, $right, "")
+    },
     ($left:expr, $right:expr, $($arg:tt)+) => {
-        $pkg::assert_eq!(@impl $left, $right, $pkg::format!(": {}", $pkg::format!($($arg)+)))
-    };
+        assert_eq!(@impl $left, $right, format!(": {}", format!($($arg)+)))
+    },
 }
 
 #[repr(Elixir)]
@@ -655,8 +633,10 @@ pub mod prelude {
     pub use pkg::result::Result::{self, Ok, Err};
     pub use pkg::{
         Copy, Fn, FnOnce, NativeEq, PartialEq, PartialOrd, Timeout,
+        assert_eq, concat,
         convert::{From, Into},
-        derive,
+        derive, format, format_args,
         iter::{FromIterator, IntoIterator, Iterator},
+        matches, panic, print, println, stringify, todo, unreachable,
     };
 }

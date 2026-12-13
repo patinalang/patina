@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/while_let.md
 // block: 2/2
 
@@ -31,21 +22,21 @@ fn main() ({
                 // ^ `if let` had additional optional `else`/`else if`
                 // clauses. `while let` does not have these.
                 ({
-                    ((::core::io::put_chars as
+                    ((io::put_chars as
                             fn(term) -> term)(([([("Greater than 9, quit!" as str)] as
                                     [str])] as [[str]])) as term);
-                    ((::core::io::nl as fn() -> term)() as term);
+                    ((io::nl as fn() -> term)() as term);
                 } as ());
                 (optional = (None as core::option::Option<int>) as
                     core::option::Option<int>);
             } else {
                 ({
-                    ((::core::io::put_chars as
+                    ((io::put_chars as
                             fn(term) -> term)(([([("`i` is `" as str),
                                         ((::core::patina_fmt::debug as fn(term) -> term)((i as int))
                                             as term), ("`. Try again." as str)] as [term])] as
                             [[term]])) as term);
-                    ((::core::io::nl as fn() -> term)() as term);
+                    ((io::nl as fn() -> term)() as term);
                 } as ());
                 (optional =
                     ((Some as

@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/conversion/string.md
 // block: 2/3
 
@@ -19,8 +11,5 @@ pub fn main() {
     let turbo_parsed = "10".parse::<int>().unwrap();
 
     let sum = parsed + turbo_parsed;
-    {
-        ::core::io::put_chars([["Sum: ", ::core::patina_fmt::debug(sum)]]);
-        ::core::io::nl();
-    };
+    { io::put_chars([["Sum: ", ::core::patina_fmt::debug(sum)]]); io::nl(); };
 }

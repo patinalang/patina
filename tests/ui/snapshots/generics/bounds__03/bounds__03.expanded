@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/generics/bounds.md
 // block: 3/3
 
@@ -49,10 +41,7 @@ fn print_debug<T: Debug>(t: T) {
     //println!("Area: {}", area(_triangle));
     // ^ TODO: Try uncommenting these.
     // | Error: Does not implement either `Debug` or `HasArea`.
-    {
-        ::core::io::put_chars([[::core::patina_fmt::debug(t)]]);
-        ::core::io::nl();
-    };
+    { io::put_chars([[::core::patina_fmt::debug(t)]]); io::nl(); };
 }
 fn area<T: HasArea>(t: T) -> float { t.area() }
 pub fn main() {
@@ -60,8 +49,8 @@ pub fn main() {
     let _triangle = Triangle { length: 3.0, height: 4.0 };
     print_debug(rectangle);
     {
-        ::core::io::put_chars([["Area: ",
+        io::put_chars([["Area: ",
                             ::core::patina_fmt::display(area(rectangle))]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/variable_bindings/scope.md
 // block: 2/2
 
@@ -24,38 +15,38 @@ fn main() ({
 
         // This binding *shadows* the previous binding
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("before being shadowed: " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)((shadowed_binding as int)) as term)] as
                             [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
         let shadowed_binding = ("abc" as str);
         ({
-            ((::core::io::put_chars as
+            ((io::put_chars as
                     fn(term) -> term)(([([("shadowed in inner block: " as str),
                                 ((::core::patina_fmt::display as
                                         fn(term) -> term)((shadowed_binding as str)) as term)] as
                             [term])] as [[term]])) as term);
-            ((::core::io::nl as fn() -> term)() as term);
+            ((io::nl as fn() -> term)() as term);
         } as ());
     } as ())
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("outside inner block: " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)((shadowed_binding as int)) as term)] as
                         [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
     let shadowed_binding = (2 as int);
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("shadowed in outer block: " as str),
                             ((::core::patina_fmt::display as
                                     fn(term) -> term)((shadowed_binding as int)) as term)] as
                         [term])] as [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())

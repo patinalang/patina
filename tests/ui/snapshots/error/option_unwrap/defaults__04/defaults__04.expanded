@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/error/option_unwrap/defaults.md
 // block: 4/4
 
@@ -30,33 +22,33 @@ pub fn main() {
                 // should_be_apple is: Apple
                 // my_apple is unchanged: Some(Apple)
                 {
-                    ::core::io::put_chars([["Providing lemon as fallback"]]);
-                    ::core::io::nl();
+                    io::put_chars([["Providing lemon as fallback"]]);
+                    io::nl();
                 };
                 Fruit::Lemon
             };
     let first_available_fruit =
         my_fruit.get_or_insert_with(get_lemon_as_fallback);
     {
-        ::core::io::put_chars([["first_available_fruit is: ",
+        io::put_chars([["first_available_fruit is: ",
                             ::core::patina_fmt::debug(first_available_fruit)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([["my_fruit is: ",
+        io::put_chars([["my_fruit is: ",
                             ::core::patina_fmt::debug(my_fruit)]]);
-        ::core::io::nl();
+        io::nl();
     };
     let mut my_apple = Some(Fruit::Apple);
     let should_be_apple = my_apple.get_or_insert_with(get_lemon_as_fallback);
     {
-        ::core::io::put_chars([["should_be_apple is: ",
+        io::put_chars([["should_be_apple is: ",
                             ::core::patina_fmt::debug(should_be_apple)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([["my_apple is unchanged: ",
+        io::put_chars([["my_apple is unchanged: ",
                             ::core::patina_fmt::debug(my_apple)]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

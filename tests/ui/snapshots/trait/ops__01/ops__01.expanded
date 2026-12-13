@@ -1,16 +1,8 @@
-#![allow(internal_features)]
-#![feature(no_core, rustc_attrs, decl_macro, prelude_import)]
+#![feature(prelude_import)]
 #![no_std]
-#![no_core]
-
-#[allow(unused_imports)]
-#[macro_use]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[prelude_import]
 use core::prelude::*;
-
 // source: patina-by-example/src/trait/ops.md
 // block: 1/1
 
@@ -38,32 +30,26 @@ impl Ops::Add<Bar> for Foo {
 
 
 
-        {
-            ::core::io::put_chars([["> Foo.add(Bar) was called"]]);
-            ::core::io::nl();
-        };
+        { io::put_chars([["> Foo.add(Bar) was called"]]); io::nl(); };
         FooBar
     }
 }
 impl Ops::Add<Foo> for Bar {
     type Output = BarFoo;
     fn add(self, _rhs: Foo) -> BarFoo {
-        {
-            ::core::io::put_chars([["> Bar.add(Foo) was called"]]);
-            ::core::io::nl();
-        };
+        { io::put_chars([["> Bar.add(Foo) was called"]]); io::nl(); };
         BarFoo
     }
 }
 pub fn main() {
     {
-        ::core::io::put_chars([["Foo + Bar = ",
+        io::put_chars([["Foo + Bar = ",
                             ::core::patina_fmt::debug(Foo + Bar)]]);
-        ::core::io::nl();
+        io::nl();
     };
     {
-        ::core::io::put_chars([["Bar + Foo = ",
+        io::put_chars([["Bar + Foo = ",
                             ::core::patina_fmt::debug(Bar + Foo)]]);
-        ::core::io::nl();
+        io::nl();
     };
 }

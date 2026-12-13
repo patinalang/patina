@@ -1,16 +1,7 @@
-#![allow(internal_features)]
-#![attr = Feature([no_core#0, rustc_attrs#0, decl_macro#0, prelude_import#0])]
 #![attr = NoStd]
-#![attr = NoCore]
-
-#[allow(unused_imports)]
-#[attr = MacroUse {arguments: UseAll}]
 extern pkg core;
-
-#[allow(unused_imports)]
 #[attr = PreludeImport]
 use core::prelude::*;
-
 // source: patina-by-example/src/flow_control/for.md
 // block: 3/3
 
@@ -38,18 +29,18 @@ fn main() ({
                                     (match (name as str) {
                                         "Ferris" =>
                                             {
-                                            ((::core::io::put_chars as
+                                            ((io::put_chars as
                                                     fn(term) -> term)(([([("There is a rustacean among us!" as
                                                                     str)] as [str])] as [[str]])) as term);
-                                            ((::core::io::nl as fn() -> term)() as term);
+                                            ((io::nl as fn() -> term)() as term);
                                         }
                                         _ => {
-                                            ((::core::io::put_chars as
+                                            ((io::put_chars as
                                                     fn(term) -> term)(([([("Hello " as str),
                                                                 ((::core::patina_fmt::display as
                                                                         fn(term) -> term)((name as str)) as term)] as [term])] as
                                                     [[term]])) as term);
-                                            ((::core::io::nl as fn() -> term)() as term);
+                                            ((io::nl as fn() -> term)() as term);
                                         }
                                     } as ())
                                 } as ())
@@ -60,11 +51,11 @@ fn main() ({
         _t
     } as ());
     ({
-        ((::core::io::put_chars as
+        ((io::put_chars as
                 fn(term) -> term)(([([("names: " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((names as [str])) as term)] as [term])] as
                 [[term]])) as term);
-        ((::core::io::nl as fn() -> term)() as term);
+        ((io::nl as fn() -> term)() as term);
     } as ());
 } as ())
