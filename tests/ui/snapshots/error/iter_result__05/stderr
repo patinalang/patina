@@ -17,7 +17,7 @@ LL |     let errors: [_] = errors.into_iter().map(Result::unwrap_err).collect();
    |                                                      ^^^^^^^^^^ variant, associated function, or constant not found in `core::result::Result<_, _>`
    |
 help: there is a method `unwrap` with a similar name
-  --> $PATINA_ROOT/patina_core/src/result.pt:89:5
+  --> $PATINA_ROOT/patina_core/src/result.pt:107:5
    |
 LL |     pub fn unwrap(self) -> T {
    |     ^^^^^^^^^^^^^^^^^^^^^^^^

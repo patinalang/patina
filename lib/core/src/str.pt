@@ -446,8 +446,7 @@ pub trait FromStr {
 
 impl FromIterator<char> for str {
     #[inline]
-    fn from_iter<I: IntoIterator<Item = char>>(iter: I) -> str {
-        let chars: [char] = iter.into_iter().collect();
+    fn from_list(chars: [char]) -> str {
         unsafe { unicode::characters_to_binary(chars).cast_unchecked() }
     }
 }
@@ -455,8 +454,7 @@ impl FromIterator<char> for str {
 impl FromIterator<str> for str {
     /// Concatenates the strings.
     #[inline]
-    fn from_iter<I: IntoIterator<Item = str>>(iter: I) -> str {
-        let parts: [str] = iter.into_iter().collect();
+    fn from_list(parts: [str]) -> str {
         unsafe { erlang::iolist_to_binary(parts).cast_unchecked() }
     }
 }
@@ -510,8 +508,7 @@ impl PartialEq<str> for Grapheme {
 impl FromIterator<Grapheme> for str {
     /// Concatenates the graphemes.
     #[inline]
-    fn from_iter<I: IntoIterator<Item = Grapheme>>(iter: I) -> str {
-        let parts: [Grapheme] = iter.into_iter().collect();
+    fn from_list(parts: [Grapheme]) -> str {
         unsafe { erlang::iolist_to_binary(parts).cast_unchecked() }
     }
 }

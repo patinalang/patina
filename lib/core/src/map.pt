@@ -126,8 +126,7 @@ impl<K, V> FromIterator<(K, V)> for #{K => V} {
     /// Builds a map from `(key, value)` entries. A later entry overwrites an earlier one with the
     /// same key.
     #[inline]
-    fn from_iter<I: IntoIterator<Item = (K, V)>>(iter: I) -> #{K => V} {
-        let entries: [(K, V)] = iter.into_iter().collect();
+    fn from_list(entries: [(K, V)]) -> #{K => V} {
         unsafe { maps::from_list(entries).cast_unchecked() }
     }
 }

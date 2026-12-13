@@ -1,4 +1,5 @@
 use pkg::convert::From;
+use pkg::iter::{FromIterator, IntoIterator};
 use pkg::option::Option::{self, None, Some};
 use pkg::{ControlFlow, FromResidual, Try, panic};
 
@@ -36,6 +37,23 @@ impl<T, E, F: From<E>> FromResidual<Result<!, E>> for Result<T, F> {
     fn from_residual(residual: Result<!, E>) -> Result<T, F> {
         let Err(e) = residual;
         Err(F::from(e))
+    }
+}
+
+impl<A, E, V: FromIterator<A>> FromIterator<Result<A, E>> for Result<V, E> {
+    /// Collects the `Ok` values into `V`, or returns the first `Err`.
+    #[inline]
+    fn from_iter<I: IntoIterator<Item = Result<A, E>>>(iter: I) -> Result<V, E> {
+        let mut acc = [];
+        for item in iter {
+            acc = [item?, ..acc];
+        }
+        Ok(V::from_list(acc.reverse()))
+    }
+
+    #[inline]
+    fn from_list(list: [Result<A, E>]) -> Result<V, E> {
+        Self::from_iter(list)
     }
 }
 

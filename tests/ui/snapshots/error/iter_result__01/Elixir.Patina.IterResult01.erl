@@ -119,7 +119,7 @@ main() ->
     _strings@0_0 = [<<"tofu"/utf8>>,
                     <<"93"/utf8>>,
                     <<"18"/utf8>>],
-    _numbers@39_0 = begin
+    _numbers@40_0 = begin
                         _self@10_0 = begin
                                          _self@3_0 = begin
                                                          _self@1_0 =
@@ -150,16 +150,19 @@ main() ->
                                          _self@13_0 = _iter@11_0, _self@13_0
                                      end,
                         _acc@12_1 = 'main$patina_loop_0'(_iter@14_0, _acc@12_0),
-                        _self@38_0 = _acc@12_1,
-                        lists:reverse(_self@38_0)
+                        _list@39_0 = begin
+                                         _self@38_0 = _acc@12_1,
+                                         lists:reverse(_self@38_0)
+                                     end,
+                        _list@39_0
                     end,
     io:put_chars(begin
-                     _element@41_0 = begin
-                                         _element@40_0 = io_lib:format("~ktp",
-                                                                       [_numbers@39_0]),
-                                         [<<"Results: "/utf8>>, _element@40_0]
+                     _element@42_0 = begin
+                                         _element@41_0 = io_lib:format("~ktp",
+                                                                       [_numbers@40_0]),
+                                         [<<"Results: "/utf8>>, _element@41_0]
                                      end,
-                     [_element@41_0]
+                     [_element@42_0]
                  end),
     io:nl(),
     {}.

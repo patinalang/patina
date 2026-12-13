@@ -108,10 +108,23 @@ impl<I: Iterator> Iterator for Intersperse<I> {
 }
 
 /// A type that can be built from the items of an iterator.
-///
-/// Used by [`Iterator::collect`].
 pub trait FromIterator<A> {
-    fn from_iter<I: IntoIterator<Item = A>>(iter: I) -> Self;
+    /// Construct `A` from this iterator.
+    ///
+    /// Used by the default implementation of [`Iterator::collect`].
+    #[inline]
+    fn from_iter<I: IntoIterator<Item = A>>(iter: I) -> Self {
+        let mut acc = [];
+        for item in iter {
+            acc = [item, ..acc];
+        }
+        Self::from_list(acc.reverse())
+    }
+
+    /// Builds the value from a list of its items.
+    ///
+    /// Used by the default implementation of [`from_iter`].
+    fn from_list(list: [A]) -> Self;
 }
 
 /// A value that can be turned into an iterator.

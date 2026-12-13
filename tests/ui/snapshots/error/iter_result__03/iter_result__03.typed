@@ -15,13 +15,13 @@ fn main() ({
                     {closure@tests/ui/src/error/iter_result__03.pt:8:14: 8:17}))
                 as
                 core::iter::Map<core::list::Elements<str>, core::result::Result<int, core::int::ParseIntError>>).collect()
-            as core::result::Result<[{type error}], {type error}>);
+            as core::result::Result<[int], core::int::ParseIntError>);
     ({
         ((io::put_chars as
                 fn(term) -> term)(([([("Results: " as str),
                             ((::core::patina_fmt::debug as
                                     fn(term) -> term)((numbers as
-                                    core::result::Result<[{type error}], {type error}>)) as
+                                    core::result::Result<[int], core::int::ParseIntError>)) as
                                 term)] as [term])] as [[term]])) as term);
         ((io::nl as fn() -> term)() as term);
     } as ());
