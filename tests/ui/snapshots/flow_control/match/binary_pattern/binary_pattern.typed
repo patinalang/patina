@@ -219,18 +219,31 @@ fn split(b: bin)
     } as (bin, bin))
 } as (bin, bin))
 
-// A computation in a size doesn't look like it binds, so its locals don't need
-// one, but they can have one.
 fn split_scaled(b: bin, n: int, k: int)
     ->
         (bin,
         bin) ({
     (match (b as bin) {
-        <<payload: bin(size = ((n as int) * (k as int) as int)), rest @ ..>>
-            => (((payload as bin), (rest as bin)) as (bin, bin)),
+
+            // Pins are optional for outer locals in a computed size.
+            <<payload: bin(size = ((n as int) * (k as int) as int)), rest @
+            ..>> => (((payload as bin), (rest as bin)) as (bin, bin)),
         _ => (((b"" as bin), (b"" as bin)) as (bin, bin)),
     } as (bin, bin))
 } as (bin, bin))
+
+fn payload_with_header_length(header: bin, data: bin)
+    ->
+        bin ({
+    let <<len: int(size = (8 as int)), ..>> = (header as bin) else
+        { (return (b"" as bin) as !) };
+    (match (data as bin) {
+
+            // `len` comes from a separate pattern, so it must be pinned.
+            <<payload: bin(size = (len as int)), ..>> => (payload as bin),
+        _ => (b"" as bin),
+    } as bin)
+} as bin)
 
 fn sized_map_key(m: #{bits => int}, n: int)
     ->

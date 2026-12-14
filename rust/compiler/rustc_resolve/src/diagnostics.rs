@@ -987,6 +987,31 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
                     .dcx()
                     .create_err(errs::ForwardDeclaredGenericInConstParamTy { param, span }),
             },
+            ResolutionError::PinnedPatternBinding { binding, unpin } => {
+                self.dcx().create_err(errs::PinnedPatternBinding {
+                    span,
+                    name: binding.name,
+                    binding: binding.span,
+                    unpin,
+                })
+            }
+            ResolutionError::PatterBindingInBinSegmentSize { binding } => {
+                self.dcx().create_err(errs::PatterBindingInBinSegmentSize {
+                    span,
+                    name: binding.name,
+                    binding: binding.span,
+                })
+            }
+            ResolutionError::PatterBindingInExpr { binding } => {
+                self.dcx().create_err(errs::PatterBindingInExpr {
+                    span,
+                    name: binding.name,
+                    binding: binding.span,
+                })
+            }
+            ResolutionError::UnpinnedLocalInBinSegmentSize { name } => {
+                self.dcx().create_err(errs::UnpinnedLocalInBinSegmentSize { span, name })
+            }
             ResolutionError::ParamInTyOfConstParam { name } => {
                 self.dcx().create_err(errs::ParamInTyOfConstParam { span, name })
             }

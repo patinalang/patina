@@ -111,16 +111,6 @@ fn loop_rebound_pin(target: int)
     } as int)
 } as int)
 
-fn sibling_shadow_pin(first: int, second: int, outer: int)
-    ->
-        int ({
-    let a = (outer as int);
-    (match (((first as int), (second as int)) as (int, int)) {
-        (a, ^a) => (a as int),
-        _ => (-(1 as int) as int),
-    } as int)
-} as int)
-
 fn guarded_pin(value: int, expected: int, enabled: bool)
     ->
         bool ({

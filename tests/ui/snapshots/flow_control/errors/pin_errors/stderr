@@ -1,14 +1,23 @@
+error: cannot pin `a` because it is bound in the same pattern
+  --> tests/ui/src/flow_control/errors/pin_errors.pt:12:14
+   |
+LL |         (a, ^a) => a,
+   |          -   ^
+   |          |
+   |          `a` is bound here
+   |
+   = note: only variables from outside the pattern can be pinned
+help: use the pattern's binding directly
+   |
+LL -         (a, ^a) => a,
+LL +         (a, a) => a,
+   |
+
 error[E0425]: cannot find value `nosuch` in this scope
   --> tests/ui/src/flow_control/errors/pin_errors.pt:5:10
    |
 LL |         ^nosuch => true,
    |          ^^^^^^ not found in this scope
-
-error[E0425]: cannot find value `a` in this scope
-  --> tests/ui/src/flow_control/errors/pin_errors.pt:12:14
-   |
-LL |         (a, ^a) => a,
-   |              ^ not found in this scope
 
 error: cannot pin `EXPECTED`: expected a local variable, found constant
   --> tests/ui/src/flow_control/errors/pin_errors.pt:19:10

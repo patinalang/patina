@@ -3166,7 +3166,6 @@ Ident
 Colon
 Ident
 OpenParen
-Caret
 Ident
 CloseParen
 Gt

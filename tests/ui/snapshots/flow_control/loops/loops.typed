@@ -581,7 +581,7 @@ fn loop_in_closure_reads_captures(start: int, limit: int, offset: int)
             as int)) as int)
 } as int)
 
-fn binary_size_pins_segment_in_loop(data: bin, add: int)
+fn binary_size_uses_segment_in_loop(data: bin, add: int)
     ->
         int ({
     let mut total = (0 as int);

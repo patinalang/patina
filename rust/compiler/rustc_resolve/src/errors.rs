@@ -355,6 +355,63 @@ pub(crate) struct ForwardDeclaredGenericParam {
 }
 
 #[derive(Diagnostic)]
+#[diag("cannot pin `{$name}` because it is bound in the same pattern")]
+#[note("only variables from outside the pattern can be pinned")]
+pub(crate) struct PinnedPatternBinding {
+    #[primary_span]
+    pub(crate) span: Span,
+    #[label("`{$name}` is bound here")]
+    pub(crate) binding: Span,
+    pub(crate) name: Symbol,
+    #[suggestion(
+        "use the pattern's binding directly",
+        code = "",
+        applicability = "maybe-incorrect",
+        style = "verbose"
+    )]
+    pub(crate) unpin: Option<Span>,
+}
+
+#[derive(Diagnostic)]
+#[diag("binary pattern segment size expression cannot reference `{$name}`")]
+#[note(
+    "a segment size can use variables from outside the pattern or from earlier segments of the same binary"
+)]
+pub(crate) struct PatterBindingInBinSegmentSize {
+    #[primary_span]
+    pub(crate) span: Span,
+    #[label("`{$name}` is bound here")]
+    pub(crate) binding: Span,
+    pub(crate) name: Symbol,
+}
+
+#[derive(Diagnostic)]
+#[diag("this expression cannot use `{$name}` because it is bound in the same pattern")]
+#[note("this expression is evaluated before matching the enclosing pattern")]
+pub(crate) struct PatterBindingInExpr {
+    #[primary_span]
+    pub(crate) span: Span,
+    #[label("`{$name}` is bound here")]
+    pub(crate) binding: Span,
+    pub(crate) name: Symbol,
+}
+
+#[derive(Diagnostic)]
+#[diag("local variable `{$name}` in a binary segment size must be pinned")]
+#[note("a binary segment size expression never introduces a new binding")]
+pub(crate) struct UnpinnedLocalInBinSegmentSize {
+    #[primary_span]
+    #[suggestion(
+        "pin the variable",
+        code = "^{name}",
+        applicability = "machine-applicable",
+        style = "verbose"
+    )]
+    pub(crate) span: Span,
+    pub(crate) name: Symbol,
+}
+
+#[derive(Diagnostic)]
 #[diag("const parameter types cannot reference parameters before they are declared")]
 pub(crate) struct ForwardDeclaredGenericInConstParamTy {
     #[primary_span]

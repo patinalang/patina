@@ -233,6 +233,29 @@ pub(crate) enum RibKind<'ra> {
     /// We are inside a `sym` inline assembly operand. Can only refer to
     /// globals.
     InlineAsmSym,
+
+    /// We are inside a pattern. Outside variables can only be referenced
+    /// via a `^pin`, while bindings in this rib must be referenced without a `^pin`.
+    /// Inner expressions can't reference the pattern bindings at all.
+    Pattern,
+
+    /// We are inside a map key in a pattern. These are expressions, so they can only
+    /// reference outside variables (via a `^pin`) and can't reference bindings
+    /// of the pattern itself.
+    MapPatternKey,
+
+    /// We are inside a binary pattern. Outside variables can only be referenced
+    /// via a `^pin`, while bindings in this rib must be referenced without a `^pin`.
+    /// Inner (size) expressions can reference previous bindings of this binary pattern.
+    /// `bare` says whether the size is directly a literal/const/variable, or whether it's
+    /// a more complex expression, because we currently have a rule that variables inside
+    /// these more complex expressions don't have to be pinned (to be removed).
+    SegmentSize { bare: bool },
+
+    /// We are inside a pin. We can only reference variables from outside the pattern,
+    /// and we mustn't pin them.
+    /// Holds the span of the entire pin, with the identifier, e.g. `^var`.
+    Pin(Span),
 }
 
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
@@ -252,7 +275,11 @@ impl RibKind<'_> {
             | RibKind::ConstantItem(..)
             | RibKind::Module(_)
             | RibKind::MacroDefinition(_)
-            | RibKind::InlineAsmSym => false,
+            | RibKind::InlineAsmSym
+            | RibKind::Pattern
+            | RibKind::MapPatternKey
+            | RibKind::SegmentSize { .. }
+            | RibKind::Pin(_) => false,
             RibKind::ConstParamTy
             | RibKind::AssocItem
             | RibKind::Item(..)
@@ -858,11 +885,43 @@ impl<'ast, 'ra, 'tcx> Visitor<'ast> for LateResolutionVisitor<'_, 'ast, 'ra, 'tc
         if let PatKind::Guard(subpat, _) = &p.kind {
             // We walk the guard expression in `resolve_pattern_inner`. Don't resolve it twice.
             self.visit_pat(subpat);
+        } else if let PatKind::Pin(operand) = &p.kind {
+            self.with_rib(ValueNS, RibKind::Pin(p.span), |this| this.visit_expr(operand));
+        } else if let PatKind::Map(fields, _) = &p.kind {
+            for field in fields {
+                self.with_rib(ValueNS, RibKind::MapPatternKey, |this| this.visit_expr(&field.key));
+                self.visit_pat(&field.pat);
+            }
         } else if let PatKind::BinaryPattern(segments) = &p.kind {
-            // Segment sizes can use bindings of earlier segments, so we resolve them in
-            // `resolve_pattern_inner`, once those bindings are known.
+            // Segment sizes can use bindings of earlier segments.
+            let mut earlier_bindings = FxIndexMap::default();
             for segment in segments {
+                if let PatBinarySegmentKind::Spec(spec) = &segment.kind {
+                    for arg in &spec.args {
+                        let (BinarySegmentArgKind::Size(expr) | BinarySegmentArgKind::Unit(expr)) =
+                            &arg.kind
+                        else {
+                            continue;
+                        };
+
+                        let bare = matches!(arg.kind, BinarySegmentArgKind::Size(_))
+                            && matches!(expr.peel_parens().kind, ExprKind::Path(None, _));
+                        let kind = RibKind::SegmentSize { bare };
+
+                        self.with_rib(ValueNS, kind, |this| {
+                            swap(this.innermost_rib_bindings(ValueNS), &mut earlier_bindings);
+                            this.resolve_expr(expr, None);
+                            swap(this.innermost_rib_bindings(ValueNS), &mut earlier_bindings);
+                        });
+                    }
+                }
                 self.visit_pat(&segment.pat);
+                if let PatKind::Ident(_, ident, _) = segment.pat.kind
+                    && let Some(res @ Res::Local(_)) =
+                        self.r.partial_res_map.get(&segment.pat.id).and_then(|res| res.full_res())
+                {
+                    earlier_bindings.insert(ident.normalize_to_macro_rules(), res);
+                }
             }
         } else {
             visit::walk_pat(self, p);
@@ -4168,13 +4227,20 @@ impl<'a, 'ast, 'ra, 'tcx> LateResolutionVisitor<'a, 'ast, 'ra, 'tcx> {
         pat_src: PatternSource,
         bindings: &mut PatternBindings,
     ) {
-        // We walk the pattern before declaring the pattern's inner bindings,
-        // so that we avoid resolving a literal expression to a binding defined
-        // by the pattern.
-        // NB: `Self::visit_pat` must be used rather than `visit::walk_pat` to avoid resolving guard
-        // patterns' guard expressions multiple times (#141265).
-        self.visit_pat(pat);
         self.resolve_pattern_inner(pat, pat_src, bindings);
+        // We walk the pattern after declaring the pattern's inner bindings,
+        // so that we resolve literal expressions to bindings defined
+        // by the pattern. This is exactly reverse from what rustc does,
+        // instead being what Erlang does.
+        let pattern_bindings =
+            bindings.iter().flat_map(|(_, bound)| bound.keys()).map(|&ident| (ident, Res::Err));
+        let pattern_bindings = pattern_bindings.collect();
+        self.with_rib(ValueNS, RibKind::Pattern, |this| {
+            *this.innermost_rib_bindings(ValueNS) = pattern_bindings;
+            // NB: `Self::visit_pat` must be used rather than `visit::walk_pat` to avoid resolving
+            // guard patterns' guard expressions multiple times (#141265).
+            this.visit_pat(pat);
+        });
         // This has to happen *after* we determine which pat_idents are variants:
         self.check_consistent_bindings(pat);
     }
@@ -4284,37 +4350,6 @@ impl<'a, 'ast, 'ra, 'tcx> LateResolutionVisitor<'a, 'ast, 'ra, 'tcx> {
                     // from `subpat_bindings`, we can introduce a fresh rib for the guard.
                     bindings.last_mut().unwrap().1.extend(subpat_bindings);
                     // Prevent visiting `subpat` as we've already done so above.
-                    return false;
-                }
-                PatKind::BinaryPattern(ref segments) => {
-                    // Collect the bindings of this binary pattern's segments on their own.
-                    bindings.push((PatBoundCtx::Product, Default::default()));
-                    for segment in segments {
-                        // A segment's size can use the bindings of earlier segments, but none
-                        // from the surrounding pattern, nor its own binding.
-                        if let ast::PatBinarySegmentKind::Spec(spec) = &segment.kind {
-                            let earlier_bindings = bindings.last().unwrap().1.clone();
-                            self.with_rib(ValueNS, RibKind::Normal, |this| {
-                                *this.innermost_rib_bindings(ValueNS) = earlier_bindings;
-                                for arg in &spec.args {
-                                    match &arg.kind {
-                                        ast::BinarySegmentArgKind::Size(expr)
-                                        | ast::BinarySegmentArgKind::Unit(expr) => {
-                                            this.resolve_expr(expr, None)
-                                        }
-                                        ast::BinarySegmentArgKind::Flag(_) => {}
-                                    }
-                                }
-                            });
-                        }
-                        let binding_ctx_stack_len = bindings.len();
-                        self.resolve_pattern_inner(&segment.pat, pat_src, bindings);
-                        assert_eq!(bindings.len(), binding_ctx_stack_len);
-                    }
-                    // Propagate the segments' bindings upwards.
-                    let segment_bindings = bindings.pop().unwrap().1;
-                    bindings.last_mut().unwrap().1.extend(segment_bindings);
-                    // Prevent visiting the segments as we've already done so above.
                     return false;
                 }
                 _ => {}
@@ -5349,6 +5384,11 @@ impl<'a, 'ast, 'ra, 'tcx> LateResolutionVisitor<'a, 'ast, 'ra, 'tcx> {
                 self.resolve_expr(start, Some(expr));
                 self.resolve_expr(end, Some(expr));
                 self.diag_metadata.in_range = None;
+            }
+            ExprKind::Pin(_) => {
+                self.with_rib(ValueNS, RibKind::Pin(expr.span), |this| {
+                    visit::walk_expr(this, expr)
+                });
             }
             _ => {
                 visit::walk_expr(self, expr);

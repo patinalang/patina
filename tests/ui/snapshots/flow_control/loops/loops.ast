@@ -380,10 +380,10 @@ pub fn loop_in_closure_reads_captures(start: int, limit: int, offset: int)
     run(start)
 }
 
-pub fn binary_size_pins_segment_in_loop(data: bin, add: int) -> int {
+pub fn binary_size_uses_segment_in_loop(data: bin, add: int) -> int {
     let mut total = 0;
     loop {
-        if let <<n: int(size = 8), _bytes: bin(size = ^n)>> = data {
+        if let <<n: int(size = 8), _bytes: bin(size = n)>> = data {
             total += n + add;
         }
         break;

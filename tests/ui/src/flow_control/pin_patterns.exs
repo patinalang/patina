@@ -34,11 +34,6 @@ defmodule PinPatternsTest do
     assert PinPatterns.loop_rebound_pin(4) == 4
   end
 
-  test "a sibling binding does not shadow the outer pin operand" do
-    assert PinPatterns.sibling_shadow_pin(10, 7, 7) == 10
-    assert PinPatterns.sibling_shadow_pin(10, 8, 7) == -1
-  end
-
   test "pins work with guards and pat macro fragments" do
     assert PinPatterns.guarded_pin(7, 7, true)
     refute PinPatterns.guarded_pin(7, 7, false)

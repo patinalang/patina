@@ -159,8 +159,8 @@ defmodule LoopsTest do
   end
 
   test "a binary size can read a binding from an earlier segment inside a loop" do
-    assert Loops.binary_size_pins_segment_in_loop(<<2, 42, 43>>, 10) == 12
-    assert Loops.binary_size_pins_segment_in_loop(<<2, 42>>, 10) == 0
+    assert Loops.binary_size_uses_segment_in_loop(<<2, 42, 43>>, 10) == 12
+    assert Loops.binary_size_uses_segment_in_loop(<<2, 42>>, 10) == 0
   end
 
   test "a pin is enough to keep the value returned by a loop exit live" do

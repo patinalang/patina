@@ -130,18 +130,28 @@ pub fn term_rest(t: term) -> bits {
 
 pub fn split(b: bin) -> (bin, bin) {
     match b {
-        <<len: int(size = 8), payload: bin(size = ^len), rest @ ..>> =>
+        <<len: int(size = 8), payload: bin(size = len), rest @ ..>> =>
             (payload, rest),
         _ => (b"", b""),
     }
 }
 
-// A computation in a size doesn't look like it binds, so its locals don't need
-// one, but they can have one.
 pub fn split_scaled(b: bin, n: int, k: int) -> (bin, bin) {
     match b {
-        <<payload: bin(size = n * ^k), rest @ ..>> => (payload, rest),
+
+            // Pins are optional for outer locals in a computed size.
+            <<payload: bin(size = n * ^k), rest @ ..>> => (payload, rest),
         _ => (b"", b""),
+    }
+}
+
+pub fn payload_with_header_length(header: bin, data: bin) -> bin {
+    let <<len: int(size = 8), ..>> = header else { return b"" };
+    match data {
+
+            // `len` comes from a separate pattern, so it must be pinned.
+            <<payload: bin(size = ^len), ..>> => payload,
+        _ => b"",
     }
 }
 

@@ -36,7 +36,7 @@
          unreachable_read_after_break/1,
          break_outer_through_after/3,
          loop_in_closure_reads_captures/3,
-         binary_size_pins_segment_in_loop/2,
+         binary_size_uses_segment_in_loop/2,
          pin_reassigned_var_after_loop/2]).
 
 '__info__'(functions) ->
@@ -1172,7 +1172,7 @@ loop_in_closure_reads_captures(_start@0_0, _limit@1_0,
                end,
     _run@9_0(_start@0_0).
 
-'binary_size_pins_segment_in_loop$patina_loop_0'(_total@2_0,
+'binary_size_uses_segment_in_loop$patina_loop_0'(_total@2_0,
                                                  _data@0_0, _add@1_0) ->
     case [] of
         {'$patina_label_0', _total@2_2} -> _total@2_2;
@@ -1188,15 +1188,15 @@ loop_in_closure_reads_captures(_start@0_0, _limit@1_0,
             end,
             '$patina_marker':jump('$patina_label_0', _total@2_1),
             [],
-            'binary_size_pins_segment_in_loop$patina_loop_0'(_total@2_1,
+            'binary_size_uses_segment_in_loop$patina_loop_0'(_total@2_1,
                                                              _data@0_0,
                                                              _add@1_0)
     end.
 
-binary_size_pins_segment_in_loop(_data@0_0, _add@1_0) ->
+binary_size_uses_segment_in_loop(_data@0_0, _add@1_0) ->
     _total@2_0 = 0,
     _total@2_1 =
-        'binary_size_pins_segment_in_loop$patina_loop_0'(_total@2_0,
+        'binary_size_uses_segment_in_loop$patina_loop_0'(_total@2_0,
                                                          _data@0_0,
                                                          _add@1_0),
     _total@2_1.

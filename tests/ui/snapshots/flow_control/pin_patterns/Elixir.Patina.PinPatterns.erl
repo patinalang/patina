@@ -19,7 +19,6 @@
          closure_pin/2,
          mutable_closure_pin/2,
          loop_rebound_pin/1,
-         sibling_shadow_pin/3,
          guarded_pin/3,
          macro_pin/2]).
 
@@ -170,14 +169,6 @@ loop_rebound_pin(_target@0_0) ->
         'loop_rebound_pin$patina_loop_0'(_expected@1_0,
                                          _target@0_0),
     _jump_value@4_0.
-
-sibling_shadow_pin(_first@0_0, _second@1_0,
-                   _outer@2_0) ->
-    _a@3_0 = _outer@2_0,
-    case {_first@0_0, _second@1_0} of
-        {_a@4_0, _a@3_0} -> _a@4_0;
-        _ -> -1
-    end.
 
 guarded_pin(_value@0_0, _expected@1_0, _enabled@2_0) ->
     case _value@0_0 of

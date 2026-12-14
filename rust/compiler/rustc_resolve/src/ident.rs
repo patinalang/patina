@@ -1388,7 +1388,6 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
 
         false
     }
-
     /// Validate a local resolution (from ribs).
     #[instrument(level = "debug", skip(self, all_ribs))]
     fn validate_res_from_ribs(
@@ -1419,6 +1418,16 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
             return Res::Err;
         }
 
+        if let Some(span) = finalize {
+            self.validate_pattern_res(
+                all_ribs[rib_index].kind,
+                ribs,
+                original_rib_ident_def,
+                res,
+                span,
+            );
+        }
+
         match res {
             Res::Local(_) => {
                 use ResolutionError::*;
@@ -1431,7 +1440,11 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
                         | RibKind::FnOrCoroutine
                         | RibKind::Module(..)
                         | RibKind::MacroDefinition(..)
-                        | RibKind::ForwardGenericParamBan(_) => {
+                        | RibKind::ForwardGenericParamBan(_)
+                        | RibKind::Pattern
+                        | RibKind::MapPatternKey
+                        | RibKind::SegmentSize { .. }
+                        | RibKind::Pin(_) => {
                             // Nothing to do. Continue.
                         }
                         RibKind::Item(..) | RibKind::AssocItem => {
@@ -1524,7 +1537,11 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
                         | RibKind::MacroDefinition(..)
                         | RibKind::InlineAsmSym
                         | RibKind::AssocItem
-                        | RibKind::ForwardGenericParamBan(_) => {
+                        | RibKind::ForwardGenericParamBan(_)
+                        | RibKind::Pattern
+                        | RibKind::MapPatternKey
+                        | RibKind::SegmentSize { .. }
+                        | RibKind::Pin(_) => {
                             // Nothing to do. Continue.
                             continue;
                         }
@@ -1621,7 +1638,11 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
                         | RibKind::MacroDefinition(..)
                         | RibKind::InlineAsmSym
                         | RibKind::AssocItem
-                        | RibKind::ForwardGenericParamBan(_) => continue,
+                        | RibKind::ForwardGenericParamBan(_)
+                        | RibKind::Pattern
+                        | RibKind::MapPatternKey
+                        | RibKind::SegmentSize { .. }
+                        | RibKind::Pin(_) => continue,
 
                         RibKind::ConstParamTy => {
                             if !self.tcx.features().generic_const_parameter_types() {
@@ -1709,6 +1730,50 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
         }
 
         res
+    }
+
+    /// Validates a name used in a pattern, found in the rib `found_in` past the ribs `crossed`.
+    fn validate_pattern_res(
+        &mut self,
+        found_in: RibKind<'ra>,
+        crossed: &[Rib<'ra>],
+        binding: Ident,
+        res: Res,
+        span: Span,
+    ) {
+        let pinned = crossed.iter().any(|rib| matches!(rib.kind, RibKind::Pin(_)));
+
+        let error = if pinned {
+            match found_in {
+                RibKind::Pattern | RibKind::SegmentSize { .. } => {
+                    // Suggest removing `^` for code like `(x, ^x)` or `<<n, b: bin(^n)>>`.
+                    let unpin = match crossed[0].kind {
+                        RibKind::Pin(pin) => Some(pin.until(span)),
+                        _ => None,
+                    };
+                    ResolutionError::PinnedPatternBinding { binding, unpin }
+                }
+                _ => return,
+            }
+        } else {
+            let in_size = crossed.iter().any(|rib| matches!(rib.kind, RibKind::SegmentSize { .. }));
+            let bare_size =
+                crossed.iter().any(|rib| matches!(rib.kind, RibKind::SegmentSize { bare: true }));
+
+            match found_in {
+                RibKind::SegmentSize { .. } => return,
+                RibKind::Pattern if in_size => {
+                    ResolutionError::PatterBindingInBinSegmentSize { binding }
+                }
+                RibKind::Pattern => ResolutionError::PatterBindingInExpr { binding },
+                _ if matches!(res, Res::Local(_)) && bare_size => {
+                    ResolutionError::UnpinnedLocalInBinSegmentSize { name: binding.name }
+                }
+                _ => return,
+            }
+        };
+
+        self.report_error(span, error);
     }
 
     #[instrument(level = "debug", skip(self))]

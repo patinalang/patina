@@ -58,8 +58,7 @@ impl<'v> rustc_ast::visit::Visitor<'v> for WillCreateDefIdsVisitor {
 }
 
 impl<'hir> LoweringContext<'_, 'hir> {
-    /// Lowers the type of a binary segment, e.g. `int(size = n, little)`. In a pattern, the size's
-    /// locals must be pinned, e.g. `int(size = ^n)`.
+    /// Lowers the type of a binary segment, e.g. `int(size = n, little)`.
     pub(crate) fn lower_binary_segment_spec(
         &mut self,
         spec: &ast::BinarySegmentSpec,
@@ -67,9 +66,6 @@ impl<'hir> LoweringContext<'_, 'hir> {
         let args = self.arena.alloc_from_iter(spec.args.iter().map(|arg| {
             let kind = match &arg.kind {
                 ast::BinarySegmentArgKind::Size(expr) => {
-                    if self.in_pattern {
-                        self.check_binary_segment_size_pins(expr);
-                    }
                     hir::BinarySegmentArgKind::Size(self.lower_expr(expr))
                 }
                 ast::BinarySegmentArgKind::Unit(expr) => {

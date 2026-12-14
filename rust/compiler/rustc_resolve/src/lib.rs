@@ -299,6 +299,16 @@ enum ResolutionError<'ra> {
     },
     /// Error E0128: generic parameters with a default cannot use forward-declared identifiers.
     ForwardDeclaredGenericParam(Symbol, ForwardGenericParamBanReason),
+    /// A pin of a binding of the same pattern, e.g. `(x, ^x)`
+    PinnedPatternBinding { binding: Ident, unpin: Option<Span> },
+    /// A binding of the same pattern in a binary segment size (other than an earlier segment's),
+    /// e.g. `(x, <<y: int(x)>>)`. Only earlier segments may be referenced unpinned in size expr.
+    PatterBindingInBinSegmentSize { binding: Ident },
+    /// A binding of the same pattern, used in an expression within the pattern, like
+    /// `#{ x => x }` (the key is an expression, not a pattern).
+    PatterBindingInExpr { binding: Ident },
+    /// An unpinned local from outside the pattern in a binary segment size.
+    UnpinnedLocalInBinSegmentSize { name: Symbol },
     // FIXME(generic_const_parameter_types): This should give custom output specifying it's only
     // problematic to use *forward declared* parameters when the feature is enabled.
     /// ERROR E0770: the type of const parameters must not depend on other generic parameters.

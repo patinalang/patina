@@ -32,6 +32,7 @@
          term_rest/1,
          split/1,
          split_scaled/3,
+         payload_with_header_length/2,
          sized_map_key/2,
          rotate/1,
          has_magic/1,
@@ -181,6 +182,29 @@ split_scaled(_b@0_0, _n@1_0, _k@2_0) ->
           _rest@4_0/binary>> ->
             {_payload@3_0, _rest@4_0};
         _ -> {<<>>, <<>>}
+    end.
+
+payload_with_header_length(_header@0_0, _data@1_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@5_0} -> _jump_value@5_0;
+        _ ->
+            _len@2_0 = {},
+            case _header@0_0 of
+                <<_len@2_1:8/integer, _/binary>> -> {};
+                _ ->
+                    _branch_value@3_0 = begin
+                                            '$patina_marker':jump('$patina_label_0',
+                                                                  <<>>),
+                                            []
+                                        end,
+                    _len@2_1 = _len@2_0,
+                    _branch_value@3_0
+            end,
+            case _data@1_0 of
+                <<_payload@4_0:_len@2_1/binary, _/binary>> ->
+                    _payload@4_0;
+                _ -> <<>>
+            end
     end.
 
 sized_map_key(_m@0_0, _n@1_0) ->
