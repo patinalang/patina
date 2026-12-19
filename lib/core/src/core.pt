@@ -70,8 +70,10 @@ pub mod str;
 mod util;
 
 extern mod erlang;
+#[allow(unused_imports, reason = "used in pub macros")]
 extern mod io;
 pub extern mod patina_fmt;
+#[allow(unused_imports, reason = "used in pub macros")]
 extern mod unicode;
 
 #[rustc_builtin_macro]
