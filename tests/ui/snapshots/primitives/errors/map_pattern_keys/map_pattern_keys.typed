@@ -10,7 +10,7 @@ fn unpinned_local(map: #{str => int}, key: str)
     ->
         int ({
     (match (map as #{str => int}) {
-        #{((/*ERROR*/) as {type error}) => value, ..} => (value as int),
+        #{(key as str) => value, ..} => (value as int),
         _ => (-(1 as int) as int),
     } as int)
 } as int)
@@ -19,7 +19,8 @@ fn nested_local(map: #{(int, str) => int}, key: str)
     ->
         int ({
     (match (map as #{(int, str) => int}) {
-        #{((/*ERROR*/) as {type error}) => value, ..} => (value as int),
+        #{(((1 as int), (key as str)) as (int, str)) => value, ..} =>
+            (value as int),
         _ => (-(1 as int) as int),
     } as int)
 } as int)
@@ -28,7 +29,8 @@ fn local_in_map(map: #{#{int => str} => int}, key: str)
     ->
         int ({
     (match (map as #{#{int => str} => int}) {
-        #{((/*ERROR*/) as {type error}) => value, ..} => (value as int),
+        #{(#{(1 as int) => (key as str)} as #{int => str}) => value, ..} =>
+            (value as int),
         _ => (-(1 as int) as int),
     } as int)
 } as int)
@@ -137,7 +139,7 @@ fn unpinned_field(map: #{str => int}, key: Key)
     ->
         int ({
     (match (map as #{str => int}) {
-        #{((/*ERROR*/) as {type error}) => value, ..} => (value as int),
+        #{((key as Key).name as str) => value, ..} => (value as int),
         _ => (-(1 as int) as int),
     } as int)
 } as int)

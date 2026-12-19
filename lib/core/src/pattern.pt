@@ -265,7 +265,7 @@ impl ReversePattern for str {
     #[inline]
     fn find_suffix_of(self, subject: str) -> Option<str> {
         let suffix = self;
-        if let <<_: bin(subject.len() - suffix.len()), ^suffix>> = subject {
+        if let <<_: bin(^subject.len() - ^suffix.len()), ^suffix>> = subject {
             Some(self)
         } else {
             None
@@ -291,7 +291,7 @@ impl ReversePattern for [str] {
             if let Some(prev) = longest_suffix && prev.len() >= suffix.len() {
                 continue;
             }
-            if let <<_: bin(subject.len() - suffix.len()), ^suffix>> = subject {
+            if let <<_: bin(^subject.len() - ^suffix.len()), ^suffix>> = subject {
                 longest_suffix = Some(suffix);
             }
         }

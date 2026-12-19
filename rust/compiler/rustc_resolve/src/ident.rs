@@ -1443,7 +1443,7 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
                         | RibKind::ForwardGenericParamBan(_)
                         | RibKind::Pattern
                         | RibKind::MapPatternKey
-                        | RibKind::SegmentSize { .. }
+                        | RibKind::SegmentSize
                         | RibKind::Pin(_) => {
                             // Nothing to do. Continue.
                         }
@@ -1540,7 +1540,7 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
                         | RibKind::ForwardGenericParamBan(_)
                         | RibKind::Pattern
                         | RibKind::MapPatternKey
-                        | RibKind::SegmentSize { .. }
+                        | RibKind::SegmentSize
                         | RibKind::Pin(_) => {
                             // Nothing to do. Continue.
                             continue;
@@ -1641,7 +1641,7 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
                         | RibKind::ForwardGenericParamBan(_)
                         | RibKind::Pattern
                         | RibKind::MapPatternKey
-                        | RibKind::SegmentSize { .. }
+                        | RibKind::SegmentSize
                         | RibKind::Pin(_) => continue,
 
                         RibKind::ConstParamTy => {
@@ -1741,36 +1741,34 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
         res: Res,
         span: Span,
     ) {
-        let pinned = crossed.iter().any(|rib| matches!(rib.kind, RibKind::Pin(_)));
+        let context = crossed.iter().rev().map(|rib| rib.kind).find(|kind| {
+            matches!(kind, RibKind::Pin(_) | RibKind::MapPatternKey | RibKind::SegmentSize)
+        });
 
-        let error = if pinned {
-            match found_in {
-                RibKind::Pattern | RibKind::SegmentSize { .. } => {
-                    // Suggest removing `^` for code like `(x, ^x)` or `<<n, b: bin(^n)>>`.
-                    let unpin = match crossed[0].kind {
-                        RibKind::Pin(pin) => Some(pin.until(span)),
-                        _ => None,
-                    };
-                    ResolutionError::PinnedPatternBinding { binding, unpin }
-                }
-                _ => return,
+        let error = match (found_in, context) {
+            (RibKind::Pattern | RibKind::SegmentSize, Some(RibKind::Pin(_))) => {
+                // Suggest removing `^` for code like `(x, ^x)` or `<<n, b: bin(^n)>>`.
+                let unpin = match crossed[0].kind {
+                    RibKind::Pin(pin) => Some(pin.until(span)),
+                    _ => None,
+                };
+                ResolutionError::PinnedPatternBinding { binding, unpin }
             }
-        } else {
-            let in_size = crossed.iter().any(|rib| matches!(rib.kind, RibKind::SegmentSize { .. }));
-            let bare_size =
-                crossed.iter().any(|rib| matches!(rib.kind, RibKind::SegmentSize { bare: true }));
-
-            match found_in {
-                RibKind::SegmentSize { .. } => return,
-                RibKind::Pattern if in_size => {
-                    ResolutionError::PatterBindingInBinSegmentSize { binding }
-                }
-                RibKind::Pattern => ResolutionError::PatterBindingInExpr { binding },
-                _ if matches!(res, Res::Local(_)) && bare_size => {
-                    ResolutionError::UnpinnedLocalInBinSegmentSize { name: binding.name }
-                }
-                _ => return,
+            (RibKind::SegmentSize, _) => return,
+            (RibKind::Pattern, Some(RibKind::SegmentSize)) => {
+                ResolutionError::PatterBindingInBinSegmentSize { binding }
             }
+            (RibKind::Pattern, _) => ResolutionError::PatterBindingInExpr { binding },
+            _ if !matches!(res, Res::Local(_)) => return,
+            (_, Some(RibKind::MapPatternKey)) => ResolutionError::UnpinnedLocalInPattern {
+                name: binding.name,
+                expr: "a map pattern key",
+            },
+            (_, Some(RibKind::SegmentSize)) => ResolutionError::UnpinnedLocalInPattern {
+                name: binding.name,
+                expr: "a binary segment size",
+            },
+            _ => return,
         };
 
         self.report_error(span, error);

@@ -1647,8 +1647,6 @@ Ident
 Whitespace
 OpenBrace
 Whitespace
-LineComment { doc_style: None }
-Whitespace
 Lt
 Lt
 Ident
@@ -1656,6 +1654,7 @@ Colon
 Whitespace
 Ident
 OpenParen
+Caret
 Ident
 Whitespace
 Star

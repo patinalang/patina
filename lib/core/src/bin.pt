@@ -61,7 +61,7 @@ impl SliceIndex<bin> for Range<int> {
     fn get(self, subject: bin) -> Option<bin> {
         let Range{ start, end } = self;
         match subject {
-            <<_: bin(^start), part: bin(end - start), ..>> => Some(part),
+            <<_: bin(^start), part: bin(^end - ^start), ..>> => Some(part),
             _ => None,
         }
     }

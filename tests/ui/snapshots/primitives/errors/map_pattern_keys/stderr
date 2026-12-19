@@ -4,7 +4,7 @@ error: local variable `key` in a map pattern key must be pinned
 LL |         #{key => value, ..} => value,
    |           ^^^
    |
-   = note: a variable in a map pattern key never binds
+   = note: a map pattern key expression never introduces a new binding
 help: pin the variable
    |
 LL |         #{^key => value, ..} => value,
@@ -16,7 +16,7 @@ error: local variable `key` in a map pattern key must be pinned
 LL |         #{(1, key) => value, ..} => value,
    |               ^^^
    |
-   = note: a variable in a map pattern key never binds
+   = note: a map pattern key expression never introduces a new binding
 help: pin the variable
    |
 LL |         #{(1, ^key) => value, ..} => value,
@@ -28,11 +28,23 @@ error: local variable `key` in a map pattern key must be pinned
 LL |         #{#{1 => key} => value, ..} => value,
    |                  ^^^
    |
-   = note: a variable in a map pattern key never binds
+   = note: a map pattern key expression never introduces a new binding
 help: pin the variable
    |
 LL |         #{#{1 => ^key} => value, ..} => value,
    |                  +
+
+error: local variable `key` in a map pattern key must be pinned
+  --> tests/ui/src/primitives/errors/map_pattern_keys.pt:109:11
+   |
+LL |         #{key.name => value, ..} => value,
+   |           ^^^
+   |
+   = note: a map pattern key expression never introduces a new binding
+help: pin the variable
+   |
+LL |         #{^key.name => value, ..} => value,
+   |           +
 
 error: cannot pin `NAME_KEY`: expected a local variable, found constant
   --> tests/ui/src/primitives/errors/map_pattern_keys.pt:30:12
@@ -143,18 +155,6 @@ help: use the variable directly
 LL -     ^value
 LL +     value
    |
-
-error: local variable `key` in a map pattern key must be pinned
-  --> tests/ui/src/primitives/errors/map_pattern_keys.pt:109:11
-   |
-LL |         #{key.name => value, ..} => value,
-   |           ^^^
-   |
-   = note: a variable in a map pattern key never binds
-help: pin the variable
-   |
-LL |         #{^key.name => value, ..} => value,
-   |           +
 
 error: aborting due to 16 previous errors
 

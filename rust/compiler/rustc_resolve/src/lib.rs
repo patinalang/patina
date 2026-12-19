@@ -309,8 +309,8 @@ enum ResolutionError<'ra> {
     /// A binding of the same pattern, used in an expression within the pattern, like
     /// `#{ x => x }` (the key is an expression, not a pattern).
     PatterBindingInExpr { binding: Ident },
-    /// An unpinned local from outside the pattern in a binary segment size.
-    UnpinnedLocalInBinSegmentSize { name: Symbol },
+    /// An unpinned local from outside the pattern in a map key or binary segment size.
+    UnpinnedLocalInPattern { name: Symbol, expr: &'static str },
     // FIXME(generic_const_parameter_types): This should give custom output specifying it's only
     // problematic to use *forward declared* parameters when the feature is enabled.
     /// ERROR E0770: the type of const parameters must not depend on other generic parameters.

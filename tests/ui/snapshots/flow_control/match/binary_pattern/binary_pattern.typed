@@ -224,10 +224,8 @@ fn split_scaled(b: bin, n: int, k: int)
         (bin,
         bin) ({
     (match (b as bin) {
-
-            // Pins are optional for outer locals in a computed size.
-            <<payload: bin(size = ((n as int) * (k as int) as int)), rest @
-            ..>> => (((payload as bin), (rest as bin)) as (bin, bin)),
+        <<payload: bin(size = ((n as int) * (k as int) as int)), rest @ ..>>
+            => (((payload as bin), (rest as bin)) as (bin, bin)),
         _ => (((b"" as bin), (b"" as bin)) as (bin, bin)),
     } as (bin, bin))
 } as (bin, bin))

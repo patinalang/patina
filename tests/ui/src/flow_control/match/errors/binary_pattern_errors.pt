@@ -54,15 +54,31 @@ fn arguments(b: bin) {
     }
 }
 
-fn unpinned_local_as_size(b: bin, m: #{bits => int}, n: int) {
+struct Header {
+    len: int,
+}
+
+fn unpinned_local_in_size(b: bin, m: #{bits => int}, n: int, header: Header) {
     match b {
         <<x: bin(n)>> => {}
         <<x: bin(size = (n))>> => {}
+        <<x: bin(n * 8)>> => {}
+        <<x: bin(header.len)>> => {}
         _ => {}
     }
     match m {
         #{<<1: int(n)>> => v, ..} => {}
+        #{<<1: int(n * 8)>> => v, ..} => {}
         _ => {}
+    }
+}
+
+impl Header {
+    fn unpinned_self(self, b: bin) {
+        match b {
+            <<x: bin(self.len)>> => {}
+            _ => {}
+        }
     }
 }
 

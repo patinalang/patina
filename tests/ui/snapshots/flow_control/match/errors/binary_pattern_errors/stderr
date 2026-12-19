@@ -1,5 +1,5 @@
 error: local variable `n` in a binary segment size must be pinned
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:59:18
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:63:18
    |
 LL |         <<x: bin(n)>> => {}
    |                  ^
@@ -11,7 +11,7 @@ LL |         <<x: bin(^n)>> => {}
    |                  +
 
 error: local variable `n` in a binary segment size must be pinned
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:60:26
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:64:26
    |
 LL |         <<x: bin(size = (n))>> => {}
    |                          ^
@@ -22,8 +22,68 @@ help: pin the variable
 LL |         <<x: bin(size = (^n))>> => {}
    |                          +
 
+error: local variable `n` in a binary segment size must be pinned
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:65:18
+   |
+LL |         <<x: bin(n * 8)>> => {}
+   |                  ^
+   |
+   = note: a binary segment size expression never introduces a new binding
+help: pin the variable
+   |
+LL |         <<x: bin(^n * 8)>> => {}
+   |                  +
+
+error: local variable `header` in a binary segment size must be pinned
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:66:18
+   |
+LL |         <<x: bin(header.len)>> => {}
+   |                  ^^^^^^
+   |
+   = note: a binary segment size expression never introduces a new binding
+help: pin the variable
+   |
+LL |         <<x: bin(^header.len)>> => {}
+   |                  +
+
+error: local variable `n` in a map pattern key must be pinned
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:70:20
+   |
+LL |         #{<<1: int(n)>> => v, ..} => {}
+   |                    ^
+   |
+   = note: a map pattern key expression never introduces a new binding
+help: pin the variable
+   |
+LL |         #{<<1: int(^n)>> => v, ..} => {}
+   |                    +
+
+error: local variable `n` in a map pattern key must be pinned
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:71:20
+   |
+LL |         #{<<1: int(n * 8)>> => v, ..} => {}
+   |                    ^
+   |
+   = note: a map pattern key expression never introduces a new binding
+help: pin the variable
+   |
+LL |         #{<<1: int(^n * 8)>> => v, ..} => {}
+   |                    +
+
+error: local variable `self` in a binary segment size must be pinned
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:79:22
+   |
+LL |             <<x: bin(self.len)>> => {}
+   |                      ^^^^
+   |
+   = note: a binary segment size expression never introduces a new binding
+help: pin the variable
+   |
+LL |             <<x: bin(^self.len)>> => {}
+   |                      +
+
 error: cannot pin `len` because it is bound in the same pattern
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:72:26
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:88:26
    |
 LL |         <<len:8, x: bin(^len), rest @ ..>> => {}
    |           ---            ^^^
@@ -38,7 +98,7 @@ LL +         <<len:8, x: bin(len), rest @ ..>> => {}
    |
 
 error: cannot pin `n` because it is bound in the same pattern
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:73:32
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:89:32
    |
 LL |         <<n:8, x: bin(size = (^n)), rest @ ..>> => {}
    |           - `n` is bound here  ^
@@ -51,7 +111,7 @@ LL +         <<n:8, x: bin(size = (n)), rest @ ..>> => {}
    |
 
 error: cannot pin `k` because it is bound in the same pattern
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:75:24
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:91:24
    |
 LL |         <<k:8, x: bin(^k * ^n), rest @ ..>> => {}
    |           -            ^
@@ -66,7 +126,7 @@ LL +         <<k:8, x: bin(k * ^n), rest @ ..>> => {}
    |
 
 error: cannot pin `x` because it is bound in the same pattern
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:82:14
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:98:14
    |
 LL |         (x, ^x) => {}
    |          -   ^
@@ -81,7 +141,7 @@ LL +         (x, x) => {}
    |
 
 error: cannot pin `n` because it is bound in the same pattern
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:84:11
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:100:11
    |
 LL |         (^n, n) => {}
    |           ^  - `n` is bound here
@@ -94,7 +154,7 @@ LL +         (n, n) => {}
    |
 
 error: cannot pin `v` because it is bound in the same pattern
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:91:12
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:107:12
    |
 LL |         #{^v => v, ..} => {}
    |            ^    - `v` is bound here
@@ -102,7 +162,7 @@ LL |         #{^v => v, ..} => {}
    = note: only variables from outside the pattern can be pinned
 
 error: this expression cannot use `v` because it is bound in the same pattern
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:92:11
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:108:11
    |
 LL |         #{v => v, ..} => {}
    |           ^    - `v` is bound here
@@ -110,17 +170,17 @@ LL |         #{v => v, ..} => {}
    = note: this expression is evaluated before matching the enclosing pattern
 
 error: binary pattern segment size expression cannot reference `len`
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:99:24
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:115:24
    |
 LL |         (len, <<x: bin(len), rest @ ..>>) => {}
    |          ---           ^^^
    |          |
    |          `len` is bound here
    |
-   = note: a segment size can use variables from outside the pattern or from earlier segments of the same binary
+   = note: a segment size can use pinned variables from outside the pattern or unpinned bindings from earlier segments of the same binary
 
 error: cannot pin `k` because it is bound in the same pattern
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:100:23
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:116:23
    |
 LL |         (k, <<x: bin(^k), rest @ ..>>) => {}
    |          -            ^
@@ -129,20 +189,8 @@ LL |         (k, <<x: bin(^k), rest @ ..>>) => {}
    |
    = note: only variables from outside the pattern can be pinned
 
-error: local variable `n` in a map pattern key must be pinned
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:64:20
-   |
-LL |         #{<<1: int(n)>> => v, ..} => {}
-   |                    ^
-   |
-   = note: a variable in a map pattern key never binds
-help: pin the variable
-   |
-LL |         #{<<1: int(^n)>> => v, ..} => {}
-   |                    +
-
 error: a variable cannot be pinned in this expression
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:121:22
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:137:22
    |
 LL |     let _ = <<1: int(^n)>>;
    |                      ^^
@@ -383,7 +431,7 @@ LL |         <<"abc": str, b"ab": bin(2)>> => {}
    = note: the size of the segment is the length of the literal
 
 error[E0308]: mismatched types
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:108:9
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:124:9
    |
 LL |     match n {
    |           - this expression has type `int`
@@ -392,13 +440,13 @@ LL |         <<x:8>> => {}
    |         ^^^^^^^ expected `int`, found `bits`
 
 error[E0308]: mismatched types
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:113:11
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:129:11
    |
 LL |         <<^n: float, 5: float(), true>> => {}
    |           ^^ expected `float`, found `int`
 
 error[E0308]: mismatched types
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:113:22
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:129:22
    |
 LL |         <<^n: float, 5: float(), true>> => {}
    |                      ^ expected `float`, found `int`
@@ -409,19 +457,19 @@ LL |         <<^n: float, 5.0: float(), true>> => {}
    |                       ++
 
 error: boolean literals can't be binary pattern segments
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:113:34
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:129:34
    |
 LL |         <<^n: float, 5: float(), true>> => {}
    |                                  ^^^^
 
 error[E0308]: mismatched types
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:119:15
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:135:15
    |
 LL |     let _ = <<b: bin>>;
    |               ^ expected `bin`, found `bits`
 
 error: a value of type `bool` can't be a binary pattern segment
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:122:15
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:138:15
    |
 LL |     let _ = <<x>>;
    |               ^
@@ -429,19 +477,19 @@ LL |     let _ = <<x>>;
    = note: binary pattern segments hold `int`, `float`, `char`, `str`, `bin` or `bits` values
 
 error[E0308]: mismatched types
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:123:15
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:139:15
    |
 LL |     let _ = <<1: bin()>>;
    |               ^ expected `bin`, found `int`
 
 error: only string literals can be encoded as `utf16` or `utf32`
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:125:36
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:141:36
    |
 LL |     let _ = <<s: str(utf8), s: str(utf16)>>;
    |                                    ^^^^^
 
 error: endianness isn't allowed on a `utf8` segment
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:126:30
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:142:30
    |
 LL |     let _ = <<"a": str(utf8, little), "a": bin(utf16)>>;
    |                              ^^^^^^
@@ -449,13 +497,13 @@ LL |     let _ = <<"a": str(utf8, little), "a": bin(utf16)>>;
    = help: endianness only applies to the `utf16` and `utf32` encodings
 
 error: `utf16` isn't allowed on a `bin` segment
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:126:48
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:142:48
    |
 LL |     let _ = <<"a": str(utf8, little), "a": bin(utf16)>>;
    |                                                ^^^^^
 
 error[E0308]: mismatched types
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:128:18
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:144:18
    |
 LL |     let _: str = <<"ł": str(utf16)>>;
    |            ---   ^^^^^^^^^^^^^^^^^^^ expected `str`, found `bin`
@@ -463,13 +511,13 @@ LL |     let _: str = <<"ł": str(utf16)>>;
    |            expected due to this
 
 error[E0308]: mismatched types
-  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:135:26
+  --> tests/ui/src/flow_control/match/errors/binary_pattern_errors.pt:151:26
    |
 LL |             let _: bin = rest;
    |                    ---   ^^^^ expected `bin`, found `bits`
    |                    |
    |                    expected due to this
 
-error: aborting due to 48 previous errors
+error: aborting due to 52 previous errors
 
 For more information about this error, try `rustc --explain E0308`.

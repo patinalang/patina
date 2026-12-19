@@ -9,7 +9,7 @@ use rustc_span::{DesugaringKind, ErrorGuaranteed, Ident, Span, Spanned, respan};
 
 use super::errors::{
     ArbitraryExpressionInPattern, ExtraDoubleDot, InvalidMapPatternKey, InvalidMapPatternKeyHelp,
-    MisplacedDoubleDot, SubTupleBinding, UnpinnedLocalInMapPatternKey,
+    MisplacedDoubleDot, SubTupleBinding,
 };
 use super::{
     AllowReturnTypeNotation, ImplTraitContext, ImplTraitPosition, LoweringContext, ParamMode,
@@ -553,6 +553,7 @@ impl<'hir> LoweringContext<'_, 'hir> {
             }
             ExprKind::Lit(_)
             | ExprKind::IncludedBytes(_)
+            | ExprKind::Path(..)
             | ExprKind::Pin(_)
             | ExprKind::Err(_)
             | ExprKind::Unary(UnOp::Neg, box Expr { kind: ExprKind::Lit(_), .. }) => {
@@ -560,16 +561,6 @@ impl<'hir> LoweringContext<'_, 'hir> {
             }
             ExprKind::Paren(inner) => return self.check_map_key(inner, ctx),
             ExprKind::Field(base, _) => return self.check_map_key(base, ctx),
-            ExprKind::Path(_, path) => {
-                if let Some(Res::Local(_)) =
-                    self.get_partial_res(expr.id).and_then(|res| res.full_res())
-                {
-                    let ident = path.segments[0].ident;
-                    let error = UnpinnedLocalInMapPatternKey { span: expr.span, ident };
-                    return Err(self.dcx().emit_err(error));
-                }
-                return Ok(());
-            }
             ExprKind::Tup(exprs) => {
                 return self.check_map_keys(exprs.iter().map(|expr| &**expr), ctx);
             }
@@ -589,20 +580,7 @@ impl<'hir> LoweringContext<'_, 'hir> {
                 );
             }
             ExprKind::BinaryPattern(segments) => {
-                // A binary segment size doesn't keep the same map key expression limits,
-                // but its locals must be pinned just like the locals elsewhere in the map key.
-                let bare_sizes = segments
-                    .iter()
-                    .flat_map(|segment| &segment.spec)
-                    .flat_map(|spec| &spec.args)
-                    .filter_map(|arg| match &arg.kind {
-                        BinarySegmentArgKind::Size(size) => Some(size.peel_parens()),
-                        _ => None,
-                    })
-                    .filter(|size| matches!(size.kind, ExprKind::Path(..)));
-
-                let exprs = segments.iter().map(|segment| &*segment.expr).chain(bare_sizes);
-                return self.check_map_keys(exprs, ctx);
+                return self.check_map_keys(segments.iter().map(|segment| &*segment.expr), ctx);
             }
             ExprKind::Call(callee, args) if self.is_ctor_path(callee) => {
                 return self.check_map_keys(args.iter().map(|arg| &**arg), ctx);

@@ -138,9 +138,7 @@ pub fn split(b: bin) -> (bin, bin) {
 
 pub fn split_scaled(b: bin, n: int, k: int) -> (bin, bin) {
     match b {
-
-            // Pins are optional for outer locals in a computed size.
-            <<payload: bin(size = n * ^k), rest @ ..>> => (payload, rest),
+        <<payload: bin(size = ^n * ^k), rest @ ..>> => (payload, rest),
         _ => (b"", b""),
     }
 }

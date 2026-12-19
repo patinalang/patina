@@ -375,7 +375,7 @@ pub(crate) struct PinnedPatternBinding {
 #[derive(Diagnostic)]
 #[diag("binary pattern segment size expression cannot reference `{$name}`")]
 #[note(
-    "a segment size can use variables from outside the pattern or from earlier segments of the same binary"
+    "a segment size can use pinned variables from outside the pattern or unpinned bindings from earlier segments of the same binary"
 )]
 pub(crate) struct PatterBindingInBinSegmentSize {
     #[primary_span]
@@ -397,9 +397,9 @@ pub(crate) struct PatterBindingInExpr {
 }
 
 #[derive(Diagnostic)]
-#[diag("local variable `{$name}` in a binary segment size must be pinned")]
-#[note("a binary segment size expression never introduces a new binding")]
-pub(crate) struct UnpinnedLocalInBinSegmentSize {
+#[diag("local variable `{$name}` in {$expr} must be pinned")]
+#[note("{$expr} expression never introduces a new binding")]
+pub(crate) struct UnpinnedLocalInPattern {
     #[primary_span]
     #[suggestion(
         "pin the variable",
@@ -409,6 +409,7 @@ pub(crate) struct UnpinnedLocalInBinSegmentSize {
     )]
     pub(crate) span: Span,
     pub(crate) name: Symbol,
+    pub(crate) expr: &'static str,
 }
 
 #[derive(Diagnostic)]

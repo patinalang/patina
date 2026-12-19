@@ -242,21 +242,6 @@ pub(crate) enum InvalidMapPatternKeyHelp {
 }
 
 #[derive(Diagnostic)]
-#[diag("local variable `{$ident}` in a map pattern key must be pinned")]
-#[note("a variable in a map pattern key never binds")]
-pub(crate) struct UnpinnedLocalInMapPatternKey {
-    #[primary_span]
-    #[suggestion(
-        "pin the variable",
-        code = "^{ident}",
-        applicability = "machine-applicable",
-        style = "verbose"
-    )]
-    pub span: Span,
-    pub ident: Ident,
-}
-
-#[derive(Diagnostic)]
 #[diag("a variable cannot be pinned in this expression")]
 pub(crate) struct PinNotAllowedInExpr {
     #[primary_span]

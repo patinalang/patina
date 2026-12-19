@@ -69,13 +69,29 @@ fn arguments(b: bin) {
     }
 }
 
-fn unpinned_local_as_size(b: bin, m: #{bits => int}, n: int) {
+struct Header {
+    len: int,
+}
+
+fn unpinned_local_in_size(b: bin, m: #{bits => int}, n: int, header: Header) {
     match b {
         <<x: bin(size = n)>> => {}
         <<x: bin(size = (n))>> => {}
+        <<x: bin(size = n * 8)>> => {}
+        <<x: bin(size = header.len)>> => {}
         _ => {}
     }
-    match m { #{<<1: int(size = n)>> => v, ..} => {} _ => {} }
+    match m {
+        #{<<1: int(size = n)>> => v, ..} => {}
+        #{<<1: int(size = n * 8)>> => v, ..} => {}
+        _ => {}
+    }
+}
+
+impl Header {
+    fn unpinned_self(self, b: bin) {
+        match b { <<x: bin(size = self.len)>> => {} _ => {} }
+    }
 }
 
 fn pinned_earlier_segment(b: bin, n: int, len: int) {

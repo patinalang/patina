@@ -154,10 +154,10 @@ impl str {
 
         match self {
             "" => [],
-            <<s: bin(self.len()-2), "\r\n">> => {
+            <<s: bin(^self.len()-2), "\r\n">> => {
                 unsafe { (s as term).cast_unchecked::<str>() }.split(pattern)
             }
-            <<s: bin(self.len()-1), "\n">> => {
+            <<s: bin(^self.len()-1), "\n">> => {
                 unsafe { (s as term).cast_unchecked::<str>() }.split(pattern)
             }
             _ => self.split(pattern)
@@ -342,8 +342,8 @@ impl SliceIndex<str> for Range<int> {
         let Range{ start, end } = self;
         match subject {
             <<_: bin(^start), 0b10:2, ..>> => None,
-            <<_: bin(^start), _: bin(end - start), 0b10:2, ..>> => None,
-            <<_: bin(^start), part: bin(end - start), ..>> => Some(unsafe { (part as term).cast_unchecked::<str>() }),
+            <<_: bin(^start), _: bin(^end - ^start), 0b10:2, ..>> => None,
+            <<_: bin(^start), part: bin(^end - ^start), ..>> => Some(unsafe { (part as term).cast_unchecked::<str>() }),
             _ => None,
         }
     }

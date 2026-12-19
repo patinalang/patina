@@ -244,13 +244,9 @@ pub(crate) enum RibKind<'ra> {
     /// of the pattern itself.
     MapPatternKey,
 
-    /// We are inside a binary pattern. Outside variables can only be referenced
-    /// via a `^pin`, while bindings in this rib must be referenced without a `^pin`.
-    /// Inner (size) expressions can reference previous bindings of this binary pattern.
-    /// `bare` says whether the size is directly a literal/const/variable, or whether it's
-    /// a more complex expression, because we currently have a rule that variables inside
-    /// these more complex expressions don't have to be pinned (to be removed).
-    SegmentSize { bare: bool },
+    /// A binary segment size can refer to earlier segments of the same binary
+    /// without a pin. Variables from outside the pattern must be pinned.
+    SegmentSize,
 
     /// We are inside a pin. We can only reference variables from outside the pattern,
     /// and we mustn't pin them.
@@ -278,7 +274,7 @@ impl RibKind<'_> {
             | RibKind::InlineAsmSym
             | RibKind::Pattern
             | RibKind::MapPatternKey
-            | RibKind::SegmentSize { .. }
+            | RibKind::SegmentSize
             | RibKind::Pin(_) => false,
             RibKind::ConstParamTy
             | RibKind::AssocItem
@@ -907,25 +903,21 @@ impl<'ast, 'ra, 'tcx> Visitor<'ast> for LateResolutionVisitor<'_, 'ast, 'ra, 'tc
             }
         } else if let PatKind::BinaryPattern(segments) = &p.kind {
             // Segment sizes can use bindings of earlier segments.
-            let mut earlier_bindings = FxIndexMap::default();
+            let mut bindings = FxIndexMap::default();
             for segment in segments {
                 if let PatBinarySegmentKind::Spec(spec) = &segment.kind {
                     for arg in &spec.args {
-                        let (BinarySegmentArgKind::Size(expr) | BinarySegmentArgKind::Unit(expr)) =
-                            &arg.kind
-                        else {
-                            continue;
-                        };
-
-                        let bare = matches!(arg.kind, BinarySegmentArgKind::Size(_))
-                            && matches!(expr.peel_parens().kind, ExprKind::Path(None, _));
-                        let kind = RibKind::SegmentSize { bare };
-
-                        self.with_rib(ValueNS, kind, |this| {
-                            swap(this.innermost_rib_bindings(ValueNS), &mut earlier_bindings);
-                            this.resolve_expr(expr, None);
-                            swap(this.innermost_rib_bindings(ValueNS), &mut earlier_bindings);
-                        });
+                        match &arg.kind {
+                            BinarySegmentArgKind::Size(size) => {
+                                self.with_rib(ValueNS, RibKind::SegmentSize, |this| {
+                                    swap(this.innermost_rib_bindings(ValueNS), &mut bindings);
+                                    this.visit_expr(size);
+                                    swap(this.innermost_rib_bindings(ValueNS), &mut bindings);
+                                });
+                            }
+                            BinarySegmentArgKind::Unit(unit) => self.visit_expr(unit),
+                            BinarySegmentArgKind::Flag(_) => {}
+                        }
                     }
                 }
                 self.visit_pat(&segment.pat);
@@ -933,7 +925,7 @@ impl<'ast, 'ra, 'tcx> Visitor<'ast> for LateResolutionVisitor<'_, 'ast, 'ra, 'tc
                     && let Some(res @ Res::Local(_)) =
                         self.r.partial_res_map.get(&segment.pat.id).and_then(|res| res.full_res())
                 {
-                    earlier_bindings.insert(ident.normalize_to_macro_rules(), res);
+                    bindings.insert(ident.normalize_to_macro_rules(), res);
                 }
             }
         } else {

@@ -1010,8 +1010,8 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
                     binding: binding.span,
                 })
             }
-            ResolutionError::UnpinnedLocalInBinSegmentSize { name } => {
-                self.dcx().create_err(errs::UnpinnedLocalInBinSegmentSize { span, name })
+            ResolutionError::UnpinnedLocalInPattern { name, expr } => {
+                self.dcx().create_err(errs::UnpinnedLocalInPattern { span, name, expr })
             }
             ResolutionError::ParamInTyOfConstParam { name } => {
                 self.dcx().create_err(errs::ParamInTyOfConstParam { span, name })
