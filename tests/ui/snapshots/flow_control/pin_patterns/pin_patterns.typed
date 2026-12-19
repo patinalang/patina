@@ -133,3 +133,29 @@ fn macro_pin(value: int, expected: int)
         _ => (false as bool),
     } as bool)
 } as bool)
+
+struct Key {
+    name: str,
+    len: int,
+}
+
+impl Key {
+    fn matches(self, other: Key)
+        ->
+            bool ({
+        (match (other as Key) {
+            ^self => (true as bool),
+            _ => (false as bool),
+        } as bool)
+    } as bool)
+
+    fn prefix(self, b: bin)
+        ->
+            bin ({
+        (match (b as bin) {
+            <<prefix: bin(size = ((self as Key).len as int)), ..>> =>
+                (prefix as bin),
+            _ => (b"" as bin),
+        } as bin)
+    } as bin)
+}

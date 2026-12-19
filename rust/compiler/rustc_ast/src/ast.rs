@@ -1907,8 +1907,7 @@ impl Expr {
             // need parens sometimes. E.g. we can print `(let _ = a) && b` as `let _ = a && b`
             // but we need to print `(let _ = a) < b` as-is with parens.
             | ExprKind::Let(..)
-            | ExprKind::Unary(..)
-            | ExprKind::Pin(..) => ExprPrecedence::Prefix,
+            | ExprKind::Unary(..) => ExprPrecedence::Prefix,
 
             // Need parens if and only if there are prefix attributes.
             ExprKind::Array(_)
@@ -1938,6 +1937,7 @@ impl Expr {
             | ExprKind::OffsetOf(..)
             | ExprKind::Paren(..)
             | ExprKind::Path(..)
+            | ExprKind::Pin(..)
             | ExprKind::Repeat(..)
             | ExprKind::Struct(..)
             | ExprKind::Try(..)

@@ -919,16 +919,16 @@ impl<'a> Parser<'a> {
         Ok(pat)
     }
 
-    /// Parses a pin pattern: `^ident`.
+    /// Parses a pin pattern: `^ident` or `^self`.
     pub(super) fn parse_pat_pin(&mut self) -> PResult<'a, PatKind> {
-        if self.token.is_non_reserved_ident() {
+        if self.token.is_non_reserved_ident() || self.token.is_keyword(kw::SelfLower) {
             if self.look_ahead(1, |token| token.kind == token::PathSep) {
                 let path = self.parse_path(PathStyle::Pat)?;
                 let guar = self.dcx().emit_err(errors::PinPatternPathOperand { span: path.span });
                 return Ok(PatKind::Err(guar));
             }
 
-            let ident = self.parse_ident_common(false)?;
+            let ident = self.parse_path_segment_ident()?;
             let expr = self.mk_expr(ident.span, ExprKind::Path(None, Path::from_ident(ident)));
             Ok(PatKind::Pin(expr))
         } else {

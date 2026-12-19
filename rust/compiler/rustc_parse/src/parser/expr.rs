@@ -523,8 +523,6 @@ impl<'a> Parser<'a> {
             token::Bang => make_it!(this, attrs, |this, _| this.parse_expr_unary(lo, UnOp::Not)),
             // `~expr`
             token::Tilde => make_it!(this, attrs, |this, _| this.recover_tilde_expr(lo)),
-            // `^name`
-            token::Caret => make_it!(this, attrs, |this, _| this.parse_expr_pin(lo)),
             // `-expr`
             token::Minus => {
                 make_it!(this, attrs, |this, _| this.parse_expr_unary(lo, UnOp::Neg))
@@ -596,14 +594,13 @@ impl<'a> Parser<'a> {
         Ok((span, self.mk_unary(op, expr)))
     }
 
-    fn parse_expr_pin(&mut self, lo: Span) -> PResult<'a, (Span, ExprKind)> {
-        self.bump(); // `^`
+    fn parse_expr_pin(&mut self, lo: Span) -> PResult<'a, Box<Expr>> {
         let kind = match self.parse_pat_pin()? {
             ast::PatKind::Pin(expr) => ExprKind::Pin(expr),
             ast::PatKind::Err(guar) => ExprKind::Err(guar),
             kind => unreachable!("pin parsed as {kind:?}"),
         };
-        Ok((lo.to(self.prev_token.span), kind))
+        Ok(self.mk_expr(lo.to(self.prev_token.span), kind))
     }
 
     /// Recover on `~expr` in favor of `!expr`.
@@ -1510,6 +1507,8 @@ impl<'a> Parser<'a> {
                 this.parse_expr_binary_pattern()
             } else if this.is_map() {
                 this.parse_expr_map()
+            } else if this.eat_noexpect(&token::Caret) {
+                this.parse_expr_pin(lo)
             } else if this.is_builtin() {
                 this.parse_expr_builtin()
             } else if this.check_path() {

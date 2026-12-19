@@ -66,3 +66,18 @@ macro_rules! matches_pattern {
 pub fn macro_pin(value: int, expected: int) -> bool {
     match value { ^expected => true, _ => false, }
 }
+
+pub struct Key {
+    pub name: str,
+    pub len: int,
+}
+
+impl Key {
+    pub fn matches(self, other: Key) -> bool {
+        match other { ^self => true, _ => false, }
+    }
+
+    pub fn prefix(self, b: bin) -> bin {
+        match b { <<prefix: bin(size = ^self.len), ..>> => prefix, _ => b"", }
+    }
+}

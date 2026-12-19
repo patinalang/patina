@@ -4,6 +4,7 @@ defmodule PinPatternsTest do
   use ExUnit.Case
 
   alias Patina.PinPatterns
+  alias Patina.PinPatterns.Key
 
   test "pin patterns select match and mismatch paths" do
     assert PinPatterns.match_pin(7, 7)
@@ -39,5 +40,17 @@ defmodule PinPatternsTest do
     refute PinPatterns.guarded_pin(7, 7, false)
     assert PinPatterns.macro_pin(7, 7)
     refute PinPatterns.macro_pin(8, 7)
+  end
+
+  test "^self matches the method receiver" do
+    key = {Key, "ab", 2}
+    assert Key.matches(key, key)
+    refute Key.matches(key, {Key, "cd", 2})
+  end
+
+  test "a binary segment size can read a field of ^self" do
+    key = {Key, "ab", 2}
+    assert Key.prefix(key, "wxyz") == "wx"
+    assert Key.prefix(key, "w") == ""
   end
 end
