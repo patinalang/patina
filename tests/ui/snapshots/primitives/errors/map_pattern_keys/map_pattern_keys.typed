@@ -128,3 +128,16 @@ fn or_key_in_assignment(map:
 
 fn pin_outside_key(value: int)
     -> int ({ ((/*ERROR*/) as {type error}) } as {type error})
+
+struct Key {
+    name: str,
+}
+
+fn unpinned_field(map: #{str => int}, key: Key)
+    ->
+        int ({
+    (match (map as #{str => int}) {
+        #{((/*ERROR*/) as {type error}) => value, ..} => (value as int),
+        _ => (-(1 as int) as int),
+    } as int)
+} as int)

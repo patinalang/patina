@@ -20,7 +20,9 @@
          mutable_closure_pin/2,
          loop_rebound_pin/1,
          guarded_pin/3,
-         macro_pin/2]).
+         macro_pin/2,
+         map_key_field_pin/2,
+         map_key_tuple_field_pin/2]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -180,4 +182,18 @@ macro_pin(_value@0_0, _expected@1_0) ->
     case _value@0_0 of
         _expected@1_0 -> true;
         _ -> false
+    end.
+
+map_key_field_pin(_map@0_0, _key@1_0) ->
+    case _map@0_0 of
+        #{erlang:element(2, _key@1_0) := _value@2_0} ->
+            _value@2_0;
+        _ -> -1
+    end.
+
+map_key_tuple_field_pin(_map@0_0, _pair@1_0) ->
+    case _map@0_0 of
+        #{erlang:element(1, _pair@1_0) := _value@2_0} ->
+            _value@2_0;
+        _ -> -1
     end.

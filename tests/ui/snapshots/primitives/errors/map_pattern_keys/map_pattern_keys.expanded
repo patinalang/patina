@@ -60,3 +60,11 @@ pub fn nested_or_key(map: #{(int, int) => int}) -> int {
 pub fn or_key_in_assignment(map: #{int => int}) { #{1 | 2 => _, ..} = map; }
 
 pub fn pin_outside_key(value: int) -> int { ^value }
+
+pub struct Key {
+    name: str,
+}
+
+pub fn unpinned_field(map: #{str => int}, key: Key) -> int {
+    match map { #{key.name => value, ..} => value, _ => -1, }
+}

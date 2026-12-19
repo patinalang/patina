@@ -53,4 +53,12 @@ defmodule PinPatternsTest do
     assert Key.prefix(key, "wxyz") == "wx"
     assert Key.prefix(key, "w") == ""
   end
+
+  test "map keys can read fields of pinned structs and tuples" do
+    key = {Key, "ab", 2}
+    assert PinPatterns.map_key_field_pin(%{"ab" => 7}, key) == 7
+    assert PinPatterns.map_key_field_pin(%{"cd" => 7}, key) == -1
+    assert PinPatterns.map_key_tuple_field_pin(%{1 => 7, 2 => 8}, {1, 2}) == 7
+    assert PinPatterns.map_key_tuple_field_pin(%{2 => 8}, {1, 2}) == -1
+  end
 end

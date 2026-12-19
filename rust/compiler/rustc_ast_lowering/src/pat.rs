@@ -559,6 +559,7 @@ impl<'hir> LoweringContext<'_, 'hir> {
                 return Ok(());
             }
             ExprKind::Paren(inner) => return self.check_map_key(inner, ctx),
+            ExprKind::Field(base, _) => return self.check_map_key(base, ctx),
             ExprKind::Path(_, path) => {
                 if let Some(Res::Local(_)) =
                     self.get_partial_res(expr.id).and_then(|res| res.full_res())

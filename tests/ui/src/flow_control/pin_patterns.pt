@@ -96,8 +96,8 @@ pub fn macro_pin(value: int, expected: int) -> bool {
 }
 
 pub struct Key {
-    pub name: str,
-    pub len: int,
+    name: str,
+    len: int,
 }
 
 impl Key {
@@ -113,5 +113,19 @@ impl Key {
             <<prefix: bin(^self.len), ..>> => prefix,
             _ => b"",
         }
+    }
+}
+
+pub fn map_key_field_pin(map: #{str => int}, key: Key) -> int {
+    match map {
+        #{^key.name => value, ..} => value,
+        _ => -1,
+    }
+}
+
+pub fn map_key_tuple_field_pin(map: #{int => int}, pair: (int, int)) -> int {
+    match map {
+        #{^pair.0 => value, ..} => value,
+        _ => -1,
     }
 }
