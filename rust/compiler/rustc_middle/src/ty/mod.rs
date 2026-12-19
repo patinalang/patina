@@ -194,16 +194,6 @@ pub struct ResolverGlobalCtxt {
     pub stripped_cfg_items: Vec<StrippedCfgItem>,
 }
 
-/// Descriptor for a resolver-minted nested `extern mod` child
-/// that needs a synthetic HIR owner.
-#[derive(Clone, Copy, Debug)]
-pub struct SyntheticExternMod {
-    pub node_id: ast::NodeId,
-    pub def_id: LocalDefId,
-    pub ident: Ident,
-    pub span: Span,
-}
-
 #[derive(Debug)]
 pub struct PerOwnerResolverData {
     pub node_id_to_def_id: NodeMap<LocalDefId>,
@@ -248,7 +238,7 @@ pub struct ResolverAstLowering<'tcx> {
 
     pub disambiguators: LocalDefIdMap<Steal<PerParentDisambiguatorState>>,
 
-    pub synthetic_extern_mods: Vec<SyntheticExternMod>,
+    pub synthetic_extern_mods: Vec<ast::Item>,
 }
 
 #[derive(Debug)]

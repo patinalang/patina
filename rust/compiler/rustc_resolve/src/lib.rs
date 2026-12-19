@@ -1517,8 +1517,8 @@ pub struct Resolver<'ra, 'tcx> {
 
     /// Cache of synthetic nested `extern mod` children keyed by `(parent, name)`.
     extern_mod_children: FxHashMap<(LocalDefId, Symbol), LocalDefId> = default::fx_hash_map(),
-    /// Descriptors for synthetic `extern mod` defs that need HIR owners during lowering.
-    synthetic_extern_mods: Vec<ty::SyntheticExternMod> = Vec::new(),
+    /// Nested `extern mod` items that need HIR owners but are absent from the source AST.
+    synthetic_extern_mods: Vec<ast::Item> = Vec::new(),
 }
 
 /// This provides memory for the rest of the crate. The `'ra` lifetime that is
@@ -2047,11 +2047,17 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
         );
 
         self.extern_mod_children.insert((parent_def, ident.name), child);
-        self.synthetic_extern_mods.push(ty::SyntheticExternMod {
-            node_id,
-            def_id: child,
-            ident,
+        self.synthetic_extern_mods.push(ast::Item {
+            attrs: Default::default(),
+            id: node_id,
             span: ident.span,
+            vis: ast::Visibility {
+                kind: ast::VisibilityKind::Public,
+                span: ident.span,
+                tokens: None,
+            },
+            kind: ast::ItemKind::ExternMod(ident),
+            tokens: None,
         });
 
         child

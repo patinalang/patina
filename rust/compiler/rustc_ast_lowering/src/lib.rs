@@ -460,23 +460,26 @@ enum TryBlockScope {
     Heterogeneous(HirId),
 }
 
-fn index_crate<'a, 'b>(
-    resolver: &'b ResolverAstLowering<'b>,
+fn index_crate<'a>(
+    resolver: &'a ResolverAstLowering<'_>,
     krate: &'a Crate,
 ) -> IndexVec<LocalDefId, AstOwner<'a>> {
     let mut indexer = Indexer { resolver, index: IndexVec::new() };
     *indexer.index.ensure_contains_elem(CRATE_DEF_ID, || AstOwner::NonOwner) =
         AstOwner::Crate(krate);
     visit::walk_crate(&mut indexer, krate);
+    for item in &resolver.synthetic_extern_mods {
+        indexer.visit_item(item);
+    }
 
     return indexer.index;
 
-    struct Indexer<'a, 'b> {
-        resolver: &'b ResolverAstLowering<'b>,
+    struct Indexer<'a, 'tcx> {
+        resolver: &'a ResolverAstLowering<'tcx>,
         index: IndexVec<LocalDefId, AstOwner<'a>>,
     }
 
-    impl<'a, 'b> visit::Visitor<'a> for Indexer<'a, 'b> {
+    impl<'a> visit::Visitor<'a> for Indexer<'a, '_> {
         fn visit_attribute(&mut self, _: &'a Attribute) {
             // We do not want to lower expressions that appear in attributes,
             // as they are not accessible to the rest of the HIR.
@@ -558,10 +561,6 @@ pub fn lower_to_hir(tcx: TyCtxt<'_>, (): ()) -> mid_hir::Crate<'_> {
             }
             _ => lowerer.lower_node(def_id),
         };
-    }
-
-    for descriptor in &resolver.synthetic_extern_mods {
-        lowerer.lower_synthetic_extern_mod(descriptor);
     }
 
     // Don't hash unless necessary, because it's expensive.
