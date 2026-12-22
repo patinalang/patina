@@ -1,0 +1,31 @@
+pub fn different_types(pair: (int, str)) {
+    match pair { (x, x) => {} _ => {} }
+}
+
+pub fn non_exhaustive(pair: (int, int)) -> int { match pair { (x, x) => x, } }
+
+pub fn inconsistent_mutability(pair: (int, int)) {
+    match pair { (x, mut x) => {} _ => {} }
+}
+
+pub fn inconsistent_mutability_in_nested_or_pattern(pair:
+        (int, Option<int>)) {
+    match pair { (x, Some(mut x) | Some(mut x)) => {} _ => {} }
+}
+
+pub fn duplicate_parameters(x: int, x: int) {}
+
+pub fn repeated_list_tail(pair: ([int], [int])) -> [int] {
+    let (xs, [xs @ ..]) = pair;
+    xs
+}
+
+pub fn repeated_after_opaque_alternative(value: ((bool, bin, int), int))
+    -> int {
+    match value {
+        ((true, _, x) | (false, <<x>>, _), x) => x,
+        ((false, _, _), _) => 0,
+    }
+}
+
+pub fn duplicate_in_closure_parameter() { let f = |(x, x)| x; f((1, 2)); }

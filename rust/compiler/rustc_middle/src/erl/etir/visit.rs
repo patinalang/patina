@@ -330,7 +330,7 @@ macro_rules! make_walkers {
             visitor.visit_span(span);
             match kind {
                 Wild { input: _ } => {}
-                Binding { var, is_primary: _, subpattern, input: _ } => {
+                Binding { var, subpattern, input: _ } => {
                     visitor.visit_var_id(var);
                     if let Some(subpattern) = subpattern {
                         visitor.visit_pat_id(subpattern);

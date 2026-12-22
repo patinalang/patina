@@ -286,7 +286,7 @@ impl<'p, 'tcx> MatchVisitor<'p, 'tcx> {
 
     fn lower_pattern(
         &mut self,
-        cx: &PatCtxt<'p, 'tcx>,
+        cx: &mut PatCtxt<'p, 'tcx>,
         pat: &'p Pat<'tcx>,
     ) -> Result<&'p DeconstructedPat<'p, 'tcx>, ErrorGuaranteed> {
         if let Err(err) = pat.pat_error_reported() {
@@ -302,7 +302,7 @@ impl<'p, 'tcx> MatchVisitor<'p, 'tcx> {
                 err = err.and(check_never_pattern(cx, pat));
             });
             err?;
-            Ok(self.pattern_arena.alloc(cx.lower_pat(pat)))
+            Ok(self.pattern_arena.alloc(cx.lower_top_pat(pat)))
         }
     }
 
@@ -509,13 +509,13 @@ impl<'p, 'tcx> MatchVisitor<'p, 'tcx> {
             return;
         }
 
-        let cx = self.new_cx(Refutable, Some(span), None, span);
+        let mut cx = self.new_cx(Refutable, Some(span), None, span);
 
         let mut tarms = Vec::with_capacity(arms.len());
         for &arm in arms {
             let arm = &self.thir[arm];
             let got_error = self.with_hir_source(arm.hir_id, |this| {
-                let Ok(pat) = this.lower_pattern(&cx, &arm.pattern) else { return true };
+                let Ok(pat) = this.lower_pattern(&mut cx, &arm.pattern) else { return true };
                 let arm =
                     MatchArm { pat, arm_data: this.hir_source, has_guard: arm.guard.is_some() };
                 tarms.push(arm);
@@ -538,13 +538,13 @@ impl<'p, 'tcx> MatchVisitor<'p, 'tcx> {
         expr_span: Span,
     ) {
         let scrut = &self.thir[scrut];
-        let cx = self.new_cx(Refutable, Some(expr_span), Some(scrut), scrut.span);
+        let mut cx = self.new_cx(Refutable, Some(expr_span), Some(scrut), scrut.span);
 
         let mut tarms = Vec::with_capacity(arms.len());
         for &arm in arms {
             let arm = &self.thir.arms[arm];
             let got_error = self.with_hir_source(arm.hir_id, |this| {
-                let Ok(pat) = this.lower_pattern(&cx, &arm.pattern) else { return true };
+                let Ok(pat) = this.lower_pattern(&mut cx, &arm.pattern) else { return true };
                 let arm =
                     MatchArm { pat, arm_data: this.hir_source, has_guard: arm.guard.is_some() };
                 tarms.push(arm);
@@ -670,8 +670,8 @@ impl<'p, 'tcx> MatchVisitor<'p, 'tcx> {
         refutability: RefutableFlag,
         scrut: Option<&Expr<'tcx>>,
     ) -> Result<(PatCtxt<'p, 'tcx>, UsefulnessReport<'p, 'tcx>), ErrorGuaranteed> {
-        let cx = self.new_cx(refutability, None, scrut, pat.span);
-        let pat = self.lower_pattern(&cx, pat)?;
+        let mut cx = self.new_cx(refutability, None, scrut, pat.span);
+        let pat = self.lower_pattern(&mut cx, pat)?;
         let arms = [MatchArm { pat, arm_data: self.hir_source, has_guard: false }];
         let report = self.analyze_patterns(&cx, &arms, pat.ty().inner())?;
         Ok((cx, report))

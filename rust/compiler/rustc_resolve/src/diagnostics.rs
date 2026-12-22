@@ -824,9 +824,6 @@ impl<'ra, 'tcx> Resolver<'ra, 'tcx> {
             ResolutionError::IdentifierBoundMoreThanOnceInParameterList(identifier) => self
                 .dcx()
                 .create_err(errs::IdentifierBoundMoreThanOnceInParameterList { span, identifier }),
-            ResolutionError::IdentifierBoundMoreThanOnceInSamePattern(identifier) => self
-                .dcx()
-                .create_err(errs::IdentifierBoundMoreThanOnceInSamePattern { span, identifier }),
             ResolutionError::UndeclaredLabel { name, suggestion } => {
                 let ((sub_reachable, sub_reachable_suggestion), sub_unreachable) = match suggestion
                 {

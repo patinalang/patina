@@ -1,6 +1,6 @@
 use rustc_abi::FIRST_VARIANT;
+use rustc_data_structures::fx::FxIndexSet;
 use rustc_data_structures::packed::Pu128;
-use rustc_data_structures::smallvec::SmallVec;
 use rustc_hir::TermClass;
 use rustc_hir::def_id::DefId;
 use rustc_middle::erl::etir::visit::{Visitor, walk_pat};
@@ -28,8 +28,8 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
                 self.lower_pat_phantom(pat, input)
             }
 
-            PatKind::Binding { var, subpattern, is_primary, .. } => {
-                self.lower_pat_binding(pat, *var, subpattern.as_deref(), *is_primary, input)
+            PatKind::Binding { var, subpattern, .. } => {
+                self.lower_pat_binding(pat, *var, subpattern.as_deref(), input)
             }
 
             PatKind::Pin { var } => self.lower_pat_pin(pat, *var),
@@ -131,12 +131,11 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
         pat: &thir::Pat<'tcx>,
         var: LocalVarId,
         subpattern: Option<&thir::Pat<'tcx>>,
-        is_primary: bool,
         input: PatternInput,
     ) -> PatId {
         let var = self.var(var);
         let subpattern = subpattern.map(|sub| self.lower_pat(sub, input));
-        let kind = etir::PatKind::Binding { var, is_primary, subpattern, input };
+        let kind = etir::PatKind::Binding { var, subpattern, input };
         self.cx.push_pat(kind, pat.ty, pat.span)
     }
 
@@ -345,10 +344,10 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
     }
 
     /// Walks `pattern` and list all variables it binds.
-    pub(super) fn bound_vars(&self, pattern: PatId) -> SmallVec<[VarId; 1]> {
+    pub(super) fn bound_vars(&self, pattern: PatId) -> FxIndexSet<VarId> {
         struct BoundVars<'a, 'tcx> {
             body: &'a etir::Body<'tcx>,
-            vars: SmallVec<[VarId; 1]>,
+            vars: FxIndexSet<VarId>,
         }
 
         impl<'a, 'tcx: 'a> Visitor<'a, 'tcx> for BoundVars<'a, 'tcx> {
@@ -361,14 +360,14 @@ impl<'a, 'tcx> ThirBodyCx<'a, 'tcx> {
             }
 
             fn visit_pat(&mut self, _id: PatId, pat: &'a etir::Pat<'tcx>) {
-                if let etir::PatKind::Binding { var, is_primary: true, .. } = pat.kind {
-                    self.vars.push(var);
+                if let etir::PatKind::Binding { var, .. } = pat.kind {
+                    self.vars.insert(var);
                 }
                 walk_pat(self, pat);
             }
         }
 
-        let mut visitor = BoundVars { body: &self.cx.body, vars: SmallVec::new() };
+        let mut visitor = BoundVars { body: &self.cx.body, vars: FxIndexSet::default() };
         visitor.visit_pat_id(&pattern);
         visitor.vars
     }

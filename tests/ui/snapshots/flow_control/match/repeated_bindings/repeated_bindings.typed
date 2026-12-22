@@ -1,0 +1,35 @@
+#![attr = NoStd]
+extern pkg core;
+#[attr = PreludeImport]
+use core::prelude::*;
+fn pair(pair: (int, int))
+    ->
+        int ({
+    (match (pair as (int, int)) {
+        (x, x) => (x as int),
+        _ => (-(1 as int) as int),
+    } as int)
+} as int)
+
+fn exhaustive(pair: (int, int))
+    ->
+        int ({
+    (match (pair as (int, int)) { (x, x) | (_, x) => (x as int), } as int)
+} as int)
+
+fn bytes(b: bin)
+    ->
+        int ({
+    let <<x: int(size = (8 as int)), x: int(size = (8 as int))>> =
+        (b as bin) else { (return (-(1 as int) as int) as !) };
+    (x as int)
+} as int)
+
+fn head_equals_tail(value: term)
+    ->
+        bool ({
+    (match (value as term) {
+        [list(xs), xs@_..] => (true as bool),
+        _ => (false as bool),
+    } as bool)
+} as bool)

@@ -85,6 +85,14 @@ impl Scopes {
         var
     }
 
+    pub(super) fn bind_pattern_var(&mut self, id: VarId, name: Symbol) -> PatinaVar {
+        if let Some(var) = self.last_scope_mut().get_var(id) {
+            *var
+        } else {
+            *self.bind_var(id, name)
+        }
+    }
+
     pub(super) fn bind_var(&mut self, id: VarId, name: Symbol) -> &PatinaVar {
         let var = match self
             .scopes

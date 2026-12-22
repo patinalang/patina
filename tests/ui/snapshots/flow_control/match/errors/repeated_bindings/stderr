@@ -1,0 +1,82 @@
+error[E0409]: variable `x` is bound inconsistently in this pattern
+  --> tests/ui/src/flow_control/match/errors/repeated_bindings.pt:16:17
+   |
+LL |         (x, mut x) => {}
+   |          -      ^ bound in different ways
+   |          |
+   |          first binding
+
+error[E0409]: variable `x` is bound inconsistently in this pattern
+  --> tests/ui/src/flow_control/match/errors/repeated_bindings.pt:23:36
+   |
+LL |         (x, Some(mut x) | Some(mut x)) => {}
+   |          - first binding           ^ bound in different ways
+
+error[E0415]: identifier `x` is bound more than once in this parameter list
+  --> tests/ui/src/flow_control/match/errors/repeated_bindings.pt:28:37
+   |
+LL | pub fn duplicate_parameters(x: int, x: int) {}
+   |                                     ^ used as parameter more than once
+
+error[E0415]: identifier `x` is bound more than once in this parameter list
+  --> tests/ui/src/flow_control/match/errors/repeated_bindings.pt:43:18
+   |
+LL |     let f = |(x, x)| x;
+   |                  ^ used as parameter more than once
+
+error[E0308]: mismatched types
+  --> tests/ui/src/flow_control/match/errors/repeated_bindings.pt:3:13
+   |
+LL |     match pair {
+   |           ---- this expression has type `(int, str)`
+LL |         (x, x) => {}
+   |          -  ^ expected `int`, found `str`
+   |          |
+   |          first introduced with type `int` here
+   |
+   = note: all occurrences of a binding must have the same type
+
+error[E0004]: non-exhaustive patterns: `(_, _)` not covered
+  --> tests/ui/src/flow_control/match/errors/repeated_bindings.pt:9:11
+   |
+LL |     match pair {
+   |           ^^^^ pattern `(_, _)` not covered
+   |
+   = note: the matched value is of type `(int, int)`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+   |
+LL ~         (x, x) => x,
+LL ~         (_, _) => todo!(),
+   |
+
+error[E0005]: refutable pattern in local binding
+  --> tests/ui/src/flow_control/match/errors/repeated_bindings.pt:31:9
+   |
+LL |     let (xs, [xs @ ..]) = pair;
+   |         ^^^^^^^^^^^^^^^ patterns `(_, [])` and `(_, [_, ..])` not covered
+   |
+   = note: `let` bindings require an "irrefutable pattern", like a `struct` or an `enum` with only one variant
+   = note: for more information, visit https://doc.rust-lang.org/book/ch19-02-refutability.html
+   = note: the matched value is of type `([int], [int])`
+help: you might want to use `let...else` to handle the variants that aren't matched
+   |
+LL |     let (xs, [xs @ ..]) = pair else { todo!() };
+   |                                ++++++++++++++++
+
+error[E0004]: non-exhaustive patterns: `((true, _, _), _)` not covered
+  --> tests/ui/src/flow_control/match/errors/repeated_bindings.pt:36:11
+   |
+LL |     match value {
+   |           ^^^^^ pattern `((true, _, _), _)` not covered
+   |
+   = note: the matched value is of type `((bool, bin, int), int)`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+   |
+LL ~         ((false, _, _), _) => 0,
+LL ~         ((true, _, _), _) => todo!(),
+   |
+
+error: aborting due to 8 previous errors
+
+Some errors have detailed explanations: E0004, E0005, E0308, E0409, E0415.
+For more information about an error, try `rustc --explain E0004`.

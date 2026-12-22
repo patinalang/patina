@@ -353,7 +353,7 @@ pub struct Pat<'tcx> {
 #[derive(Clone, Debug, TyEncodable, TyDecodable, StableHash)]
 pub enum PatKind<'tcx> {
     Wild { input: PatternInput },
-    Binding { var: VarId, is_primary: bool, subpattern: Option<PatId>, input: PatternInput },
+    Binding { var: VarId, subpattern: Option<PatId>, input: PatternInput },
     Pin { var: VarId },
     // Only a thing between lowering passes; lowered to a shared var.
     Const { def_id: DefId, args: GenericArgsRef<'tcx> },

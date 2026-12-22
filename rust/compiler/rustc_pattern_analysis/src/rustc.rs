@@ -1,9 +1,9 @@
-use std::cell::Cell;
 use std::fmt;
 use std::iter::once;
 
 use rustc_abi::{FIRST_VARIANT, FieldIdx, VariantIdx};
 use rustc_arena::DroplessArena;
+use rustc_data_structures::fx::FxIndexSet;
 use rustc_hir::def_id::DefId;
 use rustc_hir::{HirId, LangItem};
 use rustc_index::{Idx, IndexVec};
@@ -108,7 +108,8 @@ pub struct RustcPatCtxtState {
     /// Has a deref pattern been lowered? This is initialized to `false` and is updated by
     /// [`RustcPatCtxt::lower_pat`] in order to avoid performing deref-pattern-specific validation
     /// for everything containing patterns.
-    has_lowered_deref_pat: Cell<bool>,
+    has_lowered_deref_pat: bool,
+    bindings: FxIndexSet<thir::LocalVarId>,
 }
 
 impl<'p, 'tcx: 'p> fmt::Debug for RustcPatCtxt<'p, 'tcx> {
@@ -444,9 +445,23 @@ impl<'p, 'tcx: 'p> RustcPatCtxt<'p, 'tcx> {
 
     /// Note: the input patterns must have been lowered through
     /// `rustc_mir_build::thir::pattern::check_match::MatchVisitor::lower_pattern`.
-    pub fn lower_pat(&self, pat: &'p Pat<'tcx>) -> DeconstructedPat<'p, 'tcx> {
-        let cx = self;
-        let ty = cx.reveal_opaque_ty(pat.ty);
+    pub fn lower_top_pat(&mut self, pat: &'p Pat<'tcx>) -> DeconstructedPat<'p, 'tcx> {
+        self.internal_state.bindings.clear();
+        self.lower_pat(pat)
+    }
+
+    fn lower_pat(&mut self, pat: &'p Pat<'tcx>) -> DeconstructedPat<'p, 'tcx> {
+        let ty = self.reveal_opaque_ty(pat.ty);
+
+        if let PatKind::Binding { var, .. } = pat.kind
+            && !self.internal_state.bindings.insert(var)
+        {
+            // We've seen this binding already, so this is a repeat, like `(x, x)`.
+            // We treat these always as opaque, although there are some edge cases where
+            // it wouldn't be true (such as when matching `(UnitStruct, UnitStruct)`).
+            return DeconstructedPat::new(Opaque(OpaqueId::new()), vec![], 0, ty, pat);
+        }
+
         let ctor;
         let arity;
         let fields: Vec<_>;
@@ -479,7 +494,7 @@ impl<'p, 'tcx: 'p> RustcPatCtxt<'p, 'tcx> {
                 ctor = match (pin, ty.maybe_pinned_ref()) {
                     (ty::Pinnedness::Not, Some((_, ty::Pinnedness::Not, _, _))) => Ref,
                     (ty::Pinnedness::Pinned, Some((inner_ty, ty::Pinnedness::Pinned, _, _))) => {
-                        self.internal_state.has_lowered_deref_pat.set(true);
+                        self.internal_state.has_lowered_deref_pat = true;
                         DerefPattern(RevealedTy(inner_ty))
                     }
                     _ => span_bug!(
@@ -498,8 +513,8 @@ impl<'p, 'tcx: 'p> RustcPatCtxt<'p, 'tcx> {
                 // by itself.
                 fields = vec![self.lower_pat(subpattern).at_index(0)];
                 arity = 1;
-                ctor = DerefPattern(cx.reveal_opaque_ty(subpattern.ty));
-                self.internal_state.has_lowered_deref_pat.set(true);
+                ctor = DerefPattern(self.reveal_opaque_ty(subpattern.ty));
+                self.internal_state.has_lowered_deref_pat = true;
             }
             PatKind::Leaf { subpatterns } | PatKind::Variant { subpatterns, .. } => {
                 match ty.kind() {
@@ -546,7 +561,7 @@ impl<'p, 'tcx: 'p> RustcPatCtxt<'p, 'tcx> {
                             let bits = value.to_leaf().to_bits_unchecked();
                             let x = match *ty.kind() {
                                 ty::Int => {
-                                    let size = ty.primitive_size(cx.tcx).bits();
+                                    let size = ty.primitive_size(self.tcx).bits();
                                     MaybeInfiniteInt::new_finite_int(bits, size)
                                 }
                                 _ => MaybeInfiniteInt::new_finite_uint(bits),
@@ -595,8 +610,8 @@ impl<'p, 'tcx: 'p> RustcPatCtxt<'p, 'tcx> {
                 };
                 ctor = match ty.kind() {
                     ty::Char | ty::Int => {
-                        let lo = cx.lower_pat_range_bdy(*lo, ty);
-                        let hi = cx.lower_pat_range_bdy(*hi, ty);
+                        let lo = self.lower_pat_range_bdy(*lo, ty);
+                        let hi = self.lower_pat_range_bdy(*hi, ty);
                         IntRange(IntRange::from_range(lo, hi, end))
                     }
                     ty::Float => {
@@ -614,10 +629,16 @@ impl<'p, 'tcx: 'p> RustcPatCtxt<'p, 'tcx> {
                 arity = 0;
             }
             PatKind::Array { prefix, slice, suffix } | PatKind::Slice { prefix, slice, suffix } => {
+                if let Some(rest) = slice
+                    && !matches!(self.lower_pat(rest).ctor(), Wildcard)
+                {
+                    // See the `Binding` check above.
+                    return DeconstructedPat::new(Opaque(OpaqueId::new()), vec![], 0, ty, pat);
+                }
                 let array_len = match ty.kind() {
                     ty::Array(_, length) => Some(
                         length
-                            .try_to_target_usize(cx.tcx)
+                            .try_to_target_usize(self.tcx)
                             .expect("expected len of array pat to be definite")
                             as usize,
                     ),
@@ -649,17 +670,7 @@ impl<'p, 'tcx: 'p> RustcPatCtxt<'p, 'tcx> {
                 fields = vec![];
                 arity = 0;
             }
-            PatKind::Or { .. } => {
-                ctor = Or;
-                let pats = expand_or_pat(pat);
-                fields = pats
-                    .into_iter()
-                    .map(|p| self.lower_pat(p))
-                    .enumerate()
-                    .map(|(i, p)| p.at_index(i))
-                    .collect();
-                arity = fields.len();
-            }
+            PatKind::Or { .. } => return self.lower_or_pat(pat, ty, pat, Self::lower_pat),
             PatKind::Never => {
                 // A never pattern matches all the values of its type (namely none). Moreover it
                 // must be compatible with other constructors, since we can use `!` on a type like
@@ -677,10 +688,43 @@ impl<'p, 'tcx: 'p> RustcPatCtxt<'p, 'tcx> {
         DeconstructedPat::new(ctor, fields, arity, ty, pat)
     }
 
+    fn lower_or_pat(
+        &mut self,
+        pat: &'p Pat<'tcx>,
+        ty: RevealedTy<'tcx>,
+        data: &'p Pat<'tcx>,
+        mut lower: impl FnMut(&mut Self, &'p Pat<'tcx>) -> DeconstructedPat<'p, 'tcx>,
+    ) -> DeconstructedPat<'p, 'tcx> {
+        let start = self.internal_state.bindings.len();
+        let mut collected = Vec::new();
+        let pats = expand_or_pat(pat);
+
+        let arity = pats.len();
+        let mut fields = Vec::with_capacity(arity);
+        for (i, alternative) in pats.into_iter().enumerate() {
+            fields.push(lower(self, alternative).at_index(i));
+            // If we visited all patterns, it'd be enough to return the last alternative's
+            // binding. But we skip visiting opaque patterns, so we collect a union of what
+            // we've seen between all alternatives.
+            collected.extend(self.internal_state.bindings.drain(start..));
+        }
+        self.internal_state.bindings.extend(collected);
+
+        DeconstructedPat::new(Or, fields, arity, ty, data)
+    }
+
     /// Lower a pattern matched against an exception reason. The reason has type `term`, but
     /// `TermPat` gives structurally-matchable literals their more precise inner type.
-    fn lower_term_pat(&self, pat: &'p Pat<'tcx>) -> DeconstructedPat<'p, 'tcx> {
+    fn lower_term_pat(&mut self, pat: &'p Pat<'tcx>) -> DeconstructedPat<'p, 'tcx> {
         let term_ty = RevealedTy(self.tcx.types.term);
+
+        if let PatKind::Binding { var, .. } = pat.kind
+            && !self.internal_state.bindings.insert(var)
+        {
+            // See the `Binding` check in `lower_pat`.
+            return DeconstructedPat::new(Opaque(OpaqueId::new()), vec![], 0, term_ty, pat);
+        }
+
         match &pat.kind {
             PatKind::Binding { subpattern: Some(subpat), .. }
             | PatKind::Guard { subpattern: subpat, .. }
@@ -700,17 +744,7 @@ impl<'p, 'tcx: 'p> RustcPatCtxt<'p, 'tcx> {
                     pat,
                 )
             }
-            PatKind::Or { .. } => {
-                let pats = expand_or_pat(pat);
-                let arity = pats.len();
-                let fields = pats
-                    .into_iter()
-                    .map(|subpat| self.lower_term_pat(subpat))
-                    .enumerate()
-                    .map(|(index, subpat)| subpat.at_index(index))
-                    .collect();
-                DeconstructedPat::new(Or, fields, arity, term_ty, pat)
-            }
+            PatKind::Or { .. } => self.lower_or_pat(pat, term_ty, pat, Self::lower_term_pat),
             _ => DeconstructedPat::new(Opaque(OpaqueId::new()), vec![], 0, term_ty, pat),
         }
     }
@@ -742,13 +776,19 @@ impl<'p, 'tcx: 'p> RustcPatCtxt<'p, 'tcx> {
 
     /// Model an exception pattern as the corresponding `ExceptionClass` variant.
     fn lower_exception_pat(
-        &self,
+        &mut self,
         class: &'p Pat<'tcx>,
         reason: &'p Pat<'tcx>,
         class_adt: ty::AdtDef<'tcx>,
         ty: RevealedTy<'tcx>,
         data: &'p Pat<'tcx>,
     ) -> DeconstructedPat<'p, 'tcx> {
+        if let PatKind::Binding { var, .. } = class.kind
+            && !self.internal_state.bindings.insert(var)
+        {
+            return DeconstructedPat::new(Opaque(OpaqueId::new()), vec![], 0, ty, data);
+        }
+
         match &class.kind {
             PatKind::Binding { subpattern: Some(subpat), .. }
             | PatKind::Guard { subpattern: subpat, .. } => {
@@ -770,28 +810,17 @@ impl<'p, 'tcx: 'p> RustcPatCtxt<'p, 'tcx> {
                     .map(Symbol::intern);
                 match tag.and_then(|tag| self.exception_class_variant(class_adt, tag).map(|_| tag))
                 {
-                    Some(tag) => self.lower_exception_variant(
-                        tag,
-                        self.lower_term_pat(reason),
-                        class_adt,
-                        ty,
-                        data,
-                    ),
+                    Some(tag) => {
+                        let reason = self.lower_term_pat(reason);
+                        self.lower_exception_variant(tag, reason, class_adt, ty, data)
+                    }
                     // An unknown atom cannot match any value of the closed `ExceptionClass` enum.
                     None => DeconstructedPat::new(Or, vec![], 0, ty, data),
                 }
             }
-            PatKind::Or { .. } => {
-                let pats = expand_or_pat(class);
-                let arity = pats.len();
-                let fields = pats
-                    .into_iter()
-                    .map(|subpat| self.lower_exception_pat(subpat, reason, class_adt, ty, subpat))
-                    .enumerate()
-                    .map(|(index, subpat)| subpat.at_index(index))
-                    .collect();
-                DeconstructedPat::new(Or, fields, arity, ty, data)
-            }
+            PatKind::Or { .. } => self.lower_or_pat(class, ty, data, |cx, subpat| {
+                cx.lower_exception_pat(subpat, reason, class_adt, ty, subpat)
+            }),
             _ => DeconstructedPat::new(Opaque(OpaqueId::new()), vec![], 0, ty, data),
         }
     }
@@ -1118,7 +1147,7 @@ impl<'p, 'tcx: 'p> PatCx for RustcPatCtxt<'p, 'tcx> {
     }
 
     fn match_may_contain_deref_pats(&self) -> bool {
-        self.internal_state.has_lowered_deref_pat.get()
+        self.internal_state.has_lowered_deref_pat
     }
 
     fn report_mixed_deref_pat_ctors(

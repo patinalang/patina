@@ -333,12 +333,7 @@ impl<'a, 'tcx> Lower<'a, 'tcx> {
 
     fn binding_pat(&mut self, var: VarId, span: Span) -> PatId {
         self.cx.push_pat(
-            PatKind::Binding {
-                var,
-                is_primary: true,
-                subpattern: None,
-                input: PatternInput::Typed,
-            },
+            PatKind::Binding { var, subpattern: None, input: PatternInput::Typed },
             self.cx.tcx.types.term,
             span,
         )

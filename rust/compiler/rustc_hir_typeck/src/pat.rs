@@ -1507,10 +1507,10 @@ impl<'a, 'tcx> FnCtxt<'a, 'tcx> {
         // We have a concrete type for the local, so we do not need to taint it and hide follow up errors *using* the local.
         let _ = self.demand_eqtype_pat(pat.span, eq_ty, local_ty, &ti);
 
-        // If there are multiple arms, make sure they all agree on
+        // If there are multiple occurrences, make sure they all agree on
         // what the type of the binding `x` ought to be.
         if var_id != pat.hir_id {
-            self.check_binding_alt_eq_ty(user_bind_annot, pat.span, var_id, local_ty, &ti);
+            self.check_binding_eq_ty(user_bind_annot, pat.span, var_id, local_ty, &ti);
         }
 
         if let Some(p) = sub {
@@ -1520,10 +1520,10 @@ impl<'a, 'tcx> FnCtxt<'a, 'tcx> {
         local_ty
     }
 
-    /// When a variable is bound several times in a `PatKind::Or`, it'll resolve all of the
+    /// When a variable is bound several times in a pattern, it'll resolve all of the
     /// subsequent bindings of the same name to the first usage. Verify that all of these
     /// bindings have the same type by comparing them all against the type of that first pat.
-    fn check_binding_alt_eq_ty(
+    fn check_binding_eq_ty(
         &self,
         ba: BindingMode,
         span: Span,
@@ -1536,17 +1536,7 @@ impl<'a, 'tcx> FnCtxt<'a, 'tcx> {
             let var_ty = self.resolve_vars_if_possible(var_ty);
             let msg = format!("first introduced with type `{var_ty}` here");
             err.span_label(self.tcx.hir_span(var_id), msg);
-            let in_match = self.tcx.hir_parent_iter(var_id).any(|(_, n)| {
-                matches!(
-                    n,
-                    hir::Node::Expr(hir::Expr {
-                        kind: hir::ExprKind::Match(.., hir::MatchSource::Normal),
-                        ..
-                    })
-                )
-            });
-            let pre = if in_match { "in the same arm, " } else { "" };
-            err.note(format!("{pre}a binding must have the same type in all alternatives"));
+            err.note("all occurrences of a binding must have the same type");
             self.suggest_adding_missing_ref_or_removing_ref(
                 &mut err,
                 span,

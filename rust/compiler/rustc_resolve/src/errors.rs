@@ -198,7 +198,7 @@ pub(crate) struct AssociatedConstWithSimilarNameExists {
 }
 
 #[derive(Diagnostic)]
-#[diag("variable `{$variable_name}` is bound inconsistently across alternatives separated by `|`", code = E0409)]
+#[diag("variable `{$variable_name}` is bound inconsistently in this pattern", code = E0409)]
 pub(crate) struct VariableBoundWithDifferentMode {
     #[primary_span]
     #[label("bound in different ways")]
@@ -213,15 +213,6 @@ pub(crate) struct VariableBoundWithDifferentMode {
 pub(crate) struct IdentifierBoundMoreThanOnceInParameterList {
     #[primary_span]
     #[label("used as parameter more than once")]
-    pub(crate) span: Span,
-    pub(crate) identifier: Ident,
-}
-
-#[derive(Diagnostic)]
-#[diag("identifier `{$identifier}` is bound more than once in the same pattern", code = E0416)]
-pub(crate) struct IdentifierBoundMoreThanOnceInSamePattern {
-    #[primary_span]
-    #[label("used in a pattern more than once")]
     pub(crate) span: Span,
     pub(crate) identifier: Ident,
 }

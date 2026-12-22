@@ -1,0 +1,24 @@
+pub fn pair(pair: (int, int)) -> int {
+    match pair {
+        (x, x) => x,
+        _ => -1,
+    }
+}
+
+pub fn exhaustive(pair: (int, int)) -> int {
+    match pair {
+        (x, x) | (_, x) => x,
+    }
+}
+
+pub fn bytes(b: bin) -> int {
+    let <<x:8, x:8>> = b else { return -1 };
+    x
+}
+
+pub fn head_equals_tail(value: term) -> bool {
+    match value {
+        [list(xs), xs @ ..] => true,
+        _ => false,
+    }
+}

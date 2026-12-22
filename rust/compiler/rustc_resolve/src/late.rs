@@ -111,7 +111,8 @@ enum PatBoundCtx {
 /// Tracks bindings resolved within a pattern. This serves two purposes:
 ///
 /// - This tracks when identifiers are bound multiple times within a pattern. In a product context,
-///   this is an error. In an or-pattern, this lets us reuse the same resolution for each instance.
+///   this is an error in function parameters. In an or-pattern, this lets us reuse the same
+///   resolution for each instance.
 ///   See `fresh_binding` and `resolve_pattern_inner` for more information.
 ///
 /// - The guard expression of a guard pattern may use bindings from within the guard pattern, but
@@ -4032,18 +4033,32 @@ impl<'a, 'ast, 'ra, 'tcx> LateResolutionVisitor<'a, 'ast, 'ra, 'tcx> {
         let mut binding_map = FxIndexMap::default();
         let mut is_never_pat = false;
 
+        let mut add_binding = |this: &mut Self, ident: Ident, binding: BindingInfo| {
+            let prev = binding_map.entry(ident).or_insert(binding);
+            if prev.annotation != binding.annotation {
+                this.report_error(
+                    binding.span,
+                    ResolutionError::VariableBoundWithDifferentMode(ident, prev.span),
+                );
+            }
+        };
+
         pat.walk(&mut |pat| {
             match pat.kind {
                 PatKind::Ident(annotation, ident, ref sub_pat)
                     if sub_pat.is_some() || self.is_base_res_local(pat.id) =>
                 {
-                    binding_map.insert(ident, BindingInfo { span: ident.span, annotation });
+                    add_binding(self, ident, BindingInfo { span: ident.span, annotation });
                 }
                 PatKind::Or(ref ps) => {
                     // Check the consistency of this or-pattern and
                     // then add all bindings to the larger map.
                     match self.compute_and_check_or_pat_binding_map(ps) {
-                        Ok(bm) => binding_map.extend(bm),
+                        Ok(bm) => {
+                            for (ident, binding) in bm {
+                                add_binding(self, ident, binding);
+                            }
+                        }
                         Err(IsNeverPattern) => is_never_pat = true,
                     }
                     return false;
@@ -4169,17 +4184,26 @@ impl<'a, 'ast, 'ra, 'tcx> LateResolutionVisitor<'a, 'ast, 'ra, 'tcx> {
         }
     }
 
+    fn is_repeated_binding(&self, pat_id: NodeId) -> bool {
+        let res = self.r.partial_res_map.get(&pat_id).and_then(|res| res.full_res());
+        matches!(res, Some(Res::Local(id)) if id != pat_id)
+    }
+
     /// Check the consistency of bindings wrt or-patterns and never patterns.
     fn check_consistent_bindings(&mut self, pat: &'ast Pat) {
-        let mut is_or_or_never = false;
+        let mut needs_check = false;
         pat.walk(&mut |pat| match pat.kind {
+            PatKind::Ident(..) if self.is_repeated_binding(pat.id) => {
+                needs_check = true;
+                false
+            }
             PatKind::Or(..) | PatKind::Never => {
-                is_or_or_never = true;
+                needs_check = true;
                 false
             }
             _ => true,
         });
-        if is_or_or_never {
+        if needs_check {
             let _ = self.compute_and_check_binding_map(pat);
         }
     }
@@ -4257,7 +4281,8 @@ impl<'a, 'ast, 'ra, 'tcx> LateResolutionVisitor<'a, 'ast, 'ra, 'tcx> {
     /// A stack of sets of bindings accumulated.
     ///
     /// In each set, `PatBoundCtx::Product` denotes that a found binding in it should
-    /// be interpreted as re-binding an already bound binding. This results in an error.
+    /// be interpreted as re-binding an already bound binding. This results in an error
+    /// in function parameters.
     /// Meanwhile, `PatBound::Or` denotes that a found binding in the set should result
     /// in reusing this binding rather than creating a fresh one.
     ///
@@ -4314,7 +4339,8 @@ impl<'a, 'ast, 'ra, 'tcx> LateResolutionVisitor<'a, 'ast, 'ra, 'tcx> {
                     bindings.push((PatBoundCtx::Or, Default::default()));
                     for p in ps {
                         // Now we need to switch back to a product context so that each
-                        // part of the or-pattern internally rejects already bound names.
+                        // part of the or-pattern internally rejects already bound names
+                        // in function parameters.
                         // For example, `V1(a) | V2(a, a)` and `V1(a, a) | V2(a)` are bad.
                         bindings.push((PatBoundCtx::Product, Default::default()));
                         self.resolve_pattern_inner(p, pat_src, bindings);
@@ -4325,7 +4351,8 @@ impl<'a, 'ast, 'ra, 'tcx> LateResolutionVisitor<'a, 'ast, 'ra, 'tcx> {
                     }
                     // This or-pattern itself can itself be part of a product,
                     // e.g. `(V1(a) | V2(a), a)` or `(a, V1(a) | V2(a))`.
-                    // Both cases bind `a` again in a product pattern and must be rejected.
+                    // Both cases bind `a` again in a product pattern and must be rejected
+                    // in function parameters.
                     let collected = bindings.pop().unwrap().1;
                     bindings.last_mut().unwrap().1.extend(collected);
 
@@ -4402,28 +4429,28 @@ impl<'a, 'ast, 'ra, 'tcx> LateResolutionVisitor<'a, 'ast, 'ra, 'tcx> {
         // later passes make about or-patterns.)
         let ident = ident.normalize_to_macro_rules();
 
-        // Already bound in a product pattern? e.g. `(a, a)` which is not allowed.
-        let already_bound_and = bindings
-            .iter()
-            .any(|(ctx, map)| *ctx == PatBoundCtx::Product && map.contains_key(&ident));
-        if already_bound_and {
+        // Already bound in a product pattern? e.g. `(a, a)` which is not allowed
+        // in function parameters.
+        if pat_src == PatternSource::FnParam
+            && bindings
+                .iter()
+                .any(|(ctx, map)| *ctx == PatBoundCtx::Product && map.contains_key(&ident))
+        {
             // Overlap in a product pattern somewhere; report an error.
-            use ResolutionError::*;
-            let error = match pat_src {
-                // `fn f(a: u8, a: u8)`:
-                PatternSource::FnParam => IdentifierBoundMoreThanOnceInParameterList,
-                // `Variant(a, a)`:
-                _ => IdentifierBoundMoreThanOnceInSamePattern,
-            };
-            self.report_error(ident.span, error(ident));
+            // `fn f(a: u8, a: u8)`:
+            self.report_error(
+                ident.span,
+                ResolutionError::IdentifierBoundMoreThanOnceInParameterList(ident),
+            );
         }
 
         // Already bound in an or-pattern? e.g. `V1(a) | V2(a)`.
         // This is *required* for consistency which is checked later.
-        let already_bound_or = bindings
+        let already_bound = bindings
             .iter()
-            .find_map(|(ctx, map)| if *ctx == PatBoundCtx::Or { map.get(&ident) } else { None });
-        let res = if let Some(&res) = already_bound_or {
+            .filter(|(ctx, _)| *ctx == PatBoundCtx::Or || pat_src != PatternSource::FnParam)
+            .find_map(|(_, map)| map.get(&ident));
+        let res = if let Some(&res) = already_bound {
             // `Variant1(a) | Variant2(a)`, ok
             // Reuse definition from the first `a`.
             res

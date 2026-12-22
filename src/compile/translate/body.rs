@@ -745,8 +745,8 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
 
         // The slot has no room for an alias, so keep the variable and demote the pattern it is
         // aliasing to a guard on it.
-        if let PatKind::Binding { var, subpattern: Some(subpattern), is_primary, .. } = pat.kind {
-            let class = self.bind_pattern_var(var, is_primary).erl_name;
+        if let PatKind::Binding { var, subpattern: Some(subpattern), .. } = pat.kind {
+            let class = self.scopes.bind_pattern_var(var, self.etir[var].ident.name).erl_name;
             return self
                 .translate_exception_kind_pattern(subpattern)
                 .into_iter()
@@ -858,8 +858,8 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
 
             PatKind::Wild { input } => self.translate_wild_pattern(pat.span, pat.ty, input),
 
-            PatKind::Binding { var, is_primary, subpattern, input } => {
-                self.translate_binding_pattern(pat, var, subpattern, is_primary, input)
+            PatKind::Binding { var, subpattern, input } => {
+                self.translate_binding_pattern(pat, var, subpattern, input)
             }
 
             PatKind::Pin { var } => self.translate_pin_var_ref(pat.span, var).into(),
@@ -942,14 +942,6 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
         })
     }
 
-    fn bind_pattern_var(&mut self, var: VarId, is_primary: bool) -> &PatinaVar {
-        if is_primary {
-            self.scopes.bind_var(var, self.etir[var].ident.name)
-        } else {
-            self.scopes.fetch_var(var)
-        }
-    }
-
     fn translate_literal_pattern(&self, span: Span, lit: Lit) -> eaf::Pattern<'arena> {
         let afb = &self.translator.afb;
         match lit {
@@ -1009,10 +1001,9 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
         pat: &etir::Pat<'tcx>,
         var: VarId,
         subpattern: Option<PatId>,
-        is_primary: bool,
         input: PatternInput,
     ) -> Patterns<'arena> {
-        let erl_name = self.bind_pattern_var(var, is_primary).erl_name;
+        let erl_name = self.scopes.bind_pattern_var(var, self.etir[var].ident.name).erl_name;
         let var_pat = self.translator.afb.pat_var(pat.span, erl_name);
 
         if let Some(sub) = subpattern {

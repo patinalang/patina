@@ -1,0 +1,56 @@
+#![attr = NoStd]
+extern pkg core;
+#[attr = PreludeImport]
+use core::prelude::*;
+fn different_types(pair:
+        (int,
+        str)) ({
+    (match (pair as (int, str)) { (x, x) => { } _ => { } } as ())
+} as ())
+
+fn non_exhaustive(pair: (int, int))
+    ->
+        int ({ (match (pair as (int, int)) { (x, x) => (x as int), } as int) }
+    as int)
+
+fn inconsistent_mutability(pair:
+        (int,
+        int)) ({
+    (match (pair as (int, int)) { (x, mut x) => { } _ => { } } as ())
+} as ())
+
+fn inconsistent_mutability_in_nested_or_pattern(pair:
+        (int,
+        Option<int>)) ({
+    (match (pair as (int, core::option::Option<int>)) {
+        (x, Some(mut x) | Some(mut x)) => { }
+        _ => { }
+    } as ())
+} as ())
+
+fn duplicate_parameters(x: int, x: int) ({ } as ())
+
+fn repeated_list_tail(pair: ([int], [int]))
+    ->
+        [int] ({
+    let (xs, [xs@_..]) = (pair as ([int], [int]));
+    (xs as [int])
+} as [int])
+
+fn repeated_after_opaque_alternative(value: ((bool, bin, int), int))
+    ->
+        int ({
+    (match (value as ((bool, bin, int), int)) {
+        ((true, _, x) | (false, <<x>>, _), x) => (x as int),
+        ((false, _, _), _) => (0 as int),
+    } as int)
+} as int)
+
+fn duplicate_in_closure_parameter() ({
+    let f =
+        (|(x, x)| (x as int) as
+            {closure@tests/ui/src/flow_control/match/errors/repeated_bindings.pt:43:13: 43:21});
+    ((f as
+            {closure@tests/ui/src/flow_control/match/errors/repeated_bindings.pt:43:13: 43:21})((((1
+                as int), (2 as int)) as (int, int))) as int);
+} as ())

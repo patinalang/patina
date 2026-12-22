@@ -63,12 +63,7 @@ impl ExprBlock {
         let etir::Expr { ty, span, kind: _ } = cx.body[value];
 
         let binding = cx.push_pat(
-            etir::PatKind::Binding {
-                var,
-                is_primary: true,
-                subpattern: None,
-                input: PatternInput::Typed,
-            },
+            etir::PatKind::Binding { var, subpattern: None, input: PatternInput::Typed },
             ty,
             span,
         );
