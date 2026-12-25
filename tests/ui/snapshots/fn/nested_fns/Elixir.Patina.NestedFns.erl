@@ -18,7 +18,8 @@
          generic/0,
          in_closure/0,
          as_value/0,
-         not_exported/0,
+         exported_nested_helper/0,
+         'exported_nested_helper::helper'/0,
          from_impl/0,
          'from_impl::base'/0,
          nested_trait/0,
@@ -235,9 +236,10 @@ as_value() ->
 
 'as_value::triple'(_x@0_0) -> _x@0_0 * 3.
 
-not_exported() -> 'not_exported::hidden'().
+exported_nested_helper() ->
+    'exported_nested_helper::helper'().
 
-'not_exported::hidden'() -> 5.
+'exported_nested_helper::helper'() -> 5.
 
 from_impl() ->
     'Elixir.Patina.NestedFns.Counter':bump(1).

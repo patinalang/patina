@@ -80,9 +80,9 @@ pub fn as_value() -> int {
     f(4)
 }
 
-pub fn not_exported() -> int {
-    pub fn hidden() -> int { 5 }
-    hidden()
+pub fn exported_nested_helper() -> int {
+    pub fn helper() -> int { 5 }
+    helper()
 }
 
 pub struct Counter {

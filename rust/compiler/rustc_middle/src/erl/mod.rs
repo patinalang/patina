@@ -326,16 +326,13 @@ impl<'tcx> TyCtxt<'tcx> {
             return true;
         }
 
-        let visible_outside_rust_module = !self.is_erl_nested_item(def_id)
-            && match def_id.as_local() {
-                None => true,
-                Some(local_def_id) => match self.visibility(local_def_id) {
-                    Visibility::Public => true,
-                    Visibility::Restricted(restricted) => {
-                        restricted != self.parent_module_from_def_id(local_def_id).to_def_id()
-                    }
-                },
-            };
+        let visible_outside_rust_module =
+            def_id.as_local().map_or(true, |local_def_id| match self.visibility(local_def_id) {
+                Visibility::Public => true,
+                Visibility::Restricted(restricted) => {
+                    restricted != self.parent_module_from_def_id(local_def_id).to_def_id()
+                }
+            });
 
         visible_outside_rust_module || self.fns_called_externally(()).contains(&(module, def_id))
     }

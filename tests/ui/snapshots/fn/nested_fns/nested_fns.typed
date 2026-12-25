@@ -154,11 +154,11 @@ fn as_value()
     ((f as fn(int) -> int {as_value::triple})((4 as int)) as int)
 } as int)
 
-fn not_exported()
+fn exported_nested_helper()
     ->
         int ({
-    fn hidden() -> int ({ (5 as int) } as int)
-    ((hidden as fn() -> int {not_exported::hidden})() as int)
+    fn helper() -> int ({ (5 as int) } as int)
+    ((helper as fn() -> int {exported_nested_helper::helper})() as int)
 } as int)
 
 struct Counter {

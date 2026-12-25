@@ -30,12 +30,16 @@ defmodule NestedFnsTest do
     assert NestedFns.as_value() == 12
   end
 
-  test "nested fns are private unless another module calls them" do
-    assert NestedFns.not_exported() == 5
+  test "public nested fns are exported" do
+    assert NestedFns.exported_nested_helper() == 5
+    assert NestedFns."exported_nested_helper::helper"() == 5
+  end
+
+  test "private nested fns are exported only when another module calls them" do
     assert NestedFns.from_impl() == 101
 
     exports = NestedFns.module_info(:exports)
-    refute {:"not_exported::hidden", 0} in exports
+    refute {:"first::helper", 0} in exports
     assert {:"from_impl::base", 0} in exports
   end
 

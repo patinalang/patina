@@ -1257,23 +1257,24 @@ rustc_queries! {
 
     /// The Erlang function name of a callable item. See `TyCtxt::erl_has_fn_name`.
     ///
-    /// For an example `trait From<T> { fn from(t: T) -> Self { ... } }` in crate `Temps`:
+    /// - Free functions use their definition path relative to the enclosing module,
+    ///   e.g. `fn foo() { fn bar() {} }` emits `foo` and `foo::bar`.
     ///
     /// - Trait items get the full trait path,
-    ///   e.g. `Temps::From::from` for the default body of `from`.
+    ///   e.g. `temps::From::from` for the default body of `from`.
     ///
     /// - Trait impl items get the path of the trait with its arguments,
-    ///   e.g. `Temps::From<int>::from` for `impl Temps::From<int> for Celsius`.
+    ///   e.g. `temps::From<int>::from` for `impl temps::From<int> for Celsius`.
     ///
     /// - Associated consts and types get `$patina_const` or `$patina_type` before their name,
-    ///   e.g. `Temps::From::$patina_const::SCALE` and `Temps::From<int>::$patina_const::SCALE`.
+    ///   e.g. `temps::From::$patina_const::SCALE` and `temps::From<int>::$patina_const::SCALE`.
     ///
     /// - Items of an impl on a fully generic self type keep plain function names,
-    ///   e.g. `Temps::From<int>::from` for `impl<T> Temps::From<int> for Pair<T>`
+    ///   e.g. `temps::From<int>::from` for `impl<T> temps::From<int> for Pair<T>`
     ///     or `show` for `impl<T> Inherent<T> { fn show(t: T) { ... } }`.
     ///
     /// - Otherwise, the specific types of self type tag the function name segment,
-    ///   e.g. `Temps::From<int>::from<str>` for `impl Temps::From<int> for Pair<str>`,
+    ///   e.g. `temps::From<int>::from<str>` for `impl temps::From<int> for Pair<str>`,
     ///     or `show<int>` for `impl Inherent<int> { fn show(t: int) { ... } }`.
     ///
     /// For rules for non-ADT self types, see `erl_impl_self_tag` implementation.
