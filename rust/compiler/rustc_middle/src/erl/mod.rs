@@ -862,10 +862,8 @@ fn erl_fn_name(tcx: TyCtxt<'_>, def_id: LocalDefId) -> Symbol {
     if !tcx.erl_has_fn_name(def_id) {
         bug!("`{}` has no Erlang function name", tcx.def_path_str(def_id));
     }
-    let item_name_sym = tcx.item_name(def_id);
-    let item_name = item_name_sym.as_unescaped_str();
 
-    if tcx.is_erl_nested_item(def_id) {
+    if tcx.def_kind(def_id) == DefKind::Fn {
         let module_depth = tcx.def_path(tcx.lexical_erl_module(def_id)).data.len();
         let path = tcx.def_path(def_id);
         let name = path.data[module_depth..]
@@ -877,21 +875,26 @@ fn erl_fn_name(tcx: TyCtxt<'_>, def_id: LocalDefId) -> Symbol {
         return to_atom_symbol(name);
     }
 
+    let item_name_sym = tcx.item_name(def_id);
+    let item_name = item_name_sym.as_unescaped_str();
+
     // `[$patina_type::|$patina_const::]item`
     let member = match tcx.def_kind(def_id) {
         DefKind::AssocTy => format!("$patina_type::{item_name}"),
         DefKind::AssocConst { .. } => format!("$patina_const::{item_name}"),
-        _ => item_name.to_string(),
+        DefKind::AssocFn => item_name.to_string(),
+        DefKind::Fn => unreachable!("handled above"),
+        kind => bug!("expected an associated item, got {kind:?}"),
     };
 
-    let parent = tcx.opt_parent(def_id);
-    match parent.map(|parent| tcx.def_kind(parent)) {
-        Some(DefKind::Impl { .. }) => tcx.erl_impl_member_name(parent.unwrap(), &member),
-        Some(DefKind::Trait) => {
-            let trait_path = with_erl_paths(|| tcx.def_path_str(parent.unwrap()));
+    let parent = tcx.parent(def_id);
+    match tcx.def_kind(parent) {
+        DefKind::Impl { .. } => tcx.erl_impl_member_name(parent, &member),
+        DefKind::Trait => {
+            let trait_path = with_erl_paths(|| tcx.def_path_str(parent));
             to_atom_symbol(format!("{trait_path}::{member}"))
         }
-        _ => to_atom_symbol(member),
+        kind => bug!("expected an associated item parent, got {kind:?}"),
     }
 }
 
