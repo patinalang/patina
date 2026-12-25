@@ -9,9 +9,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'loop_witness::Score::score<loop_witness::Points>'/2,
-         'loop_witness::Score::$patina_witness<loop_witness::Points>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,13 +23,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'loop_witness::Score::score<loop_witness::Points>'(_witness_Score@0_0,
-                                                   _self@1_0) ->
-    _self@1_0.
-
-'loop_witness::Score::$patina_witness<loop_witness::Points>'() ->
-    {{fun 'Elixir.Patina.LoopWitness.Points':'loop_witness::Score::score<loop_witness::Points>'/2,
-      fun 'Elixir.Patina.LoopWitness':'loop_witness::Score::loop_in_default'/3},
-     {},
-     {}}.

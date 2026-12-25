@@ -16,7 +16,21 @@
          bob_intro/0,
          robot_intro/0,
          bob_intro_loud/0,
-         books_count/1]).
+         books_count/1,
+         'supertraits::Named::name<supertraits::Bob>'/2,
+         'supertraits::Named::$patina_witness<supertraits::Bob>'/0,
+         'supertraits::Greet::greeting<supertraits::Bob>'/2,
+         'supertraits::Greet::$patina_witness<supertraits::Bob>'/0,
+         'supertraits::Loud::$patina_witness<supertraits::Bob>'/0,
+         'supertraits::Named::name<supertraits::Robot>'/2,
+         'supertraits::Named::$patina_witness<supertraits::Robot>'/0,
+         'supertraits::Greet::greeting<supertraits::Robot>'/2,
+         'supertraits::Greet::$patina_witness<supertraits::Robot>'/0,
+         'supertraits::Pred::test<supertraits::IsEven>'/3,
+         'supertraits::Pred::$patina_witness<supertraits::IsEven>'/0,
+         'supertraits::Shelf::size<supertraits::Books>'/2,
+         'supertraits::Shelf::$patina_witness<supertraits::Books>'/0,
+         'supertraits::Library::$patina_witness<supertraits::Books>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -156,7 +170,7 @@ count_in(_witnesses_where_count_in@0_0, _l@1_0) ->
     _fn_Library_count@4_0 = erlang:element(1,
                                            _vtable_Library@3_0),
     _witness_Pred@5_0 =
-        'Elixir.Patina.Supertraits.IsEven':'supertraits::Pred::$patina_witness<supertraits::IsEven>'(),
+        'supertraits::Pred::$patina_witness<supertraits::IsEven>'(),
     _witnesses_where_Library_count@6_0 =
         {_witness_Pred@5_0},
     _fn_Library_count@4_0(_witness_Library@2_0,
@@ -166,7 +180,7 @@ count_in(_witnesses_where_count_in@0_0, _l@1_0) ->
 
 bob_intro() ->
     _witness_Greet@0_0 =
-        'Elixir.Patina.Supertraits.Bob':'supertraits::Greet::$patina_witness<supertraits::Bob>'(),
+        'supertraits::Greet::$patina_witness<supertraits::Bob>'(),
     _witnesses_where_via_subtrait_bound@1_0 =
         {_witness_Greet@0_0},
     via_subtrait_bound(_witnesses_where_via_subtrait_bound@1_0,
@@ -174,7 +188,7 @@ bob_intro() ->
 
 robot_intro() ->
     _witness_Greet@0_0 =
-        'Elixir.Patina.Supertraits.Robot':'supertraits::Greet::$patina_witness<supertraits::Robot>'(),
+        'supertraits::Greet::$patina_witness<supertraits::Robot>'(),
     _witnesses_where_via_subtrait_bound@1_0 =
         {_witness_Greet@0_0},
     via_subtrait_bound(_witnesses_where_via_subtrait_bound@1_0,
@@ -182,7 +196,7 @@ robot_intro() ->
 
 bob_intro_loud() ->
     _witness_Loud@0_0 =
-        'Elixir.Patina.Supertraits.Bob':'supertraits::Loud::$patina_witness<supertraits::Bob>'(),
+        'supertraits::Loud::$patina_witness<supertraits::Bob>'(),
     _witnesses_where_via_indirect_supertrait@1_0 =
         {_witness_Loud@0_0},
     via_indirect_supertrait(_witnesses_where_via_indirect_supertrait@1_0,
@@ -190,6 +204,93 @@ bob_intro_loud() ->
 
 books_count(_n@0_0) ->
     _witness_Library@1_0 =
-        'Elixir.Patina.Supertraits.Books':'supertraits::Library::$patina_witness<supertraits::Books>'(),
+        'supertraits::Library::$patina_witness<supertraits::Books>'(),
     _witnesses_where_count_in@2_0 = {_witness_Library@1_0},
     count_in(_witnesses_where_count_in@2_0, _n@0_0).
+
+'supertraits::Named::name<supertraits::Bob>'(_witness_Named@0_0,
+                                             _self@1_0) ->
+    <<"Bob"/utf8>>.
+
+'supertraits::Named::$patina_witness<supertraits::Bob>'() ->
+    {{fun 'Elixir.Patina.Supertraits':'supertraits::Named::name<supertraits::Bob>'/2},
+     {},
+     {}}.
+
+'supertraits::Greet::greeting<supertraits::Bob>'(_witness_Greet@0_0,
+                                                 _self@1_0) ->
+    <<"Hi"/utf8>>.
+
+'supertraits::Greet::$patina_witness<supertraits::Bob>'() ->
+    _witness_Named@0_0 =
+        {{fun 'Elixir.Patina.Supertraits':'supertraits::Named::name<supertraits::Bob>'/2},
+         {},
+         {}},
+    {{fun 'Elixir.Patina.Supertraits':'supertraits::Greet::greeting<supertraits::Bob>'/2,
+      fun 'Elixir.Patina.Supertraits':'supertraits::Greet::calls_supertrait'/2},
+     {_witness_Named@0_0},
+     {}}.
+
+'supertraits::Loud::$patina_witness<supertraits::Bob>'() ->
+    _witness_Named@0_0 =
+        {{fun 'Elixir.Patina.Supertraits':'supertraits::Named::name<supertraits::Bob>'/2},
+         {},
+         {}},
+    _witness_Greet@1_0 =
+        {{fun 'Elixir.Patina.Supertraits':'supertraits::Greet::greeting<supertraits::Bob>'/2,
+          fun 'Elixir.Patina.Supertraits':'supertraits::Greet::calls_supertrait'/2},
+         {_witness_Named@0_0},
+         {}},
+    {{fun 'Elixir.Patina.Supertraits':'supertraits::Loud::shout'/2},
+     {_witness_Greet@1_0},
+     {}}.
+
+'supertraits::Named::name<supertraits::Robot>'(_witness_Named@0_0,
+                                               _self@1_0) ->
+    <<"Robot"/utf8>>.
+
+'supertraits::Named::$patina_witness<supertraits::Robot>'() ->
+    {{fun 'Elixir.Patina.Supertraits':'supertraits::Named::name<supertraits::Robot>'/2},
+     {},
+     {}}.
+
+'supertraits::Greet::greeting<supertraits::Robot>'(_witness_Greet@0_0,
+                                                   _self@1_0) ->
+    <<"Beep"/utf8>>.
+
+'supertraits::Greet::$patina_witness<supertraits::Robot>'() ->
+    _witness_Named@0_0 =
+        {{fun 'Elixir.Patina.Supertraits':'supertraits::Named::name<supertraits::Robot>'/2},
+         {},
+         {}},
+    {{fun 'Elixir.Patina.Supertraits':'supertraits::Greet::greeting<supertraits::Robot>'/2,
+      fun 'Elixir.Patina.Supertraits':'supertraits::Greet::calls_supertrait'/2},
+     {_witness_Named@0_0},
+     {}}.
+
+'supertraits::Pred::test<supertraits::IsEven>'(_witness_Pred@0_0,
+                                               _self@1_0, _n@2_0) ->
+    _n@2_0 rem 2 =:= 0.
+
+'supertraits::Pred::$patina_witness<supertraits::IsEven>'() ->
+    {{fun 'Elixir.Patina.Supertraits':'supertraits::Pred::test<supertraits::IsEven>'/3},
+     {},
+     {}}.
+
+'supertraits::Shelf::size<supertraits::Books>'(_witness_Shelf@0_0,
+                                               _self@1_0) ->
+    _self@1_0.
+
+'supertraits::Shelf::$patina_witness<supertraits::Books>'() ->
+    {{fun 'Elixir.Patina.Supertraits':'supertraits::Shelf::size<supertraits::Books>'/2},
+     {},
+     {}}.
+
+'supertraits::Library::$patina_witness<supertraits::Books>'() ->
+    _witness_Shelf@0_0 =
+        {{fun 'Elixir.Patina.Supertraits':'supertraits::Shelf::size<supertraits::Books>'/2},
+         {},
+         {}},
+    {{fun 'Elixir.Patina.Supertraits':'supertraits::Library::count'/4},
+     {_witness_Shelf@0_0},
+     {}}.

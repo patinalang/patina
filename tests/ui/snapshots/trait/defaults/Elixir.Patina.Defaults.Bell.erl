@@ -8,9 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'defaults::Tag::tag<defaults::Bell>'/2,
-         'defaults::Tag::$patina_witness<defaults::Bell>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -24,12 +22,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'defaults::Tag::tag<defaults::Bell>'(_witness_Tag@0_0,
-                                     _self@1_0) ->
-    <<"a bell"/utf8>>.
-
-'defaults::Tag::$patina_witness<defaults::Bell>'() ->
-    {{fun 'Elixir.Patina.Defaults.Bell':'defaults::Tag::tag<defaults::Bell>'/2},
-     {},
-     {}}.

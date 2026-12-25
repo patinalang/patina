@@ -73,10 +73,7 @@ impl<'tcx: 'arena, 'arena> Translator<'tcx, 'arena> {
                 kind => bug!("Erlang module for a {kind:?}"),
             },
 
-            ErlModuleId::Prim(_)
-            | ErlModuleId::AdtImplHost(..)
-            | ErlModuleId::PrimImplHost(..)
-            | ErlModuleId::BlanketImplHost(_) => self.translate_impl_only_module(module_id),
+            ErlModuleId::Prim(_) => self.translate_impl_only_module(module_id),
 
             ErlModuleId::Extern(_) => bug!("local Erlang module {module_id:?} is extern"),
         }
@@ -203,6 +200,7 @@ impl<'tcx: 'arena, 'arena> Translator<'tcx, 'arena> {
             }
         }
 
+        self.collect_impl_fns(module_id, &mut parts);
         parts
     }
 

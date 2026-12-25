@@ -9,7 +9,10 @@
 
 -export_record([]).
 
--export(['__info__'/1, main/0]).
+-export(['__info__'/1,
+         main/0,
+         'local_export::Priv::p<local_export::S>'/2,
+         'local_export::Priv::$patina_witness<local_export::S>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -26,3 +29,23 @@
 
 main() ->
     'Elixir.Patina.LocalExport.S':q('Elixir.Patina.LocalExport.S').
+
+'local_export::Priv::p<local_export::S>'(_witness_Priv@0_0,
+                                         _self@1_0) ->
+    io:put_chars(begin
+                     _element@3_0 = begin
+                                        _element@2_0 = io_lib:format("~ktp",
+                                                                     [_self@1_0]),
+                                        [<<"Priv::p("/utf8>>,
+                                         _element@2_0,
+                                         <<")"/utf8>>]
+                                    end,
+                     [_element@3_0]
+                 end),
+    io:nl(),
+    {}.
+
+'local_export::Priv::$patina_witness<local_export::S>'() ->
+    {{fun 'Elixir.Patina.LocalExport':'local_export::Priv::p<local_export::S>'/2},
+     {},
+     {}}.

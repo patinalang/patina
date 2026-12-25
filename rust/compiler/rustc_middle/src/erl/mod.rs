@@ -44,12 +44,6 @@ pub enum ErlModuleId {
     Extern(DefId),
     /// The runtime module implementing a primitive type.
     Prim(PrimTy),
-    /// The trait impls of a crate on an ADT of another crate.
-    AdtImplHost(CrateNum, DefId),
-    /// The trait impls of a crate other than Core on a primitive type.
-    PrimImplHost(CrateNum, PrimTy),
-    /// Impls without a host type land here, e.g. `impl<T: Show> Display for T`.
-    BlanketImplHost(CrateNum),
 }
 
 /// An Erlang function produced by an impl.
@@ -157,40 +151,19 @@ impl<'tcx> TyCtxt<'tcx> {
 
                 DefKind::ExternMod => return Some(ErlModuleId::Extern(def_id)),
 
-                DefKind::Impl { .. } => {
+                DefKind::Impl { of_trait: true } => {
+                    return Some(ErlModuleId::Mod(self.lexical_erl_module(def_id)));
+                }
+
+                DefKind::Impl { of_trait: false } => {
                     let self_ty = self.type_of(def_id).instantiate_identity().skip_normalization();
-                    let module = match self.resolve_erl_receiver_module(
+                    return match self.resolve_erl_receiver_module(
                         self_ty,
                         TypingEnv::post_analysis(self, def_id),
                     ) {
                         Some(ErlModuleResolution::Static(module)) => Some(module),
                         Some(ErlModuleResolution::Dynamic) | None => None,
                     };
-
-                    if self.impl_opt_trait_id(def_id).is_none() {
-                        return module;
-                    }
-
-                    let Some(module) = module else {
-                        return Some(ErlModuleId::BlanketImplHost(def_id.krate));
-                    };
-
-                    return Some(match module {
-                        ErlModuleId::Adt(adt) if adt.krate != def_id.krate => {
-                            ErlModuleId::AdtImplHost(def_id.krate, adt)
-                        }
-                        ErlModuleId::Prim(prim) if !self.is_erl_core_crate(def_id.krate) => {
-                            ErlModuleId::PrimImplHost(def_id.krate, prim)
-                        }
-                        ErlModuleId::Adt(_) | ErlModuleId::Prim(_) => module,
-                        ErlModuleId::Mod(_)
-                        | ErlModuleId::Extern(_)
-                        | ErlModuleId::AdtImplHost(..)
-                        | ErlModuleId::PrimImplHost(..)
-                        | ErlModuleId::BlanketImplHost(_) => {
-                            bug!("self type of {def_id:?} resolves to module {module:?}")
-                        }
-                    });
                 }
 
                 _ => def_id = self.parent(def_id),
@@ -231,11 +204,6 @@ impl<'tcx> TyCtxt<'tcx> {
             self.def_kind(def_id),
             DefKind::Fn | DefKind::AssocFn | DefKind::AssocConst { .. } | DefKind::AssocTy
         ) && !self.is_impl_trait_in_trait(def_id)
-    }
-
-    /// Whether `krate` is Core. Core is the crate that defines the lang items.
-    pub fn is_erl_core_crate(self, krate: CrateNum) -> bool {
-        self.lang_items().sized_trait().is_some_and(|sized| sized.krate == krate)
     }
 
     /// Whether `def_id` is a `fn` or `trait` item declared inside a body, like another function's.
@@ -494,12 +462,11 @@ impl<'tcx> TyCtxt<'tcx> {
                 let parent = self.parent(def_id);
 
                 match self.def_kind(parent) {
-                    // The host module is not always the module of the self type.
-                    DefKind::Impl { .. } if self.impl_opt_trait_id(parent).is_some() => {
+                    DefKind::Impl { of_trait: true } => {
                         self.erl_definition_module(parent).map(ErlModuleResolution::Static)
                     }
 
-                    DefKind::Impl { .. } => {
+                    DefKind::Impl { of_trait: false } => {
                         let self_ty =
                             self.type_of(parent).instantiate(self, args).skip_normalization();
                         self.resolve_erl_receiver_module(self_ty, typing_env)
@@ -1085,17 +1052,6 @@ fn erl_module_name(tcx: TyCtxt<'_>, module: ErlModuleId) -> Symbol {
             let name = prim_ty.name().pascal_case();
             Symbol::intern(&format!("Elixir.Patina.Core.{name}"))
         }
-        ErlModuleId::AdtImplHost(krate, adt) => {
-            erl_impl_host_name(tcx, krate, tcx.erl_module_name(ErlModuleId::Adt(adt)))
-        }
-        ErlModuleId::PrimImplHost(krate, prim_ty) => {
-            erl_impl_host_name(tcx, krate, tcx.erl_module_name(ErlModuleId::Prim(prim_ty)))
-        }
-        // `Elixir.Patina.<Crate>.$impl`
-        ErlModuleId::BlanketImplHost(krate) => {
-            let krate = tcx.crate_name(krate).pascal_case();
-            Symbol::intern(&format!("Elixir.Patina.{krate}.$impl"))
-        }
     }
 }
 
@@ -1216,14 +1172,6 @@ fn check_erl_module_clashes(tcx: TyCtxt<'_>, (): ()) {
         }
         seen.insert(name, Emitter::Local(def_id));
     }
-}
-
-/// `Elixir.Patina.<Crate>.$impl.<SelfTypePath>`
-fn erl_impl_host_name(tcx: TyCtxt<'_>, krate: CrateNum, self_module: Symbol) -> Symbol {
-    let self_module = self_module.as_str();
-    let self_path = self_module.strip_prefix("Elixir.Patina.").unwrap_or(self_module);
-    let krate = tcx.crate_name(krate).pascal_case();
-    Symbol::intern(&format!("Elixir.Patina.{krate}.$impl.{self_path}"))
 }
 
 fn erl_repr_attr(attribute: Option<(ErlEnumShape, Span)>) -> Option<ReprAttr> {

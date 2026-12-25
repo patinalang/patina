@@ -24,7 +24,13 @@
          keyword_nested_traits/0,
          keyword_nested_mods/0,
          unit_pattern/0,
-         'Self'/0]).
+         'Self'/0,
+         'backtick_ident::type::Shape::fn<backtick_ident::S>'/2,
+         'backtick_ident::type::Shape::$patina_witness<backtick_ident::S>'/0,
+         'backtick_ident::keyword_nested_traits::type::get<backtick_ident::S>'/2,
+         'backtick_ident::keyword_nested_traits::type::$patina_witness<backtick_ident::S>'/0,
+         'backtick_ident::keyword_nested_traits::type#1::get<backtick_ident::S>'/2,
+         'backtick_ident::keyword_nested_traits::type#1::$patina_witness<backtick_ident::S>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -60,9 +66,9 @@ type() -> 2.
 
 keyword_trait() ->
     _witness_Shape@0_0 =
-        'Elixir.Patina.BacktickIdent.S':'backtick_ident::type::Shape::$patina_witness<backtick_ident::S>'(),
-    'Elixir.Patina.BacktickIdent.S':'backtick_ident::type::Shape::fn<backtick_ident::S>'(_witness_Shape@0_0,
-                                                                                         43).
+        'backtick_ident::type::Shape::$patina_witness<backtick_ident::S>'(),
+    'backtick_ident::type::Shape::fn<backtick_ident::S>'(_witness_Shape@0_0,
+                                                         43).
 
 main() ->
     case [] of
@@ -147,15 +153,15 @@ keyword_literals() -> {<<"`fn`"/utf8>>, '`fn`'}.
 
 keyword_nested_traits() ->
     _witness_type@0_0 =
-        'Elixir.Patina.BacktickIdent.S':'backtick_ident::keyword_nested_traits::type::$patina_witness<backtick_ident::S>'(),
+        'backtick_ident::keyword_nested_traits::type::$patina_witness<backtick_ident::S>'(),
     _witness_type@1_0 =
-        'Elixir.Patina.BacktickIdent.S':'backtick_ident::keyword_nested_traits::type#1::$patina_witness<backtick_ident::S>'(),
+        'backtick_ident::keyword_nested_traits::type#1::$patina_witness<backtick_ident::S>'(),
     _first@2_0 =
-        'Elixir.Patina.BacktickIdent.S':'backtick_ident::keyword_nested_traits::type::get<backtick_ident::S>'(_witness_type@0_0,
-                                                                                                              1),
+        'backtick_ident::keyword_nested_traits::type::get<backtick_ident::S>'(_witness_type@0_0,
+                                                                              1),
     _second@3_0 =
-        'Elixir.Patina.BacktickIdent.S':'backtick_ident::keyword_nested_traits::type#1::get<backtick_ident::S>'(_witness_type@1_0,
-                                                                                                                1),
+        'backtick_ident::keyword_nested_traits::type#1::get<backtick_ident::S>'(_witness_type@1_0,
+                                                                                1),
     _first@2_0 + _second@3_0.
 
 keyword_nested_mods() ->
@@ -169,3 +175,30 @@ unit_pattern() ->
     'Elixir.Patina.BacktickIdent.Unit':same('Elixir.Patina.BacktickIdent.Unit').
 
 'Self'() -> {}.
+
+'backtick_ident::type::Shape::fn<backtick_ident::S>'(_witness_Shape@0_0,
+                                                     _self@1_0) ->
+    _self@1_0.
+
+'backtick_ident::type::Shape::$patina_witness<backtick_ident::S>'() ->
+    {{fun 'Elixir.Patina.BacktickIdent':'backtick_ident::type::Shape::fn<backtick_ident::S>'/2},
+     {},
+     {}}.
+
+'backtick_ident::keyword_nested_traits::type::get<backtick_ident::S>'(_witness_type@0_0,
+                                                                      _self@1_0) ->
+    _self@1_0.
+
+'backtick_ident::keyword_nested_traits::type::$patina_witness<backtick_ident::S>'() ->
+    {{fun 'Elixir.Patina.BacktickIdent':'backtick_ident::keyword_nested_traits::type::get<backtick_ident::S>'/2},
+     {},
+     {}}.
+
+'backtick_ident::keyword_nested_traits::type#1::get<backtick_ident::S>'(_witness_type@0_0,
+                                                                        _self@1_0) ->
+    _self@1_0 + 1.
+
+'backtick_ident::keyword_nested_traits::type#1::$patina_witness<backtick_ident::S>'() ->
+    {{fun 'Elixir.Patina.BacktickIdent':'backtick_ident::keyword_nested_traits::type#1::get<backtick_ident::S>'/2},
+     {},
+     {}}.

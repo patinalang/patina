@@ -8,10 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'inline::Shape::area<inline::Square>'/2,
-         'inline::Shape::$patina_witness<inline::Square>'/0,
-         side/1]).
+-export(['__info__'/1, side/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,15 +22,5 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'inline::Shape::area<inline::Square>'(_witness_Shape@0_0,
-                                      _self@1_0) ->
-    _self@1_0 * _self@1_0.
-
-'inline::Shape::$patina_witness<inline::Square>'() ->
-    {{fun 'Elixir.Patina.Inline.Square':'inline::Shape::area<inline::Square>'/2,
-      fun 'Elixir.Patina.Inline':'inline::Shape::double_area'/2},
-     {},
-     {}}.
 
 side(_self@0_0) -> _self@0_0.

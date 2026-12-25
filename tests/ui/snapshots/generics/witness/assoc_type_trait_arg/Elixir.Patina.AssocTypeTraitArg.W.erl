@@ -10,9 +10,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'assoc_type_trait_arg::Wraps<<_ as assoc_type_trait_arg::Container>::Item>::wrapped<assoc_type_trait_arg::W<_>>'/2,
-         'assoc_type_trait_arg::Wraps<<_ as assoc_type_trait_arg::Container>::Item>::$patina_witness<assoc_type_trait_arg::W<_>>'/1]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -26,12 +24,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'assoc_type_trait_arg::Wraps<<_ as assoc_type_trait_arg::Container>::Item>::wrapped<assoc_type_trait_arg::W<_>>'(_witness_Wraps@0_0,
-                                                                                                                 _self@1_0) ->
-    0.
-
-'assoc_type_trait_arg::Wraps<<_ as assoc_type_trait_arg::Container>::Item>::$patina_witness<assoc_type_trait_arg::W<_>>'(_witnesses_where_Wraps@0_0) ->
-    {{fun 'Elixir.Patina.AssocTypeTraitArg.W':'assoc_type_trait_arg::Wraps<<_ as assoc_type_trait_arg::Container>::Item>::wrapped<assoc_type_trait_arg::W<_>>'/2},
-     {},
-     _witnesses_where_Wraps@0_0}.

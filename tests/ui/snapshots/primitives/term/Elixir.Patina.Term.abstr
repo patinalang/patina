@@ -151,7 +151,7 @@
                    {16,5},
                    {remote,
                        {16,5},
-                       {atom,{16,5},'Elixir.Patina.Core.Term'},
+                       {atom,{16,5},'Elixir.Patina.Core'},
                        {atom,{16,5},'core::PartialEq::$patina_witness<term>'}},
                    []}},
            {match,

@@ -8,10 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'defaults::Container::$patina_type::Item<defaults::Rewrapped>'/1,
-         'defaults::Container::get<defaults::Rewrapped>'/2,
-         'defaults::Container::$patina_witness<defaults::Rewrapped>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,20 +22,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'defaults::Container::$patina_type::Item<defaults::Rewrapped>'(_witness_Container@0_0) ->
-    {}.
-
-'defaults::Container::get<defaults::Rewrapped>'(_witness_Container@0_0,
-                                                _self@1_0) ->
-    _witness_Container@2_0 =
-        'Elixir.Patina.Defaults.Boxed':'defaults::Container::$patina_witness<defaults::Boxed>'(),
-    'Elixir.Patina.Defaults.Boxed':'defaults::Container::get<defaults::Boxed>'(_witness_Container@2_0,
-                                                                               _self@1_0).
-
-'defaults::Container::$patina_witness<defaults::Rewrapped>'() ->
-    {{fun 'Elixir.Patina.Defaults.Rewrapped':'defaults::Container::$patina_type::Item<defaults::Rewrapped>'/1,
-      fun 'Elixir.Patina.Defaults.Rewrapped':'defaults::Container::get<defaults::Rewrapped>'/2,
-      fun 'Elixir.Patina.Defaults':'defaults::Container::needs_item_witness'/3},
-     {},
-     {}}.

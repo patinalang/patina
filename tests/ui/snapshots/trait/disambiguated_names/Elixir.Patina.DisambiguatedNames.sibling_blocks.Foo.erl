@@ -8,9 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'disambiguated_names::Show::show<disambiguated_names::sibling_blocks::Foo>'/2,
-         'disambiguated_names::Show::$patina_witness<disambiguated_names::sibling_blocks::Foo>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -24,12 +22,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'disambiguated_names::Show::show<disambiguated_names::sibling_blocks::Foo>'(_witness_Show@0_0,
-                                                                            _self@1_0) ->
-    <<"a"/utf8>>.
-
-'disambiguated_names::Show::$patina_witness<disambiguated_names::sibling_blocks::Foo>'() ->
-    {{fun 'Elixir.Patina.DisambiguatedNames.sibling_blocks.Foo':'disambiguated_names::Show::show<disambiguated_names::sibling_blocks::Foo>'/2},
-     {},
-     {}}.

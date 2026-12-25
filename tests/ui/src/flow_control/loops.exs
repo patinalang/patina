@@ -67,11 +67,9 @@ defmodule LoopsTest do
   end
 
   test "loop helpers in trait impls are named after the impl's function" do
-    assert MapSet.new(loop_helper_parents(Loops.Counter)) ==
-             MapSet.new([
-               "loops::Count::count<loops::Counter<int>>",
-               "loops::Count::count<loops::Counter<str>>"
-             ])
+    parents = loop_helper_parents(Loops)
+    assert "loops::Count::count<loops::Counter<int>>" in parents
+    assert "loops::Count::count<loops::Counter<str>>" in parents
   end
 
   test "continue and break in a try body run the after body" do

@@ -9,10 +9,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'assoc_bound::Iter::$patina_type::Item<assoc_bound::Counter>'/1,
-         'assoc_bound::Iter::next<assoc_bound::Counter>'/2,
-         'assoc_bound::Iter::$patina_witness<assoc_bound::Counter>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -26,20 +23,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'assoc_bound::Iter::$patina_type::Item<assoc_bound::Counter>'(_witness_Iter@0_0) ->
-    _witness_Show@1_0 =
-        {{fun 'Elixir.Patina.AssocBound.$impl.Core.Int':'assoc_bound::Show::show<int>'/2},
-         {},
-         {}},
-    {_witness_Show@1_0}.
-
-'assoc_bound::Iter::next<assoc_bound::Counter>'(_witness_Iter@0_0,
-                                                _self@1_0) ->
-    _self@1_0.
-
-'assoc_bound::Iter::$patina_witness<assoc_bound::Counter>'() ->
-    {{fun 'Elixir.Patina.AssocBound.Counter':'assoc_bound::Iter::$patina_type::Item<assoc_bound::Counter>'/1,
-      fun 'Elixir.Patina.AssocBound.Counter':'assoc_bound::Iter::next<assoc_bound::Counter>'/2},
-     {},
-     {}}.

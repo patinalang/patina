@@ -22,7 +22,6 @@ trait Describe {
     }
 }
 
-// Called from the host module, so it must be exported from this one.
 fn wrap(s: str) -> str {
     "<" + s + ">"
 }

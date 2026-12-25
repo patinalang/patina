@@ -31,7 +31,11 @@
          area_plus_one/2,
          copy_builds_witness_for_generic_call/0,
          binds_const_once_for_all_copies/0,
-         exports_helpers_of_inline_fns/0]).
+         exports_helpers_of_inline_fns/0,
+         'inline::Shape::area<inline::Square>'/2,
+         'inline::Shape::$patina_witness<inline::Square>'/0,
+         'inline::Shape::area<inline::Circle>'/2,
+         'inline::Shape::$patina_witness<inline::Circle>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -339,10 +343,10 @@ inlines_default_method() ->
 
 copy_calls_impl_method_statically() ->
     _witness_Shape@0_0 =
-        'Elixir.Patina.Inline.Circle':'inline::Shape::$patina_witness<inline::Circle>'(),
+        'inline::Shape::$patina_witness<inline::Circle>'(),
     _self@1_0 = 1,
-    'Elixir.Patina.Inline.Circle':'inline::Shape::area<inline::Circle>'(_witness_Shape@0_0,
-                                                                        _self@1_0)
+    'inline::Shape::area<inline::Circle>'(_witness_Shape@0_0,
+                                          _self@1_0)
         * 2.
 
 area_of(_witnesses_where_area_of@0_0, _shape@1_0) ->
@@ -372,7 +376,7 @@ generic_caller(_witnesses_where_generic_caller@0_0,
 
 generic_caller_dispatches_through_witness() ->
     _witness_Shape@0_0 =
-        'Elixir.Patina.Inline.Square':'inline::Shape::$patina_witness<inline::Square>'(),
+        'inline::Shape::$patina_witness<inline::Square>'(),
     _witnesses_where_generic_caller@1_0 =
         {_witness_Shape@0_0},
     generic_caller(_witnesses_where_generic_caller@1_0, 5).
@@ -399,7 +403,7 @@ twice_area_plus_one(_witnesses_where_twice_area_plus_one@0_0,
 
 copy_builds_witness_for_generic_call() ->
     _witness_Shape@0_0 =
-        'Elixir.Patina.Inline.Square':'inline::Shape::$patina_witness<inline::Square>'(),
+        'inline::Shape::$patina_witness<inline::Square>'(),
     _witnesses_where_area_plus_one@1_0 =
         {_witness_Shape@0_0},
     _shape@2_0 = 2,
@@ -420,3 +424,23 @@ binds_const_once_for_all_copies() ->
 exports_helpers_of_inline_fns() ->
     _x@0_0 = 4,
     'Elixir.Patina.Inline.Helpers':secret(_x@0_0).
+
+'inline::Shape::area<inline::Square>'(_witness_Shape@0_0,
+                                      _self@1_0) ->
+    _self@1_0 * _self@1_0.
+
+'inline::Shape::$patina_witness<inline::Square>'() ->
+    {{fun 'Elixir.Patina.Inline':'inline::Shape::area<inline::Square>'/2,
+      fun 'Elixir.Patina.Inline':'inline::Shape::double_area'/2},
+     {},
+     {}}.
+
+'inline::Shape::area<inline::Circle>'(_witness_Shape@0_0,
+                                      _self@1_0) ->
+    _self@1_0 * _self@1_0 * 3.
+
+'inline::Shape::$patina_witness<inline::Circle>'() ->
+    {{fun 'Elixir.Patina.Inline':'inline::Shape::area<inline::Circle>'/2,
+      fun 'Elixir.Patina.Inline':'inline::Shape::double_area'/2},
+     {},
+     {}}.

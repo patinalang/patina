@@ -37,7 +37,11 @@
          break_outer_through_after/3,
          loop_in_closure_reads_captures/3,
          binary_size_uses_segment_in_loop/2,
-         pin_reassigned_var_after_loop/2]).
+         pin_reassigned_var_after_loop/2,
+         'loops::Count::count<loops::Counter<int>>'/3,
+         'loops::Count::$patina_witness<loops::Counter<int>>'/0,
+         'loops::Count::count<loops::Counter<str>>'/3,
+         'loops::Count::$patina_witness<loops::Counter<str>>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -688,16 +692,16 @@ helper_names(_limit@0_0) ->
 
 trait_helper_names(_limit@0_0) ->
     _witness_Count@1_0 =
-        'Elixir.Patina.Loops.Counter':'loops::Count::$patina_witness<loops::Counter<int>>'(),
+        'loops::Count::$patina_witness<loops::Counter<int>>'(),
     _witness_Count@2_0 =
-        'Elixir.Patina.Loops.Counter':'loops::Count::$patina_witness<loops::Counter<str>>'(),
-    'Elixir.Patina.Loops.Counter':'loops::Count::count<loops::Counter<int>>'(_witness_Count@1_0,
-                                                                             0,
-                                                                             _limit@0_0)
+        'loops::Count::$patina_witness<loops::Counter<str>>'(),
+    'loops::Count::count<loops::Counter<int>>'(_witness_Count@1_0,
+                                               0,
+                                               _limit@0_0)
         +
-        'Elixir.Patina.Loops.Counter':'loops::Count::count<loops::Counter<str>>'(_witness_Count@2_0,
-                                                                                 <<"a"/utf8>>,
-                                                                                 _limit@0_0).
+        'loops::Count::count<loops::Counter<str>>'(_witness_Count@2_0,
+                                                   <<"a"/utf8>>,
+                                                   _limit@0_0).
 
 note(_value@0_0) ->
     _notes@1_0 = erlang:get(notes),
@@ -1219,3 +1223,73 @@ pin_reassigned_var_after_loop(_seed@0_0, _actual@1_0) ->
         _expected@2_1 -> true;
         _ -> false
     end.
+
+'loops::Count::count<loops::Counter<int>>$patina_loop_0'(_n@3_0,
+                                                         _limit@2_0) ->
+    case [] of
+        {'$patina_label_0', _n@3_2} -> _n@3_2;
+        _ ->
+            case _n@3_0 < _limit@2_0 of
+                true ->
+                    _n@3_1 = _n@3_0 + 1,
+                    {};
+                _ ->
+                    _branch_value@4_0 = begin
+                                            '$patina_marker':jump('$patina_label_0',
+                                                                  _n@3_0),
+                                            []
+                                        end,
+                    _n@3_1 = _n@3_0,
+                    _branch_value@4_0
+            end,
+            'loops::Count::count<loops::Counter<int>>$patina_loop_0'(_n@3_1,
+                                                                     _limit@2_0)
+    end.
+
+'loops::Count::count<loops::Counter<int>>'(_witness_Count@0_0,
+                                           _self@1_0, _limit@2_0) ->
+    _n@3_0 = 0,
+    _n@3_1 =
+        'loops::Count::count<loops::Counter<int>>$patina_loop_0'(_n@3_0,
+                                                                 _limit@2_0),
+    _n@3_1.
+
+'loops::Count::$patina_witness<loops::Counter<int>>'() ->
+    {{fun 'Elixir.Patina.Loops':'loops::Count::count<loops::Counter<int>>'/3},
+     {},
+     {}}.
+
+'loops::Count::count<loops::Counter<str>>$patina_loop_0'(_n@3_0,
+                                                         _limit@2_0) ->
+    case [] of
+        {'$patina_label_0', _n@3_2} -> _n@3_2;
+        _ ->
+            case _n@3_0 < _limit@2_0 of
+                true ->
+                    _n@3_1 = _n@3_0 + 2,
+                    {};
+                _ ->
+                    _branch_value@4_0 = begin
+                                            '$patina_marker':jump('$patina_label_0',
+                                                                  _n@3_0),
+                                            []
+                                        end,
+                    _n@3_1 = _n@3_0,
+                    _branch_value@4_0
+            end,
+            'loops::Count::count<loops::Counter<str>>$patina_loop_0'(_n@3_1,
+                                                                     _limit@2_0)
+    end.
+
+'loops::Count::count<loops::Counter<str>>'(_witness_Count@0_0,
+                                           _self@1_0, _limit@2_0) ->
+    _n@3_0 = 0,
+    _n@3_1 =
+        'loops::Count::count<loops::Counter<str>>$patina_loop_0'(_n@3_0,
+                                                                 _limit@2_0),
+    _n@3_1.
+
+'loops::Count::$patina_witness<loops::Counter<str>>'() ->
+    {{fun 'Elixir.Patina.Loops':'loops::Count::count<loops::Counter<str>>'/3},
+     {},
+     {}}.

@@ -8,10 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'defaults::Container::$patina_type::Item<defaults::Loose<_>>'/1,
-         'defaults::Container::get<defaults::Loose<_>>'/2,
-         'defaults::Container::$patina_witness<defaults::Loose<_>>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,17 +22,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'defaults::Container::$patina_type::Item<defaults::Loose<_>>'(_witness_Container@0_0) ->
-    {}.
-
-'defaults::Container::get<defaults::Loose<_>>'(_witness_Container@0_0,
-                                               _self@1_0) ->
-    _self@1_0.
-
-'defaults::Container::$patina_witness<defaults::Loose<_>>'() ->
-    {{fun 'Elixir.Patina.Defaults.Loose':'defaults::Container::$patina_type::Item<defaults::Loose<_>>'/1,
-      fun 'Elixir.Patina.Defaults.Loose':'defaults::Container::get<defaults::Loose<_>>'/2,
-      fun 'Elixir.Patina.Defaults':'defaults::Container::needs_item_witness'/3},
-     {},
-     {}}.

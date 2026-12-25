@@ -25,7 +25,14 @@
          count_skipping_rows/1,
          countdown/1,
          bag_count/1,
-         only_assign_pattern_binding/1]).
+         only_assign_pattern_binding/1,
+         'core::iter::Iterator::$patina_type::Item<for_loops::Countdown>'/1,
+         'core::iter::Iterator::next<for_loops::Countdown>'/2,
+         'core::iter::Iterator::$patina_witness<for_loops::Countdown>'/0,
+         'core::iter::IntoIterator::$patina_type::Item<for_loops::Bag>'/1,
+         'core::iter::IntoIterator::$patina_type::IntoIter<for_loops::Bag>'/1,
+         'core::iter::IntoIterator::into_iter<for_loops::Bag>'/2,
+         'core::iter::IntoIterator::$patina_witness<for_loops::Bag>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -727,14 +734,14 @@ count(_witnesses_where_count@0_0, _items@1_0) ->
 
 count_list(_xs@0_0) ->
     _witness_IntoIterator@1_0 =
-        'Elixir.Patina.Core.List':'core::iter::IntoIterator::$patina_witness<[_]>'(),
+        'Elixir.Patina.Core.PrimImpl.List':'core::iter::IntoIterator::$patina_witness<[_]>'(),
     _witnesses_where_count@2_0 =
         {_witness_IntoIterator@1_0},
     count(_witnesses_where_count@2_0, _xs@0_0).
 
 count_map(_map@0_0) ->
     _witness_IntoIterator@1_0 =
-        'Elixir.Patina.Core.Map':'core::iter::IntoIterator::$patina_witness<#{_ => _}>'(),
+        'Elixir.Patina.Core.PrimImpl.Map':'core::iter::IntoIterator::$patina_witness<#{_ => _}>'(),
     _witnesses_where_count@2_0 =
         {_witness_IntoIterator@1_0},
     count(_witnesses_where_count@2_0, _map@0_0).
@@ -796,11 +803,11 @@ total(_witnesses_where_total@0_0, _items@1_0) ->
 
 total_range(_end@0_0) ->
     _witness_Iterator@1_0 =
-        'Elixir.Patina.Core.Range.Range':'core::iter::Iterator::$patina_witness<core::range::Range<int>>'(),
+        'Elixir.Patina.Core.Range':'core::iter::Iterator::$patina_witness<core::range::Range<int>>'(),
     _witnesses_where_IntoIterator@2_0 =
         {_witness_Iterator@1_0},
     _witness_IntoIterator@3_0 =
-        'Elixir.Patina.Core.$impl':'core::iter::IntoIterator::$patina_witness<_>'(_witnesses_where_IntoIterator@2_0),
+        'Elixir.Patina.Core.Iter':'core::iter::IntoIterator::$patina_witness<_>'(_witnesses_where_IntoIterator@2_0),
     _witnesses_where_total@4_0 =
         {_witness_IntoIterator@3_0},
     total(_witnesses_where_total@4_0,
@@ -808,7 +815,7 @@ total_range(_end@0_0) ->
 
 total_list(_xs@0_0) ->
     _witness_IntoIterator@1_0 =
-        'Elixir.Patina.Core.List':'core::iter::IntoIterator::$patina_witness<[_]>'(),
+        'Elixir.Patina.Core.PrimImpl.List':'core::iter::IntoIterator::$patina_witness<[_]>'(),
     _witnesses_where_total@2_0 =
         {_witness_IntoIterator@1_0},
     total(_witnesses_where_total@2_0, _xs@0_0).
@@ -1436,8 +1443,8 @@ count_skipping_rows(_rows@0_0) ->
         {'$patina_label_0', _seen@2_2} -> _seen@2_2;
         _ ->
             case
-                'Elixir.Patina.ForLoops.Countdown':'core::iter::Iterator::next<for_loops::Countdown>'(_witness_Iterator@1_0,
-                                                                                                      _iter@4_0)
+                'core::iter::Iterator::next<for_loops::Countdown>'(_witness_Iterator@1_0,
+                                                                   _iter@4_0)
                 of
                 nil ->
                     _branch_value@8_0 = begin
@@ -1460,7 +1467,7 @@ count_skipping_rows(_rows@0_0) ->
 
 countdown(_from@0_0) ->
     _witness_Iterator@1_0 =
-        'Elixir.Patina.ForLoops.Countdown':'core::iter::Iterator::$patina_witness<for_loops::Countdown>'(),
+        'core::iter::Iterator::$patina_witness<for_loops::Countdown>'(),
     _seen@2_0 = [],
     _iter@4_0 = begin _self@3_0 = _from@0_0, _self@3_0 end,
     _seen@2_1 = 'countdown$patina_loop_0'(_iter@4_0,
@@ -1470,7 +1477,7 @@ countdown(_from@0_0) ->
 
 bag_count(_items@0_0) ->
     _witness_IntoIterator@1_0 =
-        'Elixir.Patina.ForLoops.Bag':'core::iter::IntoIterator::$patina_witness<for_loops::Bag>'(),
+        'core::iter::IntoIterator::$patina_witness<for_loops::Bag>'(),
     _witnesses_where_count@2_0 =
         {_witness_IntoIterator@1_0},
     count(_witnesses_where_count@2_0, _items@0_0).
@@ -1564,3 +1571,58 @@ only_assign_pattern_binding(_xs@0_0) ->
             _branch_value@20_0
     end,
     _count@1_1.
+
+'core::iter::Iterator::$patina_type::Item<for_loops::Countdown>'(_witness_Iterator@0_0) ->
+    {}.
+
+'core::iter::Iterator::next<for_loops::Countdown>'(_witness_Iterator@0_0,
+                                                   _self@1_0) ->
+    case _self@1_0 =:= 0 of
+        true -> nil;
+        _ ->
+            _0@5_0 = begin
+                         _element@2_0 = _self@1_0,
+                         _element@4_0 = begin
+                                            _from@3_0 = _self@1_0 - 1, _from@3_0
+                                        end,
+                         {_element@2_0, _element@4_0}
+                     end,
+            _0@5_0
+    end.
+
+'core::iter::Iterator::$patina_witness<for_loops::Countdown>'() ->
+    {{fun 'Elixir.Patina.ForLoops':'core::iter::Iterator::$patina_type::Item<for_loops::Countdown>'/1,
+      fun 'Elixir.Patina.ForLoops':'core::iter::Iterator::next<for_loops::Countdown>'/2,
+      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::count'/2,
+      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::map'/3,
+      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::intersperse'/3,
+      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::collect'/3},
+     {},
+     {}}.
+
+'core::iter::IntoIterator::$patina_type::Item<for_loops::Bag>'(_witness_IntoIterator@0_0) ->
+    {}.
+
+'core::iter::IntoIterator::$patina_type::IntoIter<for_loops::Bag>'(_witness_IntoIterator@0_0) ->
+    _witness_Iterator@1_0 =
+        {{fun 'Elixir.Patina.Core.PrimImpl.List':'core::iter::Iterator::$patina_type::Item<core::list::Elements<_>>'/1,
+          fun 'Elixir.Patina.Core.PrimImpl.List':'core::iter::Iterator::next<core::list::Elements<_>>'/2,
+          fun 'Elixir.Patina.Core.PrimImpl.List':'core::iter::Iterator::count<core::list::Elements<_>>'/2,
+          fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::map'/3,
+          fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::intersperse'/3,
+          fun 'Elixir.Patina.Core.PrimImpl.List':'core::iter::Iterator::collect<core::list::Elements<_>>'/3},
+         {},
+         {}},
+    {_witness_Iterator@1_0}.
+
+'core::iter::IntoIterator::into_iter<for_loops::Bag>'(_witness_IntoIterator@0_0,
+                                                      _self@1_0) ->
+    _self@2_0 = _self@1_0,
+    _self@2_0.
+
+'core::iter::IntoIterator::$patina_witness<for_loops::Bag>'() ->
+    {{fun 'Elixir.Patina.ForLoops':'core::iter::IntoIterator::$patina_type::Item<for_loops::Bag>'/1,
+      fun 'Elixir.Patina.ForLoops':'core::iter::IntoIterator::$patina_type::IntoIter<for_loops::Bag>'/1,
+      fun 'Elixir.Patina.ForLoops':'core::iter::IntoIterator::into_iter<for_loops::Bag>'/2},
+     {},
+     {}}.

@@ -15,7 +15,7 @@ defmodule MarkerTraitsTest do
     assert "a" == MarkerTraits.a_both()
 
     # The bounds tuple holds only the witness of `A: Show`; `A: Marker` has none.
-    show_a = A."marker_traits::Show::$patina_witness<marker_traits::A>"()
+    show_a = MarkerTraits."marker_traits::Show::$patina_witness<marker_traits::A>"()
     assert "a" == MarkerTraits.subtrait_of_marker({show_a}, A)
   end
 end

@@ -23,7 +23,7 @@ trait Describe {
     fn shout(self) -> str { self.describe() + "!" }
 }
 
-// Called from the host module, so it must be exported from this one.
+// Called only from the blanket impl below, so it can stay private.
 fn wrap(s: str) -> str { "<" + s + ">" }
 
 impl<T: Show> Describe for T {

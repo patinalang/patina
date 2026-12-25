@@ -8,9 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'defaults::Ring::ring<defaults::Quiet>'/4,
-         'defaults::Ring::$patina_witness<defaults::Quiet>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -24,13 +22,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'defaults::Ring::ring<defaults::Quiet>'(_witness_Ring@0_0,
-                                        _witnesses_where_Ring_ring@1_0,
-                                        _self@2_0, __t@3_0) ->
-    <<"..."/utf8>>.
-
-'defaults::Ring::$patina_witness<defaults::Quiet>'() ->
-    {{fun 'Elixir.Patina.Defaults.Quiet':'defaults::Ring::ring<defaults::Quiet>'/4},
-     {},
-     {}}.

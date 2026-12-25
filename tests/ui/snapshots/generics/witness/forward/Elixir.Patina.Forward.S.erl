@@ -8,9 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'forward::Tr::method<forward::S>'/2,
-         'forward::Tr::$patina_witness<forward::S>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -24,23 +22,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'forward::Tr::method<forward::S>'(_witness_Tr@0_0,
-                                  _self@1_0) ->
-    io:put_chars(begin
-                     _element@3_0 = begin
-                                        _element@2_0 = io_lib:format("~ktp",
-                                                                     [_self@1_0]),
-                                        [<<"Tr::method("/utf8>>,
-                                         _element@2_0,
-                                         <<")"/utf8>>]
-                                    end,
-                     [_element@3_0]
-                 end),
-    io:nl(),
-    {}.
-
-'forward::Tr::$patina_witness<forward::S>'() ->
-    {{fun 'Elixir.Patina.Forward.S':'forward::Tr::method<forward::S>'/2},
-     {},
-     {}}.

@@ -8,10 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         foo/0,
-         'implicit_export::FooTrait::bar<implicit_export::Foo>'/1,
-         'implicit_export::FooTrait::$patina_witness<implicit_export::Foo>'/0]).
+-export(['__info__'/1, foo/0, priv_foo/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -29,11 +26,3 @@
 foo() -> priv_foo().
 
 priv_foo() -> {}.
-
-'implicit_export::FooTrait::bar<implicit_export::Foo>'(_witness_FooTrait@0_0) ->
-    priv_foo().
-
-'implicit_export::FooTrait::$patina_witness<implicit_export::Foo>'() ->
-    {{fun 'Elixir.Patina.ImplicitExport.Foo':'implicit_export::FooTrait::bar<implicit_export::Foo>'/1},
-     {},
-     {}}.

@@ -19,8 +19,8 @@ defmodule DefaultsTest do
       assert {"Rex", "woof", "a bell"} == Defaults.dog_with_bounded_param("Rex")
     end
 
-    test "are called locally from the impl's module" do
-      assert {{"Dolly", "baaaaah"}, "Dolly"} == Defaults.sheep_calls_stubs_locally("Dolly")
+    test "are callable from an inherent method in another module" do
+      assert {{"Dolly", "baaaaah"}, "Dolly"} == Defaults.sheep_calls_defaults("Dolly")
     end
 
     test "return Self" do

@@ -23,7 +23,9 @@
          lookup_binary_key/1,
          lookup_exact_map_key/2,
          lookup_enum_key/2,
-         lookup_option_key/1]).
+         lookup_option_key/1,
+         'maps_patterns::Keyed::$patina_const::KEY<maps_patterns::NameKey>'/1,
+         'maps_patterns::Keyed::$patina_witness<maps_patterns::NameKey>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -85,9 +87,9 @@ lookup_pinned_key_in_closure(_map@0_0, _key@1_0) ->
 
 lookup_assoc_const_key(_map@0_0) ->
     _witness_Keyed@1_0 =
-        'Elixir.Patina.MapsPatterns.NameKey':'maps_patterns::Keyed::$patina_witness<maps_patterns::NameKey>'(),
+        'maps_patterns::Keyed::$patina_witness<maps_patterns::NameKey>'(),
     _const_Keyed_KEY@2_0 =
-        'Elixir.Patina.MapsPatterns.NameKey':'maps_patterns::Keyed::$patina_const::KEY<maps_patterns::NameKey>'(_witness_Keyed@1_0),
+        'maps_patterns::Keyed::$patina_const::KEY<maps_patterns::NameKey>'(_witness_Keyed@1_0),
     case _map@0_0 of
         #{_const_Keyed_KEY@2_0 := _value@3_0} -> _value@3_0;
         _ -> -1
@@ -110,7 +112,7 @@ lookup_generic_key(_witnesses_where_lookup_generic_key@0_0,
 
 lookup_generic_name_key(_map@0_0) ->
     _witness_Keyed@1_0 =
-        'Elixir.Patina.MapsPatterns.NameKey':'maps_patterns::Keyed::$patina_witness<maps_patterns::NameKey>'(),
+        'maps_patterns::Keyed::$patina_witness<maps_patterns::NameKey>'(),
     _witnesses_where_lookup_generic_key@2_0 =
         {_witness_Keyed@1_0},
     lookup_generic_key(_witnesses_where_lookup_generic_key@2_0,
@@ -158,3 +160,11 @@ lookup_option_key(_map@0_0) ->
         #{nil := _value@2_0} -> _value@2_0;
         _ -> -1
     end.
+
+'maps_patterns::Keyed::$patina_const::KEY<maps_patterns::NameKey>'(_witness_Keyed@0_0) ->
+    <<"name"/utf8>>.
+
+'maps_patterns::Keyed::$patina_witness<maps_patterns::NameKey>'() ->
+    {{fun 'Elixir.Patina.MapsPatterns':'maps_patterns::Keyed::$patina_const::KEY<maps_patterns::NameKey>'/1},
+     {},
+     {}}.

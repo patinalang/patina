@@ -15,7 +15,7 @@ defmodule BacktickIdent01Test do
     assert BacktickIdent.keyword_trait() == 43
 
     assert function_exported?(
-             Patina.BacktickIdent.S,
+             BacktickIdent,
              :"backtick_ident::type::Shape::fn<backtick_ident::S>",
              2
            )

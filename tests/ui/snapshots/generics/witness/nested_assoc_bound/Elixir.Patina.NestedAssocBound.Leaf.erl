@@ -10,10 +10,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'nested_assoc_bound::HasItem::$patina_type::Item<nested_assoc_bound::Leaf>'/1,
-         'nested_assoc_bound::HasItem::item<nested_assoc_bound::Leaf>'/2,
-         'nested_assoc_bound::HasItem::$patina_witness<nested_assoc_bound::Leaf>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,16 +24,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'nested_assoc_bound::HasItem::$patina_type::Item<nested_assoc_bound::Leaf>'(_witness_HasItem@0_0) ->
-    {}.
-
-'nested_assoc_bound::HasItem::item<nested_assoc_bound::Leaf>'(_witness_HasItem@0_0,
-                                                              _self@1_0) ->
-    'Elixir.Patina.NestedAssocBound.Tag'.
-
-'nested_assoc_bound::HasItem::$patina_witness<nested_assoc_bound::Leaf>'() ->
-    {{fun 'Elixir.Patina.NestedAssocBound.Leaf':'nested_assoc_bound::HasItem::$patina_type::Item<nested_assoc_bound::Leaf>'/1,
-      fun 'Elixir.Patina.NestedAssocBound.Leaf':'nested_assoc_bound::HasItem::item<nested_assoc_bound::Leaf>'/2},
-     {},
-     {}}.

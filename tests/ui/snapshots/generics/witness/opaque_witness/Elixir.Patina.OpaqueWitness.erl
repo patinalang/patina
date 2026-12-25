@@ -9,7 +9,10 @@
 
 -export_record([]).
 
--export(['__info__'/1, show_opaque_return/0]).
+-export(['__info__'/1,
+         show_opaque_return/0,
+         'opaque_witness::Describe::describe<opaque_witness::Name>'/2,
+         'opaque_witness::Describe::$patina_witness<opaque_witness::Name>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -38,6 +41,15 @@ show(_witnesses_where_show@0_0, _t@1_0) ->
 
 show_opaque_return() ->
     _witness_Describe@0_0 =
-        'Elixir.Patina.OpaqueWitness.Name':'opaque_witness::Describe::$patina_witness<opaque_witness::Name>'(),
+        'opaque_witness::Describe::$patina_witness<opaque_witness::Name>'(),
     _witnesses_where_show@1_0 = {_witness_Describe@0_0},
     show(_witnesses_where_show@1_0, make()).
+
+'opaque_witness::Describe::describe<opaque_witness::Name>'(_witness_Describe@0_0,
+                                                           _self@1_0) ->
+    _self@1_0.
+
+'opaque_witness::Describe::$patina_witness<opaque_witness::Name>'() ->
+    {{fun 'Elixir.Patina.OpaqueWitness':'opaque_witness::Describe::describe<opaque_witness::Name>'/2},
+     {},
+     {}}.

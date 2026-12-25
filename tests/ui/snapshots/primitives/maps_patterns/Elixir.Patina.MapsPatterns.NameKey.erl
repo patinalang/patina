@@ -8,9 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'maps_patterns::Keyed::$patina_const::KEY<maps_patterns::NameKey>'/1,
-         'maps_patterns::Keyed::$patina_witness<maps_patterns::NameKey>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -24,11 +22,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'maps_patterns::Keyed::$patina_const::KEY<maps_patterns::NameKey>'(_witness_Keyed@0_0) ->
-    <<"name"/utf8>>.
-
-'maps_patterns::Keyed::$patina_witness<maps_patterns::NameKey>'() ->
-    {{fun 'Elixir.Patina.MapsPatterns.NameKey':'maps_patterns::Keyed::$patina_const::KEY<maps_patterns::NameKey>'/1},
-     {},
-     {}}.

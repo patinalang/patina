@@ -12,7 +12,9 @@
          int_value/1,
          str_value/1,
          name_f/0,
-         int_f/2]).
+         int_f/2,
+         'inherent_tags::Show::show<inherent_tags::Name>'/2,
+         'inherent_tags::Show::$patina_witness<inherent_tags::Name>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -35,7 +37,7 @@ str_value(_s@0_0) ->
 
 name_f() ->
     _witness_Show@0_0 =
-        'Elixir.Patina.InherentTags.Name':'inherent_tags::Show::$patina_witness<inherent_tags::Name>'(),
+        'inherent_tags::Show::$patina_witness<inherent_tags::Name>'(),
     _witnesses_where_f@1_0 = {_witness_Show@0_0},
     'Elixir.Patina.InherentTags.GenVal':f(_witnesses_where_f@1_0,
                                           'Elixir.Patina.InherentTags.Name').
@@ -43,3 +45,12 @@ name_f() ->
 int_f(_n@0_0, _x@1_0) ->
     'Elixir.Patina.InherentTags.GenVal':'f<int>'(_n@0_0,
                                                  _x@1_0).
+
+'inherent_tags::Show::show<inherent_tags::Name>'(_witness_Show@0_0,
+                                                 _self@1_0) ->
+    <<"a name"/utf8>>.
+
+'inherent_tags::Show::$patina_witness<inherent_tags::Name>'() ->
+    {{fun 'Elixir.Patina.InherentTags':'inherent_tags::Show::show<inherent_tags::Name>'/2},
+     {},
+     {}}.

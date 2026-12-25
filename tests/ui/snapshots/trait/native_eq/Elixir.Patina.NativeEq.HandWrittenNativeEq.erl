@@ -8,9 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'core::PartialEq::eq<native_eq::HandWrittenNativeEq>'/3,
-         'core::PartialEq::$patina_witness<native_eq::HandWrittenNativeEq>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -24,13 +22,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'core::PartialEq::eq<native_eq::HandWrittenNativeEq>'(_witness_PartialEq@0_0,
-                                                      _self@1_0, _other@2_0) ->
-    _self@1_0 =:= _other@2_0.
-
-'core::PartialEq::$patina_witness<native_eq::HandWrittenNativeEq>'() ->
-    {{fun 'Elixir.Patina.NativeEq.HandWrittenNativeEq':'core::PartialEq::eq<native_eq::HandWrittenNativeEq>'/3,
-      fun 'Elixir.Patina.Core':'core::PartialEq::ne'/3},
-     {},
-     {}}.

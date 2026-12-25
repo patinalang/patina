@@ -11,7 +11,11 @@
 -export(['__info__'/1,
          from_fahrenheit/1,
          from_kelvin/1,
-         from_kelvin_static/1]).
+         from_kelvin_static/1,
+         'core::convert::From<multi_impl::Fahrenheit>::from<multi_impl::Celsius>'/2,
+         'core::convert::From<multi_impl::Fahrenheit>::$patina_witness<multi_impl::Celsius>'/0,
+         'core::convert::From<multi_impl::Kelvin>::from<multi_impl::Celsius>'/2,
+         'core::convert::From<multi_impl::Kelvin>::$patina_witness<multi_impl::Celsius>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -35,18 +39,38 @@ to_celsius(_witnesses_where_to_celsius@0_0, _t@1_0) ->
 
 from_fahrenheit(_f@0_0) ->
     _witness_From@1_0 =
-        'Elixir.Patina.MultiImpl.Celsius':'core::convert::From<multi_impl::Fahrenheit>::$patina_witness<multi_impl::Celsius>'(),
+        'core::convert::From<multi_impl::Fahrenheit>::$patina_witness<multi_impl::Celsius>'(),
     _witnesses_where_to_celsius@2_0 = {_witness_From@1_0},
     to_celsius(_witnesses_where_to_celsius@2_0, _f@0_0).
 
 from_kelvin(_k@0_0) ->
     _witness_From@1_0 =
-        'Elixir.Patina.MultiImpl.Celsius':'core::convert::From<multi_impl::Kelvin>::$patina_witness<multi_impl::Celsius>'(),
+        'core::convert::From<multi_impl::Kelvin>::$patina_witness<multi_impl::Celsius>'(),
     _witnesses_where_to_celsius@2_0 = {_witness_From@1_0},
     to_celsius(_witnesses_where_to_celsius@2_0, _k@0_0).
 
 from_kelvin_static(_k@0_0) ->
     _witness_From@1_0 =
-        'Elixir.Patina.MultiImpl.Celsius':'core::convert::From<multi_impl::Kelvin>::$patina_witness<multi_impl::Celsius>'(),
-    'Elixir.Patina.MultiImpl.Celsius':'core::convert::From<multi_impl::Kelvin>::from<multi_impl::Celsius>'(_witness_From@1_0,
-                                                                                                           _k@0_0).
+        'core::convert::From<multi_impl::Kelvin>::$patina_witness<multi_impl::Celsius>'(),
+    'core::convert::From<multi_impl::Kelvin>::from<multi_impl::Celsius>'(_witness_From@1_0,
+                                                                         _k@0_0).
+
+'core::convert::From<multi_impl::Fahrenheit>::from<multi_impl::Celsius>'(_witness_From@0_0,
+                                                                         _f@1_0) ->
+    _0@2_0 = (_f@1_0 - 32) * 5 div 9,
+    _0@2_0.
+
+'core::convert::From<multi_impl::Fahrenheit>::$patina_witness<multi_impl::Celsius>'() ->
+    {{fun 'Elixir.Patina.MultiImpl':'core::convert::From<multi_impl::Fahrenheit>::from<multi_impl::Celsius>'/2},
+     {},
+     {}}.
+
+'core::convert::From<multi_impl::Kelvin>::from<multi_impl::Celsius>'(_witness_From@0_0,
+                                                                     _k@1_0) ->
+    _0@2_0 = _k@1_0 - 273,
+    _0@2_0.
+
+'core::convert::From<multi_impl::Kelvin>::$patina_witness<multi_impl::Celsius>'() ->
+    {{fun 'Elixir.Patina.MultiImpl':'core::convert::From<multi_impl::Kelvin>::from<multi_impl::Celsius>'/2},
+     {},
+     {}}.

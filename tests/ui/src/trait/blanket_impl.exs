@@ -24,7 +24,13 @@ defmodule BlanketImplTest do
     assert "an int and hian int and hi" == BlanketImpl.twice_generic_pair(1, "hi")
   end
 
-  test "impls without a module of their own share the crate's host module" do
-    assert {:module, _} = Code.ensure_loaded(:"Elixir.Patina.BlanketImpl.$impl")
+  test "blanket impls and their witnesses live in the enclosing module" do
+    exports = BlanketImpl.module_info(:exports)
+    assert {:"blanket_impl::Describe::describe<_>", 2} in exports
+    refute {:wrap, 1} in exports
+
+    nested = BlanketImpl.Nested.module_info(:exports)
+    assert {:"blanket_impl::nested::Twice::twice<_>", 2} in nested
+    assert {:"blanket_impl::nested::Twice::$patina_witness<_>", 1} in nested
   end
 end

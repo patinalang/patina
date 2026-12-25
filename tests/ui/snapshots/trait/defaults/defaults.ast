@@ -35,7 +35,7 @@ trait Animal {
 
     fn returns_self(self) -> Self { let this = self; this }
 
-    // Only called from within `Sheep`'s module, so its stubs aren't exported.
+    // Only called from an inherent method in `Sheep`'s module.
     fn whisper(self) -> str { self.name() }
 }
 
@@ -52,7 +52,7 @@ impl Animal for Dog {
 }
 
 impl Sheep {
-    fn calls_stubs_locally(self) -> ((str, str), str) {
+    fn calls_defaults(self) -> ((str, str), str) {
         (self.calls_required(), self.whisper())
     }
 }
@@ -77,8 +77,8 @@ pub fn dog_with_bounded_param(name: str) -> (str, str, str) {
     Dog { name }.with_bounded_param(Bell)
 }
 
-pub fn sheep_calls_stubs_locally(name: str) -> ((str, str), str) {
-    Sheep { name }.calls_stubs_locally()
+pub fn sheep_calls_defaults(name: str) -> ((str, str), str) {
+    Sheep { name }.calls_defaults()
 }
 
 pub fn sheep_via(name: str) -> ((str, str), ((str, str), (str, str))) {

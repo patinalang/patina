@@ -8,9 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'consts::HasValue::$patina_const::VALUE<foreign_consts::Three>'/1,
-         'consts::HasValue::$patina_witness<foreign_consts::Three>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -24,11 +22,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'consts::HasValue::$patina_const::VALUE<foreign_consts::Three>'(_witness_HasValue@0_0) ->
-    3.
-
-'consts::HasValue::$patina_witness<foreign_consts::Three>'() ->
-    {{fun 'Elixir.Patina.ForeignConsts.Three':'consts::HasValue::$patina_const::VALUE<foreign_consts::Three>'/1},
-     {},
-     {}}.

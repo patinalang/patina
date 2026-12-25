@@ -9,7 +9,13 @@
 
 -export_record([]).
 
--export(['__info__'/1, base/0, global/0]).
+-export(['__info__'/1,
+         base/0,
+         global/0,
+         'global_bound::Derived::derived<global_bound::S>'/2,
+         'global_bound::Derived::$patina_witness<global_bound::S>'/0,
+         'global_bound::Base::base<global_bound::S>'/2,
+         'global_bound::Base::$patina_witness<global_bound::S>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -37,15 +43,41 @@ call(_witnesses_where_call@0_0, _t@1_0) ->
 
 only_global_bound() ->
     _witness_Derived@0_0 =
-        'Elixir.Patina.GlobalBound.S':'global_bound::Derived::$patina_witness<global_bound::S>'(),
-    'Elixir.Patina.GlobalBound.S':'global_bound::Derived::derived<global_bound::S>'(_witness_Derived@0_0,
-                                                                                    'Elixir.Patina.GlobalBound.S').
+        'global_bound::Derived::$patina_witness<global_bound::S>'(),
+    'global_bound::Derived::derived<global_bound::S>'(_witness_Derived@0_0,
+                                                      'Elixir.Patina.GlobalBound.S').
 
 base() ->
     _witness_Derived@0_0 =
-        'Elixir.Patina.GlobalBound.S':'global_bound::Derived::$patina_witness<global_bound::S>'(),
+        'global_bound::Derived::$patina_witness<global_bound::S>'(),
     _witnesses_where_call@1_0 = {_witness_Derived@0_0},
     call(_witnesses_where_call@1_0,
          'Elixir.Patina.GlobalBound.S').
 
 global() -> only_global_bound().
+
+'global_bound::Derived::derived<global_bound::S>'(_witness_Derived@0_0,
+                                                  _self@1_0) ->
+    1.
+
+'global_bound::Derived::$patina_witness<global_bound::S>'() ->
+    _witness_Base@0_0 =
+        {{fun 'Elixir.Patina.GlobalBound':'global_bound::Base::base<global_bound::S>'/2},
+         {},
+         {}},
+    {{fun 'Elixir.Patina.GlobalBound':'global_bound::Derived::derived<global_bound::S>'/2},
+     {_witness_Base@0_0},
+     {}}.
+
+'global_bound::Base::base<global_bound::S>'(_witness_Base@0_0,
+                                            _self@1_0) ->
+    _witness_Derived@2_0 =
+        'global_bound::Derived::$patina_witness<global_bound::S>'(),
+    'global_bound::Derived::derived<global_bound::S>'(_witness_Derived@2_0,
+                                                      _self@1_0)
+        + 1.
+
+'global_bound::Base::$patina_witness<global_bound::S>'() ->
+    {{fun 'Elixir.Patina.GlobalBound':'global_bound::Base::base<global_bound::S>'/2},
+     {},
+     {}}.

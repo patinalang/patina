@@ -9,11 +9,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'supertraits::Named::name<supertraits::Robot>'/2,
-         'supertraits::Named::$patina_witness<supertraits::Robot>'/0,
-         'supertraits::Greet::greeting<supertraits::Robot>'/2,
-         'supertraits::Greet::$patina_witness<supertraits::Robot>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,26 +23,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'supertraits::Named::name<supertraits::Robot>'(_witness_Named@0_0,
-                                               _self@1_0) ->
-    <<"Robot"/utf8>>.
-
-'supertraits::Named::$patina_witness<supertraits::Robot>'() ->
-    {{fun 'Elixir.Patina.Supertraits.Robot':'supertraits::Named::name<supertraits::Robot>'/2},
-     {},
-     {}}.
-
-'supertraits::Greet::greeting<supertraits::Robot>'(_witness_Greet@0_0,
-                                                   _self@1_0) ->
-    <<"Beep"/utf8>>.
-
-'supertraits::Greet::$patina_witness<supertraits::Robot>'() ->
-    _witness_Named@0_0 =
-        {{fun 'Elixir.Patina.Supertraits.Robot':'supertraits::Named::name<supertraits::Robot>'/2},
-         {},
-         {}},
-    {{fun 'Elixir.Patina.Supertraits.Robot':'supertraits::Greet::greeting<supertraits::Robot>'/2,
-      fun 'Elixir.Patina.Supertraits':'supertraits::Greet::calls_supertrait'/2},
-     {_witness_Named@0_0},
-     {}}.

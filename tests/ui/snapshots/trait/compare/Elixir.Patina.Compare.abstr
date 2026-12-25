@@ -104,7 +104,7 @@
        {3,32},
        {remote,
         {3,32},
-        {atom,{3,32},'Elixir.Patina.Core.Int'},
+        {atom,{3,32},'Elixir.Patina.Core'},
         {atom,{3,32},'core::PartialEq::$patina_witness<int>'}},
        []}},
      {match,

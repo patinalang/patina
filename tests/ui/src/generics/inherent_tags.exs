@@ -20,7 +20,7 @@ defmodule InherentTagsTest do
     assert 7 == GenVal."f<int>"(5, 2)
 
     # The bounds tuple holds the witness of `Name: Show`.
-    show_name = Name."inherent_tags::Show::$patina_witness<inherent_tags::Name>"()
+    show_name = InherentTags."inherent_tags::Show::$patina_witness<inherent_tags::Name>"()
     assert "a name" == GenVal.f({show_name}, Name)
   end
 end

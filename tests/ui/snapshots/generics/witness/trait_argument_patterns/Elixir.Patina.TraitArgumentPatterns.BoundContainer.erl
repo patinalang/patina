@@ -10,9 +10,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'trait_argument_patterns::Contains<int, _>::contains<trait_argument_patterns::BoundContainer>'/4,
-         'trait_argument_patterns::Contains<int, _>::$patina_witness<trait_argument_patterns::BoundContainer>'/1]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -26,42 +24,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'trait_argument_patterns::Contains<int, _>::contains<trait_argument_patterns::BoundContainer>'(_witness_Contains@0_0,
-                                                                                               _self@1_0,
-                                                                                               _a@2_0,
-                                                                                               _value@3_0) ->
-    _where_Contains@4_0 = erlang:element(3,
-                                         _witness_Contains@0_0),
-    _witness_Marker@5_0 = erlang:element(1,
-                                         _where_Contains@4_0),
-    _vtable_Marker@6_0 = erlang:element(1,
-                                        _witness_Marker@5_0),
-    _fn_Marker_value@7_0 = erlang:element(1,
-                                          _vtable_Marker@6_0),
-    io:put_chars(begin
-                     _element@11_0 = begin
-                                         _element@8_0 = io_lib:format("~ktp",
-                                                                      [_self@1_0]),
-                                         _element@9_0 = io_lib:format("~ktp",
-                                                                      [_a@2_0]),
-                                         _element@10_0 = io_lib:format("~ktp",
-                                                                       [_value@3_0]),
-                                         [<<"BoundContainer::contains("/utf8>>,
-                                          _element@8_0,
-                                          <<", "/utf8>>,
-                                          _element@9_0,
-                                          <<", "/utf8>>,
-                                          _element@10_0,
-                                          <<")"/utf8>>]
-                                     end,
-                     [_element@11_0]
-                 end),
-    io:nl(),
-    _fn_Marker_value@7_0(_witness_Marker@5_0, _value@3_0) >
-        0.
-
-'trait_argument_patterns::Contains<int, _>::$patina_witness<trait_argument_patterns::BoundContainer>'(_witnesses_where_Contains@0_0) ->
-    {{fun 'Elixir.Patina.TraitArgumentPatterns.BoundContainer':'trait_argument_patterns::Contains<int, _>::contains<trait_argument_patterns::BoundContainer>'/4},
-     {},
-     _witnesses_where_Contains@0_0}.

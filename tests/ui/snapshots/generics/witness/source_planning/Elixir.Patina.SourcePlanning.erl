@@ -16,7 +16,22 @@
          early_source/0,
          loop_source/1,
          constructor_input/0,
-         associated_source/0]).
+         associated_source/0,
+         'source_planning::Value::value<source_planning::Wrapped<_>>'/2,
+         'source_planning::Value::$patina_witness<source_planning::Wrapped<_>>'/0,
+         'source_planning::Direct::direct<source_planning::Wrapped<_>>'/2,
+         'source_planning::Direct::$patina_witness<source_planning::Wrapped<_>>'/0,
+         'source_planning::Middle::$patina_witness<source_planning::Wrapped<int>>'/0,
+         'source_planning::Deep::$patina_witness<source_planning::Wrapped<int>>'/0,
+         'source_planning::Value::value<source_planning::Bounded<int>>'/2,
+         'source_planning::Value::$patina_witness<source_planning::Bounded<int>>'/0,
+         'source_planning::Middle::$patina_witness<source_planning::Bounded<int>>'/0,
+         'source_planning::Deep::$patina_witness<source_planning::Bounded<int>>'/0,
+         'source_planning::Direct::direct<source_planning::Bounded<_>>'/2,
+         'source_planning::Direct::$patina_witness<source_planning::Bounded<_>>'/1,
+         'source_planning::Factory::$patina_type::Item<source_planning::Maker>'/1,
+         'source_planning::Factory::item<source_planning::Maker>'/2,
+         'source_planning::Factory::$patina_witness<source_planning::Maker>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -57,7 +72,7 @@
 
 late(_witnesses_where_late@0_0, _x@1_0) ->
     _witness_Direct@2_0 =
-        'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Direct::$patina_witness<source_planning::Wrapped<_>>'(),
+        'source_planning::Direct::$patina_witness<source_planning::Wrapped<_>>'(),
     _supertraits_Direct@3_0 = erlang:element(2,
                                              _witness_Direct@2_0),
     _witness_Value@4_0 = erlang:element(1,
@@ -69,15 +84,15 @@ late(_witnesses_where_late@0_0, _x@1_0) ->
     _first@7_0 = _fn_Value_value@6_0(_witness_Value@4_0,
                                      _x@1_0),
     _direct@8_0 =
-        'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Direct::direct<source_planning::Wrapped<_>>'(_witness_Direct@2_0,
-                                                                                                              _x@1_0),
+        'source_planning::Direct::direct<source_planning::Wrapped<_>>'(_witness_Direct@2_0,
+                                                                       _x@1_0),
     _element@9_0 = _fn_Value_value@6_0(_witness_Value@4_0,
                                        _x@1_0),
     {_first@7_0, _direct@8_0, _element@9_0}.
 
 early(_witnesses_where_early@0_0, _x@1_0) ->
     _witness_Direct@2_0 =
-        'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Direct::$patina_witness<source_planning::Wrapped<_>>'(),
+        'source_planning::Direct::$patina_witness<source_planning::Wrapped<_>>'(),
     _supertraits_Direct@3_0 = erlang:element(2,
                                              _witness_Direct@2_0),
     _witness_Value@4_0 = erlang:element(1,
@@ -87,8 +102,8 @@ early(_witnesses_where_early@0_0, _x@1_0) ->
     _fn_Value_value@6_0 = erlang:element(1,
                                          _vtable_Value@5_0),
     _direct@7_0 =
-        'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Direct::direct<source_planning::Wrapped<_>>'(_witness_Direct@2_0,
-                                                                                                              _x@1_0),
+        'source_planning::Direct::direct<source_planning::Wrapped<_>>'(_witness_Direct@2_0,
+                                                                       _x@1_0),
     _element@8_0 = _fn_Value_value@6_0(_witness_Value@4_0,
                                        _x@1_0),
     _element@9_0 = _fn_Value_value@6_0(_witness_Value@4_0,
@@ -128,7 +143,7 @@ early(_witnesses_where_early@0_0, _x@1_0) ->
 loop_late(_witnesses_where_loop_late@0_0, _x@1_0,
           _n@2_0) ->
     _witness_Direct@3_0 =
-        'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Direct::$patina_witness<source_planning::Wrapped<_>>'(),
+        'source_planning::Direct::$patina_witness<source_planning::Wrapped<_>>'(),
     _supertraits_Direct@4_0 = erlang:element(2,
                                              _witness_Direct@3_0),
     _witness_Value@5_0 = erlang:element(1,
@@ -146,8 +161,8 @@ loop_late(_witnesses_where_loop_late@0_0, _x@1_0,
                                            _witness_Value@5_0,
                                            _x@1_0),
     _total@8_1 +
-        'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Direct::direct<source_planning::Wrapped<_>>'(_witness_Direct@3_0,
-                                                                                                              _x@1_0).
+        'source_planning::Direct::direct<source_planning::Wrapped<_>>'(_witness_Direct@3_0,
+                                                                       _x@1_0).
 
 bounded(_witnesses_where_bounded@0_0, _x@1_0) ->
     _witness_Deep@2_0 = erlang:element(1,
@@ -166,12 +181,12 @@ bounded(_witnesses_where_bounded@0_0, _x@1_0) ->
                                          _vtable_Value@7_0),
     _witnesses_where_Direct@9_0 = {_witness_Value@6_0},
     _witness_Direct@10_0 =
-        'Elixir.Patina.SourcePlanning.Bounded':'source_planning::Direct::$patina_witness<source_planning::Bounded<_>>'(_witnesses_where_Direct@9_0),
+        'source_planning::Direct::$patina_witness<source_planning::Bounded<_>>'(_witnesses_where_Direct@9_0),
     _element@11_0 = _fn_Value_value@8_0(_witness_Value@6_0,
                                         _x@1_0),
     _element@12_0 =
-        'Elixir.Patina.SourcePlanning.Bounded':'source_planning::Direct::direct<source_planning::Bounded<_>>'(_witness_Direct@10_0,
-                                                                                                              _x@1_0),
+        'source_planning::Direct::direct<source_planning::Bounded<_>>'(_witness_Direct@10_0,
+                                                                       _x@1_0),
     {_element@11_0, _element@12_0}.
 
 associated(_witnesses_where_associated@0_0, _f@1_0) ->
@@ -199,32 +214,151 @@ associated(_witnesses_where_associated@0_0, _f@1_0) ->
 
 late_source() ->
     _witness_Deep@0_0 =
-        'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Deep::$patina_witness<source_planning::Wrapped<int>>'(),
+        'source_planning::Deep::$patina_witness<source_planning::Wrapped<int>>'(),
     _witnesses_where_late@1_0 = {_witness_Deep@0_0},
     late(_witnesses_where_late@1_0, 0).
 
 early_source() ->
     _witness_Deep@0_0 =
-        'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Deep::$patina_witness<source_planning::Wrapped<int>>'(),
+        'source_planning::Deep::$patina_witness<source_planning::Wrapped<int>>'(),
     _witnesses_where_early@1_0 = {_witness_Deep@0_0},
     early(_witnesses_where_early@1_0, 0).
 
 loop_source(_n@0_0) ->
     _witness_Deep@1_0 =
-        'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Deep::$patina_witness<source_planning::Wrapped<int>>'(),
+        'source_planning::Deep::$patina_witness<source_planning::Wrapped<int>>'(),
     _witnesses_where_loop_late@2_0 = {_witness_Deep@1_0},
     loop_late(_witnesses_where_loop_late@2_0, 0, _n@0_0).
 
 constructor_input() ->
     _witness_Deep@0_0 =
-        'Elixir.Patina.SourcePlanning.Bounded':'source_planning::Deep::$patina_witness<source_planning::Bounded<int>>'(),
+        'source_planning::Deep::$patina_witness<source_planning::Bounded<int>>'(),
     _witnesses_where_bounded@1_0 = {_witness_Deep@0_0},
     bounded(_witnesses_where_bounded@1_0, 0).
 
 associated_source() ->
     _witness_Factory@0_0 =
-        'Elixir.Patina.SourcePlanning.Maker':'source_planning::Factory::$patina_witness<source_planning::Maker>'(),
+        'source_planning::Factory::$patina_witness<source_planning::Maker>'(),
     _witnesses_where_associated@1_0 =
         {_witness_Factory@0_0},
     associated(_witnesses_where_associated@1_0,
                'Elixir.Patina.SourcePlanning.Maker').
+
+'source_planning::Value::value<source_planning::Wrapped<_>>'(_witness_Value@0_0,
+                                                             _self@1_0) ->
+    10.
+
+'source_planning::Value::$patina_witness<source_planning::Wrapped<_>>'() ->
+    {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Value::value<source_planning::Wrapped<_>>'/2},
+     {},
+     {}}.
+
+'source_planning::Direct::direct<source_planning::Wrapped<_>>'(_witness_Direct@0_0,
+                                                               _self@1_0) ->
+    20.
+
+'source_planning::Direct::$patina_witness<source_planning::Wrapped<_>>'() ->
+    _witness_Value@0_0 =
+        {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Value::value<source_planning::Wrapped<_>>'/2},
+         {},
+         {}},
+    {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Direct::direct<source_planning::Wrapped<_>>'/2},
+     {_witness_Value@0_0},
+     {}}.
+
+'source_planning::Middle::$patina_witness<source_planning::Wrapped<int>>'() ->
+    _witness_Value@0_0 =
+        {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Value::value<source_planning::Wrapped<_>>'/2},
+         {},
+         {}},
+    {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Middle::middle'/2},
+     {_witness_Value@0_0},
+     {}}.
+
+'source_planning::Deep::$patina_witness<source_planning::Wrapped<int>>'() ->
+    _witness_Value@0_0 =
+        {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Value::value<source_planning::Wrapped<_>>'/2},
+         {},
+         {}},
+    _witness_Middle@1_0 =
+        {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Middle::middle'/2},
+         {_witness_Value@0_0},
+         {}},
+    {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Deep::deep'/2},
+     {_witness_Middle@1_0},
+     {}}.
+
+'source_planning::Value::value<source_planning::Bounded<int>>'(_witness_Value@0_0,
+                                                               _self@1_0) ->
+    30.
+
+'source_planning::Value::$patina_witness<source_planning::Bounded<int>>'() ->
+    {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Value::value<source_planning::Bounded<int>>'/2},
+     {},
+     {}}.
+
+'source_planning::Middle::$patina_witness<source_planning::Bounded<int>>'() ->
+    _witness_Value@0_0 =
+        {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Value::value<source_planning::Bounded<int>>'/2},
+         {},
+         {}},
+    {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Middle::middle'/2},
+     {_witness_Value@0_0},
+     {}}.
+
+'source_planning::Deep::$patina_witness<source_planning::Bounded<int>>'() ->
+    _witness_Value@0_0 =
+        {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Value::value<source_planning::Bounded<int>>'/2},
+         {},
+         {}},
+    _witness_Middle@1_0 =
+        {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Middle::middle'/2},
+         {_witness_Value@0_0},
+         {}},
+    {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Deep::deep'/2},
+     {_witness_Middle@1_0},
+     {}}.
+
+'source_planning::Direct::direct<source_planning::Bounded<_>>'(_witness_Direct@0_0,
+                                                               _self@1_0) ->
+    _where_Direct@2_0 = erlang:element(3,
+                                       _witness_Direct@0_0),
+    _witness_Value@3_0 = erlang:element(1,
+                                        _where_Direct@2_0),
+    _vtable_Value@4_0 = erlang:element(1,
+                                       _witness_Value@3_0),
+    _fn_Value_value@5_0 = erlang:element(1,
+                                         _vtable_Value@4_0),
+    _fn_Value_value@5_0(_witness_Value@3_0, _self@1_0).
+
+'source_planning::Direct::$patina_witness<source_planning::Bounded<_>>'(_witnesses_where_Direct@0_0) ->
+    _witness_Value@1_0 = erlang:element(1,
+                                        _witnesses_where_Direct@0_0),
+    {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Direct::direct<source_planning::Bounded<_>>'/2},
+     {_witness_Value@1_0},
+     _witnesses_where_Direct@0_0}.
+
+'source_planning::Factory::$patina_type::Item<source_planning::Maker>'(_witness_Factory@0_0) ->
+    _witness_Value@1_0 =
+        {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Value::value<source_planning::Wrapped<_>>'/2},
+         {},
+         {}},
+    _witness_Middle@2_0 =
+        {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Middle::middle'/2},
+         {_witness_Value@1_0},
+         {}},
+    _witness_Deep@3_0 =
+        {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Deep::deep'/2},
+         {_witness_Middle@2_0},
+         {}},
+    {_witness_Deep@3_0, _witness_Value@1_0}.
+
+'source_planning::Factory::item<source_planning::Maker>'(_witness_Factory@0_0,
+                                                         _self@1_0) ->
+    0.
+
+'source_planning::Factory::$patina_witness<source_planning::Maker>'() ->
+    {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Factory::$patina_type::Item<source_planning::Maker>'/1,
+      fun 'Elixir.Patina.SourcePlanning':'source_planning::Factory::item<source_planning::Maker>'/2},
+     {},
+     {}}.

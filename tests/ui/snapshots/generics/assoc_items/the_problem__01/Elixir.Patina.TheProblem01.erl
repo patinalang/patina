@@ -10,7 +10,12 @@
 
 -export_record([]).
 
--export(['__info__'/1, main/0]).
+-export(['__info__'/1,
+         main/0,
+         'the_problem__01::Contains<int, int>::contains<the_problem__01::Container>'/4,
+         'the_problem__01::Contains<int, int>::first<the_problem__01::Container>'/2,
+         'the_problem__01::Contains<int, int>::last<the_problem__01::Container>'/2,
+         'the_problem__01::Contains<int, int>::$patina_witness<the_problem__01::Container>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -43,7 +48,7 @@ difference(_witnesses_where_difference@0_0,
 
 main() ->
     _witness_Contains@0_0 =
-        'Elixir.Patina.TheProblem01.Container':'the_problem__01::Contains<int, int>::$patina_witness<the_problem__01::Container>'(),
+        'the_problem__01::Contains<int, int>::$patina_witness<the_problem__01::Container>'(),
     _witnesses_where_difference@1_0 =
         {_witness_Contains@0_0},
     _number_1@2_0 = 3,
@@ -59,10 +64,10 @@ main() ->
                                         _element@6_0 = io_lib:format("~ktp",
                                                                      [_number_2@3_0]),
                                         _element@7_0 = io_lib:format("~ktp",
-                                                                     ['Elixir.Patina.TheProblem01.Container':'the_problem__01::Contains<int, int>::contains<the_problem__01::Container>'(_witness_Contains@0_0,
-                                                                                                                                                                                         _container@4_0,
-                                                                                                                                                                                         _number_1@2_0,
-                                                                                                                                                                                         _number_2@3_0)]),
+                                                                     ['the_problem__01::Contains<int, int>::contains<the_problem__01::Container>'(_witness_Contains@0_0,
+                                                                                                                                                  _container@4_0,
+                                                                                                                                                  _number_1@2_0,
+                                                                                                                                                  _number_2@3_0)]),
                                         [<<"Does container contain "/utf8>>,
                                          _element@5_0,
                                          <<" and "/utf8>>,
@@ -76,8 +81,8 @@ main() ->
     io:put_chars(begin
                      _element@10_0 = begin
                                          _element@9_0 = io_lib:format("~ktp",
-                                                                      ['Elixir.Patina.TheProblem01.Container':'the_problem__01::Contains<int, int>::first<the_problem__01::Container>'(_witness_Contains@0_0,
-                                                                                                                                                                                       _container@4_0)]),
+                                                                      ['the_problem__01::Contains<int, int>::first<the_problem__01::Container>'(_witness_Contains@0_0,
+                                                                                                                                                _container@4_0)]),
                                          [<<"First number: "/utf8>>,
                                           _element@9_0]
                                      end,
@@ -87,8 +92,8 @@ main() ->
     io:put_chars(begin
                      _element@12_0 = begin
                                          _element@11_0 = io_lib:format("~ktp",
-                                                                       ['Elixir.Patina.TheProblem01.Container':'the_problem__01::Contains<int, int>::last<the_problem__01::Container>'(_witness_Contains@0_0,
-                                                                                                                                                                                       _container@4_0)]),
+                                                                       ['the_problem__01::Contains<int, int>::last<the_problem__01::Container>'(_witness_Contains@0_0,
+                                                                                                                                                _container@4_0)]),
                                          [<<"Last number: "/utf8>>,
                                           _element@11_0]
                                      end,
@@ -107,3 +112,25 @@ main() ->
                  end),
     io:nl(),
     {}.
+
+'the_problem__01::Contains<int, int>::contains<the_problem__01::Container>'(_witness_Contains@0_0,
+                                                                            _self@1_0,
+                                                                            _number_1@2_0,
+                                                                            _number_2@3_0) ->
+    erlang:element(2, _self@1_0) =:= _number_1@2_0 andalso
+        erlang:element(3, _self@1_0) =:= _number_2@3_0.
+
+'the_problem__01::Contains<int, int>::first<the_problem__01::Container>'(_witness_Contains@0_0,
+                                                                         _self@1_0) ->
+    erlang:element(2, _self@1_0).
+
+'the_problem__01::Contains<int, int>::last<the_problem__01::Container>'(_witness_Contains@0_0,
+                                                                        _self@1_0) ->
+    erlang:element(3, _self@1_0).
+
+'the_problem__01::Contains<int, int>::$patina_witness<the_problem__01::Container>'() ->
+    {{fun 'Elixir.Patina.TheProblem01':'the_problem__01::Contains<int, int>::contains<the_problem__01::Container>'/4,
+      fun 'Elixir.Patina.TheProblem01':'the_problem__01::Contains<int, int>::first<the_problem__01::Container>'/2,
+      fun 'Elixir.Patina.TheProblem01':'the_problem__01::Contains<int, int>::last<the_problem__01::Container>'/2},
+     {},
+     {}}.

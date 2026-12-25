@@ -17,7 +17,9 @@
          foreign_doubled_of_local_impl/0,
          generic_empty/0,
          is_pair/1,
-         is_header/1]).
+         is_header/1,
+         'consts::HasValue::$patina_const::VALUE<foreign_consts::Three>'/1,
+         'consts::HasValue::$patina_witness<foreign_consts::Three>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -52,9 +54,9 @@ computed_unit_x() ->
 
 foreign_doubled_of_local_impl() ->
     _witness_HasValue@0_0 =
-        'Elixir.Patina.ForeignConsts.Three':'consts::HasValue::$patina_witness<foreign_consts::Three>'(),
+        'consts::HasValue::$patina_witness<foreign_consts::Three>'(),
     _const_HasValue_VALUE@1_0 =
-        'Elixir.Patina.ForeignConsts.Three':'consts::HasValue::$patina_const::VALUE<foreign_consts::Three>'(_witness_HasValue@0_0),
+        'consts::HasValue::$patina_const::VALUE<foreign_consts::Three>'(_witness_HasValue@0_0),
     _const_DOUBLED@2_0 = _const_HasValue_VALUE@1_0 * 2,
     _const_DOUBLED@2_0.
 
@@ -74,3 +76,11 @@ is_header(_value@0_0) ->
         _const_HEADER@1_0 -> true;
         _ -> false
     end.
+
+'consts::HasValue::$patina_const::VALUE<foreign_consts::Three>'(_witness_HasValue@0_0) ->
+    3.
+
+'consts::HasValue::$patina_witness<foreign_consts::Three>'() ->
+    {{fun 'Elixir.Patina.ForeignConsts':'consts::HasValue::$patina_const::VALUE<foreign_consts::Three>'/1},
+     {},
+     {}}.

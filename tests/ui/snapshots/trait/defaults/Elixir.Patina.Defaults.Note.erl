@@ -8,9 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1,
-         'defaults::Value::value<defaults::Note>'/2,
-         'defaults::Value::$patina_witness<defaults::Note>'/0]).
+-export(['__info__'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -24,12 +22,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-'defaults::Value::value<defaults::Note>'(_witness_Value@0_0,
-                                         _self@1_0) ->
-    _self@1_0 * 10.
-
-'defaults::Value::$patina_witness<defaults::Note>'() ->
-    {{fun 'Elixir.Patina.Defaults.Note':'defaults::Value::value<defaults::Note>'/2},
-     {},
-     {}}.
