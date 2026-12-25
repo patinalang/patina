@@ -9,8 +9,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'impl_prim::MyTrait::f'/2,
-         'impl_prim::MyTrait::$patina_witness'/0]).
+         'impl_prim::MyTrait::f<int>'/2,
+         'impl_prim::MyTrait::$patina_witness<int>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,11 +25,11 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'impl_prim::MyTrait::f'(_witness_MyTrait@0_0,
-                        _self@1_0) ->
+'impl_prim::MyTrait::f<int>'(_witness_MyTrait@0_0,
+                             _self@1_0) ->
     1.
 
-'impl_prim::MyTrait::$patina_witness'() ->
-    {{fun 'Elixir.Patina.ImplPrim.$impl.Core.Int':'impl_prim::MyTrait::f'/2},
+'impl_prim::MyTrait::$patina_witness<int>'() ->
+    {{fun 'Elixir.Patina.ImplPrim.$impl.Core.Int':'impl_prim::MyTrait::f<int>'/2},
      {},
      {}}.

@@ -339,10 +339,10 @@ inlines_default_method() ->
 
 copy_calls_impl_method_statically() ->
     _witness_Shape@0_0 =
-        'Elixir.Patina.Inline.Circle':'inline::Shape::$patina_witness'(),
+        'Elixir.Patina.Inline.Circle':'inline::Shape::$patina_witness<inline::Circle>'(),
     _self@1_0 = 1,
-    'Elixir.Patina.Inline.Circle':'inline::Shape::area'(_witness_Shape@0_0,
-                                                        _self@1_0)
+    'Elixir.Patina.Inline.Circle':'inline::Shape::area<inline::Circle>'(_witness_Shape@0_0,
+                                                                        _self@1_0)
         * 2.
 
 area_of(_witnesses_where_area_of@0_0, _shape@1_0) ->
@@ -372,7 +372,7 @@ generic_caller(_witnesses_where_generic_caller@0_0,
 
 generic_caller_dispatches_through_witness() ->
     _witness_Shape@0_0 =
-        'Elixir.Patina.Inline.Square':'inline::Shape::$patina_witness'(),
+        'Elixir.Patina.Inline.Square':'inline::Shape::$patina_witness<inline::Square>'(),
     _witnesses_where_generic_caller@1_0 =
         {_witness_Shape@0_0},
     generic_caller(_witnesses_where_generic_caller@1_0, 5).
@@ -399,7 +399,7 @@ twice_area_plus_one(_witnesses_where_twice_area_plus_one@0_0,
 
 copy_builds_witness_for_generic_call() ->
     _witness_Shape@0_0 =
-        'Elixir.Patina.Inline.Square':'inline::Shape::$patina_witness'(),
+        'Elixir.Patina.Inline.Square':'inline::Shape::$patina_witness<inline::Square>'(),
     _witnesses_where_area_plus_one@1_0 =
         {_witness_Shape@0_0},
     _shape@2_0 = 2,

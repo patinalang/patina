@@ -25,15 +25,15 @@
 
 main() ->
     _witness_UsernameWidget@0_0 =
-        'Elixir.Patina.Disambiguating01.Form':'disambiguating__01::UsernameWidget::$patina_witness'(),
+        'Elixir.Patina.Disambiguating01.Form':'disambiguating__01::UsernameWidget::$patina_witness<disambiguating__01::Form>'(),
     _witness_AgeWidget@1_0 =
-        'Elixir.Patina.Disambiguating01.Form':'disambiguating__01::AgeWidget::$patina_witness'(),
+        'Elixir.Patina.Disambiguating01.Form':'disambiguating__01::AgeWidget::$patina_witness<disambiguating__01::Form>'(),
     _form@2_0 = {'Elixir.Patina.Disambiguating01.Form',
                  <<"rustacean"/utf8>>,
                  28},
     _username@3_0 =
-        'Elixir.Patina.Disambiguating01.Form':'disambiguating__01::UsernameWidget::get'(_witness_UsernameWidget@0_0,
-                                                                                        _form@2_0),
+        'Elixir.Patina.Disambiguating01.Form':'disambiguating__01::UsernameWidget::get<disambiguating__01::Form>'(_witness_UsernameWidget@0_0,
+                                                                                                                  _form@2_0),
     {_left_val@4_0, _right_val@5_0} = {<<"rustacean"/utf8>>,
                                        _username@3_0},
     case not (_left_val@4_0 =:= _right_val@5_0) of
@@ -58,8 +58,8 @@ main() ->
         _ -> {}
     end,
     _age@8_0 =
-        'Elixir.Patina.Disambiguating01.Form':'disambiguating__01::AgeWidget::get'(_witness_AgeWidget@1_0,
-                                                                                   _form@2_0),
+        'Elixir.Patina.Disambiguating01.Form':'disambiguating__01::AgeWidget::get<disambiguating__01::Form>'(_witness_AgeWidget@1_0,
+                                                                                                             _form@2_0),
     {_left_val@9_0, _right_val@10_0} = {28, _age@8_0},
     case not (_left_val@9_0 =:= _right_val@10_0) of
         true ->

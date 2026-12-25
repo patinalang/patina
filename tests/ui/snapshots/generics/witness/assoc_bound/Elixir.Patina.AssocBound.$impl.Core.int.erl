@@ -10,8 +10,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'assoc_bound::Show::show'/2,
-         'assoc_bound::Show::$patina_witness'/0]).
+         'assoc_bound::Show::show<int>'/2,
+         'assoc_bound::Show::$patina_witness<int>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -26,11 +26,11 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'assoc_bound::Show::show'(_witness_Show@0_0,
-                          _self@1_0) ->
+'assoc_bound::Show::show<int>'(_witness_Show@0_0,
+                               _self@1_0) ->
     <<"an int"/utf8>>.
 
-'assoc_bound::Show::$patina_witness'() ->
-    {{fun 'Elixir.Patina.AssocBound.$impl.Core.Int':'assoc_bound::Show::show'/2},
+'assoc_bound::Show::$patina_witness<int>'() ->
+    {{fun 'Elixir.Patina.AssocBound.$impl.Core.Int':'assoc_bound::Show::show<int>'/2},
      {},
      {}}.

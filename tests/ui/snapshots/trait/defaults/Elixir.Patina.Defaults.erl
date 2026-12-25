@@ -156,21 +156,21 @@ via(_witnesses_where_via@0_0, _animal@1_0) ->
 
 sheep_calls_required(_name@0_0) ->
     _witness_Animal@1_0 =
-        'Elixir.Patina.Defaults.Sheep':'defaults::Animal::$patina_witness'(),
+        'Elixir.Patina.Defaults.Sheep':'defaults::Animal::$patina_witness<defaults::Sheep>'(),
     'defaults::Animal::calls_required'(_witness_Animal@1_0,
                                        _name@0_0).
 
 dog_calls_required(_name@0_0) ->
     _witness_Animal@1_0 =
-        'Elixir.Patina.Defaults.Dog':'defaults::Animal::$patina_witness'(),
-    'Elixir.Patina.Defaults.Dog':'defaults::Animal::calls_required'(_witness_Animal@1_0,
-                                                                    _name@0_0).
+        'Elixir.Patina.Defaults.Dog':'defaults::Animal::$patina_witness<defaults::Dog>'(),
+    'Elixir.Patina.Defaults.Dog':'defaults::Animal::calls_required<defaults::Dog>'(_witness_Animal@1_0,
+                                                                                   _name@0_0).
 
 sheep_with_bounded_param(_name@0_0) ->
     _witness_Animal@1_0 =
-        'Elixir.Patina.Defaults.Sheep':'defaults::Animal::$patina_witness'(),
+        'Elixir.Patina.Defaults.Sheep':'defaults::Animal::$patina_witness<defaults::Sheep>'(),
     _witness_Tag@2_0 =
-        'Elixir.Patina.Defaults.Bell':'defaults::Tag::$patina_witness'(),
+        'Elixir.Patina.Defaults.Bell':'defaults::Tag::$patina_witness<defaults::Bell>'(),
     _witnesses_where_Animal_with_bounded_param@3_0 =
         {_witness_Tag@2_0},
     'defaults::Animal::with_bounded_param'(_witness_Animal@1_0,
@@ -180,9 +180,9 @@ sheep_with_bounded_param(_name@0_0) ->
 
 dog_with_bounded_param(_name@0_0) ->
     _witness_Animal@1_0 =
-        'Elixir.Patina.Defaults.Dog':'defaults::Animal::$patina_witness'(),
+        'Elixir.Patina.Defaults.Dog':'defaults::Animal::$patina_witness<defaults::Dog>'(),
     _witness_Tag@2_0 =
-        'Elixir.Patina.Defaults.Bell':'defaults::Tag::$patina_witness'(),
+        'Elixir.Patina.Defaults.Bell':'defaults::Tag::$patina_witness<defaults::Bell>'(),
     _witnesses_where_Animal_with_bounded_param@3_0 =
         {_witness_Tag@2_0},
     'defaults::Animal::with_bounded_param'(_witness_Animal@1_0,
@@ -195,29 +195,29 @@ sheep_calls_stubs_locally(_name@0_0) ->
 
 sheep_via(_name@0_0) ->
     _witness_Animal@1_0 =
-        'Elixir.Patina.Defaults.Sheep':'defaults::Animal::$patina_witness'(),
+        'Elixir.Patina.Defaults.Sheep':'defaults::Animal::$patina_witness<defaults::Sheep>'(),
     _witnesses_where_via@2_0 = {_witness_Animal@1_0},
     via(_witnesses_where_via@2_0, _name@0_0).
 
 dog_via(_name@0_0) ->
     _witness_Animal@1_0 =
-        'Elixir.Patina.Defaults.Dog':'defaults::Animal::$patina_witness'(),
+        'Elixir.Patina.Defaults.Dog':'defaults::Animal::$patina_witness<defaults::Dog>'(),
     _witnesses_where_via@2_0 = {_witness_Animal@1_0},
     via(_witnesses_where_via@2_0, _name@0_0).
 
 sheep_returns_self(_name@0_0) ->
     _witness_Animal@1_0 =
-        'Elixir.Patina.Defaults.Sheep':'defaults::Animal::$patina_witness'(),
-    'Elixir.Patina.Defaults.Sheep':'defaults::Animal::name'(_witness_Animal@1_0,
-                                                            'defaults::Animal::returns_self'(_witness_Animal@1_0,
-                                                                                             _name@0_0)).
+        'Elixir.Patina.Defaults.Sheep':'defaults::Animal::$patina_witness<defaults::Sheep>'(),
+    'Elixir.Patina.Defaults.Sheep':'defaults::Animal::name<defaults::Sheep>'(_witness_Animal@1_0,
+                                                                             'defaults::Animal::returns_self'(_witness_Animal@1_0,
+                                                                                                              _name@0_0)).
 
 dog_returns_self(_name@0_0) ->
     _witness_Animal@1_0 =
-        'Elixir.Patina.Defaults.Dog':'defaults::Animal::$patina_witness'(),
-    'Elixir.Patina.Defaults.Dog':'defaults::Animal::name'(_witness_Animal@1_0,
-                                                          'defaults::Animal::returns_self'(_witness_Animal@1_0,
-                                                                                           _name@0_0)).
+        'Elixir.Patina.Defaults.Dog':'defaults::Animal::$patina_witness<defaults::Dog>'(),
+    'Elixir.Patina.Defaults.Dog':'defaults::Animal::name<defaults::Dog>'(_witness_Animal@1_0,
+                                                                         'defaults::Animal::returns_self'(_witness_Animal@1_0,
+                                                                                                          _name@0_0)).
 
 'defaults::Combine::uses_rhs_witness'(_witness_Combine@0_0,
                                       _witnesses_where_Combine_uses_rhs_witness@1_0,
@@ -258,10 +258,10 @@ combine_via(_witnesses_where_combine_via@0_0, _a@1_0,
 
 combine_coin_piles(_a@0_0, _b@1_0) ->
     _witness_Value@2_0 =
-        'Elixir.Patina.Defaults.Coin':'defaults::Value::$patina_witness'(),
+        'Elixir.Patina.Defaults.Coin':'defaults::Value::$patina_witness<defaults::Coin>'(),
     _witnesses_where_Combine@3_0 = {_witness_Value@2_0},
     _witness_Combine@4_0 =
-        'Elixir.Patina.Defaults.Pile':'defaults::Combine::$patina_witness'(_witnesses_where_Combine@3_0),
+        'Elixir.Patina.Defaults.Pile':'defaults::Combine::$patina_witness<defaults::Pile<_>>'(_witnesses_where_Combine@3_0),
     _supertraits_Combine@5_0 = erlang:element(2,
                                               _witness_Combine@4_0),
     _witness_Value@6_0 = erlang:element(1,
@@ -275,9 +275,9 @@ combine_coin_piles(_a@0_0, _b@1_0) ->
 
 combine_coin_with_note(_a@0_0, _b@1_0) ->
     _witness_Combine@2_0 =
-        'Elixir.Patina.Defaults.Coin':'defaults::Combine<defaults::Note>::$patina_witness'(),
+        'Elixir.Patina.Defaults.Coin':'defaults::Combine<defaults::Note>::$patina_witness<defaults::Coin>'(),
     _witness_Value@3_0 =
-        'Elixir.Patina.Defaults.Note':'defaults::Value::$patina_witness'(),
+        'Elixir.Patina.Defaults.Note':'defaults::Value::$patina_witness<defaults::Note>'(),
     _witnesses_where_Combine_uses_rhs_witness@4_0 =
         {_witness_Value@3_0},
     'defaults::Combine::uses_rhs_witness'(_witness_Combine@2_0,
@@ -287,10 +287,10 @@ combine_coin_with_note(_a@0_0, _b@1_0) ->
 
 combine_note_piles_via(_a@0_0, _b@1_0) ->
     _witness_Value@2_0 =
-        'Elixir.Patina.Defaults.Note':'defaults::Value::$patina_witness'(),
+        'Elixir.Patina.Defaults.Note':'defaults::Value::$patina_witness<defaults::Note>'(),
     _witnesses_where_Combine@3_0 = {_witness_Value@2_0},
     _witness_Combine@4_0 =
-        'Elixir.Patina.Defaults.Pile':'defaults::Combine::$patina_witness'(_witnesses_where_Combine@3_0),
+        'Elixir.Patina.Defaults.Pile':'defaults::Combine::$patina_witness<defaults::Pile<_>>'(_witnesses_where_Combine@3_0),
     _supertraits_Combine@5_0 = erlang:element(2,
                                               _witness_Combine@4_0),
     _witness_Value@6_0 = erlang:element(1,
@@ -303,9 +303,9 @@ combine_note_piles_via(_a@0_0, _b@1_0) ->
 
 combine_coin_with_note_via(_a@0_0, _b@1_0) ->
     _witness_Combine@2_0 =
-        'Elixir.Patina.Defaults.Coin':'defaults::Combine<defaults::Note>::$patina_witness'(),
+        'Elixir.Patina.Defaults.Coin':'defaults::Combine<defaults::Note>::$patina_witness<defaults::Coin>'(),
     _witness_Value@3_0 =
-        'Elixir.Patina.Defaults.Note':'defaults::Value::$patina_witness'(),
+        'Elixir.Patina.Defaults.Note':'defaults::Value::$patina_witness<defaults::Note>'(),
     _witnesses_where_combine_via@4_0 =
         {_witness_Combine@2_0, _witness_Value@3_0},
     combine_via(_witnesses_where_combine_via@4_0,
@@ -314,7 +314,7 @@ combine_coin_with_note_via(_a@0_0, _b@1_0) ->
 
 double(_x@0_0) ->
     _witness_Doubler@1_0 =
-        'Elixir.Patina.Defaults.N':'defaults::inner::Doubler::$patina_witness'(),
+        'Elixir.Patina.Defaults.N':'defaults::inner::Doubler::$patina_witness<defaults::N>'(),
     'Elixir.Patina.Defaults.Inner':'defaults::inner::Doubler::doubled'(_witness_Doubler@1_0,
                                                                        _x@0_0).
 
@@ -345,13 +345,13 @@ greet_via(_witnesses_where_greet_via@0_0,
 
 greet(_name@0_0) ->
     _witness_Greeter@1_0 =
-        'Elixir.Patina.Defaults.Person':'defaults::Greeter::$patina_witness'(),
+        'Elixir.Patina.Defaults.Person':'defaults::Greeter::$patina_witness<defaults::Person>'(),
     'defaults::Greeter::greet'(_witness_Greeter@1_0,
                                _name@0_0).
 
 greet_through_witness(_name@0_0) ->
     _witness_Greeter@1_0 =
-        'Elixir.Patina.Defaults.Person':'defaults::Greeter::$patina_witness'(),
+        'Elixir.Patina.Defaults.Person':'defaults::Greeter::$patina_witness<defaults::Person>'(),
     _witnesses_where_greet_via@2_0 = {_witness_Greeter@1_0},
     greet_via(_witnesses_where_greet_via@2_0, _name@0_0).
 
@@ -415,9 +415,9 @@ nested(_witnesses_where_nested@0_0, _container@1_0) ->
 
 describe_boxed(_name@0_0) ->
     _witness_Container@1_0 =
-        'Elixir.Patina.Defaults.Boxed':'defaults::Container::$patina_witness'(),
+        'Elixir.Patina.Defaults.Boxed':'defaults::Container::$patina_witness<defaults::Boxed>'(),
     _witness_Describe@2_0 =
-        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness'(),
+        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness<defaults::Name>'(),
     _witnesses_where_Container_needs_item_witness@3_0 =
         {_witness_Describe@2_0},
     'defaults::Container::needs_item_witness'(_witness_Container@1_0,
@@ -428,11 +428,11 @@ describe_boxed(_name@0_0) ->
 
 describe_wrapped(_name@0_0) ->
     _witness_Describe@1_0 =
-        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness'(),
+        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness<defaults::Name>'(),
     _witnesses_where_Container@2_0 =
         {_witness_Describe@1_0},
     _witness_Container@3_0 =
-        'Elixir.Patina.Defaults.Wrapped':'defaults::Container::$patina_witness'(_witnesses_where_Container@2_0),
+        'Elixir.Patina.Defaults.Wrapped':'defaults::Container::$patina_witness<defaults::Wrapped<_>>'(_witnesses_where_Container@2_0),
     'defaults::Container::needs_item_witness'(_witness_Container@3_0,
                                               _witnesses_where_Container@2_0,
                                               begin
@@ -441,9 +441,9 @@ describe_wrapped(_name@0_0) ->
 
 describe_rewrapped(_name@0_0) ->
     _witness_Container@1_0 =
-        'Elixir.Patina.Defaults.Rewrapped':'defaults::Container::$patina_witness'(),
+        'Elixir.Patina.Defaults.Rewrapped':'defaults::Container::$patina_witness<defaults::Rewrapped>'(),
     _witness_Describe@2_0 =
-        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness'(),
+        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness<defaults::Name>'(),
     _witnesses_where_Container_needs_item_witness@3_0 =
         {_witness_Describe@2_0},
     'defaults::Container::needs_item_witness'(_witness_Container@1_0,
@@ -459,9 +459,9 @@ describe_rewrapped(_name@0_0) ->
 
 describe_loose(_name@0_0) ->
     _witness_Container@1_0 =
-        'Elixir.Patina.Defaults.Loose':'defaults::Container::$patina_witness'(),
+        'Elixir.Patina.Defaults.Loose':'defaults::Container::$patina_witness<defaults::Loose<_>>'(),
     _witness_Describe@2_0 =
-        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness'(),
+        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness<defaults::Name>'(),
     _witnesses_where_Container_needs_item_witness@3_0 =
         {_witness_Describe@2_0},
     'defaults::Container::needs_item_witness'(_witness_Container@1_0,
@@ -472,9 +472,9 @@ describe_loose(_name@0_0) ->
 
 describe_first_loose(_name@0_0) ->
     _witness_Container@1_0 =
-        'Elixir.Patina.Defaults.Loose':'defaults::Container::$patina_witness'(),
+        'Elixir.Patina.Defaults.Loose':'defaults::Container::$patina_witness<defaults::Loose<_>>'(),
     _witness_Describe@2_0 =
-        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness'(),
+        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness<defaults::Name>'(),
     _witnesses_where_first@3_0 = {_witness_Container@1_0,
                                   _witness_Describe@2_0},
     first(_witnesses_where_first@3_0,
@@ -482,15 +482,15 @@ describe_first_loose(_name@0_0) ->
 
 describe_nested(_name@0_0) ->
     _witness_Describe@1_0 =
-        'Elixir.Patina.Defaults.Boxed':'defaults::Describe::$patina_witness'(),
+        'Elixir.Patina.Defaults.Boxed':'defaults::Describe::$patina_witness<defaults::Boxed>'(),
     _witnesses_where_Container@2_0 =
         {_witness_Describe@1_0},
     _witness_Container@3_0 =
-        'Elixir.Patina.Defaults.Wrapped':'defaults::Container::$patina_witness'(_witnesses_where_Container@2_0),
+        'Elixir.Patina.Defaults.Wrapped':'defaults::Container::$patina_witness<defaults::Wrapped<_>>'(_witnesses_where_Container@2_0),
     _witness_Container@4_0 =
-        'Elixir.Patina.Defaults.Boxed':'defaults::Container::$patina_witness'(),
+        'Elixir.Patina.Defaults.Boxed':'defaults::Container::$patina_witness<defaults::Boxed>'(),
     _witness_Describe@5_0 =
-        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness'(),
+        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness<defaults::Name>'(),
     _witnesses_where_nested@6_0 = {_witness_Container@3_0,
                                    _witness_Container@4_0,
                                    _witness_Describe@5_0},
@@ -505,7 +505,7 @@ describe_nested(_name@0_0) ->
 
 make() ->
     _witness_Maker@0_0 =
-        'Elixir.Patina.Defaults.Boxed':'defaults::Maker::$patina_witness'(),
+        'Elixir.Patina.Defaults.Boxed':'defaults::Maker::$patina_witness<defaults::Boxed>'(),
     _ = 'defaults::Maker::make'(_witness_Maker@0_0,
                                 begin _0@1_0 = <<"unused"/utf8>>, _0@1_0 end),
     {}.
@@ -546,54 +546,54 @@ sum(_witnesses_where_sum@0_0, __t@1_0) ->
 
 one_consts() ->
     _witness_Numbered@0_0 =
-        'Elixir.Patina.Defaults.One':'defaults::Numbered::$patina_witness'(),
+        'Elixir.Patina.Defaults.One':'defaults::Numbered::$patina_witness<defaults::One>'(),
     'defaults::Numbered::consts'(_witness_Numbered@0_0,
                                  'Elixir.Patina.Defaults.One').
 
 two_consts() ->
     _witness_Numbered@0_0 =
-        'Elixir.Patina.Defaults.Two':'defaults::Numbered::$patina_witness'(),
+        'Elixir.Patina.Defaults.Two':'defaults::Numbered::$patina_witness<defaults::Two>'(),
     'defaults::Numbered::consts'(_witness_Numbered@0_0,
                                  'Elixir.Patina.Defaults.Two').
 
 plus_one_consts() ->
     _witness_Numbered@0_0 =
-        'Elixir.Patina.Defaults.One':'defaults::Numbered::$patina_witness'(),
+        'Elixir.Patina.Defaults.One':'defaults::Numbered::$patina_witness<defaults::One>'(),
     _witnesses_where_Numbered@1_0 = {_witness_Numbered@0_0},
     _witness_Numbered@2_0 =
-        'Elixir.Patina.Defaults.Plus':'defaults::Numbered::$patina_witness'(_witnesses_where_Numbered@1_0),
+        'Elixir.Patina.Defaults.Plus':'defaults::Numbered::$patina_witness<defaults::Plus<_>>'(_witnesses_where_Numbered@1_0),
     'defaults::Numbered::consts'(_witness_Numbered@2_0,
                                  'Elixir.Patina.Defaults.One').
 
 sum_two() ->
     _witness_Numbered@0_0 =
-        'Elixir.Patina.Defaults.Two':'defaults::Numbered::$patina_witness'(),
+        'Elixir.Patina.Defaults.Two':'defaults::Numbered::$patina_witness<defaults::Two>'(),
     _witnesses_where_sum@1_0 = {_witness_Numbered@0_0},
     sum(_witnesses_where_sum@1_0,
         'Elixir.Patina.Defaults.Two').
 
 one_c() ->
     _witness_Numbered@0_0 =
-        'Elixir.Patina.Defaults.One':'defaults::Numbered::$patina_witness'(),
+        'Elixir.Patina.Defaults.One':'defaults::Numbered::$patina_witness<defaults::One>'(),
     _const_Numbered_C@1_0 =
-        'Elixir.Patina.Defaults.One':'defaults::Numbered::$patina_const::C'(_witness_Numbered@0_0),
+        'Elixir.Patina.Defaults.One':'defaults::Numbered::$patina_const::C<defaults::One>'(_witness_Numbered@0_0),
     _const_Numbered_C@1_0.
 
 plus_two_d() ->
     _witness_Numbered@0_0 =
-        'Elixir.Patina.Defaults.Two':'defaults::Numbered::$patina_witness'(),
+        'Elixir.Patina.Defaults.Two':'defaults::Numbered::$patina_witness<defaults::Two>'(),
     _witnesses_where_Numbered@1_0 = {_witness_Numbered@0_0},
     _witness_Numbered@2_0 =
-        'Elixir.Patina.Defaults.Plus':'defaults::Numbered::$patina_witness'(_witnesses_where_Numbered@1_0),
+        'Elixir.Patina.Defaults.Plus':'defaults::Numbered::$patina_witness<defaults::Plus<_>>'(_witnesses_where_Numbered@1_0),
     _const_Numbered_D@3_0 =
         'defaults::Numbered::$patina_const::D'(_witness_Numbered@2_0),
     _const_Numbered_D@3_0.
 
 doubled_k() ->
     _witness_Konst@0_0 =
-        'Elixir.Patina.Defaults.Holder':'defaults::Konst::$patina_witness'(),
+        'Elixir.Patina.Defaults.Holder':'defaults::Konst::$patina_witness<defaults::Holder>'(),
     _const_Konst_K@1_0 =
-        'Elixir.Patina.Defaults.Holder':'defaults::Konst::$patina_const::K'(_witness_Konst@0_0),
+        'Elixir.Patina.Defaults.Holder':'defaults::Konst::$patina_const::K<defaults::Holder>'(_witness_Konst@0_0),
     _const_DOUBLED@2_0 = _const_Konst_K@1_0 * 2,
     _const_DOUBLED@2_0.
 
@@ -630,23 +630,23 @@ str_ne(_a@0_0, _b@1_0) ->
 
 p_ne(_a@0_0, _b@1_0) ->
     _witness_PartialEq@2_0 =
-        'Elixir.Patina.Defaults.P':'core::PartialEq::$patina_witness'(),
+        'Elixir.Patina.Defaults.P':'core::PartialEq::$patina_witness<defaults::P>'(),
     _self@3_0 = _a@0_0,
     _other@4_0 = _b@1_0,
     not
-        'Elixir.Patina.Defaults.P':'core::PartialEq::eq'(_witness_PartialEq@2_0,
-                                                         _self@3_0,
-                                                         _other@4_0).
+        'Elixir.Patina.Defaults.P':'core::PartialEq::eq<defaults::P>'(_witness_PartialEq@2_0,
+                                                                      _self@3_0,
+                                                                      _other@4_0).
 
 p_differ(_a@0_0, _b@1_0) ->
     _witness_PartialEq@2_0 =
-        'Elixir.Patina.Defaults.P':'core::PartialEq::$patina_witness'(),
+        'Elixir.Patina.Defaults.P':'core::PartialEq::$patina_witness<defaults::P>'(),
     _witnesses_where_differ@3_0 = {_witness_PartialEq@2_0},
     differ(_witnesses_where_differ@3_0, _a@0_0, _b@1_0).
 
 int_differ(_a@0_0, _b@1_0) ->
     _witness_PartialEq@2_0 =
-        'Elixir.Patina.Core.Int':'core::PartialEq::$patina_witness'(),
+        'Elixir.Patina.Core.Int':'core::PartialEq::$patina_witness<int>'(),
     _witnesses_where_differ@3_0 = {_witness_PartialEq@2_0},
     differ(_witnesses_where_differ@3_0, _a@0_0, _b@1_0).
 
@@ -656,7 +656,7 @@ ring_via(_witnesses_where_ring_via@0_0, _ringer@1_0) ->
     _vtable_Ring@3_0 = erlang:element(1, _witness_Ring@2_0),
     _fn_Ring_ring@4_0 = erlang:element(1, _vtable_Ring@3_0),
     _witness_Tag@5_0 =
-        'Elixir.Patina.Defaults.Bell':'defaults::Tag::$patina_witness'(),
+        'Elixir.Patina.Defaults.Bell':'defaults::Tag::$patina_witness<defaults::Bell>'(),
     _witnesses_where_Ring_ring@6_0 = {_witness_Tag@5_0},
     _fn_Ring_ring@4_0(_witness_Ring@2_0,
                       _witnesses_where_Ring_ring@6_0,
@@ -665,28 +665,28 @@ ring_via(_witnesses_where_ring_via@0_0, _ringer@1_0) ->
 
 ring_loud() ->
     _witness_Ring@0_0 =
-        'Elixir.Patina.Defaults.Loud':'defaults::Ring::$patina_witness'(),
+        'Elixir.Patina.Defaults.Loud':'defaults::Ring::$patina_witness<defaults::Loud>'(),
     _witnesses_where_ring_via@1_0 = {_witness_Ring@0_0},
     ring_via(_witnesses_where_ring_via@1_0,
              'Elixir.Patina.Defaults.Loud').
 
 ring_quiet() ->
     _witness_Ring@0_0 =
-        'Elixir.Patina.Defaults.Quiet':'defaults::Ring::$patina_witness'(),
+        'Elixir.Patina.Defaults.Quiet':'defaults::Ring::$patina_witness<defaults::Quiet>'(),
     _witnesses_where_ring_via@1_0 = {_witness_Ring@0_0},
     ring_via(_witnesses_where_ring_via@1_0,
              'Elixir.Patina.Defaults.Quiet').
 
 ring_quiet_directly() ->
     _witness_Ring@0_0 =
-        'Elixir.Patina.Defaults.Quiet':'defaults::Ring::$patina_witness'(),
+        'Elixir.Patina.Defaults.Quiet':'defaults::Ring::$patina_witness<defaults::Quiet>'(),
     _witness_Tag@1_0 =
-        'Elixir.Patina.Defaults.Bell':'defaults::Tag::$patina_witness'(),
+        'Elixir.Patina.Defaults.Bell':'defaults::Tag::$patina_witness<defaults::Bell>'(),
     _witnesses_where_Ring_ring@2_0 = {_witness_Tag@1_0},
-    'Elixir.Patina.Defaults.Quiet':'defaults::Ring::ring'(_witness_Ring@0_0,
-                                                          _witnesses_where_Ring_ring@2_0,
-                                                          'Elixir.Patina.Defaults.Quiet',
-                                                          'Elixir.Patina.Defaults.Bell').
+    'Elixir.Patina.Defaults.Quiet':'defaults::Ring::ring<defaults::Quiet>'(_witness_Ring@0_0,
+                                                                           _witnesses_where_Ring_ring@2_0,
+                                                                           'Elixir.Patina.Defaults.Quiet',
+                                                                           'Elixir.Patina.Defaults.Bell').
 
 calls_required_through_pointer(_witnesses_where_calls_required_through_pointer@0_0,
                                _animal@1_0) ->
@@ -704,9 +704,9 @@ calls_required_through_pointer(_witnesses_where_calls_required_through_pointer@0
 
 describe_through_pointer(_name@0_0) ->
     _witness_Container@1_0 =
-        'Elixir.Patina.Defaults.Loose':'defaults::Container::$patina_witness'(),
+        'Elixir.Patina.Defaults.Loose':'defaults::Container::$patina_witness<defaults::Loose<_>>'(),
     _witness_Describe@2_0 =
-        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness'(),
+        'Elixir.Patina.Defaults.Name':'defaults::Describe::$patina_witness<defaults::Name>'(),
     _witnesses_where_first@3_0 = {_witness_Container@1_0,
                                   _witness_Describe@2_0},
     _describe@5_0 = fun (_arg@4_0) ->
@@ -716,7 +716,7 @@ describe_through_pointer(_name@0_0) ->
 
 ne_through_pointer(_a@0_0, _b@1_0) ->
     _witness_PartialEq@2_0 =
-        'Elixir.Patina.Defaults.P':'core::PartialEq::$patina_witness'(),
+        'Elixir.Patina.Defaults.P':'core::PartialEq::$patina_witness<defaults::P>'(),
     _ne@5_0 = fun (_arg@3_0, _arg@4_0) ->
                       'Elixir.Patina.Core':'core::PartialEq::ne'(_witness_PartialEq@2_0,
                                                                  _arg@3_0,
@@ -726,7 +726,7 @@ ne_through_pointer(_a@0_0, _b@1_0) ->
 
 sheep_calls_required_through_pointer(_name@0_0) ->
     _witness_Animal@1_0 =
-        'Elixir.Patina.Defaults.Sheep':'defaults::Animal::$patina_witness'(),
+        'Elixir.Patina.Defaults.Sheep':'defaults::Animal::$patina_witness<defaults::Sheep>'(),
     _witnesses_where_calls_required_through_pointer@2_0 =
         {_witness_Animal@1_0},
     calls_required_through_pointer(_witnesses_where_calls_required_through_pointer@2_0,

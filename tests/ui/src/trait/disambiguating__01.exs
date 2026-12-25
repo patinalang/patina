@@ -5,8 +5,8 @@ defmodule Disambiguating01Test do
 
   alias Patina.Disambiguating01.Form
 
-  @username_witness Form."disambiguating__01::UsernameWidget::$patina_witness"()
-  @age_witness Form."disambiguating__01::AgeWidget::$patina_witness"()
+  @username_witness Form."disambiguating__01::UsernameWidget::$patina_witness<disambiguating__01::Form>"()
+  @age_witness Form."disambiguating__01::AgeWidget::$patina_witness<disambiguating__01::Form>"()
 
   defp form, do: {Form, "rustacean", 28}
 
@@ -16,10 +16,17 @@ defmodule Disambiguating01Test do
 
   test "UsernameWidget::get returns the username" do
     assert "rustacean" ==
-             Form."disambiguating__01::UsernameWidget::get"(@username_witness, form())
+             Form."disambiguating__01::UsernameWidget::get<disambiguating__01::Form>"(
+               @username_witness,
+               form()
+             )
   end
 
   test "AgeWidget::get returns the age" do
-    assert 28 == Form."disambiguating__01::AgeWidget::get"(@age_witness, form())
+    assert 28 ==
+             Form."disambiguating__01::AgeWidget::get<disambiguating__01::Form>"(
+               @age_witness,
+               form()
+             )
   end
 end

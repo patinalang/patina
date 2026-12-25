@@ -52,12 +52,12 @@
 
 main() ->
     _witness_Animal@0_0 =
-        'Elixir.Patina.Trait01.Sheep':'trait__01::Animal::$patina_witness'(),
+        'Elixir.Patina.Trait01.Sheep':'trait__01::Animal::$patina_witness<trait__01::Sheep>'(),
     _dolly@1_0 =
-        'Elixir.Patina.Trait01.Sheep':'trait__01::Animal::new'(_witness_Animal@0_0,
-                                                               <<"Dolly"/utf8>>),
-    'Elixir.Patina.Trait01.Sheep':'trait__01::Animal::talk'(_witness_Animal@0_0,
-                                                            _dolly@1_0),
+        'Elixir.Patina.Trait01.Sheep':'trait__01::Animal::new<trait__01::Sheep>'(_witness_Animal@0_0,
+                                                                                 <<"Dolly"/utf8>>),
+    'Elixir.Patina.Trait01.Sheep':'trait__01::Animal::talk<trait__01::Sheep>'(_witness_Animal@0_0,
+                                                                              _dolly@1_0),
     'Elixir.Patina.Trait01.Sheep':shear(_dolly@1_0),
-    'Elixir.Patina.Trait01.Sheep':'trait__01::Animal::talk'(_witness_Animal@0_0,
-                                                            _dolly@1_0).
+    'Elixir.Patina.Trait01.Sheep':'trait__01::Animal::talk<trait__01::Sheep>'(_witness_Animal@0_0,
+                                                                              _dolly@1_0).

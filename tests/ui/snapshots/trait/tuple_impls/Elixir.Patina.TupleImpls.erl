@@ -42,9 +42,9 @@ show_unit() ->
 
 show_pair(_n@0_0, _s@1_0) ->
     _witness_Show@2_0 =
-        'Elixir.Patina.TupleImpls.$impl.Core.Int':'tuple_impls::Show::$patina_witness'(),
+        'Elixir.Patina.TupleImpls.$impl.Core.Int':'tuple_impls::Show::$patina_witness<int>'(),
     _witness_Show@3_0 =
-        'Elixir.Patina.TupleImpls.$impl.Core.Str':'tuple_impls::Show::$patina_witness'(),
+        'Elixir.Patina.TupleImpls.$impl.Core.Str':'tuple_impls::Show::$patina_witness<str>'(),
     _witnesses_where_Show@4_0 = {_witness_Show@2_0,
                                  _witness_Show@3_0},
     _witness_Show@5_0 =
@@ -55,13 +55,13 @@ show_pair(_n@0_0, _s@1_0) ->
 
 show_generic_all(_n@0_0, _s@1_0) ->
     _witness_Show@2_0 =
-        'Elixir.Patina.TupleImpls.$impl.Core.Int':'tuple_impls::Show::$patina_witness'(),
+        'Elixir.Patina.TupleImpls.$impl.Core.Int':'tuple_impls::Show::$patina_witness<int>'(),
     _witnesses_where_Show@3_0 = {_witness_Show@2_0},
     _witness_Show@4_0 =
         'Elixir.Patina.TupleImpls.$impl.Core.Tuple':'tuple_impls::Show::$patina_witness<(_,)>'(_witnesses_where_Show@3_0),
     _witnesses_where_show_generic@5_0 = {_witness_Show@4_0},
     _witness_Show@6_0 =
-        'Elixir.Patina.TupleImpls.$impl.Core.Str':'tuple_impls::Show::$patina_witness'(),
+        'Elixir.Patina.TupleImpls.$impl.Core.Str':'tuple_impls::Show::$patina_witness<str>'(),
     _witnesses_where_Show@7_0 = {_witness_Show@2_0,
                                  _witness_Show@6_0},
     _witness_Show@8_0 =

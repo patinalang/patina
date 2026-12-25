@@ -210,7 +210,7 @@ recursive_loop(_n@0_0) ->
 
 generic() ->
     _witness_Show@0_0 =
-        'Elixir.Patina.NestedFns.$impl.Core.Int':'nested_fns::Show::$patina_witness'(),
+        'Elixir.Patina.NestedFns.$impl.Core.Int':'nested_fns::Show::$patina_witness<int>'(),
     _witnesses_where_describe@1_0 = {_witness_Show@0_0},
     'generic::describe'(_witnesses_where_describe@1_0, 5).
 
@@ -248,7 +248,7 @@ from_impl() ->
 
 nested_trait() ->
     _witness_Answer@0_0 =
-        'Elixir.Patina.NestedFns.Counter':'nested_fns::nested_trait::Answer::$patina_witness'(),
+        'Elixir.Patina.NestedFns.Counter':'nested_fns::nested_trait::Answer::$patina_witness<nested_fns::Counter>'(),
     'nested_fns::nested_trait::Answer::answer'(_witness_Answer@0_0,
                                                0).
 
@@ -265,7 +265,7 @@ trait_in_method() ->
 
 first_answer() ->
     _witness_Answer@0_0 =
-        'Elixir.Patina.NestedFns.Wrapper':'nested_fns::first_answer::Answer::$patina_witness'(),
+        'Elixir.Patina.NestedFns.Wrapper':'nested_fns::first_answer::Answer::$patina_witness<nested_fns::Wrapper>'(),
     'nested_fns::first_answer::Answer::answer'(_witness_Answer@0_0,
                                                'Elixir.Patina.NestedFns.Wrapper').
 
@@ -275,7 +275,7 @@ first_answer() ->
 
 second_answer() ->
     _witness_Answer@0_0 =
-        'Elixir.Patina.NestedFns.Wrapper':'nested_fns::second_answer::Answer::$patina_witness'(),
+        'Elixir.Patina.NestedFns.Wrapper':'nested_fns::second_answer::Answer::$patina_witness<nested_fns::Wrapper>'(),
     'nested_fns::second_answer::Answer::answer'(_witness_Answer@0_0,
                                                 'Elixir.Patina.NestedFns.Wrapper').
 
@@ -285,9 +285,9 @@ second_answer() ->
 
 answers_in_blocks() ->
     _witness_Answer@0_0 =
-        'Elixir.Patina.NestedFns.Wrapper':'nested_fns::answers_in_blocks::Answer::$patina_witness'(),
+        'Elixir.Patina.NestedFns.Wrapper':'nested_fns::answers_in_blocks::Answer::$patina_witness<nested_fns::Wrapper>'(),
     _witness_Answer@1_0 =
-        'Elixir.Patina.NestedFns.Wrapper':'nested_fns::answers_in_blocks::Answer#1::$patina_witness'(),
+        'Elixir.Patina.NestedFns.Wrapper':'nested_fns::answers_in_blocks::Answer#1::$patina_witness<nested_fns::Wrapper>'(),
     _a@2_0 =
         'nested_fns::answers_in_blocks::Answer::answer'(_witness_Answer@0_0,
                                                         'Elixir.Patina.NestedFns.Wrapper'),

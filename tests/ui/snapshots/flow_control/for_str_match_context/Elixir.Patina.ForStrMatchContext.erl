@@ -108,8 +108,8 @@ sum_chars(_s@0_0) ->
         {'$patina_label_0', _total@2_2} -> _total@2_2;
         _ ->
             case
-                'Elixir.Patina.ForStrMatchContext.Chars':'core::iter::Iterator::next'(_witness_Iterator@1_0,
-                                                                                      _iter@4_0)
+                'Elixir.Patina.ForStrMatchContext.Chars':'core::iter::Iterator::next<for_str_match_context::Chars>'(_witness_Iterator@1_0,
+                                                                                                                    _iter@4_0)
                 of
                 nil ->
                     _branch_value@8_0 = begin
@@ -132,7 +132,7 @@ sum_chars(_s@0_0) ->
 
 sum_chars_not_inlined(_s@0_0) ->
     _witness_Iterator@1_0 =
-        'Elixir.Patina.ForStrMatchContext.Chars':'core::iter::Iterator::$patina_witness'(),
+        'Elixir.Patina.ForStrMatchContext.Chars':'core::iter::Iterator::$patina_witness<for_str_match_context::Chars>'(),
     _total@2_0 = 0,
     _iter@4_0 = begin _self@3_0 = _s@0_0, _self@3_0 end,
     _total@2_1 =

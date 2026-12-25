@@ -9,8 +9,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'core::PartialEq::eq'/3,
-         'core::PartialEq::$patina_witness'/0]).
+         'core::PartialEq::eq<native_eq::EqByParity>'/3,
+         'core::PartialEq::$patina_witness<native_eq::EqByParity>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,14 +25,14 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'core::PartialEq::eq'(_witness_PartialEq@0_0, _self@1_0,
-                      _other@2_0) ->
+'core::PartialEq::eq<native_eq::EqByParity>'(_witness_PartialEq@0_0,
+                                             _self@1_0, _other@2_0) ->
     _a@3_0 = _self@1_0,
     _b@4_0 = _other@2_0,
     _a@3_0 rem 2 =:= _b@4_0 rem 2.
 
-'core::PartialEq::$patina_witness'() ->
-    {{fun 'Elixir.Patina.NativeEq.EqByParity':'core::PartialEq::eq'/3,
+'core::PartialEq::$patina_witness<native_eq::EqByParity>'() ->
+    {{fun 'Elixir.Patina.NativeEq.EqByParity':'core::PartialEq::eq<native_eq::EqByParity>'/3,
       fun 'Elixir.Patina.Core':'core::PartialEq::ne'/3},
      {},
      {}}.

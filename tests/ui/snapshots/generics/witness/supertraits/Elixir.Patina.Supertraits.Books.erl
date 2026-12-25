@@ -10,9 +10,9 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'supertraits::Shelf::size'/2,
-         'supertraits::Shelf::$patina_witness'/0,
-         'supertraits::Library::$patina_witness'/0]).
+         'supertraits::Shelf::size<supertraits::Books>'/2,
+         'supertraits::Shelf::$patina_witness<supertraits::Books>'/0,
+         'supertraits::Library::$patina_witness<supertraits::Books>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,18 +27,18 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'supertraits::Shelf::size'(_witness_Shelf@0_0,
-                           _self@1_0) ->
+'supertraits::Shelf::size<supertraits::Books>'(_witness_Shelf@0_0,
+                                               _self@1_0) ->
     _self@1_0.
 
-'supertraits::Shelf::$patina_witness'() ->
-    {{fun 'Elixir.Patina.Supertraits.Books':'supertraits::Shelf::size'/2},
+'supertraits::Shelf::$patina_witness<supertraits::Books>'() ->
+    {{fun 'Elixir.Patina.Supertraits.Books':'supertraits::Shelf::size<supertraits::Books>'/2},
      {},
      {}}.
 
-'supertraits::Library::$patina_witness'() ->
+'supertraits::Library::$patina_witness<supertraits::Books>'() ->
     _witness_Shelf@0_0 =
-        {{fun 'Elixir.Patina.Supertraits.Books':'supertraits::Shelf::size'/2},
+        {{fun 'Elixir.Patina.Supertraits.Books':'supertraits::Shelf::size<supertraits::Books>'/2},
          {},
          {}},
     {{fun 'Elixir.Patina.Supertraits':'supertraits::Library::count'/4},

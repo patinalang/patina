@@ -11,8 +11,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::contains'/4,
-         'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::$patina_witness'/0]).
+         'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::contains<trait_argument_patterns::NestedContainer>'/4,
+         'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::$patina_witness<trait_argument_patterns::NestedContainer>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,10 +27,10 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::contains'(_witness_Contains@0_0,
-                                                                                        _self@1_0,
-                                                                                        _a@2_0,
-                                                                                        _wrapped@3_0) ->
+'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::contains<trait_argument_patterns::NestedContainer>'(_witness_Contains@0_0,
+                                                                                                                                  _self@1_0,
+                                                                                                                                  _a@2_0,
+                                                                                                                                  _wrapped@3_0) ->
     io:put_chars(begin
                      _element@7_0 = begin
                                         _element@4_0 = io_lib:format("~ktp",
@@ -52,7 +52,7 @@
     io:nl(),
     true.
 
-'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::$patina_witness'() ->
-    {{fun 'Elixir.Patina.TraitArgumentPatterns.NestedContainer':'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::contains'/4},
+'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::$patina_witness<trait_argument_patterns::NestedContainer>'() ->
+    {{fun 'Elixir.Patina.TraitArgumentPatterns.NestedContainer':'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::contains<trait_argument_patterns::NestedContainer>'/4},
      {},
      {}}.

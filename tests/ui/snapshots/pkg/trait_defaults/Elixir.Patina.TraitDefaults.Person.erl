@@ -9,10 +9,10 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'traits::inner::Greet::$patina_type::Name'/1,
-         'traits::inner::Greet::$patina_const::PREFIX'/1,
-         'traits::inner::Greet::name'/2,
-         'traits::inner::Greet::$patina_witness'/0]).
+         'traits::inner::Greet::$patina_type::Name<trait_defaults::Person>'/1,
+         'traits::inner::Greet::$patina_const::PREFIX<trait_defaults::Person>'/1,
+         'traits::inner::Greet::name<trait_defaults::Person>'/2,
+         'traits::inner::Greet::$patina_witness<trait_defaults::Person>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,25 +27,25 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'traits::inner::Greet::$patina_type::Name'(_witness_Greet@0_0) ->
+'traits::inner::Greet::$patina_type::Name<trait_defaults::Person>'(_witness_Greet@0_0) ->
     _witness_Show@1_0 =
-        {{fun 'Elixir.Patina.Traits.Label':'traits::Show::show'/2},
+        {{fun 'Elixir.Patina.Traits.Label':'traits::Show::show<traits::Label>'/2},
          {},
          {}},
     {_witness_Show@1_0}.
 
-'traits::inner::Greet::$patina_const::PREFIX'(_witness_Greet@0_0) ->
+'traits::inner::Greet::$patina_const::PREFIX<trait_defaults::Person>'(_witness_Greet@0_0) ->
     <<"Hello"/utf8>>.
 
-'traits::inner::Greet::name'(_witness_Greet@0_0,
-                             _self@1_0) ->
+'traits::inner::Greet::name<trait_defaults::Person>'(_witness_Greet@0_0,
+                                                     _self@1_0) ->
     _0@2_0 = _self@1_0,
     _0@2_0.
 
-'traits::inner::Greet::$patina_witness'() ->
-    {{fun 'Elixir.Patina.TraitDefaults.Person':'traits::inner::Greet::$patina_type::Name'/1,
-      fun 'Elixir.Patina.TraitDefaults.Person':'traits::inner::Greet::$patina_const::PREFIX'/1,
-      fun 'Elixir.Patina.TraitDefaults.Person':'traits::inner::Greet::name'/2,
+'traits::inner::Greet::$patina_witness<trait_defaults::Person>'() ->
+    {{fun 'Elixir.Patina.TraitDefaults.Person':'traits::inner::Greet::$patina_type::Name<trait_defaults::Person>'/1,
+      fun 'Elixir.Patina.TraitDefaults.Person':'traits::inner::Greet::$patina_const::PREFIX<trait_defaults::Person>'/1,
+      fun 'Elixir.Patina.TraitDefaults.Person':'traits::inner::Greet::name<trait_defaults::Person>'/2,
       fun 'Elixir.Patina.Traits.Inner':'traits::inner::Greet::greet'/2},
      {},
      {}}.

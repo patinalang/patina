@@ -60,9 +60,9 @@ type() -> 2.
 
 keyword_trait() ->
     _witness_Shape@0_0 =
-        'Elixir.Patina.BacktickIdent.S':'backtick_ident::type::Shape::$patina_witness'(),
-    'Elixir.Patina.BacktickIdent.S':'backtick_ident::type::Shape::fn'(_witness_Shape@0_0,
-                                                                      43).
+        'Elixir.Patina.BacktickIdent.S':'backtick_ident::type::Shape::$patina_witness<backtick_ident::S>'(),
+    'Elixir.Patina.BacktickIdent.S':'backtick_ident::type::Shape::fn<backtick_ident::S>'(_witness_Shape@0_0,
+                                                                                         43).
 
 main() ->
     case [] of
@@ -147,15 +147,15 @@ keyword_literals() -> {<<"`fn`"/utf8>>, '`fn`'}.
 
 keyword_nested_traits() ->
     _witness_type@0_0 =
-        'Elixir.Patina.BacktickIdent.S':'backtick_ident::keyword_nested_traits::type::$patina_witness'(),
+        'Elixir.Patina.BacktickIdent.S':'backtick_ident::keyword_nested_traits::type::$patina_witness<backtick_ident::S>'(),
     _witness_type@1_0 =
-        'Elixir.Patina.BacktickIdent.S':'backtick_ident::keyword_nested_traits::type#1::$patina_witness'(),
+        'Elixir.Patina.BacktickIdent.S':'backtick_ident::keyword_nested_traits::type#1::$patina_witness<backtick_ident::S>'(),
     _first@2_0 =
-        'Elixir.Patina.BacktickIdent.S':'backtick_ident::keyword_nested_traits::type::get'(_witness_type@0_0,
-                                                                                           1),
+        'Elixir.Patina.BacktickIdent.S':'backtick_ident::keyword_nested_traits::type::get<backtick_ident::S>'(_witness_type@0_0,
+                                                                                                              1),
     _second@3_0 =
-        'Elixir.Patina.BacktickIdent.S':'backtick_ident::keyword_nested_traits::type#1::get'(_witness_type@1_0,
-                                                                                             1),
+        'Elixir.Patina.BacktickIdent.S':'backtick_ident::keyword_nested_traits::type#1::get<backtick_ident::S>'(_witness_type@1_0,
+                                                                                                                1),
     _first@2_0 + _second@3_0.
 
 keyword_nested_mods() ->

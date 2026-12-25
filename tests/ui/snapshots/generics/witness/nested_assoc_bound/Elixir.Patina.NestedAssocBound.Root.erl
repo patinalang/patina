@@ -11,9 +11,9 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'nested_assoc_bound::Outer::$patina_type::Inner'/1,
-         'nested_assoc_bound::Outer::inner'/2,
-         'nested_assoc_bound::Outer::$patina_witness'/0]).
+         'nested_assoc_bound::Outer::$patina_type::Inner<nested_assoc_bound::Root>'/1,
+         'nested_assoc_bound::Outer::inner<nested_assoc_bound::Root>'/2,
+         'nested_assoc_bound::Outer::$patina_witness<nested_assoc_bound::Root>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -28,24 +28,24 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'nested_assoc_bound::Outer::$patina_type::Inner'(_witness_Outer@0_0) ->
+'nested_assoc_bound::Outer::$patina_type::Inner<nested_assoc_bound::Root>'(_witness_Outer@0_0) ->
     _witness_HasItem@1_0 =
-        {{fun 'Elixir.Patina.NestedAssocBound.Leaf':'nested_assoc_bound::HasItem::$patina_type::Item'/1,
-          fun 'Elixir.Patina.NestedAssocBound.Leaf':'nested_assoc_bound::HasItem::item'/2},
+        {{fun 'Elixir.Patina.NestedAssocBound.Leaf':'nested_assoc_bound::HasItem::$patina_type::Item<nested_assoc_bound::Leaf>'/1,
+          fun 'Elixir.Patina.NestedAssocBound.Leaf':'nested_assoc_bound::HasItem::item<nested_assoc_bound::Leaf>'/2},
          {},
          {}},
     _witness_Label@2_0 =
-        {{fun 'Elixir.Patina.NestedAssocBound.Tag':'nested_assoc_bound::Label::label'/2},
+        {{fun 'Elixir.Patina.NestedAssocBound.Tag':'nested_assoc_bound::Label::label<nested_assoc_bound::Tag>'/2},
          {},
          {}},
     {_witness_HasItem@1_0, _witness_Label@2_0}.
 
-'nested_assoc_bound::Outer::inner'(_witness_Outer@0_0,
-                                   _self@1_0) ->
+'nested_assoc_bound::Outer::inner<nested_assoc_bound::Root>'(_witness_Outer@0_0,
+                                                             _self@1_0) ->
     'Elixir.Patina.NestedAssocBound.Leaf'.
 
-'nested_assoc_bound::Outer::$patina_witness'() ->
-    {{fun 'Elixir.Patina.NestedAssocBound.Root':'nested_assoc_bound::Outer::$patina_type::Inner'/1,
-      fun 'Elixir.Patina.NestedAssocBound.Root':'nested_assoc_bound::Outer::inner'/2},
+'nested_assoc_bound::Outer::$patina_witness<nested_assoc_bound::Root>'() ->
+    {{fun 'Elixir.Patina.NestedAssocBound.Root':'nested_assoc_bound::Outer::$patina_type::Inner<nested_assoc_bound::Root>'/1,
+      fun 'Elixir.Patina.NestedAssocBound.Root':'nested_assoc_bound::Outer::inner<nested_assoc_bound::Root>'/2},
      {},
      {}}.

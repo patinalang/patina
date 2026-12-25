@@ -13,7 +13,13 @@ defmodule BacktickIdent01Test do
     assert BacktickIdent.keyword_module() == 42
     assert BacktickIdent.out_of_line_keyword_module() == 37
     assert BacktickIdent.keyword_trait() == 43
-    assert function_exported?(Patina.BacktickIdent.S, :"backtick_ident::type::Shape::fn", 2)
+
+    assert function_exported?(
+             Patina.BacktickIdent.S,
+             :"backtick_ident::type::Shape::fn<backtick_ident::S>",
+             2
+           )
+
     assert BacktickIdent.keyword_extern()
   end
 

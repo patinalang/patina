@@ -9,8 +9,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'defaults::Konst::$patina_const::K'/1,
-         'defaults::Konst::$patina_witness'/0]).
+         'defaults::Konst::$patina_const::K<defaults::Holder>'/1,
+         'defaults::Konst::$patina_witness<defaults::Holder>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,10 +25,10 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'defaults::Konst::$patina_const::K'(_witness_Konst@0_0) ->
+'defaults::Konst::$patina_const::K<defaults::Holder>'(_witness_Konst@0_0) ->
     7.
 
-'defaults::Konst::$patina_witness'() ->
-    {{fun 'Elixir.Patina.Defaults.Holder':'defaults::Konst::$patina_const::K'/1},
+'defaults::Konst::$patina_witness<defaults::Holder>'() ->
+    {{fun 'Elixir.Patina.Defaults.Holder':'defaults::Konst::$patina_const::K<defaults::Holder>'/1},
      {},
      {}}.

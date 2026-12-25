@@ -16,11 +16,23 @@ defmodule MultiImplTest do
   end
 
   test "each impl has its own function" do
-    fahrenheit = Celsius."core::convert::From<multi_impl::Fahrenheit>::$patina_witness"()
-    kelvin = Celsius."core::convert::From<multi_impl::Kelvin>::$patina_witness"()
+    fahrenheit =
+      Celsius."core::convert::From<multi_impl::Fahrenheit>::$patina_witness<multi_impl::Celsius>"()
 
-    assert 100 == Celsius."core::convert::From<multi_impl::Fahrenheit>::from"(fahrenheit, 212)
-    assert -61 == Celsius."core::convert::From<multi_impl::Kelvin>::from"(kelvin, 212)
+    kelvin =
+      Celsius."core::convert::From<multi_impl::Kelvin>::$patina_witness<multi_impl::Celsius>"()
+
+    assert 100 ==
+             Celsius."core::convert::From<multi_impl::Fahrenheit>::from<multi_impl::Celsius>"(
+               fahrenheit,
+               212
+             )
+
+    assert -61 ==
+             Celsius."core::convert::From<multi_impl::Kelvin>::from<multi_impl::Celsius>"(
+               kelvin,
+               212
+             )
 
     {{from}, {}, {}} = fahrenheit
     assert 100 == from.(fahrenheit, 212)

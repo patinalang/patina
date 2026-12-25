@@ -67,28 +67,28 @@ twice_generic(_witnesses_where_twice_generic@0_0,
 
 describe_int(_n@0_0) ->
     _witness_Show@1_0 =
-        'Elixir.Patina.BlanketImpl.$impl.Core.Int':'blanket_impl::Show::$patina_witness'(),
+        'Elixir.Patina.BlanketImpl.$impl.Core.Int':'blanket_impl::Show::$patina_witness<int>'(),
     _witnesses_where_Describe@2_0 = {_witness_Show@1_0},
     _witness_Describe@3_0 =
-        'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::Describe::$patina_witness'(_witnesses_where_Describe@2_0),
-    'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::Describe::describe'(_witness_Describe@3_0,
-                                                                         _n@0_0).
+        'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::Describe::$patina_witness<_>'(_witnesses_where_Describe@2_0),
+    'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::Describe::describe<_>'(_witness_Describe@3_0,
+                                                                            _n@0_0).
 
 shout_str(_s@0_0) ->
     _witness_Show@1_0 =
-        'Elixir.Patina.BlanketImpl.$impl.Core.Str':'blanket_impl::Show::$patina_witness'(),
+        'Elixir.Patina.BlanketImpl.$impl.Core.Str':'blanket_impl::Show::$patina_witness<str>'(),
     _witnesses_where_Describe@2_0 = {_witness_Show@1_0},
     _witness_Describe@3_0 =
-        'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::Describe::$patina_witness'(_witnesses_where_Describe@2_0),
+        'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::Describe::$patina_witness<_>'(_witnesses_where_Describe@2_0),
     'blanket_impl::Describe::shout'(_witness_Describe@3_0,
                                     _s@0_0).
 
 describe_generic_int(_n@0_0) ->
     _witness_Show@1_0 =
-        'Elixir.Patina.BlanketImpl.$impl.Core.Int':'blanket_impl::Show::$patina_witness'(),
+        'Elixir.Patina.BlanketImpl.$impl.Core.Int':'blanket_impl::Show::$patina_witness<int>'(),
     _witnesses_where_Describe@2_0 = {_witness_Show@1_0},
     _witness_Describe@3_0 =
-        'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::Describe::$patina_witness'(_witnesses_where_Describe@2_0),
+        'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::Describe::$patina_witness<_>'(_witnesses_where_Describe@2_0),
     _witnesses_where_describe_generic@4_0 =
         {_witness_Describe@3_0},
     describe_generic(_witnesses_where_describe_generic@4_0,
@@ -113,22 +113,22 @@ shout_pair_generic(_n@0_0, _s@1_0) ->
 
 twice_str(_s@0_0) ->
     _witness_Show@1_0 =
-        'Elixir.Patina.BlanketImpl.$impl.Core.Str':'blanket_impl::Show::$patina_witness'(),
+        'Elixir.Patina.BlanketImpl.$impl.Core.Str':'blanket_impl::Show::$patina_witness<str>'(),
     _witnesses_where_Describe@2_0 = {_witness_Show@1_0},
     _witness_Describe@3_0 =
-        'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::Describe::$patina_witness'(_witnesses_where_Describe@2_0),
+        'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::Describe::$patina_witness<_>'(_witnesses_where_Describe@2_0),
     _witnesses_where_Twice@4_0 = {_witness_Describe@3_0},
     _witness_Twice@5_0 =
-        'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::nested::Twice::$patina_witness'(_witnesses_where_Twice@4_0),
-    'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::nested::Twice::twice'(_witness_Twice@5_0,
-                                                                           _s@0_0).
+        'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::nested::Twice::$patina_witness<_>'(_witnesses_where_Twice@4_0),
+    'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::nested::Twice::twice<_>'(_witness_Twice@5_0,
+                                                                              _s@0_0).
 
 twice_generic_pair(_n@0_0, _s@1_0) ->
     _witness_Describe@2_0 =
         'Elixir.Patina.BlanketImpl.$impl.Core.Tuple':'blanket_impl::Describe::$patina_witness<(int, str)>'(),
     _witnesses_where_Twice@3_0 = {_witness_Describe@2_0},
     _witness_Twice@4_0 =
-        'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::nested::Twice::$patina_witness'(_witnesses_where_Twice@3_0),
+        'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::nested::Twice::$patina_witness<_>'(_witnesses_where_Twice@3_0),
     _witnesses_where_twice_generic@5_0 =
         {_witness_Twice@4_0},
     twice_generic(_witnesses_where_twice_generic@5_0,

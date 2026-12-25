@@ -35,13 +35,13 @@ local_greet(_witnesses_where_local_greet@0_0,
 
 main() ->
     _witness_Greet@0_0 =
-        'Elixir.Patina.TraitDefaults.Person':'traits::inner::Greet::$patina_witness'(),
+        'Elixir.Patina.TraitDefaults.Person':'traits::inner::Greet::$patina_witness<trait_defaults::Person>'(),
     _witness_Greet@1_0 =
-        'Elixir.Patina.TraitDefaults.Cat':'traits::inner::Greet::$patina_witness'(),
+        'Elixir.Patina.TraitDefaults.Cat':'traits::inner::Greet::$patina_witness<trait_defaults::Cat>'(),
     _witnesses_where_local_greet@2_0 = {_witness_Greet@1_0},
     _witnesses_where_greet_all@3_0 = {_witness_Greet@0_0},
     _witness_Greet@4_0 =
-        'Elixir.Patina.Traits.Robot':'traits::inner::Greet::$patina_witness'(),
+        'Elixir.Patina.Traits.Robot':'traits::inner::Greet::$patina_witness<traits::Robot>'(),
     'Elixir.Patina.Traits.Inner':'traits::inner::Greet::greet'(_witness_Greet@0_0,
                                                                <<"Ann"/utf8>>),
     'Elixir.Patina.Traits.Inner':'traits::inner::Greet::greet'(_witness_Greet@1_0,

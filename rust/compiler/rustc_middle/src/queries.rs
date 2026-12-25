@@ -1263,19 +1263,23 @@ rustc_queries! {
     /// - Trait items get the full trait path,
     ///   e.g. `temps::From::from` for the default body of `from`.
     ///
-    /// - Trait impl items get the path of the trait with its arguments,
-    ///   e.g. `temps::From<int>::from` for `impl temps::From<int> for Celsius`.
-    ///
     /// - Associated consts and types get `$patina_const` or `$patina_type` before their name,
-    ///   e.g. `temps::From::$patina_const::SCALE` and `temps::From<int>::$patina_const::SCALE`.
+    ///   e.g. `temps::From<int>::$patina_const::SCALE<temps::Celsius>` and
+    ///   `temps::From<int>::$patina_type::Unit<temps::Celsius>`.
     ///
-    /// - Items of an impl on a fully generic self type keep plain function names,
-    ///   e.g. `temps::From<int>::from` for `impl<T> temps::From<int> for Pair<T>`
-    ///     or `show` for `impl<T> Inherent<T> { fn show(t: T) { ... } }`.
+    /// - A trait impl that specializes another gets the disambiguated definition path as the suffix,
+    ///   e.g. `core::PartialEq::eq<core::list::{impl#6}>`
+    ///   for `impl<T: NativeEq> PartialEq for [T] { ... }` when there's already `impl<T: PartialEq>`.
     ///
-    /// - Otherwise, the specific types of self type tag the function name segment,
-    ///   e.g. `temps::From<int>::from<str>` for `impl temps::From<int> for Pair<str>`,
-    ///     or `show<int>` for `impl Inherent<int> { fn show(t: int) { ... } }`.
+    /// - Other trait impl items get the path of the trait with its arguments and the full self type
+    ///   as a suffix,
+    ///   e.g. `temps::From<int>::from<temps::Celsius>` for `impl temps::From<int> for Celsius`.
+    ///
+    /// - Inherent impls on a fully generic self type keep plain function names,
+    ///   e.g. `show` for `impl<T> Inherent<T> { fn show(t: T) { ... } }`.
+    ///
+    /// - Inherent impls with concrete type arguments include the arguments as a suffix,
+    ///   e.g. `show<int>` for `impl Inherent<int> { fn show(t: int) { ... } }`.
     ///
     /// For rules for non-ADT self types, see `erl_impl_self_tag` implementation.
     ///

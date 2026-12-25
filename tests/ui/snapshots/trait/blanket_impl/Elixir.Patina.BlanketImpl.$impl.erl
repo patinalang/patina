@@ -9,10 +9,10 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'blanket_impl::Describe::describe'/2,
-         'blanket_impl::Describe::$patina_witness'/1,
-         'blanket_impl::nested::Twice::twice'/2,
-         'blanket_impl::nested::Twice::$patina_witness'/1]).
+         'blanket_impl::Describe::describe<_>'/2,
+         'blanket_impl::Describe::$patina_witness<_>'/1,
+         'blanket_impl::nested::Twice::twice<_>'/2,
+         'blanket_impl::nested::Twice::$patina_witness<_>'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,8 +27,8 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'blanket_impl::Describe::describe'(_witness_Describe@0_0,
-                                   _self@1_0) ->
+'blanket_impl::Describe::describe<_>'(_witness_Describe@0_0,
+                                      _self@1_0) ->
     _where_Describe@2_0 = erlang:element(3,
                                          _witness_Describe@0_0),
     _witness_Show@3_0 = erlang:element(1,
@@ -38,14 +38,14 @@
     'Elixir.Patina.BlanketImpl':wrap(_fn_Show_show@5_0(_witness_Show@3_0,
                                                        _self@1_0)).
 
-'blanket_impl::Describe::$patina_witness'(_witnesses_where_Describe@0_0) ->
-    {{fun 'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::Describe::describe'/2,
+'blanket_impl::Describe::$patina_witness<_>'(_witnesses_where_Describe@0_0) ->
+    {{fun 'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::Describe::describe<_>'/2,
       fun 'Elixir.Patina.BlanketImpl':'blanket_impl::Describe::shout'/2},
      {},
      _witnesses_where_Describe@0_0}.
 
-'blanket_impl::nested::Twice::twice'(_witness_Twice@0_0,
-                                     _self@1_0) ->
+'blanket_impl::nested::Twice::twice<_>'(_witness_Twice@0_0,
+                                        _self@1_0) ->
     _where_Twice@2_0 = erlang:element(3,
                                       _witness_Twice@0_0),
     _witness_Describe@3_0 = erlang:element(1,
@@ -59,7 +59,7 @@
       (_fn_Describe_describe@5_0(_witness_Describe@3_0,
                                  _self@1_0))/binary>>.
 
-'blanket_impl::nested::Twice::$patina_witness'(_witnesses_where_Twice@0_0) ->
-    {{fun 'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::nested::Twice::twice'/2},
+'blanket_impl::nested::Twice::$patina_witness<_>'(_witnesses_where_Twice@0_0) ->
+    {{fun 'Elixir.Patina.BlanketImpl.$impl':'blanket_impl::nested::Twice::twice<_>'/2},
      {},
      _witnesses_where_Twice@0_0}.

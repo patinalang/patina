@@ -9,10 +9,10 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'loops::Count::count<int>'/3,
-         'loops::Count::$patina_witness<int>'/0,
-         'loops::Count::count<str>'/3,
-         'loops::Count::$patina_witness<str>'/0]).
+         'loops::Count::count<loops::Counter<int>>'/3,
+         'loops::Count::$patina_witness<loops::Counter<int>>'/0,
+         'loops::Count::count<loops::Counter<str>>'/3,
+         'loops::Count::$patina_witness<loops::Counter<str>>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,8 +27,8 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'loops::Count::count<int>$patina_loop_0'(_n@3_0,
-                                         _limit@2_0) ->
+'loops::Count::count<loops::Counter<int>>$patina_loop_0'(_n@3_0,
+                                                         _limit@2_0) ->
     case [] of
         {'$patina_label_0', _n@3_2} -> _n@3_2;
         _ ->
@@ -45,25 +45,25 @@
                     _n@3_1 = _n@3_0,
                     _branch_value@4_0
             end,
-            'loops::Count::count<int>$patina_loop_0'(_n@3_1,
-                                                     _limit@2_0)
+            'loops::Count::count<loops::Counter<int>>$patina_loop_0'(_n@3_1,
+                                                                     _limit@2_0)
     end.
 
-'loops::Count::count<int>'(_witness_Count@0_0,
-                           _self@1_0, _limit@2_0) ->
+'loops::Count::count<loops::Counter<int>>'(_witness_Count@0_0,
+                                           _self@1_0, _limit@2_0) ->
     _n@3_0 = 0,
     _n@3_1 =
-        'loops::Count::count<int>$patina_loop_0'(_n@3_0,
-                                                 _limit@2_0),
+        'loops::Count::count<loops::Counter<int>>$patina_loop_0'(_n@3_0,
+                                                                 _limit@2_0),
     _n@3_1.
 
-'loops::Count::$patina_witness<int>'() ->
-    {{fun 'Elixir.Patina.Loops.Counter':'loops::Count::count<int>'/3},
+'loops::Count::$patina_witness<loops::Counter<int>>'() ->
+    {{fun 'Elixir.Patina.Loops.Counter':'loops::Count::count<loops::Counter<int>>'/3},
      {},
      {}}.
 
-'loops::Count::count<str>$patina_loop_0'(_n@3_0,
-                                         _limit@2_0) ->
+'loops::Count::count<loops::Counter<str>>$patina_loop_0'(_n@3_0,
+                                                         _limit@2_0) ->
     case [] of
         {'$patina_label_0', _n@3_2} -> _n@3_2;
         _ ->
@@ -80,19 +80,19 @@
                     _n@3_1 = _n@3_0,
                     _branch_value@4_0
             end,
-            'loops::Count::count<str>$patina_loop_0'(_n@3_1,
-                                                     _limit@2_0)
+            'loops::Count::count<loops::Counter<str>>$patina_loop_0'(_n@3_1,
+                                                                     _limit@2_0)
     end.
 
-'loops::Count::count<str>'(_witness_Count@0_0,
-                           _self@1_0, _limit@2_0) ->
+'loops::Count::count<loops::Counter<str>>'(_witness_Count@0_0,
+                                           _self@1_0, _limit@2_0) ->
     _n@3_0 = 0,
     _n@3_1 =
-        'loops::Count::count<str>$patina_loop_0'(_n@3_0,
-                                                 _limit@2_0),
+        'loops::Count::count<loops::Counter<str>>$patina_loop_0'(_n@3_0,
+                                                                 _limit@2_0),
     _n@3_1.
 
-'loops::Count::$patina_witness<str>'() ->
-    {{fun 'Elixir.Patina.Loops.Counter':'loops::Count::count<str>'/3},
+'loops::Count::$patina_witness<loops::Counter<str>>'() ->
+    {{fun 'Elixir.Patina.Loops.Counter':'loops::Count::count<loops::Counter<str>>'/3},
      {},
      {}}.

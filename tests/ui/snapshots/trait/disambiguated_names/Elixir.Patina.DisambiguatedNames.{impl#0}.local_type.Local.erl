@@ -9,8 +9,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'disambiguated_names::Show::show'/2,
-         'disambiguated_names::Show::$patina_witness'/0]).
+         'disambiguated_names::Show::show<disambiguated_names::{impl#0}::local_type::Local>'/2,
+         'disambiguated_names::Show::$patina_witness<disambiguated_names::{impl#0}::local_type::Local>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,11 +25,11 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'disambiguated_names::Show::show'(_witness_Show@0_0,
-                                  _self@1_0) ->
+'disambiguated_names::Show::show<disambiguated_names::{impl#0}::local_type::Local>'(_witness_Show@0_0,
+                                                                                    _self@1_0) ->
     <<"local"/utf8>>.
 
-'disambiguated_names::Show::$patina_witness'() ->
-    {{fun 'Elixir.Patina.DisambiguatedNames.{impl#0}.local_type.Local':'disambiguated_names::Show::show'/2},
+'disambiguated_names::Show::$patina_witness<disambiguated_names::{impl#0}::local_type::Local>'() ->
+    {{fun 'Elixir.Patina.DisambiguatedNames.{impl#0}.local_type.Local':'disambiguated_names::Show::show<disambiguated_names::{impl#0}::local_type::Local>'/2},
      {},
      {}}.

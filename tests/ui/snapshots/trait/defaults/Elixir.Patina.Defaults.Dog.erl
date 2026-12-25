@@ -9,10 +9,10 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'defaults::Animal::name'/2,
-         'defaults::Animal::noise'/2,
-         'defaults::Animal::calls_required'/2,
-         'defaults::Animal::$patina_witness'/0]).
+         'defaults::Animal::name<defaults::Dog>'/2,
+         'defaults::Animal::noise<defaults::Dog>'/2,
+         'defaults::Animal::calls_required<defaults::Dog>'/2,
+         'defaults::Animal::$patina_witness<defaults::Dog>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,23 +27,23 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'defaults::Animal::name'(_witness_Animal@0_0,
-                         _self@1_0) ->
+'defaults::Animal::name<defaults::Dog>'(_witness_Animal@0_0,
+                                        _self@1_0) ->
     _self@1_0.
 
-'defaults::Animal::noise'(_witness_Animal@0_0,
-                          _self@1_0) ->
+'defaults::Animal::noise<defaults::Dog>'(_witness_Animal@0_0,
+                                         _self@1_0) ->
     <<"woof"/utf8>>.
 
-'defaults::Animal::calls_required'(_witness_Animal@0_0,
-                                   _self@1_0) ->
+'defaults::Animal::calls_required<defaults::Dog>'(_witness_Animal@0_0,
+                                                  _self@1_0) ->
     _element@2_0 = _self@1_0,
     {_element@2_0, <<"barks"/utf8>>}.
 
-'defaults::Animal::$patina_witness'() ->
-    {{fun 'Elixir.Patina.Defaults.Dog':'defaults::Animal::name'/2,
-      fun 'Elixir.Patina.Defaults.Dog':'defaults::Animal::noise'/2,
-      fun 'Elixir.Patina.Defaults.Dog':'defaults::Animal::calls_required'/2,
+'defaults::Animal::$patina_witness<defaults::Dog>'() ->
+    {{fun 'Elixir.Patina.Defaults.Dog':'defaults::Animal::name<defaults::Dog>'/2,
+      fun 'Elixir.Patina.Defaults.Dog':'defaults::Animal::noise<defaults::Dog>'/2,
+      fun 'Elixir.Patina.Defaults.Dog':'defaults::Animal::calls_required<defaults::Dog>'/2,
       fun 'Elixir.Patina.Defaults':'defaults::Animal::calls_default'/2,
       fun 'Elixir.Patina.Defaults':'defaults::Animal::with_bounded_param'/4,
       fun 'Elixir.Patina.Defaults':'defaults::Animal::returns_self'/2,

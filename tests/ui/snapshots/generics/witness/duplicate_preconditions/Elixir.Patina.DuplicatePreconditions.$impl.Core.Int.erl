@@ -11,12 +11,12 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'duplicate_preconditions::Bar::bar'/2,
-         'duplicate_preconditions::Bar::$patina_witness'/0,
-         'duplicate_preconditions::Left::left'/2,
-         'duplicate_preconditions::Left::$patina_witness'/0,
-         'duplicate_preconditions::Right::right'/2,
-         'duplicate_preconditions::Right::$patina_witness'/0]).
+         'duplicate_preconditions::Bar::bar<int>'/2,
+         'duplicate_preconditions::Bar::$patina_witness<int>'/0,
+         'duplicate_preconditions::Left::left<int>'/2,
+         'duplicate_preconditions::Left::$patina_witness<int>'/0,
+         'duplicate_preconditions::Right::right<int>'/2,
+         'duplicate_preconditions::Right::$patina_witness<int>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -31,37 +31,37 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'duplicate_preconditions::Bar::bar'(_witness_Bar@0_0,
-                                    _self@1_0) ->
+'duplicate_preconditions::Bar::bar<int>'(_witness_Bar@0_0,
+                                         _self@1_0) ->
     _self@1_0.
 
-'duplicate_preconditions::Bar::$patina_witness'() ->
-    {{fun 'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Bar::bar'/2},
+'duplicate_preconditions::Bar::$patina_witness<int>'() ->
+    {{fun 'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Bar::bar<int>'/2},
      {},
      {}}.
 
-'duplicate_preconditions::Left::left'(_witness_Left@0_0,
-                                      _self@1_0) ->
+'duplicate_preconditions::Left::left<int>'(_witness_Left@0_0,
+                                           _self@1_0) ->
     0.
 
-'duplicate_preconditions::Left::$patina_witness'() ->
+'duplicate_preconditions::Left::$patina_witness<int>'() ->
     _witness_Bar@0_0 =
-        {{fun 'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Bar::bar'/2},
+        {{fun 'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Bar::bar<int>'/2},
          {},
          {}},
-    {{fun 'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Left::left'/2},
+    {{fun 'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Left::left<int>'/2},
      {_witness_Bar@0_0},
      {}}.
 
-'duplicate_preconditions::Right::right'(_witness_Right@0_0,
-                                        _self@1_0) ->
+'duplicate_preconditions::Right::right<int>'(_witness_Right@0_0,
+                                             _self@1_0) ->
     0.
 
-'duplicate_preconditions::Right::$patina_witness'() ->
+'duplicate_preconditions::Right::$patina_witness<int>'() ->
     _witness_Bar@0_0 =
-        {{fun 'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Bar::bar'/2},
+        {{fun 'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Bar::bar<int>'/2},
          {},
          {}},
-    {{fun 'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Right::right'/2},
+    {{fun 'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Right::right<int>'/2},
      {_witness_Bar@0_0},
      {}}.

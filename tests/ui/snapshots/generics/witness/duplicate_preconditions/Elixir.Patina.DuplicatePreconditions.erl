@@ -49,9 +49,9 @@ bar_from_left_or_right(_witnesses_where_bar_from_left_or_right@0_0,
 
 duplicate_where_clauses() ->
     _witness_Left@0_0 =
-        'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Left::$patina_witness'(),
+        'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Left::$patina_witness<int>'(),
     _witness_Right@1_0 =
-        'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Right::$patina_witness'(),
+        'Elixir.Patina.DuplicatePreconditions.$impl.Core.Int':'duplicate_preconditions::Right::$patina_witness<int>'(),
     _witnesses_where_bar_from_left_or_right@2_0 =
         {_witness_Left@0_0, _witness_Right@1_0},
     bar_from_left_or_right(_witnesses_where_bar_from_left_or_right@2_0,

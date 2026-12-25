@@ -11,8 +11,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'implied_assoc_bound::Label::label'/2,
-         'implied_assoc_bound::Label::$patina_witness'/0]).
+         'implied_assoc_bound::Label::label<implied_assoc_bound::Tag>'/2,
+         'implied_assoc_bound::Label::$patina_witness<implied_assoc_bound::Tag>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,11 +27,11 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'implied_assoc_bound::Label::label'(_witness_Label@0_0,
-                                    _self@1_0) ->
+'implied_assoc_bound::Label::label<implied_assoc_bound::Tag>'(_witness_Label@0_0,
+                                                              _self@1_0) ->
     <<"tag"/utf8>>.
 
-'implied_assoc_bound::Label::$patina_witness'() ->
-    {{fun 'Elixir.Patina.ImpliedAssocBound.Tag':'implied_assoc_bound::Label::label'/2},
+'implied_assoc_bound::Label::$patina_witness<implied_assoc_bound::Tag>'() ->
+    {{fun 'Elixir.Patina.ImpliedAssocBound.Tag':'implied_assoc_bound::Label::label<implied_assoc_bound::Tag>'/2},
      {},
      {}}.

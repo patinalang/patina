@@ -9,8 +9,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'dispatch::Area::area'/2,
-         'dispatch::Area::$patina_witness'/0]).
+         'dispatch::Area::area<dispatch::Point>'/2,
+         'dispatch::Area::$patina_witness<dispatch::Point>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,7 +25,8 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'dispatch::Area::area'(_witness_Area@0_0, _self@1_0) ->
+'dispatch::Area::area<dispatch::Point>'(_witness_Area@0_0,
+                                        _self@1_0) ->
     io:put_chars(begin
                      _element@3_0 = begin
                                         _element@2_0 = io_lib:format("~ktp",
@@ -40,7 +41,7 @@
     erlang:element(2, _self@1_0) *
         erlang:element(3, _self@1_0).
 
-'dispatch::Area::$patina_witness'() ->
-    {{fun 'Elixir.Patina.Dispatch.Point':'dispatch::Area::area'/2},
+'dispatch::Area::$patina_witness<dispatch::Point>'() ->
+    {{fun 'Elixir.Patina.Dispatch.Point':'dispatch::Area::area<dispatch::Point>'/2},
      {},
      {}}.

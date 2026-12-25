@@ -10,8 +10,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'supertraits::Pred::test'/3,
-         'supertraits::Pred::$patina_witness'/0]).
+         'supertraits::Pred::test<supertraits::IsEven>'/3,
+         'supertraits::Pred::$patina_witness<supertraits::IsEven>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -26,11 +26,11 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'supertraits::Pred::test'(_witness_Pred@0_0, _self@1_0,
-                          _n@2_0) ->
+'supertraits::Pred::test<supertraits::IsEven>'(_witness_Pred@0_0,
+                                               _self@1_0, _n@2_0) ->
     _n@2_0 rem 2 =:= 0.
 
-'supertraits::Pred::$patina_witness'() ->
-    {{fun 'Elixir.Patina.Supertraits.IsEven':'supertraits::Pred::test'/3},
+'supertraits::Pred::$patina_witness<supertraits::IsEven>'() ->
+    {{fun 'Elixir.Patina.Supertraits.IsEven':'supertraits::Pred::test<supertraits::IsEven>'/3},
      {},
      {}}.

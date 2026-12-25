@@ -9,8 +9,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'traits::Show::show'/2,
-         'traits::Show::$patina_witness'/0]).
+         'traits::Show::show<foreign_impl::Local>'/2,
+         'traits::Show::$patina_witness<foreign_impl::Local>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,10 +25,11 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'traits::Show::show'(_witness_Show@0_0, _self@1_0) ->
+'traits::Show::show<foreign_impl::Local>'(_witness_Show@0_0,
+                                          _self@1_0) ->
     <<"local"/utf8>>.
 
-'traits::Show::$patina_witness'() ->
-    {{fun 'Elixir.Patina.ForeignImpl.Local':'traits::Show::show'/2},
+'traits::Show::$patina_witness<foreign_impl::Local>'() ->
+    {{fun 'Elixir.Patina.ForeignImpl.Local':'traits::Show::show<foreign_impl::Local>'/2},
      {},
      {}}.

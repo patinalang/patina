@@ -9,8 +9,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'defaults::Numbered::$patina_const::C'/1,
-         'defaults::Numbered::$patina_witness'/0]).
+         'defaults::Numbered::$patina_const::C<defaults::One>'/1,
+         'defaults::Numbered::$patina_witness<defaults::One>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,11 +25,11 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'defaults::Numbered::$patina_const::C'(_witness_Numbered@0_0) ->
+'defaults::Numbered::$patina_const::C<defaults::One>'(_witness_Numbered@0_0) ->
     1.
 
-'defaults::Numbered::$patina_witness'() ->
-    {{fun 'Elixir.Patina.Defaults.One':'defaults::Numbered::$patina_const::C'/1,
+'defaults::Numbered::$patina_witness<defaults::One>'() ->
+    {{fun 'Elixir.Patina.Defaults.One':'defaults::Numbered::$patina_const::C<defaults::One>'/1,
       fun 'Elixir.Patina.Defaults':'defaults::Numbered::$patina_const::D'/1,
       fun 'Elixir.Patina.Defaults':'defaults::Numbered::consts'/2},
      {},

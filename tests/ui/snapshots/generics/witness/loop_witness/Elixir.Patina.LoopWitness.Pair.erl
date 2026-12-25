@@ -10,8 +10,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'loop_witness::Score::score'/2,
-         'loop_witness::Score::$patina_witness'/1]).
+         'loop_witness::Score::score<loop_witness::Pair<_>>'/2,
+         'loop_witness::Score::$patina_witness<loop_witness::Pair<_>>'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -26,9 +26,10 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'loop_witness::Score::score$patina_loop_0'(_total@6_0,
-                                           _fn_Score_score@5_0,
-                                           _witness_Score@3_0, _self@1_0) ->
+'loop_witness::Score::score<loop_witness::Pair<_>>$patina_loop_0'(_total@6_0,
+                                                                  _fn_Score_score@5_0,
+                                                                  _witness_Score@3_0,
+                                                                  _self@1_0) ->
     case [] of
         {'$patina_label_0', _total@6_2} -> _total@6_2;
         _ ->
@@ -41,14 +42,14 @@
                                                                      _self@1_0))),
             '$patina_marker':jump('$patina_label_0', _total@6_1),
             [],
-            'loop_witness::Score::score$patina_loop_0'(_total@6_1,
-                                                       _fn_Score_score@5_0,
-                                                       _witness_Score@3_0,
-                                                       _self@1_0)
+            'loop_witness::Score::score<loop_witness::Pair<_>>$patina_loop_0'(_total@6_1,
+                                                                              _fn_Score_score@5_0,
+                                                                              _witness_Score@3_0,
+                                                                              _self@1_0)
     end.
 
-'loop_witness::Score::score'(_witness_Score@0_0,
-                             _self@1_0) ->
+'loop_witness::Score::score<loop_witness::Pair<_>>'(_witness_Score@0_0,
+                                                    _self@1_0) ->
     _where_Score@2_0 = erlang:element(3,
                                       _witness_Score@0_0),
     _witness_Score@3_0 = erlang:element(1,
@@ -59,14 +60,14 @@
                                          _vtable_Score@4_0),
     _total@6_0 = 0,
     _total@6_1 =
-        'loop_witness::Score::score$patina_loop_0'(_total@6_0,
-                                                   _fn_Score_score@5_0,
-                                                   _witness_Score@3_0,
-                                                   _self@1_0),
+        'loop_witness::Score::score<loop_witness::Pair<_>>$patina_loop_0'(_total@6_0,
+                                                                          _fn_Score_score@5_0,
+                                                                          _witness_Score@3_0,
+                                                                          _self@1_0),
     _total@6_1.
 
-'loop_witness::Score::$patina_witness'(_witnesses_where_Score@0_0) ->
-    {{fun 'Elixir.Patina.LoopWitness.Pair':'loop_witness::Score::score'/2,
+'loop_witness::Score::$patina_witness<loop_witness::Pair<_>>'(_witnesses_where_Score@0_0) ->
+    {{fun 'Elixir.Patina.LoopWitness.Pair':'loop_witness::Score::score<loop_witness::Pair<_>>'/2,
       fun 'Elixir.Patina.LoopWitness':'loop_witness::Score::loop_in_default'/3},
      {},
      _witnesses_where_Score@0_0}.

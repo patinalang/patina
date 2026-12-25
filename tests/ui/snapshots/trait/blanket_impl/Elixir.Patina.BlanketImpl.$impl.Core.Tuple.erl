@@ -28,16 +28,16 @@
 'blanket_impl::Describe::describe<(int, str)>'(_witness_Describe@0_0,
                                                _self@1_0) ->
     _witness_Show@2_0 =
-        'Elixir.Patina.BlanketImpl.$impl.Core.Int':'blanket_impl::Show::$patina_witness'(),
+        'Elixir.Patina.BlanketImpl.$impl.Core.Int':'blanket_impl::Show::$patina_witness<int>'(),
     _witness_Show@3_0 =
-        'Elixir.Patina.BlanketImpl.$impl.Core.Str':'blanket_impl::Show::$patina_witness'(),
-    <<('Elixir.Patina.BlanketImpl.$impl.Core.Int':'blanket_impl::Show::show'(_witness_Show@2_0,
-                                                                             erlang:element(1,
-                                                                                            _self@1_0)))/binary,
+        'Elixir.Patina.BlanketImpl.$impl.Core.Str':'blanket_impl::Show::$patina_witness<str>'(),
+    <<('Elixir.Patina.BlanketImpl.$impl.Core.Int':'blanket_impl::Show::show<int>'(_witness_Show@2_0,
+                                                                                  erlang:element(1,
+                                                                                                 _self@1_0)))/binary,
       " and "/utf8,
-      ('Elixir.Patina.BlanketImpl.$impl.Core.Str':'blanket_impl::Show::show'(_witness_Show@3_0,
-                                                                             erlang:element(2,
-                                                                                            _self@1_0)))/binary>>.
+      ('Elixir.Patina.BlanketImpl.$impl.Core.Str':'blanket_impl::Show::show<str>'(_witness_Show@3_0,
+                                                                                  erlang:element(2,
+                                                                                                 _self@1_0)))/binary>>.
 
 'blanket_impl::Describe::$patina_witness<(int, str)>'() ->
     {{fun 'Elixir.Patina.BlanketImpl.$impl.Core.Tuple':'blanket_impl::Describe::describe<(int, str)>'/2,

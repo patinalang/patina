@@ -10,12 +10,12 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'source_planning::Value::value'/2,
-         'source_planning::Value::$patina_witness'/0,
-         'source_planning::Direct::direct'/2,
-         'source_planning::Direct::$patina_witness'/0,
-         'source_planning::Middle::$patina_witness<int>'/0,
-         'source_planning::Deep::$patina_witness<int>'/0]).
+         'source_planning::Value::value<source_planning::Wrapped<_>>'/2,
+         'source_planning::Value::$patina_witness<source_planning::Wrapped<_>>'/0,
+         'source_planning::Direct::direct<source_planning::Wrapped<_>>'/2,
+         'source_planning::Direct::$patina_witness<source_planning::Wrapped<_>>'/0,
+         'source_planning::Middle::$patina_witness<source_planning::Wrapped<int>>'/0,
+         'source_planning::Deep::$patina_witness<source_planning::Wrapped<int>>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -30,40 +30,40 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'source_planning::Value::value'(_witness_Value@0_0,
-                                _self@1_0) ->
+'source_planning::Value::value<source_planning::Wrapped<_>>'(_witness_Value@0_0,
+                                                             _self@1_0) ->
     10.
 
-'source_planning::Value::$patina_witness'() ->
-    {{fun 'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Value::value'/2},
+'source_planning::Value::$patina_witness<source_planning::Wrapped<_>>'() ->
+    {{fun 'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Value::value<source_planning::Wrapped<_>>'/2},
      {},
      {}}.
 
-'source_planning::Direct::direct'(_witness_Direct@0_0,
-                                  _self@1_0) ->
+'source_planning::Direct::direct<source_planning::Wrapped<_>>'(_witness_Direct@0_0,
+                                                               _self@1_0) ->
     20.
 
-'source_planning::Direct::$patina_witness'() ->
+'source_planning::Direct::$patina_witness<source_planning::Wrapped<_>>'() ->
     _witness_Value@0_0 =
-        {{fun 'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Value::value'/2},
+        {{fun 'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Value::value<source_planning::Wrapped<_>>'/2},
          {},
          {}},
-    {{fun 'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Direct::direct'/2},
+    {{fun 'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Direct::direct<source_planning::Wrapped<_>>'/2},
      {_witness_Value@0_0},
      {}}.
 
-'source_planning::Middle::$patina_witness<int>'() ->
+'source_planning::Middle::$patina_witness<source_planning::Wrapped<int>>'() ->
     _witness_Value@0_0 =
-        {{fun 'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Value::value'/2},
+        {{fun 'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Value::value<source_planning::Wrapped<_>>'/2},
          {},
          {}},
     {{fun 'Elixir.Patina.SourcePlanning':'source_planning::Middle::middle'/2},
      {_witness_Value@0_0},
      {}}.
 
-'source_planning::Deep::$patina_witness<int>'() ->
+'source_planning::Deep::$patina_witness<source_planning::Wrapped<int>>'() ->
     _witness_Value@0_0 =
-        {{fun 'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Value::value'/2},
+        {{fun 'Elixir.Patina.SourcePlanning.Wrapped':'source_planning::Value::value<source_planning::Wrapped<_>>'/2},
          {},
          {}},
     _witness_Middle@1_0 =

@@ -898,28 +898,33 @@ fn erl_fn_name(tcx: TyCtxt<'_>, def_id: LocalDefId) -> Symbol {
 /// The optional `Self` suffix in an impl member's Erlang name, without angle brackets.
 ///
 /// Impls may define same-named members that land in one Erlang module, for example when
-/// defining `impl From<int> for Foo<int>` and `impl From<int> for Foo<str>` - both can
-/// land in the same module for `Foo`.
+/// defining `impl Foo<int> { fn value(self) }` and `impl Foo<str> { fn value(self) }`,
+/// both will land in the same module for `Foo`.
 ///
-/// We use a suffix <tag> to preemptively disambiguate such functions. For the `From` example,
-/// the functions would be defined as `From<int>::from<int>` and `From<int>::from<str>`.
-/// This function you're looking at is responsible for figuring out the tag in the suffix.
-/// The prefix tag comes from the trait path.
+/// We use a suffix `<tag>` to preemptively disambiguate such functions. For the above example,
+/// the functions would be defined as `value<int>` and `value<str>` respectively, but a fully
+/// generic `impl<T> Foo<T> { fn value(self) }` would just emit a function named `value`.
 ///
-/// An impl that specializes another impl can share its self type, so its tag is the
-/// impl's disambiguated path instead (e.g. `core::{impl#3}`).
+/// Trait impls like `impl From<int> for Foo<str>` always emit the full self-type,
+/// e.g. `From<int>::from<mypkg::Foo<str>>`. The one exception being an impl that specializes
+/// another impl, as it can share self type, so its tag is the impl's disambiguated path instead
+/// (e.g. `core::{impl#3}`).
 fn erl_impl_self_tag(tcx: TyCtxt<'_>, impl_def_id: DefId) -> Option<String> {
-    if let Some(trait_def_id) = tcx.impl_opt_trait_id(impl_def_id)
-        && let Ok(mut ancestors) = tcx.trait_def(trait_def_id).ancestors(tcx, impl_def_id)
-        && let Some(crate::traits::specialization_graph::Node::Impl(_)) = ancestors.nth(1)
-    {
-        return Some(with_erl_paths(|| tcx.def_path_str(impl_def_id)));
-    }
-
     let self_ty = tcx
         .type_of(impl_def_id)
         .instantiate(tcx, tcx.erl_tag_args(impl_def_id))
         .skip_normalization();
+
+    if let Some(trait_def_id) = tcx.impl_opt_trait_id(impl_def_id) {
+        // Specialized trait impls get a disambiguated path.
+        if let Ok(mut ancestors) = tcx.trait_def(trait_def_id).ancestors(tcx, impl_def_id)
+            && let Some(crate::traits::specialization_graph::Node::Impl(_)) = ancestors.nth(1)
+        {
+            return Some(with_erl_paths(|| tcx.def_path_str(impl_def_id)));
+        }
+
+        return Some(tcx.erl_tag_text([self_ty.into()]));
+    }
 
     // First remove the information already supplied by the host module.
     let tag_args: SmallVec<[ty::GenericArg<'_>; 2]> = match *self_ty.kind() {

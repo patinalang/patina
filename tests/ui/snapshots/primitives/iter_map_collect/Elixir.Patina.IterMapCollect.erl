@@ -4213,7 +4213,7 @@ collect_without_inlining(_witnesses_where_collect_without_inlining@0_0,
     _fn_Iterator_collect@4_0 = erlang:element(6,
                                               _vtable_Iterator@3_0),
     _witness_FromIterator@5_0 =
-        'Elixir.Patina.Core.List':'core::iter::FromIterator<_>::$patina_witness'(),
+        'Elixir.Patina.Core.List':'core::iter::FromIterator<_>::$patina_witness<[_]>'(),
     _witnesses_where_Iterator_collect@6_0 =
         {_witness_FromIterator@5_0},
     _fn_Iterator_collect@4_0(_witness_Iterator@2_0,
@@ -4222,10 +4222,10 @@ collect_without_inlining(_witnesses_where_collect_without_inlining@0_0,
 
 intersperse_without_inlining(_xs@0_0) ->
     _witness_Iterator@1_0 =
-        'Elixir.Patina.Core.List.Elements':'core::iter::Iterator::$patina_witness'(),
+        'Elixir.Patina.Core.List.Elements':'core::iter::Iterator::$patina_witness<core::list::Elements<_>>'(),
     _witnesses_where_Iterator@2_0 = {_witness_Iterator@1_0},
     _witness_Iterator@3_0 =
-        'Elixir.Patina.Core.Iter.Intersperse':'core::iter::Iterator::$patina_witness'(_witnesses_where_Iterator@2_0),
+        'Elixir.Patina.Core.Iter.Intersperse':'core::iter::Iterator::$patina_witness<core::iter::Intersperse<_>>'(_witnesses_where_Iterator@2_0),
     _witnesses_where_collect_without_inlining@4_0 =
         {_witness_Iterator@3_0},
     collect_without_inlining(_witnesses_where_collect_without_inlining@4_0,

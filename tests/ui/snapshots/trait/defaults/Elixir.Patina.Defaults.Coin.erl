@@ -9,9 +9,9 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'defaults::Value::value'/2,
-         'defaults::Value::$patina_witness'/0,
-         'defaults::Combine<defaults::Note>::$patina_witness'/0]).
+         'defaults::Value::value<defaults::Coin>'/2,
+         'defaults::Value::$patina_witness<defaults::Coin>'/0,
+         'defaults::Combine<defaults::Note>::$patina_witness<defaults::Coin>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -26,18 +26,18 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'defaults::Value::value'(_witness_Value@0_0,
-                         _self@1_0) ->
+'defaults::Value::value<defaults::Coin>'(_witness_Value@0_0,
+                                         _self@1_0) ->
     _self@1_0.
 
-'defaults::Value::$patina_witness'() ->
-    {{fun 'Elixir.Patina.Defaults.Coin':'defaults::Value::value'/2},
+'defaults::Value::$patina_witness<defaults::Coin>'() ->
+    {{fun 'Elixir.Patina.Defaults.Coin':'defaults::Value::value<defaults::Coin>'/2},
      {},
      {}}.
 
-'defaults::Combine<defaults::Note>::$patina_witness'() ->
+'defaults::Combine<defaults::Note>::$patina_witness<defaults::Coin>'() ->
     _witness_Value@0_0 =
-        {{fun 'Elixir.Patina.Defaults.Coin':'defaults::Value::value'/2},
+        {{fun 'Elixir.Patina.Defaults.Coin':'defaults::Value::value<defaults::Coin>'/2},
          {},
          {}},
     {{fun 'Elixir.Patina.Defaults':'defaults::Combine::uses_rhs_witness'/4},

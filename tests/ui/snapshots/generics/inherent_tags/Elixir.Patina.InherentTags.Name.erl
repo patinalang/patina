@@ -9,8 +9,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'inherent_tags::Show::show'/2,
-         'inherent_tags::Show::$patina_witness'/0]).
+         'inherent_tags::Show::show<inherent_tags::Name>'/2,
+         'inherent_tags::Show::$patina_witness<inherent_tags::Name>'/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,11 +25,11 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'inherent_tags::Show::show'(_witness_Show@0_0,
-                            _self@1_0) ->
+'inherent_tags::Show::show<inherent_tags::Name>'(_witness_Show@0_0,
+                                                 _self@1_0) ->
     <<"a name"/utf8>>.
 
-'inherent_tags::Show::$patina_witness'() ->
-    {{fun 'Elixir.Patina.InherentTags.Name':'inherent_tags::Show::show'/2},
+'inherent_tags::Show::$patina_witness<inherent_tags::Name>'() ->
+    {{fun 'Elixir.Patina.InherentTags.Name':'inherent_tags::Show::show<inherent_tags::Name>'/2},
      {},
      {}}.
