@@ -6,15 +6,15 @@ use rustc_hir::def::{DefKind, Res};
 use rustc_hir::def_id::DefId;
 use rustc_hir::intravisit::{self, Visitor};
 use rustc_hir::{Expr, ExprKind};
-use rustc_middle::erl::{ErlCallTarget, ErlModuleId, ErlModuleResolution};
+use rustc_middle::erl::{ErlCallTarget, ErlModuleResolution};
 use rustc_middle::query::Providers;
-use rustc_middle::ty::{GenericArgsRef, TyCtxt, TypeckResults};
+use rustc_middle::ty::{GenericArgsRef, TyCtxt, TypeckResults, Visibility};
 
 struct ExternalCallVisitor<'a, 'tcx> {
     tcx: TyCtxt<'tcx>,
     typeck: &'tcx TypeckResults<'tcx>,
     owner: DefId,
-    called_externally: &'a mut UnordSet<(ErlModuleId, DefId)>,
+    called_externally: &'a mut UnordSet<DefId>,
 }
 
 impl<'tcx> ExternalCallVisitor<'_, 'tcx> {
@@ -43,7 +43,7 @@ impl<'tcx> ExternalCallVisitor<'_, 'tcx> {
         if self.tcx.has_inline_attr(self.tcx.typeck_root_def_id(self.owner))
             || self.tcx.is_erl_cross_module_call(self.owner, callee_module) == Some(true)
         {
-            self.called_externally.insert((callee_module, def_id));
+            self.called_externally.insert(def_id);
         }
     }
 }
@@ -72,7 +72,7 @@ impl<'tcx> Visitor<'tcx> for ExternalCallVisitor<'_, 'tcx> {
     }
 }
 
-fn fns_called_externally(tcx: TyCtxt<'_>, (): ()) -> UnordSet<(ErlModuleId, DefId)> {
+fn fns_called_externally(tcx: TyCtxt<'_>, (): ()) -> UnordSet<DefId> {
     let mut called_externally = UnordSet::default();
 
     for owner in tcx.hir_body_owners() {
@@ -88,6 +88,23 @@ fn fns_called_externally(tcx: TyCtxt<'_>, (): ()) -> UnordSet<(ErlModuleId, DefI
     called_externally
 }
 
+fn is_erl_exported_fn(tcx: TyCtxt<'_>, def_id: DefId) -> bool {
+    let Some(local) = def_id.as_local() else { return true };
+
+    // We use external funs for trait vtables, so all of their fns are exported.
+    if tcx.erl_entry_trait(def_id).is_some() {
+        return true;
+    }
+
+    match tcx.visibility(local) {
+        Visibility::Public => true,
+        Visibility::Restricted(scope) => {
+            scope != tcx.parent_module_from_def_id(local).to_def_id()
+                || tcx.fns_called_externally(()).contains(&def_id)
+        }
+    }
+}
+
 pub(crate) fn provide(providers: &mut Providers) {
-    *providers = Providers { fns_called_externally, ..*providers };
+    *providers = Providers { fns_called_externally, is_erl_exported_fn, ..*providers };
 }

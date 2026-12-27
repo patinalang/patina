@@ -1787,7 +1787,7 @@ impl<'tcx> CheckAttrVisitor<'tcx> {
                 unreachable!("extern targets are cross_module_calls")
             };
 
-            if !self.tcx.is_erl_exported_fn(callee_module, def_id) {
+            if !self.tcx.is_erl_exported_fn(def_id) {
                 self.dcx().emit_err(errors::ExternCallPrivateFn {
                     attr_span,
                     node_span: self.tcx.hir_span(hir_id),

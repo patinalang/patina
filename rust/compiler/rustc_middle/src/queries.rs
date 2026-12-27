@@ -1199,22 +1199,12 @@ rustc_queries! {
         desc { "checking attributes in {}", describe_as_module(key, tcx) }
     }
 
-    /// Returns the set of functions in the local crate's modules that are called from outside
-    /// the Erlang module they are translated into: associated functions and consts called from
-    /// outside their impls, and free functions called from an impl (which is translated into its
-    /// own module).
-    ///
-    /// Each function is identified by its module and its item.
-    ///
-    /// For example, for code:
+    /// Items referenced across Erlang modules or from inline bodies that may move between modules.
     ///
     ///     struct Foo;
     ///     impl Foo {
-    ///         fn foo() { priv_foo(); }
+    ///         fn foo() { Self::priv_foo(); }
     ///         fn priv_foo() {}
-    ///     }
-    ///     impl Into<int> for &Foo {
-    ///         fn into(self) -> &Foo { Foo::priv_foo(); 42 }
     ///     }
     ///     struct Bar;
     ///     impl Bar {
@@ -1224,9 +1214,17 @@ rustc_queries! {
     ///
     /// `Foo::foo` and `Bar::bar` will be returned by this query, but `Foo::priv_foo` will not,
     /// as it's only called from within `Foo`'s associated function.
-    query fns_called_externally(_: ()) -> &'tcx UnordSet<(crate::erl::ErlModuleId, DefId)> {
+    query fns_called_externally(_: ()) -> &'tcx UnordSet<DefId> {
         arena_cache
         desc { "finding externally called functions" }
+    }
+
+    /// Whether the generated Erlang function must be exported from BEAM module.
+    ///
+    /// A private Patina item can still require an export if its lexically local callers
+    /// are translated into a different Erlang modules.
+    query is_erl_exported_fn(def_id: DefId) -> bool {
+        desc { "checking whether `{}` is exported from its Erlang module", tcx.def_path_str(def_id) }
     }
 
     /// Whether a bound on the trait needs a runtime witness: the trait has items. The `Fn*`

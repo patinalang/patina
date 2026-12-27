@@ -104,7 +104,7 @@ impl<'tcx: 'arena, 'arena> Translator<'tcx, 'arena> {
 
         for &source in sources {
             match source {
-                ErlFnSource::Item(def_id) => self.translate_item(&mut parts, module_id, def_id),
+                ErlFnSource::Item(def_id) => self.translate_item(&mut parts, def_id),
                 ErlFnSource::WitnessConstructor(impl_id) => self.translate_callable(
                     &mut parts,
                     impl_id,
@@ -213,12 +213,7 @@ impl<'tcx: 'arena, 'arena> Translator<'tcx, 'arena> {
         });
     }
 
-    fn translate_item(
-        &self,
-        parts: &mut ModuleParts<'arena>,
-        module_id: ErlModuleId,
-        def_id: LocalDefId,
-    ) {
+    fn translate_item(&self, parts: &mut ModuleParts<'arena>, def_id: LocalDefId) {
         let tcx = self.tcx;
 
         // A function starts at its signature; any other item starts at its definition.
@@ -227,7 +222,7 @@ impl<'tcx: 'arena, 'arena> Translator<'tcx, 'arena> {
             None => tcx.def_span(def_id),
         };
 
-        let exported = tcx.is_erl_exported_fn(module_id, def_id.to_def_id());
+        let exported = tcx.is_erl_exported_fn(def_id);
         self.translate_callable(parts, def_id, tcx.erl_fn_name(def_id), span, exported);
     }
 

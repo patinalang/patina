@@ -119,6 +119,35 @@ fn only_changed_modules_are_recompiled() {
 
 #[cfg(unix)]
 #[test]
+fn changing_the_export_of_a_private_method_rebuilds_its_module() {
+    let session = Session::new();
+    let source = "\
+pub struct A;
+impl A {
+    fn inner() {}
+    pub fn outer() { Self::inner() }
+}
+pub mod b {
+    fn inner() {}
+    pub fn outer() { inner() }
+}
+pub fn call() { A::outer() }
+";
+    session.build_new_package("greeter", "", source, &[]);
+    let (a, b) = (beam_inode(&session, "A"), beam_inode(&session, "B"));
+
+    session.build_new_package("greeter", "", &source.replace("A::outer", "A::inner"), &[]);
+    let exported = beam_inode(&session, "A");
+    assert_ne!(exported, a);
+    assert_eq!(beam_inode(&session, "B"), b);
+
+    session.build_new_package("greeter", "", source, &[]);
+    assert_ne!(beam_inode(&session, "A"), exported);
+    assert_eq!(beam_inode(&session, "B"), b);
+}
+
+#[cfg(unix)]
+#[test]
 fn module_whose_lines_moved_is_recompiled() {
     let session = Session::new();
     session.build_new_package("greeter", "", GREETER, &[]);

@@ -30,7 +30,6 @@ use crate::query::{LocalCrate, Providers};
 use crate::ty::print::PrintTraitRefExt as _;
 use crate::ty::{
     self, AdtDef, FieldDef, GenericArgsRef, Ty, TyCtxt, TypingEnv, Unnormalized, VariantDef,
-    Visibility,
 };
 
 /// The identity of a module in the generated Erlang program.
@@ -256,30 +255,6 @@ impl<'tcx> TyCtxt<'tcx> {
         self.hir_attrs(hir_id)
             .iter()
             .any(|attr| matches!(attr, Attribute::Parsed(AttributeKind::ExternCall(..))))
-    }
-
-    /// Returns whether the function generated for `def_id` must be exported from `module`.
-    ///
-    /// All `pub(x)` where `x != self` are always exported.
-    /// The only complication is with associated functions, as `pub(self)` associated functions
-    /// can be called from the parent module of the `impl` block, or from local `impl`s for other
-    /// types. In that case, we additionally export those private associated functions that
-    /// are actually called externally.
-    pub fn is_erl_exported_fn(self, module: ErlModuleId, def_id: DefId) -> bool {
-        // We use external funs for trait vtables, so all of their fns are exported.
-        if self.erl_entry_trait(def_id).is_some() {
-            return true;
-        }
-
-        let visible_outside_rust_module =
-            def_id.as_local().map_or(true, |local_def_id| match self.visibility(local_def_id) {
-                Visibility::Public => true,
-                Visibility::Restricted(restricted) => {
-                    restricted != self.parent_module_from_def_id(local_def_id).to_def_id()
-                }
-            });
-
-        visible_outside_rust_module || self.fns_called_externally(()).contains(&(module, def_id))
     }
 
     /// Is `def_id` a constant that can be copied into ETIR?
