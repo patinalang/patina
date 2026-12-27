@@ -6,9 +6,21 @@ struct Person {
     name: str,
 }
 
+impl Person {
+    pub fn name(self) -> str {
+        self.name
+    }
+}
+
 #[module = "module_attr_web_event"]
 enum WebEvent {
     Click { x: int, y: int },
+}
+
+impl WebEvent {
+    pub fn click(x: int, y: int) -> Self {
+        Self::Click { x, y }
+    }
 }
 
 #[module = "module_attr_helpers"]

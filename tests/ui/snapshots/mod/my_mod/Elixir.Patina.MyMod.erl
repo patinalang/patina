@@ -25,6 +25,6 @@
 
 function() -> 1.
 
-private_function() -> 2.
-
 indirect_access() -> private_function().
+
+private_function() -> 2.

@@ -1,6 +1,0 @@
-[{attribute,{23,1},file,{"tests/ui/src/custom_types/repr_recursive.pt",23}},
- {attribute,{23,1},module,'Elixir.Patina.ReprRecursive.Right'},
- {attribute,{23,1},compile,[no_auto_import]},
- {attribute,{23,1},import,{erlang,[{is_record,3}]}},
- {attribute,{23,1},export_record,[]},
- {attribute,{23,1},export,[]}]

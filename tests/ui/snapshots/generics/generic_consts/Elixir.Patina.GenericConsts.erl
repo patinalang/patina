@@ -9,14 +9,14 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         quadrupled/0,
-         none/0,
          doubled/1,
-         is_doubled/2,
          doubled_int/0,
-         is_doubled_int/1,
          'generic_consts::Konst::$patina_const::K<int>'/1,
-         'generic_consts::Konst::$patina_witness<int>'/0]).
+         'generic_consts::Konst::$patina_witness<int>'/0,
+         is_doubled/2,
+         is_doubled_int/1,
+         none/0,
+         quadrupled/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -31,17 +31,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-quadrupled() ->
-    _witness_Konst@0_0 =
-        'generic_consts::Konst::$patina_witness<int>'(),
-    _const_Konst_K@1_0 =
-        'generic_consts::Konst::$patina_const::K<int>'(_witness_Konst@0_0),
-    _const_DOUBLED@2_0 = _const_Konst_K@1_0 * 2,
-    _const_QUADRUPLED@3_0 = _const_DOUBLED@2_0 * 2,
-    _const_QUADRUPLED@3_0.
-
-none() -> [].
-
 doubled(_witnesses_where_doubled@0_0) ->
     _witness_Konst@1_0 = erlang:element(1,
                                         _witnesses_where_doubled@0_0),
@@ -53,6 +42,20 @@ doubled(_witnesses_where_doubled@0_0) ->
         _const_fn_Konst_K@3_0(_witness_Konst@1_0),
     _const_DOUBLED@5_0 = _const_Konst_K@4_0 * 2,
     _const_DOUBLED@5_0.
+
+doubled_int() ->
+    _witness_Konst@0_0 =
+        'generic_consts::Konst::$patina_witness<int>'(),
+    _witnesses_where_doubled@1_0 = {_witness_Konst@0_0},
+    doubled(_witnesses_where_doubled@1_0).
+
+'generic_consts::Konst::$patina_const::K<int>'(_witness_Konst@0_0) ->
+    7.
+
+'generic_consts::Konst::$patina_witness<int>'() ->
+    {{fun 'Elixir.Patina.GenericConsts':'generic_consts::Konst::$patina_const::K<int>'/1},
+     {},
+     {}}.
 
 is_doubled(_witnesses_where_is_doubled@0_0, _n@1_0) ->
     _witness_Konst@2_0 = erlang:element(1,
@@ -69,22 +72,19 @@ is_doubled(_witnesses_where_is_doubled@0_0, _n@1_0) ->
         _ -> false
     end.
 
-doubled_int() ->
-    _witness_Konst@0_0 =
-        'generic_consts::Konst::$patina_witness<int>'(),
-    _witnesses_where_doubled@1_0 = {_witness_Konst@0_0},
-    doubled(_witnesses_where_doubled@1_0).
-
 is_doubled_int(_n@0_0) ->
     _witness_Konst@1_0 =
         'generic_consts::Konst::$patina_witness<int>'(),
     _witnesses_where_is_doubled@2_0 = {_witness_Konst@1_0},
     is_doubled(_witnesses_where_is_doubled@2_0, _n@0_0).
 
-'generic_consts::Konst::$patina_const::K<int>'(_witness_Konst@0_0) ->
-    7.
+none() -> [].
 
-'generic_consts::Konst::$patina_witness<int>'() ->
-    {{fun 'Elixir.Patina.GenericConsts':'generic_consts::Konst::$patina_const::K<int>'/1},
-     {},
-     {}}.
+quadrupled() ->
+    _witness_Konst@0_0 =
+        'generic_consts::Konst::$patina_witness<int>'(),
+    _const_Konst_K@1_0 =
+        'generic_consts::Konst::$patina_const::K<int>'(_witness_Konst@0_0),
+    _const_DOUBLED@2_0 = _const_Konst_K@1_0 * 2,
+    _const_QUADRUPLED@3_0 = _const_DOUBLED@2_0 * 2,
+    _const_QUADRUPLED@3_0.

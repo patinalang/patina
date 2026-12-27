@@ -200,6 +200,17 @@ fn changed_metadata_is_encoded_again() {
 }
 
 #[test]
+fn removing_the_last_function_deletes_the_last_beam() {
+    let session = Session::new();
+    session.build_new_package("greeter", "", "pub fn f() {}\n", &[]);
+    let beam = session.path().join(GREETER_EBIN).join("Elixir.Patina.Greeter.beam");
+    assert!(beam.exists());
+
+    session.build_new_package("greeter", "", "", &[]);
+    assert!(!beam.exists());
+}
+
+#[test]
 fn removed_module_beam_is_deleted_even_if_the_cache_is_discarded() {
     let session = Session::new();
     session.build_new_package("greeter", "", GREETER, &[]);

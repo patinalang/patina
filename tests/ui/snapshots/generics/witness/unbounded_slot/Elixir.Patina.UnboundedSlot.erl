@@ -11,8 +11,8 @@
 
 -export(['__info__'/1,
          main/0,
-         'unbounded_slot::Tr::method<unbounded_slot::Holder<_>>'/2,
-         'unbounded_slot::Tr::$patina_witness<unbounded_slot::Holder<_>>'/0]).
+         'unbounded_slot::Tr::$patina_witness<unbounded_slot::Holder<_>>'/0,
+         'unbounded_slot::Tr::method<unbounded_slot::Holder<_>>'/2]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -37,6 +37,11 @@ main() ->
     _h@0_0 = 1,
     call(_h@0_0).
 
+'unbounded_slot::Tr::$patina_witness<unbounded_slot::Holder<_>>'() ->
+    {{fun 'Elixir.Patina.UnboundedSlot':'unbounded_slot::Tr::method<unbounded_slot::Holder<_>>'/2},
+     {},
+     {}}.
+
 'unbounded_slot::Tr::method<unbounded_slot::Holder<_>>'(_witness_Tr@0_0,
                                                         _self@1_0) ->
     io:put_chars(begin
@@ -51,8 +56,3 @@ main() ->
                  end),
     io:nl(),
     {}.
-
-'unbounded_slot::Tr::$patina_witness<unbounded_slot::Holder<_>>'() ->
-    {{fun 'Elixir.Patina.UnboundedSlot':'unbounded_slot::Tr::method<unbounded_slot::Holder<_>>'/2},
-     {},
-     {}}.

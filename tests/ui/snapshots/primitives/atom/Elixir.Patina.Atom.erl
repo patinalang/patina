@@ -10,13 +10,13 @@
 
 -export(['__info__'/1,
          annotated/0,
-         named/0,
-         escaped/0,
-         raw/0,
-         unicode/0,
+         classify/1,
          equal/2,
+         escaped/0,
          less_than/2,
-         classify/1]).
+         named/0,
+         raw/0,
+         unicode/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -35,23 +35,23 @@ annotated() ->
     _value@0_0 = hello,
     _value@0_0.
 
-named() -> named.
-
-escaped() -> 'line\nbreak'.
-
-raw() -> 'no \\escapes'.
-
-unicode() -> 'zażółć'.
-
-equal(_left@0_0, _right@1_0) ->
-    _left@0_0 =:= _right@1_0.
-
-less_than(_left@0_0, _right@1_0) ->
-    _left@0_0 < _right@1_0.
-
 classify(_value@0_0) ->
     case _value@0_0 of
         hello -> greeting;
         goodbye -> farewell;
         _ -> unknown
     end.
+
+equal(_left@0_0, _right@1_0) ->
+    _left@0_0 =:= _right@1_0.
+
+escaped() -> 'line\nbreak'.
+
+less_than(_left@0_0, _right@1_0) ->
+    _left@0_0 < _right@1_0.
+
+named() -> named.
+
+raw() -> 'no \\escapes'.
+
+unicode() -> 'zażółć'.

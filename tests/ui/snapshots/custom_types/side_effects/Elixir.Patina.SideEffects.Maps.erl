@@ -9,12 +9,12 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         fields/0,
          base/0,
-         update/0,
+         duplicate/0,
+         fields/0,
          mixed/0,
          replace/0,
-         duplicate/0]).
+         update/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -29,6 +29,21 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
+base() ->
+    _field_base@0_0 =
+        'Elixir.Patina.SideEffects':effect(base,
+                                           #{x => 1, y => 2, z => 3}),
+    _field_base@0_0#{}.
+
+duplicate() ->
+    _key@0_0 = 'Elixir.Patina.SideEffects':effect(key, x),
+    _value@1_0 = 'Elixir.Patina.SideEffects':effect(value,
+                                                    10),
+    _key@2_0 = 'Elixir.Patina.SideEffects':effect(key, x),
+    _value@3_0 = 'Elixir.Patina.SideEffects':effect(value,
+                                                    20),
+    #{_key@0_0 => _value@1_0, _key@2_0 => _value@3_0}.
+
 fields() ->
     _key@0_0 = 'Elixir.Patina.SideEffects':effect(x_key, x),
     _value@1_0 = 'Elixir.Patina.SideEffects':effect(x, 10),
@@ -38,18 +53,6 @@ fields() ->
     _value@5_0 = 'Elixir.Patina.SideEffects':effect(z, 30),
     #{_key@0_0 => _value@1_0, _key@2_0 => _value@3_0,
       _key@4_0 => _value@5_0}.
-
-base() ->
-    _field_base@0_0 =
-        'Elixir.Patina.SideEffects':effect(base,
-                                           #{x => 1, y => 2, z => 3}),
-    _field_base@0_0#{}.
-
-update() ->
-    _field_base@0_0 =
-        'Elixir.Patina.SideEffects':effect(base,
-                                           #{x => 1, y => 2, z => 3}),
-    _field_base@0_0#{x => 10}.
 
 mixed() ->
     _field_base@0_0 =
@@ -75,11 +78,8 @@ replace() ->
     _field_base@0_0#{_key@1_0 => _value@2_0,
                      _key@3_0 => _value@4_0, _key@5_0 => _value@6_0}.
 
-duplicate() ->
-    _key@0_0 = 'Elixir.Patina.SideEffects':effect(key, x),
-    _value@1_0 = 'Elixir.Patina.SideEffects':effect(value,
-                                                    10),
-    _key@2_0 = 'Elixir.Patina.SideEffects':effect(key, x),
-    _value@3_0 = 'Elixir.Patina.SideEffects':effect(value,
-                                                    20),
-    #{_key@0_0 => _value@1_0, _key@2_0 => _value@3_0}.
+update() ->
+    _field_base@0_0 =
+        'Elixir.Patina.SideEffects':effect(base,
+                                           #{x => 1, y => 2, z => 3}),
+    _field_base@0_0#{x => 10}.

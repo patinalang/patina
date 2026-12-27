@@ -23,14 +23,14 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-some_fn() ->
-    erlang:error('Elixir.Patina.Core.Panic':new(<<"This call never returns."/utf8>>),
-                 none,
-                 [{error_info,
-                   #{module => 'Elixir.Patina.Core.Panic'}}]).
-
 main() ->
     __a@0_0 = some_fn(),
     io:put_chars([[<<"You will never see this line!"/utf8>>]]),
     io:nl(),
     {}.
+
+some_fn() ->
+    erlang:error('Elixir.Patina.Core.Panic':new(<<"This call never returns."/utf8>>),
+                 none,
+                 [{error_info,
+                   #{module => 'Elixir.Patina.Core.Panic'}}]).

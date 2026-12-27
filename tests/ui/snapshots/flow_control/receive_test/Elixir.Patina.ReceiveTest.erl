@@ -9,21 +9,21 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         take_int/0,
-         take_int_or_timeout/0,
-         take_atom/0,
+         closure_receive/1,
+         contextual_after/0,
+         diverging_timeout/0,
+         durations/0,
          echo/0,
-         sum_until_stop/0,
-         unsafe_value/0,
-         only_timeout/0,
          guarded_or/0,
          merge_timeout/0,
-         unchanged_timeout/0,
-         durations/0,
-         contextual_after/0,
+         only_timeout/0,
          raw_identifiers/0,
-         closure_receive/1,
-         diverging_timeout/0]).
+         sum_until_stop/0,
+         take_atom/0,
+         take_int/0,
+         take_int_or_timeout/0,
+         unchanged_timeout/0,
+         unsafe_value/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -38,21 +38,40 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-take_int() ->
-    receive
-        _n@0_0 when erlang:is_integer(_n@0_0) -> _n@0_0
+closure_receive(_value@0_0) ->
+    _take@2_0 = fun () ->
+                        receive
+                            _n@1_0 when erlang:is_integer(_n@1_0) ->
+                                _n@1_0 + _value@0_0
+                        end
+                end,
+    _take@2_0().
+
+contextual_after() ->
+    _after@0_0 = 4,
+    _after@0_0.
+
+diverging_timeout() ->
+    case [] of
+        {'$patina_label_0', _jump_value@2_0} -> _jump_value@2_0;
+        _ ->
+            receive
+                _n@1_0 when erlang:is_integer(_n@1_0) ->
+                    '$patina_marker':jump('$patina_label_0', _n@1_0),
+                    []
+                after begin _ms@0_0 = 0, _ms@0_0 end ->
+                          '$patina_marker':jump('$patina_label_0', -1), []
+            end
     end.
 
-take_int_or_timeout() ->
-    receive
-        _n@1_0 when erlang:is_integer(_n@1_0) -> _n@1_0
-        after begin _ms@0_0 = 10, _ms@0_0 end -> -1
-    end.
-
-take_atom() ->
-    receive
-        _a@0_0 when erlang:is_atom(_a@0_0) -> _a@0_0
-    end.
+durations() ->
+    _element@2_0 = begin
+                       _s@0_0 = 2, _0@1_0 = _s@0_0 * 1000, _0@1_0
+                   end,
+    _element@5_0 = begin
+                       _m@3_0 = 3, _0@4_0 = _m@3_0 * 60000, _0@4_0
+                   end,
+    {_element@2_0, _element@5_0}.
 
 echo() ->
     receive
@@ -60,6 +79,34 @@ echo() ->
             erlang:send(_from@0_0, pong),
             {}
     end.
+
+guarded_or() ->
+    receive
+        {left, _n@0_0}
+            when erlang:is_integer(_n@0_0), _n@0_0 > 0 ->
+            _n@0_0;
+        {right, _n@0_0}
+            when erlang:is_integer(_n@0_0), _n@0_0 > 0 ->
+            _n@0_0
+    end.
+
+merge_timeout() ->
+    _value@0_0 = 1,
+    receive
+        _n@2_0 when erlang:is_integer(_n@2_0) ->
+            _value@0_1 = _n@2_0,
+            {}
+        after begin _ms@1_0 = 0, _ms@1_0 end ->
+                  _value@0_1 = 2, {}
+    end,
+    _value@0_1.
+
+only_timeout() ->
+    receive  after begin _ms@0_0 = 0, _ms@0_0 end -> 7 end.
+
+raw_identifiers() ->
+    _value@0_0 = 9,
+    _value@0_0.
 
 'sum_until_stop$patina_loop_0'(_total@0_0) ->
     case [] of
@@ -86,37 +133,21 @@ sum_until_stop() ->
     _total@0_1 = 'sum_until_stop$patina_loop_0'(_total@0_0),
     _total@0_1.
 
-unsafe_value() ->
+take_atom() ->
     receive
-        {value, _number@1_0}
-            when erlang:is_integer(_number@1_0) ->
-            _number@1_0
-        after begin _ms@0_0 = 0, _ms@0_0 end -> -1
+        _a@0_0 when erlang:is_atom(_a@0_0) -> _a@0_0
     end.
 
-only_timeout() ->
-    receive  after begin _ms@0_0 = 0, _ms@0_0 end -> 7 end.
-
-guarded_or() ->
+take_int() ->
     receive
-        {left, _n@0_0}
-            when erlang:is_integer(_n@0_0), _n@0_0 > 0 ->
-            _n@0_0;
-        {right, _n@0_0}
-            when erlang:is_integer(_n@0_0), _n@0_0 > 0 ->
-            _n@0_0
+        _n@0_0 when erlang:is_integer(_n@0_0) -> _n@0_0
     end.
 
-merge_timeout() ->
-    _value@0_0 = 1,
+take_int_or_timeout() ->
     receive
-        _n@2_0 when erlang:is_integer(_n@2_0) ->
-            _value@0_1 = _n@2_0,
-            {}
-        after begin _ms@1_0 = 0, _ms@1_0 end ->
-                  _value@0_1 = 2, {}
-    end,
-    _value@0_1.
+        _n@1_0 when erlang:is_integer(_n@1_0) -> _n@1_0
+        after begin _ms@0_0 = 10, _ms@0_0 end -> -1
+    end.
 
 unchanged_timeout() ->
     _value@0_0 = 1,
@@ -131,41 +162,10 @@ unchanged_timeout() ->
     end,
     _value@0_1.
 
-durations() ->
-    _element@2_0 = begin
-                       _s@0_0 = 2, _0@1_0 = _s@0_0 * 1000, _0@1_0
-                   end,
-    _element@5_0 = begin
-                       _m@3_0 = 3, _0@4_0 = _m@3_0 * 60000, _0@4_0
-                   end,
-    {_element@2_0, _element@5_0}.
-
-contextual_after() ->
-    _after@0_0 = 4,
-    _after@0_0.
-
-raw_identifiers() ->
-    _value@0_0 = 9,
-    _value@0_0.
-
-closure_receive(_value@0_0) ->
-    _take@2_0 = fun () ->
-                        receive
-                            _n@1_0 when erlang:is_integer(_n@1_0) ->
-                                _n@1_0 + _value@0_0
-                        end
-                end,
-    _take@2_0().
-
-diverging_timeout() ->
-    case [] of
-        {'$patina_label_0', _jump_value@2_0} -> _jump_value@2_0;
-        _ ->
-            receive
-                _n@1_0 when erlang:is_integer(_n@1_0) ->
-                    '$patina_marker':jump('$patina_label_0', _n@1_0),
-                    []
-                after begin _ms@0_0 = 0, _ms@0_0 end ->
-                          '$patina_marker':jump('$patina_label_0', -1), []
-            end
+unsafe_value() ->
+    receive
+        {value, _number@1_0}
+            when erlang:is_integer(_number@1_0) ->
+            _number@1_0
+        after begin _ms@0_0 = 0, _ms@0_0 end -> -1
     end.

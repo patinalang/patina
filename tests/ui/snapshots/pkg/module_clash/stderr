@@ -1,7 +1,7 @@
 warning: Erlang module `shared_module` is emitted more than once
   --> tests/ui/src/pkg/module_clash.pt:2:1
    |
-LL | pub mod mine {}
+LL | pub mod mine {
    | ^^^^^^^^^^^^
    |
    = note: also emitted by package `shared_modules`

@@ -9,39 +9,39 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         typed/1,
-         typed_value/1,
-         typed_marker/1,
-         typed_destructure/1,
-         typed_binding/1,
-         typed_constant_pattern/1,
-         typed_or_pattern/1,
-         typed_update/1,
-         typed_effect/1,
-         marker_effect/0,
-         phantom_in_loop_and_closure/1,
-         map_iter/1,
-         sum_values/1,
+         elixir_point/2,
+         elixir_point_sum/1,
          first_entry/1,
-         record/2,
-         record_b/1,
-         record_update/1,
-         record_update_marker/1,
-         record_destructure/1,
+         is_some_marker/1,
+         map_iter/1,
+         marker/0,
+         marker_effect/0,
+         marker_inner/1,
+         materialized_marker/0,
+         narrow_sink/1,
          pair/2,
          pair_second/1,
+         phantom_in_loop_and_closure/1,
+         record/2,
+         record_b/1,
+         record_destructure/1,
+         record_update/1,
+         record_update_marker/1,
+         sum_values/1,
          tagged_pair/2,
          tagged_pair_b/1,
          tagged_pair_update/1,
-         elixir_point/2,
-         elixir_point_sum/1,
-         marker/0,
-         marker_inner/1,
-         materialized_marker/0,
-         is_some_marker/1,
          term_matches_phantom_struct/1,
-         widen_source/1,
-         narrow_sink/1]).
+         typed/1,
+         typed_binding/1,
+         typed_constant_pattern/1,
+         typed_destructure/1,
+         typed_effect/1,
+         typed_marker/1,
+         typed_or_pattern/1,
+         typed_update/1,
+         typed_value/1,
+         widen_source/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -56,55 +56,65 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-id(_value@0_0) -> _value@0_0.
+elixir_point(_x@0_0, _y@1_0) ->
+    #{'__struct__' =>
+          'Elixir.Patina.PhantomData.ElixirPoint',
+      x => _x@0_0, y => _y@1_0}.
 
-typed(_n@0_0) -> _n@0_0.
+elixir_point_sum(_value@0_0) ->
+    #{'__struct__' :=
+          'Elixir.Patina.PhantomData.ElixirPoint',
+      x := _x@1_0, y := _y@2_0} =
+        _value@0_0,
+    _x@1_0 + _y@2_0.
 
-typed_value(_value@0_0) -> _value@0_0.
-
-typed_marker(_value@0_0) ->
-    'Elixir.Patina.Core.PhantomData'.
-
-typed_destructure(_value@0_0) ->
-    _n@1_0 = _value@0_0,
-    _n@1_0.
-
-typed_binding(_value@0_0) ->
-    _ = _value@0_0,
-    id('Elixir.Patina.Core.PhantomData').
-
-typed_constant_pattern(_value@0_0) ->
-    _n@1_0 = _value@0_0,
-    _n@1_0.
-
-typed_or_pattern(_value@0_0) ->
-    case [] of
-        {'$patina_label_0'} -> 0;
-        _ ->
-            case _value@0_0 of
-                1 ->
-                    '$patina_marker':jump('$patina_label_0'),
-                    [];
-                2 ->
-                    '$patina_marker':jump('$patina_label_0'),
-                    [];
-                _n@1_0 -> _n@1_0
-            end
+first_entry(_iter@0_0) ->
+    case 'Elixir.Patina.PhantomData.MapIter':next(_iter@0_0)
+        of
+        _value@2_0 = {_entry@1_0, _} -> _entry@1_0;
+        nil -> nil
     end.
 
-typed_update(_value@0_0) -> 7.
+id(_value@0_0) -> _value@0_0.
+
+is_some_marker(_value@0_0) ->
+    case _value@0_0 of
+        _value@1_0 = _
+            when _value@1_0 =:= 'Elixir.Patina.Core.PhantomData' ->
+            true;
+        nil -> false
+    end.
+
+map_iter(_map@0_0) ->
+    'Elixir.Patina.PhantomData.MapIter':new(_map@0_0).
+
+marker() -> 'Elixir.Patina.PhantomData.Marker'.
+
+marker_effect() ->
+    _field_base@0_0 = typed_effect(1),
+    'Elixir.Patina.Core.PhantomData'.
+
+marker_inner(_value@0_0) ->
+    'Elixir.Patina.Core.PhantomData'.
 
 marker_with_side_effect() ->
     io:put_chars(<<"made a marker\n"/utf8>>),
     'Elixir.Patina.Core.PhantomData'.
 
-typed_effect(_n@0_0) ->
-    _1@1_0 = marker_with_side_effect(),
-    _n@0_0.
-
-marker_effect() ->
-    _field_base@0_0 = typed_effect(1),
+materialized_marker() ->
     'Elixir.Patina.Core.PhantomData'.
+
+narrow_sink(_sink@0_0) -> _sink@0_0.
+
+pair(_a@0_0, _b@1_0) ->
+    {'Elixir.Patina.PhantomData.Shape.Pair',
+     _a@0_0,
+     _b@1_0}.
+
+pair_second(_value@0_0) ->
+    {'Elixir.Patina.PhantomData.Shape.Pair', _, _b@1_0} =
+        _value@0_0,
+    _b@1_0.
 
 'phantom_in_loop_and_closure$patina_loop_0'(_count@1_0,
                                             _last@2_0, _n@0_0) ->
@@ -142,8 +152,28 @@ phantom_in_loop_and_closure(_n@0_0) ->
     _make@5_0 = fun (_value@4_0) -> _value@4_0 end,
     _make@5_0(_last@2_1).
 
-map_iter(_map@0_0) ->
-    'Elixir.Patina.PhantomData.MapIter':new(_map@0_0).
+record(_a@0_0, _b@1_0) ->
+    'Elixir.Patina.PhantomData.Record':'$patina_constructor__Record'(_a@0_0,
+                                                                     _b@1_0).
+
+record_b(_value@0_0) ->
+    _value@0_0#'Elixir.Patina.PhantomData.Record':'Record'.b.
+
+record_destructure(_value@0_0) ->
+    #'Elixir.Patina.PhantomData.Record':'Record'{a = _a@1_0,
+                                                 b = _} =
+        _value@0_0,
+    _ = id('Elixir.Patina.Core.PhantomData'),
+    _a@1_0.
+
+record_update(_value@0_0) ->
+    _value@0_0#'Elixir.Patina.PhantomData.Record':'Record'{b
+                                                               =
+                                                               <<"updated"/utf8>>}.
+
+record_update_marker(_value@0_0) ->
+    _marker@1_0 = marker_with_side_effect(),
+    _value@0_0#'Elixir.Patina.PhantomData.Record':'Record'{}.
 
 'sum_values$patina_loop_0'(_iter@1_0, _total@2_0) ->
     case [] of
@@ -176,46 +206,6 @@ sum_values(_map@0_0) ->
                                             _total@2_0),
     _total@2_1.
 
-first_entry(_iter@0_0) ->
-    case 'Elixir.Patina.PhantomData.MapIter':next(_iter@0_0)
-        of
-        _value@2_0 = {_entry@1_0, _} -> _entry@1_0;
-        nil -> nil
-    end.
-
-record(_a@0_0, _b@1_0) ->
-    'Elixir.Patina.PhantomData.Record':'$patina_constructor__Record'(_a@0_0,
-                                                                     _b@1_0).
-
-record_b(_value@0_0) ->
-    _value@0_0#'Elixir.Patina.PhantomData.Record':'Record'.b.
-
-record_update(_value@0_0) ->
-    _value@0_0#'Elixir.Patina.PhantomData.Record':'Record'{b
-                                                               =
-                                                               <<"updated"/utf8>>}.
-
-record_update_marker(_value@0_0) ->
-    _marker@1_0 = marker_with_side_effect(),
-    _value@0_0#'Elixir.Patina.PhantomData.Record':'Record'{}.
-
-record_destructure(_value@0_0) ->
-    #'Elixir.Patina.PhantomData.Record':'Record'{a = _a@1_0,
-                                                 b = _} =
-        _value@0_0,
-    _ = id('Elixir.Patina.Core.PhantomData'),
-    _a@1_0.
-
-pair(_a@0_0, _b@1_0) ->
-    {'Elixir.Patina.PhantomData.Shape.Pair',
-     _a@0_0,
-     _b@1_0}.
-
-pair_second(_value@0_0) ->
-    {'Elixir.Patina.PhantomData.Shape.Pair', _, _b@1_0} =
-        _value@0_0,
-    _b@1_0.
-
 tagged_pair(_a@0_0, _b@1_0) ->
     {'Elixir.Patina.PhantomData.TaggedPair',
      _a@0_0,
@@ -227,34 +217,6 @@ tagged_pair_b(_value@0_0) ->
 tagged_pair_update(_value@0_0) ->
     erlang:setelement(3, _value@0_0, 99).
 
-elixir_point(_x@0_0, _y@1_0) ->
-    #{'__struct__' =>
-          'Elixir.Patina.PhantomData.ElixirPoint',
-      x => _x@0_0, y => _y@1_0}.
-
-elixir_point_sum(_value@0_0) ->
-    #{'__struct__' :=
-          'Elixir.Patina.PhantomData.ElixirPoint',
-      x := _x@1_0, y := _y@2_0} =
-        _value@0_0,
-    _x@1_0 + _y@2_0.
-
-marker() -> 'Elixir.Patina.PhantomData.Marker'.
-
-marker_inner(_value@0_0) ->
-    'Elixir.Patina.Core.PhantomData'.
-
-materialized_marker() ->
-    'Elixir.Patina.Core.PhantomData'.
-
-is_some_marker(_value@0_0) ->
-    case _value@0_0 of
-        _value@1_0 = _
-            when _value@1_0 =:= 'Elixir.Patina.Core.PhantomData' ->
-            true;
-        nil -> false
-    end.
-
 term_matches_phantom_struct(_value@0_0) ->
     case _value@0_0 of
         #'Elixir.Patina.PhantomData.Record':'Record'{a = _a@1_0,
@@ -265,6 +227,44 @@ term_matches_phantom_struct(_value@0_0) ->
         _ -> -1
     end.
 
-widen_source(_source@0_0) -> _source@0_0.
+typed(_n@0_0) -> _n@0_0.
 
-narrow_sink(_sink@0_0) -> _sink@0_0.
+typed_binding(_value@0_0) ->
+    _ = _value@0_0,
+    id('Elixir.Patina.Core.PhantomData').
+
+typed_constant_pattern(_value@0_0) ->
+    _n@1_0 = _value@0_0,
+    _n@1_0.
+
+typed_destructure(_value@0_0) ->
+    _n@1_0 = _value@0_0,
+    _n@1_0.
+
+typed_effect(_n@0_0) ->
+    _1@1_0 = marker_with_side_effect(),
+    _n@0_0.
+
+typed_marker(_value@0_0) ->
+    'Elixir.Patina.Core.PhantomData'.
+
+typed_or_pattern(_value@0_0) ->
+    case [] of
+        {'$patina_label_0'} -> 0;
+        _ ->
+            case _value@0_0 of
+                1 ->
+                    '$patina_marker':jump('$patina_label_0'),
+                    [];
+                2 ->
+                    '$patina_marker':jump('$patina_label_0'),
+                    [];
+                _n@1_0 -> _n@1_0
+            end
+    end.
+
+typed_update(_value@0_0) -> 7.
+
+typed_value(_value@0_0) -> _value@0_0.
+
+widen_source(_source@0_0) -> _source@0_0.

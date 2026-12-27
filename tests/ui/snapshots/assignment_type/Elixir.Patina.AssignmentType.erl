@@ -10,27 +10,27 @@
 
 -export(['__info__'/1,
          assign/0,
-         assign_op/0,
-         chained_assign/0,
          assign_as_argument/0,
          assign_as_match_scrutinee/0,
+         assign_coerces_to_var_type/0,
+         assign_in_boolean_context/0,
+         assign_op/0,
+         block_ending_in_assignment/0,
+         block_ending_in_destructuring_assignment/0,
+         block_ending_in_let/0,
+         block_ending_in_let_else/1,
+         block_ending_in_uninitialized_let/0,
+         block_ending_in_unit_expr/0,
+         chained_assign/0,
          destructuring_assign/0,
          destructuring_assign_value/0,
-         swap/0,
-         nested/1,
-         struct_fields/0,
-         assign_coerces_to_var_type/0,
-         fibonacci/1,
          discard/0,
-         parenthesized_struct_in_scrutinee/0,
-         assign_in_boolean_context/0,
          empty_block/0,
-         block_ending_in_let/0,
-         block_ending_in_uninitialized_let/0,
-         block_ending_in_let_else/1,
-         block_ending_in_unit_expr/0,
-         block_ending_in_assignment/0,
-         block_ending_in_destructuring_assignment/0]).
+         fibonacci/1,
+         nested/1,
+         parenthesized_struct_in_scrutinee/0,
+         struct_fields/0,
+         swap/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -49,17 +49,6 @@ assign() ->
     _value@0_0 = 0,
     _value@0_1 = 42.
 
-assign_op() ->
-    _value@0_0 = 40,
-    _value@0_1 = _value@0_0 + 2.
-
-chained_assign() ->
-    _first@0_0 = 0,
-    _second@1_0 = 0,
-    _first@0_1 = _second@1_1 = 21.
-
-identity(_value@0_0) -> _value@0_0.
-
 assign_as_argument() ->
     _value@0_0 = 0,
     identity(_value@0_1 = 42).
@@ -70,6 +59,58 @@ assign_as_match_scrutinee() ->
         42 -> _value@0_1;
         _ -> 0
     end.
+
+assign_coerces_to_var_type() ->
+    _first@0_0 = {},
+    _second@1_0 = {},
+    {_first@0_1, _second@1_1} = {40, 2},
+    {_first@0_1, _second@1_1}.
+
+assign_in_boolean_context() ->
+    _value@0_0 = false,
+    case _value@0_1 = true of
+        true -> _value@0_1;
+        _ -> false
+    end.
+
+assign_op() ->
+    _value@0_0 = 40,
+    _value@0_1 = _value@0_0 + 2.
+
+block_ending_in_assignment() ->
+    _value@0_0 = 0,
+    _value@0_1 = 42,
+    {}.
+
+block_ending_in_destructuring_assignment() ->
+    __first@0_0 = {},
+    {__first@0_1, _} = {1, 2},
+    {}.
+
+block_ending_in_let() ->
+    __value@0_0 = 42,
+    {}.
+
+block_ending_in_let_else(_value@0_0) ->
+    case [] of
+        {'$patina_label_0'} -> {};
+        _ ->
+            case _value@0_0 of
+                42 -> {};
+                _ ->
+                    '$patina_marker':jump('$patina_label_0'),
+                    []
+            end
+    end.
+
+block_ending_in_uninitialized_let() -> __value@0_0 = {}.
+
+block_ending_in_unit_expr() -> {}.
+
+chained_assign() ->
+    _first@0_0 = 0,
+    _second@1_0 = 0,
+    _first@0_1 = _second@1_1 = 21.
 
 destructuring_assign() ->
     _first@0_0 = {},
@@ -82,32 +123,9 @@ destructuring_assign_value() ->
     _second@1_0 = {},
     {_first@0_1, _second@1_1} = {40, 2}.
 
-swap() ->
-    _first@0_0 = 1,
-    _second@1_0 = 2,
-    {_first@0_1, _second@1_1} = {_second@1_0, _first@0_0},
-    {_first@0_1, _second@1_1}.
+discard() -> _ = 42.
 
-nested(_value@0_0) ->
-    _first@1_0 = {},
-    _second@2_0 = {},
-    _third@3_0 = {},
-    {{_first@1_1, _second@2_1}, {_third@3_1, _}} =
-        _value@0_0,
-    _first@1_1 + _second@2_1 + _third@3_1.
-
-struct_fields() ->
-    _x@0_0 = {},
-    _y@1_0 = {},
-    {'Elixir.Patina.AssignmentType.Point', _x@0_1, _y@1_1} =
-        {'Elixir.Patina.AssignmentType.Point', 40, 2},
-    _x@0_1 + _y@1_1.
-
-assign_coerces_to_var_type() ->
-    _first@0_0 = {},
-    _second@1_0 = {},
-    {_first@0_1, _second@1_1} = {40, 2},
-    {_first@0_1, _second@1_1}.
+empty_block() -> {}.
 
 'fibonacci$patina_loop_0'(_i@3_0, _current@1_0,
                           _next@2_0, _n@0_0) ->
@@ -151,7 +169,15 @@ fibonacci(_n@0_0) ->
                                              _n@0_0),
     _current@1_1.
 
-discard() -> _ = 42.
+identity(_value@0_0) -> _value@0_0.
+
+nested(_value@0_0) ->
+    _first@1_0 = {},
+    _second@2_0 = {},
+    _third@3_0 = {},
+    {{_first@1_1, _second@2_1}, {_third@3_1, _}} =
+        _value@0_0,
+    _first@1_1 + _second@2_1 + _third@3_1.
 
 parenthesized_struct_in_scrutinee() ->
     _x@0_0 = {},
@@ -166,41 +192,15 @@ parenthesized_struct_in_scrutinee() ->
         _ -> 0
     end.
 
-assign_in_boolean_context() ->
-    _value@0_0 = false,
-    case _value@0_1 = true of
-        true -> _value@0_1;
-        _ -> false
-    end.
+struct_fields() ->
+    _x@0_0 = {},
+    _y@1_0 = {},
+    {'Elixir.Patina.AssignmentType.Point', _x@0_1, _y@1_1} =
+        {'Elixir.Patina.AssignmentType.Point', 40, 2},
+    _x@0_1 + _y@1_1.
 
-empty_block() -> {}.
-
-block_ending_in_let() ->
-    __value@0_0 = 42,
-    {}.
-
-block_ending_in_uninitialized_let() -> __value@0_0 = {}.
-
-block_ending_in_let_else(_value@0_0) ->
-    case [] of
-        {'$patina_label_0'} -> {};
-        _ ->
-            case _value@0_0 of
-                42 -> {};
-                _ ->
-                    '$patina_marker':jump('$patina_label_0'),
-                    []
-            end
-    end.
-
-block_ending_in_unit_expr() -> {}.
-
-block_ending_in_assignment() ->
-    _value@0_0 = 0,
-    _value@0_1 = 42,
-    {}.
-
-block_ending_in_destructuring_assignment() ->
-    __first@0_0 = {},
-    {__first@0_1, _} = {1, 2},
-    {}.
+swap() ->
+    _first@0_0 = 1,
+    _second@1_0 = 2,
+    {_first@0_1, _second@1_1} = {_second@1_0, _first@0_0},
+    {_first@0_1, _second@1_1}.

@@ -6,12 +6,8 @@ defmodule Parameters02Test do
 
   alias Patina.Parameters02.MathOp
 
-  test "unit variants do not emit record definitions" do
-    Code.ensure_loaded!(MathOp)
-
-    Enum.each([:Add, :Mul], fn variant ->
-      assert_raise ArgumentError, fn -> :records.get_definition(MathOp, variant) end
-    end)
+  test "an enum with only unit variants and no methods emits no module" do
+    assert {:error, :nofile} = Code.ensure_loaded(MathOp)
   end
 
   test "main calls local function references" do

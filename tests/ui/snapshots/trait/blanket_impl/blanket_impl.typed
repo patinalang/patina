@@ -26,7 +26,6 @@ trait Describe {
     } as str)
 }
 
-// Called only from the blanket impl below, so it can stay private.
 fn wrap(s: str)
     ->
         str ({ ((("<" as str) + (s as str) as str) + (">" as str) as str) } as

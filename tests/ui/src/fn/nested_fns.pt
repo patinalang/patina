@@ -129,3 +129,27 @@ pub fn answers_in_blocks() -> int {
     };
     a * 10 + b
 }
+
+struct Value<T>(T);
+
+mod shown {
+    impl<T: super::Show> super::Value<T> {
+        pub fn read(self) -> int {
+            fn helper() -> int { 11 }
+            helper()
+        }
+    }
+}
+
+mod strings {
+    impl super::Value<str> {
+        pub fn read(self) -> int {
+            fn helper() -> int { 22 }
+            helper()
+        }
+    }
+}
+
+pub fn inherent_impl_helpers() -> (int, int) {
+    (Value(0).read(), Value("").read())
+}

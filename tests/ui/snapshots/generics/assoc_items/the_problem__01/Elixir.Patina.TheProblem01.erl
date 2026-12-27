@@ -12,10 +12,10 @@
 
 -export(['__info__'/1,
          main/0,
+         'the_problem__01::Contains<int, int>::$patina_witness<the_problem__01::Container>'/0,
          'the_problem__01::Contains<int, int>::contains<the_problem__01::Container>'/4,
          'the_problem__01::Contains<int, int>::first<the_problem__01::Container>'/2,
-         'the_problem__01::Contains<int, int>::last<the_problem__01::Container>'/2,
-         'the_problem__01::Contains<int, int>::$patina_witness<the_problem__01::Container>'/0]).
+         'the_problem__01::Contains<int, int>::last<the_problem__01::Container>'/2]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -113,6 +113,13 @@ main() ->
     io:nl(),
     {}.
 
+'the_problem__01::Contains<int, int>::$patina_witness<the_problem__01::Container>'() ->
+    {{fun 'Elixir.Patina.TheProblem01':'the_problem__01::Contains<int, int>::contains<the_problem__01::Container>'/4,
+      fun 'Elixir.Patina.TheProblem01':'the_problem__01::Contains<int, int>::first<the_problem__01::Container>'/2,
+      fun 'Elixir.Patina.TheProblem01':'the_problem__01::Contains<int, int>::last<the_problem__01::Container>'/2},
+     {},
+     {}}.
+
 'the_problem__01::Contains<int, int>::contains<the_problem__01::Container>'(_witness_Contains@0_0,
                                                                             _self@1_0,
                                                                             _number_1@2_0,
@@ -127,10 +134,3 @@ main() ->
 'the_problem__01::Contains<int, int>::last<the_problem__01::Container>'(_witness_Contains@0_0,
                                                                         _self@1_0) ->
     erlang:element(3, _self@1_0).
-
-'the_problem__01::Contains<int, int>::$patina_witness<the_problem__01::Container>'() ->
-    {{fun 'Elixir.Patina.TheProblem01':'the_problem__01::Contains<int, int>::contains<the_problem__01::Container>'/4,
-      fun 'Elixir.Patina.TheProblem01':'the_problem__01::Contains<int, int>::first<the_problem__01::Container>'/2,
-      fun 'Elixir.Patina.TheProblem01':'the_problem__01::Contains<int, int>::last<the_problem__01::Container>'/2},
-     {},
-     {}}.

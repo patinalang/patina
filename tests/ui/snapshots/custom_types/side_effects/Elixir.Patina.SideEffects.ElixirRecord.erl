@@ -11,11 +11,11 @@
 -export(['__info__'/1,
          '__struct__'/0,
          '__struct__'/1,
-         fields/0,
          base/0,
-         update/0,
+         fields/0,
          mixed/0,
-         replace/0]).
+         replace/0,
+         update/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -43,14 +43,6 @@
                          '__struct__'(),
                          fun ({Key, Value}, Acc) -> Acc#{Key := Value} end).
 
-fields() ->
-    _x@0_0 = 'Elixir.Patina.SideEffects':effect(x, 10),
-    _y@1_0 = 'Elixir.Patina.SideEffects':effect(y, 20),
-    _z@2_0 = 'Elixir.Patina.SideEffects':effect(z, 30),
-    #{'__struct__' =>
-          'Elixir.Patina.SideEffects.ElixirRecord',
-      x => _x@0_0, y => _y@1_0, z => _z@2_0}.
-
 base() ->
     _field_base@0_0 =
         'Elixir.Patina.SideEffects':effect(base,
@@ -59,13 +51,13 @@ base() ->
                                              x => 1, y => 2, z => 3}),
     _field_base@0_0#{}.
 
-update() ->
-    _field_base@0_0 =
-        'Elixir.Patina.SideEffects':effect(base,
-                                           #{'__struct__' =>
-                                                 'Elixir.Patina.SideEffects.ElixirRecord',
-                                             x => 1, y => 2, z => 3}),
-    _field_base@0_0#{x := 10}.
+fields() ->
+    _x@0_0 = 'Elixir.Patina.SideEffects':effect(x, 10),
+    _y@1_0 = 'Elixir.Patina.SideEffects':effect(y, 20),
+    _z@2_0 = 'Elixir.Patina.SideEffects':effect(z, 30),
+    #{'__struct__' =>
+          'Elixir.Patina.SideEffects.ElixirRecord',
+      x => _x@0_0, y => _y@1_0, z => _z@2_0}.
 
 mixed() ->
     _field_base@0_0 =
@@ -87,3 +79,11 @@ replace() ->
     _y@2_0 = 'Elixir.Patina.SideEffects':effect(y, 20),
     _z@3_0 = 'Elixir.Patina.SideEffects':effect(z, 30),
     _field_base@0_0#{x := _x@1_0, y := _y@2_0, z := _z@3_0}.
+
+update() ->
+    _field_base@0_0 =
+        'Elixir.Patina.SideEffects':effect(base,
+                                           #{'__struct__' =>
+                                                 'Elixir.Patina.SideEffects.ElixirRecord',
+                                             x => 1, y => 2, z => 3}),
+    _field_base@0_0#{x := 10}.

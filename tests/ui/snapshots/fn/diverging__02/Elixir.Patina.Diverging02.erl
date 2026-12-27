@@ -23,11 +23,11 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-some_fn() -> {}.
-
 main() ->
     __a@0_0 = some_fn(),
     io:put_chars([[<<"This function returns and you can see "
                      "this line."/utf8>>]]),
     io:nl(),
     {}.
+
+some_fn() -> {}.

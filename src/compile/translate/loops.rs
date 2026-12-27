@@ -1,6 +1,6 @@
 use std::ops::Deref;
 
-use rustc_data_structures::smallvec::SmallVec;
+use rustc_data_structures::smallvec::{SmallVec, smallvec};
 use rustc_middle::erl::etir::{self, ExprId, JoinId, LoopId, VarId};
 use rustc_middle::erl::to_atom_symbol;
 use rustc_span::{Span, Symbol, kw};
@@ -28,7 +28,13 @@ impl<'a, 'tcx: 'arena, 'arena> BodyCx<'a, 'tcx, 'arena> {
             self.with_scope(|cx| cx.translate_loop_body(span, name, &params, body, exit));
 
         let clause = afb.clause(span, self.var_pats(span, &params), None, loop_body);
-        self.lifted.push(Function { span, name, clause, exported: false });
+        self.lifted.push(Function {
+            span,
+            name,
+            clauses: smallvec![clause],
+            exported: false,
+            lifted: Vec::new(),
+        });
 
         let call_loop =
             afb.expr_local_call(span, afb.expr_atom(span, name), self.var_exprs(span, &params));

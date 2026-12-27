@@ -1,4 +1,4 @@
--file("tests/ui/src/trait/blanket_impl.pt", 43).
+-file("tests/ui/src/trait/blanket_impl.pt", 42).
 
 -module('Elixir.Patina.BlanketImpl.Nested').
 
@@ -9,8 +9,8 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'blanket_impl::nested::Twice::twice<_>'/2,
-         'blanket_impl::nested::Twice::$patina_witness<_>'/1]).
+         'blanket_impl::nested::Twice::$patina_witness<_>'/1,
+         'blanket_impl::nested::Twice::twice<_>'/2]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -24,6 +24,11 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
+
+'blanket_impl::nested::Twice::$patina_witness<_>'(_witnesses_where_Twice@0_0) ->
+    {{fun 'Elixir.Patina.BlanketImpl.Nested':'blanket_impl::nested::Twice::twice<_>'/2},
+     {},
+     _witnesses_where_Twice@0_0}.
 
 'blanket_impl::nested::Twice::twice<_>'(_witness_Twice@0_0,
                                         _self@1_0) ->
@@ -39,8 +44,3 @@
                                  _self@1_0))/binary,
       (_fn_Describe_describe@5_0(_witness_Describe@3_0,
                                  _self@1_0))/binary>>.
-
-'blanket_impl::nested::Twice::$patina_witness<_>'(_witnesses_where_Twice@0_0) ->
-    {{fun 'Elixir.Patina.BlanketImpl.Nested':'blanket_impl::nested::Twice::twice<_>'/2},
-     {},
-     _witnesses_where_Twice@0_0}.

@@ -73,57 +73,115 @@ module 'Elixir.Patina.EarlyReturn' ['__info__'/1,
 	    end
 	    -| [{'function',{'__info__',1}}] )
       -| [{'function',{'__info__',1}}] )
-'mark'/1 =
-    %% Line 5
+'call_with'/2 =
+    %% Line 60
+    ( fun (_0,_1) ->
+	  let <_2> =
+	      apply _0
+		  (_1)
+	  in  %% Line 61
+	      call 'erlang':'*'
+		  (_2, 10)
+      -| [{'function',{'call_with',2}}] )
+'closure_value'/1 =
+    %% Line 38
     ( fun (_0) ->
-	  let <_X_marks@1_0> =
-	      call %% Line 6
-		   ( 'erlang'
-		     -| ['result_not_wanted'] ):%% Line 6
-						( 'get'
-						  -| ['result_not_wanted'] )
-		  (%% Line 6
-		   ( 'marks'
-		     -| ['result_not_wanted'] ))
-	  in  do  %% Line 7
-		  call 'erlang':'put'
-		      ('marks', [( _0
-				   -| [{'function',{'mark',1}}] )|_X_marks@1_0])
-		  ( _0
-		    -| [{'function',{'mark',1}}] )
-      -| [{'function',{'mark',1}}] )
-'match_value'/1 =
-    %% Line 16
+	  %% Line 46
+	  10
+      -| [{'function',{'closure_value',1}}] )
+'expression_value'/1 =
+    %% Line 73
     ( fun (_0) ->
 	  ( letrec
 		'$patina_label_0'/1 =
-		    fun (%% Line 18
+		    fun (%% Line 76
 			 _X_jump_value@2_0) ->
-			%% Line 18
+			%% Line 76
 			_X_jump_value@2_0
-	    in  let <_2> =
-		    case ( _0
-			   -| [{'function',{'match_value',1}}] ) of
-		      %% Line 18
-		      <'Elixir.Patina.EarlyReturn.Choice.Stop'> when 'true' ->
-			  apply '$patina_label_0'/1
-			      (( 10
-				 -| ['result_not_wanted'] ))
-		      %% Line 19
-		      <'Elixir.Patina.EarlyReturn.Choice.Continue'> when 'true' ->
-			  ( 20
-			    -| ['result_not_wanted'] )
-		      ( <_1> when 'true' ->
-			    %% Line 17
-			    primop 'match_fail'
-				({'case_clause',_1})
-			-| ['compiler_generated'] )
-		    end
-		in  %% Line 21
-		    call 'erlang':'+'
-			(_2, 1)
+	    in  let <_4> =
+		    apply %% Line 74
+			  'mark'/1
+			(%% Line 74
+			 1)
+		in  do  %% Line 75
+			case ( _0
+			       -| [{'function',{'expression_value',1}}] ) of
+			  <'true'> when 'true' ->
+			      let <_X_jump_value@1_0> =
+				  apply %% Line 76
+					'mark'/1
+				      (%% Line 76
+				       ( 2
+					 -| ['result_not_wanted'] ))
+			      in  apply '$patina_label_0'/1
+				      (%% Line 76
+				       _X_jump_value@1_0)
+			  <_8> when 'true' ->
+			      'ok'
+			end
+			let <_3> =
+			    apply %% Line 78
+				  'mark'/1
+				(%% Line 78
+				 3)
+			in  %% Line 74
+			    call 'erlang':'+'
+				(_4, %% Line 78
+				     _3)
 	    -| ['letrec_goto','no_inline'] )
-      -| [{'function',{'match_value',1}}] )
+      -| [{'function',{'expression_value',1}}] )
+'if_condition_value'/1 =
+    %% Line 119
+    ( fun (_0) ->
+	  ( letrec
+		'$patina_label_0'/1 =
+		    fun (%% Line 122
+			 _X_jump_value@1_0) ->
+			%% Line 122
+			_X_jump_value@1_0
+	    in  do  %% Line 121
+		    case ( _0
+			   -| [{'function',{'if_condition_value',1}}] ) of
+		      <'true'> when 'true' ->
+			  apply '$patina_label_0'/1
+			      (%% Line 122
+			       10)
+		      <_6> when 'true' ->
+			  'ok'
+		    end
+		    %% Line 126
+		    20
+	    -| ['letrec_goto','no_inline'] )
+      -| [{'function',{'if_condition_value',1}}] )
+'inlined_closure_value'/1 =
+    %% Line 49
+    ( fun (_0) ->
+	  let <_4> =
+	      ( letrec
+		    '$patina_label_0'/1 =
+			fun (%% Line 52
+			     _X_jump_value@1_0) ->
+			    %% Line 52
+			    _X_jump_value@1_0
+		in  do  %% Line 51
+			case ( _0
+			       -| [{'function',{'inlined_closure_value',1}}] ) of
+			  <'true'> when 'true' ->
+			      apply '$patina_label_0'/1
+				  (%% Line 52
+				   ( 4
+				     -| ['result_not_wanted'] ))
+			  <_7> when 'true' ->
+			      'ok'
+			end
+			%% Line 54
+			( 5
+			  -| ['result_not_wanted'] )
+		-| ['letrec_goto'] )
+	  in  %% Line 57
+	      call 'erlang':'*'
+		  (_4, 10)
+      -| [{'function',{'inlined_closure_value',1}}] )
 'is_negative'/1 =
     %% Line 24
     ( fun (_0) ->
@@ -173,129 +231,25 @@ module 'Elixir.Patina.EarlyReturn' ['__info__'/1,
 		    'true'
 	    -| ['letrec_goto','no_inline'] )
       -| [{'function',{'is_negative_implicit',1}}] )
-'closure_value'/1 =
-    %% Line 38
+'mark'/1 =
+    %% Line 5
     ( fun (_0) ->
-	  %% Line 46
-	  10
-      -| [{'function',{'closure_value',1}}] )
-'inlined_closure_value'/1 =
-    %% Line 49
-    ( fun (_0) ->
-	  let <_4> =
-	      ( letrec
-		    '$patina_label_0'/1 =
-			fun (%% Line 52
-			     _X_jump_value@1_0) ->
-			    %% Line 52
-			    _X_jump_value@1_0
-		in  do  %% Line 51
-			case ( _0
-			       -| [{'function',{'inlined_closure_value',1}}] ) of
-			  <'true'> when 'true' ->
-			      apply '$patina_label_0'/1
-				  (%% Line 52
-				   ( 4
-				     -| ['result_not_wanted'] ))
-			  <_7> when 'true' ->
-			      'ok'
-			end
-			%% Line 54
-			( 5
-			  -| ['result_not_wanted'] )
-		-| ['letrec_goto'] )
-	  in  %% Line 57
-	      call 'erlang':'*'
-		  (_4, 10)
-      -| [{'function',{'inlined_closure_value',1}}] )
-'call_with'/2 =
-    %% Line 60
-    ( fun (_0,_1) ->
-	  let <_2> =
-	      apply _0
-		  (_1)
-	  in  %% Line 61
-	      call 'erlang':'*'
-		  (_2, 10)
-      -| [{'function',{'call_with',2}}] )
-'passed_closure_value'/1 =
-    %% Line 64
-    ( fun (_0) ->
-	  let <_5> =
-	      fun (_3) ->
-		  ( letrec
-			'$patina_label_0'/1 =
-			    fun (%% Line 67
-				 _X_jump_value@2_0) ->
-				%% Line 67
-				_X_jump_value@2_0
-		    in  do  %% Line 66
-			    case call 'erlang':'<'
-				     (_3, 0) of
-			      <'true'> when 'true' ->
-				  apply '$patina_label_0'/1
-				      (%% Line 67
-				       0)
-			      <_8> when 'true' ->
-				  'ok'
-			    end
-			    %% Line 69
-			    call 'erlang':'+'
-				(_3, 1)
-		    -| ['letrec_goto','no_inline'] )
-	  in  %% Line 65
-	      apply 'call_with'/2
-		  (_5, ( _0
-			 -| [{'function',{'passed_closure_value',1}}] ))
-      -| [{'function',{'passed_closure_value',1}}] )
-'expression_value'/1 =
-    %% Line 73
-    ( fun (_0) ->
-	  ( letrec
-		'$patina_label_0'/1 =
-		    fun (%% Line 76
-			 _X_jump_value@2_0) ->
-			%% Line 76
-			_X_jump_value@2_0
-	    in  let <_4> =
-		    apply %% Line 74
-			  'mark'/1
-			(%% Line 74
-			 1)
-		in  do  %% Line 75
-			case ( _0
-			       -| [{'function',{'expression_value',1}}] ) of
-			  <'true'> when 'true' ->
-			      let <_X_jump_value@1_0> =
-				  apply %% Line 76
-					'mark'/1
-				      (%% Line 76
-				       ( 2
-					 -| ['result_not_wanted'] ))
-			      in  apply '$patina_label_0'/1
-				      (%% Line 76
-				       _X_jump_value@1_0)
-			  <_8> when 'true' ->
-			      'ok'
-			end
-			let <_3> =
-			    apply %% Line 78
-				  'mark'/1
-				(%% Line 78
-				 3)
-			in  %% Line 74
-			    call 'erlang':'+'
-				(_4, %% Line 78
-				     _3)
-	    -| ['letrec_goto','no_inline'] )
-      -| [{'function',{'expression_value',1}}] )
-'match_stopped'/0 =
-    %% Line 82
-    ( fun () ->
-	  %% Line 83
-	  apply 'match_value'/1
-	      ('Elixir.Patina.EarlyReturn.Choice.Stop')
-      -| [{'function',{'match_stopped',0}}] )
+	  let <_X_marks@1_0> =
+	      call %% Line 6
+		   ( 'erlang'
+		     -| ['result_not_wanted'] ):%% Line 6
+						( 'get'
+						  -| ['result_not_wanted'] )
+		  (%% Line 6
+		   ( 'marks'
+		     -| ['result_not_wanted'] ))
+	  in  do  %% Line 7
+		  call 'erlang':'put'
+		      ('marks', [( _0
+				   -| [{'function',{'mark',1}}] )|_X_marks@1_0])
+		  ( _0
+		    -| [{'function',{'mark',1}}] )
+      -| [{'function',{'mark',1}}] )
 'match_continued'/0 =
     %% Line 86
     ( fun () ->
@@ -326,6 +280,45 @@ module 'Elixir.Patina.EarlyReturn' ['__info__'/1,
 		    60
 	    -| ['letrec_goto','no_inline'] )
       -| [{'function',{'match_scrutinee_value',1}}] )
+'match_stopped'/0 =
+    %% Line 82
+    ( fun () ->
+	  %% Line 83
+	  apply 'match_value'/1
+	      ('Elixir.Patina.EarlyReturn.Choice.Stop')
+      -| [{'function',{'match_stopped',0}}] )
+'match_value'/1 =
+    %% Line 16
+    ( fun (_0) ->
+	  ( letrec
+		'$patina_label_0'/1 =
+		    fun (%% Line 18
+			 _X_jump_value@2_0) ->
+			%% Line 18
+			_X_jump_value@2_0
+	    in  let <_2> =
+		    case ( _0
+			   -| [{'function',{'match_value',1}}] ) of
+		      %% Line 18
+		      <'Elixir.Patina.EarlyReturn.Choice.Stop'> when 'true' ->
+			  apply '$patina_label_0'/1
+			      (( 10
+				 -| ['result_not_wanted'] ))
+		      %% Line 19
+		      <'Elixir.Patina.EarlyReturn.Choice.Continue'> when 'true' ->
+			  ( 20
+			    -| ['result_not_wanted'] )
+		      ( <_1> when 'true' ->
+			    %% Line 17
+			    primop 'match_fail'
+				({'case_clause',_1})
+			-| ['compiler_generated'] )
+		    end
+		in  %% Line 21
+		    call 'erlang':'+'
+			(_2, 1)
+	    -| ['letrec_goto','no_inline'] )
+      -| [{'function',{'match_value',1}}] )
 'nested_value'/1 =
     %% Line 102
     ( fun (_0) ->
@@ -371,113 +364,157 @@ module 'Elixir.Patina.EarlyReturn' ['__info__'/1,
 			31
 	    -| ['letrec_goto','no_inline'] )
       -| [{'function',{'nested_value',1}}] )
-'if_condition_value'/1 =
-    %% Line 119
+'passed_closure_value'/1 =
+    %% Line 64
+    ( fun (_0) ->
+	  let <_5> =
+	      fun (_3) ->
+		  ( letrec
+			'$patina_label_0'/1 =
+			    fun (%% Line 67
+				 _X_jump_value@2_0) ->
+				%% Line 67
+				_X_jump_value@2_0
+		    in  do  %% Line 66
+			    case call 'erlang':'<'
+				     (_3, 0) of
+			      <'true'> when 'true' ->
+				  apply '$patina_label_0'/1
+				      (%% Line 67
+				       0)
+			      <_8> when 'true' ->
+				  'ok'
+			    end
+			    %% Line 69
+			    call 'erlang':'+'
+				(_3, 1)
+		    -| ['letrec_goto','no_inline'] )
+	  in  %% Line 65
+	      apply 'call_with'/2
+		  (_5, ( _0
+			 -| [{'function',{'passed_closure_value',1}}] ))
+      -| [{'function',{'passed_closure_value',1}}] )
+'return_from_inner_after'/1 =
+    %% Line 207
     ( fun (_0) ->
 	  ( letrec
 		'$patina_label_0'/1 =
-		    fun (%% Line 122
+		    fun (%% Line 213
 			 _X_jump_value@1_0) ->
-			%% Line 122
+			%% Line 213
 			_X_jump_value@1_0
-	    in  do  %% Line 121
-		    case ( _0
-			   -| [{'function',{'if_condition_value',1}}] ) of
-		      <'true'> when 'true' ->
+	    in  let <_@patina_value> =
+		    try
+			( letrec
+			      '$patina_forward'/1 =
+				  fun (_@patina_jump) ->
+				      _@patina_jump
+			  in  do  %% Line 212
+				  case ( _0
+					 -| [{'function',{'return_from_inner_after',1}}] ) of
+				    <'true'> when 'true' ->
+					apply '$patina_forward'/1
+					    ({'$patina_label_0',1})
+				    <_15> when 'true' ->
+					'ok'
+				  end
+				  do  %% Line 215
+				      apply 'mark'/1
+					  (10)
+				      %% Line 210
+				      2
+			  -| ['letrec_goto','no_inline'] )
+		    of <_8> ->
+			do  %% Line 218
+			    apply 'mark'/1
+				(20)
+			    _8
+		    catch <_11,_10,_9> ->
+			do  %% Line 218
+			    apply 'mark'/1
+				(20)
+			    primop 'raise'
+				(_9, _10)
+		in  case _@patina_value of
+		      <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
 			  apply '$patina_label_0'/1
-			      (%% Line 122
-			       10)
-		      <_6> when 'true' ->
-			  'ok'
+			      (_@patina_arg_1)
+		      <_@patina_other> when 'true' ->
+			  _@patina_other
 		    end
-		    %% Line 126
-		    20
 	    -| ['letrec_goto','no_inline'] )
-      -| [{'function',{'if_condition_value',1}}] )
-'return_in_try'/2 =
-    %% Line 132
+      -| [{'function',{'return_from_inner_after',1}}] )
+'return_in_after'/2 =
+    %% Line 164
     ( fun (_0,_1) ->
 	  ( letrec
 		'$patina_label_0'/1 =
-		    fun (%% Line 135
+		    fun (%% Line 173
 			 _X_jump_value@3_0) ->
-			%% Line 135
+			%% Line 173
 			_X_jump_value@3_0
-	    in  let <_12> =
-		    let <_@patina_value> =
+	    in  let <_13> =
+		    try
+			%% Line 165
 			try
-			    ( letrec
-				  '$patina_forward'/1 =
-				      fun (_@patina_jump) ->
-					  _@patina_jump
-			      in  let <_@patina_value> =
-				      try
-					  ( letrec
-						'$patina_forward'/1 =
-						    fun (_@patina_jump) ->
-							_@patina_jump
-					    in  do  %% Line 134
-						    case _0 of
-						      <'true'> when 'true' ->
-							  apply '$patina_forward'/1
-							      ({'$patina_label_0',10})
-						      <_18> when 'true' ->
-							  'ok'
-						    end
-						    do  %% Line 137
-							apply _1
-							    ()
-							%% Line 138
-							( 20
-							  -| ['result_not_wanted'] )
-					    -| ['letrec_goto','no_inline'] )
-				      of <_3> ->
-					  _3
-				      catch <_6,_5,_4> ->
-					  %% Line 140
-					  case <_6,_5,_4> of
-					    <( 'error'
-					       -| ['compiler_generated'] ),_19,_20> when 'true' ->
-						( 30
-						  -| ['result_not_wanted'] )
-					    ( <_23,_24,_25> when 'true' ->
-						  primop 'raise'
-						      (_25, _24)
-					      -| ['compiler_generated'] )
-					  end
-				  in  case _@patina_value of
-					<_@patina_jump = {'$patina_label_0',_@patina_arg_1}> when 'true' ->
-					    apply '$patina_forward'/1
-						(_@patina_jump)
-					<_@patina_other> when 'true' ->
-					    _@patina_other
-				      end
-			      -| ['letrec_goto','no_inline'] )
-			of <_8> ->
-			    do  %% Line 142
-				apply 'mark'/1
-				    (( 0
-				       -| ['result_not_wanted'] ))
-				_8
-			catch <_11,_10,_9> ->
-			    do  %% Line 142
-				apply 'mark'/1
-				    (( 0
-				       -| ['result_not_wanted'] ))
+			    do  %% Line 166
+				apply _1
+				    ()
+				%% Line 167
+				( 20
+				  -| ['result_not_wanted'] )
+			of <_2> ->
+			    _2
+			catch <_5,_4,_3> ->
+			    %% Line 169
+			    case <_5,_4,_3> of
+			      <( 'error'
+				 -| ['compiler_generated'] ),_19,_20> when 'true' ->
+				  ( 30
+				    -| ['result_not_wanted'] )
+			      ( <_25,_26,_27> when 'true' ->
+				    primop 'raise'
+					(_27, _26)
+				-| ['compiler_generated'] )
+			    end
+		    of <_9> ->
+			do  %% Line 171
+			    apply 'mark'/1
+				(( 0
+				   -| ['result_not_wanted'] ))
+			    do  %% Line 172
+				case _0 of
+				  <'true'> when 'true' ->
+				      apply '$patina_label_0'/1
+					  (%% Line 173
+					   ( 10
+					     -| ['result_not_wanted'] ))
+				  <_21> when 'true' ->
+				      'ok'
+				end
+				_9
+		    catch <_12,_11,_10> ->
+			do  %% Line 171
+			    apply 'mark'/1
+				(( 0
+				   -| ['result_not_wanted'] ))
+			    do  %% Line 172
+				case _0 of
+				  <'true'> when 'true' ->
+				      apply '$patina_label_0'/1
+					  (%% Line 173
+					   ( 10
+					     -| ['result_not_wanted'] ))
+				  <_23> when 'true' ->
+				      'ok'
+				end
 				primop 'raise'
-				    (_9, _10)
-		    in  case _@patina_value of
-			  <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
-			      apply '$patina_label_0'/1
-				  (_@patina_arg_1)
-			  <_@patina_other> when 'true' ->
-			      _@patina_other
-			end
-		in  %% Line 144
+				    (_10, _11)
+		in  %% Line 176
 		    call 'erlang':'+'
-			(_12, 1)
+			(_13, 1)
 	    -| ['letrec_goto','no_inline'] )
-      -| [{'function',{'return_in_try',2}}] )
+      -| [{'function',{'return_in_after',2}}] )
 'return_in_catch'/2 =
     %% Line 147
     ( fun (_0,_1) ->
@@ -551,340 +588,6 @@ module 'Elixir.Patina.EarlyReturn' ['__info__'/1,
 			(_12, 1)
 	    -| ['letrec_goto','no_inline'] )
       -| [{'function',{'return_in_catch',2}}] )
-'return_in_after'/2 =
-    %% Line 164
-    ( fun (_0,_1) ->
-	  ( letrec
-		'$patina_label_0'/1 =
-		    fun (%% Line 173
-			 _X_jump_value@3_0) ->
-			%% Line 173
-			_X_jump_value@3_0
-	    in  let <_13> =
-		    try
-			%% Line 165
-			try
-			    do  %% Line 166
-				apply _1
-				    ()
-				%% Line 167
-				( 20
-				  -| ['result_not_wanted'] )
-			of <_2> ->
-			    _2
-			catch <_5,_4,_3> ->
-			    %% Line 169
-			    case <_5,_4,_3> of
-			      <( 'error'
-				 -| ['compiler_generated'] ),_19,_20> when 'true' ->
-				  ( 30
-				    -| ['result_not_wanted'] )
-			      ( <_25,_26,_27> when 'true' ->
-				    primop 'raise'
-					(_27, _26)
-				-| ['compiler_generated'] )
-			    end
-		    of <_9> ->
-			do  %% Line 171
-			    apply 'mark'/1
-				(( 0
-				   -| ['result_not_wanted'] ))
-			    do  %% Line 172
-				case _0 of
-				  <'true'> when 'true' ->
-				      apply '$patina_label_0'/1
-					  (%% Line 173
-					   ( 10
-					     -| ['result_not_wanted'] ))
-				  <_21> when 'true' ->
-				      'ok'
-				end
-				_9
-		    catch <_12,_11,_10> ->
-			do  %% Line 171
-			    apply 'mark'/1
-				(( 0
-				   -| ['result_not_wanted'] ))
-			    do  %% Line 172
-				case _0 of
-				  <'true'> when 'true' ->
-				      apply '$patina_label_0'/1
-					  (%% Line 173
-					   ( 10
-					     -| ['result_not_wanted'] ))
-				  <_23> when 'true' ->
-				      'ok'
-				end
-				primop 'raise'
-				    (_10, _11)
-		in  %% Line 176
-		    call 'erlang':'+'
-			(_13, 1)
-	    -| ['letrec_goto','no_inline'] )
-      -| [{'function',{'return_in_after',2}}] )
-'return_in_try_and_after'/2 =
-    %% Line 179
-    ( fun (_0,_1) ->
-	  ( letrec
-		'$patina_label_0'/1 =
-		    fun (%% Line 182
-			 _X_jump_value@4_0) ->
-			%% Line 182
-			_X_jump_value@4_0
-	    in  let <_@patina_value> =
-		    try
-			( letrec
-			      '$patina_forward'/1 =
-				  fun (_@patina_jump) ->
-				      _@patina_jump
-			  in  do  %% Line 181
-				  case _0 of
-				    <'true'> when 'true' ->
-					let <_X_jump_value@2_0> =
-					    apply %% Line 182
-						  'mark'/1
-						(%% Line 182
-						 ( 1
-						   -| ['result_not_wanted'] ))
-					in  apply '$patina_forward'/1
-						({'$patina_label_0',%% Line 182
-								    _X_jump_value@2_0})
-				    <_16> when 'true' ->
-					'ok'
-				  end
-				  %% Line 184
-				  2
-			  -| ['letrec_goto','no_inline'] )
-		    of <_8> ->
-			do  %% Line 186
-			    case _1 of
-			      <'true'> when 'true' ->
-				  let <_X_jump_value@3_0> =
-				      apply %% Line 187
-					    'mark'/1
-					  (%% Line 187
-					   ( 3
-					     -| ['result_not_wanted'] ))
-				  in  apply '$patina_label_0'/1
-					  (%% Line 187
-					   _X_jump_value@3_0)
-			      <_17> when 'true' ->
-				  'ok'
-			    end
-			    _8
-		    catch <_11,_10,_9> ->
-			do  %% Line 186
-			    case _1 of
-			      <'true'> when 'true' ->
-				  let <_X_jump_value@3_0> =
-				      apply %% Line 187
-					    'mark'/1
-					  (%% Line 187
-					   ( 3
-					     -| ['result_not_wanted'] ))
-				  in  apply '$patina_label_0'/1
-					  (%% Line 187
-					   _X_jump_value@3_0)
-			      <_19> when 'true' ->
-				  'ok'
-			    end
-			    primop 'raise'
-				(_9, _10)
-		in  case _@patina_value of
-		      <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
-			  apply '$patina_label_0'/1
-			      (_@patina_arg_1)
-		      <_@patina_other> when 'true' ->
-			  _@patina_other
-		    end
-	    -| ['letrec_goto','no_inline'] )
-      -| [{'function',{'return_in_try_and_after',2}}] )
-'return_through_nested_afters'/1 =
-    %% Line 192
-    ( fun (_0) ->
-	  ( letrec
-		'$patina_label_0'/1 =
-		    fun (%% Line 196
-			 _X_jump_value@2_0) ->
-			%% Line 196
-			_X_jump_value@2_0
-	    in  let <_@patina_value> =
-		    try
-			( letrec
-			      '$patina_forward'/1 =
-				  fun (_@patina_jump) ->
-				      _@patina_jump
-			  in  let <_@patina_value> =
-				  try
-				      ( letrec
-					    '$patina_forward'/1 =
-						fun (_@patina_jump) ->
-						    _@patina_jump
-					in  do  %% Line 195
-						case ( _0
-						       -| [{'function',{'return_through_nested_afters',1}}] ) of
-						  <'true'> when 'true' ->
-						      let <_X_jump_value@1_0> =
-							  apply %% Line 196
-								'mark'/1
-							      (%% Line 196
-							       ( 1
-								 -| ['result_not_wanted'] ))
-						      in  apply '$patina_forward'/1
-							      ({'$patina_label_0',%% Line 196
-										  _X_jump_value@1_0})
-						  <_16> when 'true' ->
-						      'ok'
-						end
-						%% Line 198
-						2
-					-| ['letrec_goto','no_inline'] )
-				  of <_4> ->
-				      do  %% Line 200
-					  apply 'mark'/1
-					      (10)
-					  _4
-				  catch <_7,_6,_5> ->
-				      do  %% Line 200
-					  apply 'mark'/1
-					      (10)
-					  primop 'raise'
-					      (_5, _6)
-			      in  case _@patina_value of
-				    <_@patina_jump = {'$patina_label_0',_@patina_arg_1}> when 'true' ->
-					apply '$patina_forward'/1
-					    (_@patina_jump)
-				    <_@patina_other> when 'true' ->
-					_@patina_other
-				  end
-			  -| ['letrec_goto','no_inline'] )
-		    of <_9> ->
-			do  %% Line 203
-			    apply 'mark'/1
-				(20)
-			    _9
-		    catch <_12,_11,_10> ->
-			do  %% Line 203
-			    apply 'mark'/1
-				(20)
-			    primop 'raise'
-				(_10, _11)
-		in  case _@patina_value of
-		      <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
-			  apply '$patina_label_0'/1
-			      (_@patina_arg_1)
-		      <_@patina_other> when 'true' ->
-			  _@patina_other
-		    end
-	    -| ['letrec_goto','no_inline'] )
-      -| [{'function',{'return_through_nested_afters',1}}] )
-'return_from_inner_after'/1 =
-    %% Line 207
-    ( fun (_0) ->
-	  ( letrec
-		'$patina_label_0'/1 =
-		    fun (%% Line 213
-			 _X_jump_value@1_0) ->
-			%% Line 213
-			_X_jump_value@1_0
-	    in  let <_@patina_value> =
-		    try
-			( letrec
-			      '$patina_forward'/1 =
-				  fun (_@patina_jump) ->
-				      _@patina_jump
-			  in  do  %% Line 212
-				  case ( _0
-					 -| [{'function',{'return_from_inner_after',1}}] ) of
-				    <'true'> when 'true' ->
-					apply '$patina_forward'/1
-					    ({'$patina_label_0',1})
-				    <_15> when 'true' ->
-					'ok'
-				  end
-				  do  %% Line 215
-				      apply 'mark'/1
-					  (10)
-				      %% Line 210
-				      2
-			  -| ['letrec_goto','no_inline'] )
-		    of <_8> ->
-			do  %% Line 218
-			    apply 'mark'/1
-				(20)
-			    _8
-		    catch <_11,_10,_9> ->
-			do  %% Line 218
-			    apply 'mark'/1
-				(20)
-			    primop 'raise'
-				(_9, _10)
-		in  case _@patina_value of
-		      <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
-			  apply '$patina_label_0'/1
-			      (_@patina_arg_1)
-		      <_@patina_other> when 'true' ->
-			  _@patina_other
-		    end
-	    -| ['letrec_goto','no_inline'] )
-      -| [{'function',{'return_from_inner_after',1}}] )
-'return_in_try_without_after'/2 =
-    %% Line 222
-    ( fun (_0,_1) ->
-	  ( letrec
-		'$patina_label_0'/1 =
-		    fun (%% Line 225
-			 _X_jump_value@3_0) ->
-			%% Line 225
-			_X_jump_value@3_0
-	    in  let <_7> =
-		    let <_@patina_value> =
-			try
-			    ( letrec
-				  '$patina_forward'/1 =
-				      fun (_@patina_jump) ->
-					  _@patina_jump
-			      in  do  %% Line 224
-				      case _0 of
-					<'true'> when 'true' ->
-					    apply '$patina_forward'/1
-						({'$patina_label_0',10})
-					<_13> when 'true' ->
-					    'ok'
-				      end
-				      do  %% Line 227
-					  apply _1
-					      ()
-					  %% Line 228
-					  ( 20
-					    -| ['result_not_wanted'] )
-			      -| ['letrec_goto','no_inline'] )
-			of <_3> ->
-			    _3
-			catch <_6,_5,_4> ->
-			    %% Line 230
-			    case <_6,_5,_4> of
-			      <( 'error'
-				 -| ['compiler_generated'] ),_14,_15> when 'true' ->
-				  ( 30
-				    -| ['result_not_wanted'] )
-			      ( <_16,_17,_18> when 'true' ->
-				    primop 'raise'
-					(_18, _17)
-				-| ['compiler_generated'] )
-			    end
-		    in  case _@patina_value of
-			  <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
-			      apply '$patina_label_0'/1
-				  (_@patina_arg_1)
-			  <_@patina_other> when 'true' ->
-			      _@patina_other
-			end
-		in  %% Line 232
-		    call 'erlang':'+'
-			(_7, 1)
-	    -| ['letrec_goto','no_inline'] )
-      -| [{'function',{'return_in_try_without_after',2}}] )
 'return_in_large_after'/2 =
     %% Line 235
     ( fun (_0,_1) ->
@@ -1119,7 +822,7 @@ module 'Elixir.Patina.EarlyReturn' ['__info__'/1,
 			of <_29> ->
 			    do  case ( apply 'after$^0'/0
 					   ()
-				       -| [{'label',1146},'compiler_generated'] ) of
+				       -| [{'label',850},'compiler_generated'] ) of
 				  <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
 				      apply '$patina_label_0'/1
 					  (_@patina_arg_1)
@@ -1130,7 +833,7 @@ module 'Elixir.Patina.EarlyReturn' ['__info__'/1,
 			catch <_32,_31,_30> ->
 			    do  case ( apply 'after$^0'/0
 					   ()
-				       -| [{'label',1156},'compiler_generated'] ) of
+				       -| [{'label',860},'compiler_generated'] ) of
 				  <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
 				      apply '$patina_label_0'/1
 					  (_@patina_arg_1)
@@ -1144,6 +847,303 @@ module 'Elixir.Patina.EarlyReturn' ['__info__'/1,
 			(_33, 1)
 	    -| ['letrec_goto','no_inline'] )
       -| [{'function',{'return_in_large_after',2}}] )
+'return_in_try'/2 =
+    %% Line 132
+    ( fun (_0,_1) ->
+	  ( letrec
+		'$patina_label_0'/1 =
+		    fun (%% Line 135
+			 _X_jump_value@3_0) ->
+			%% Line 135
+			_X_jump_value@3_0
+	    in  let <_12> =
+		    let <_@patina_value> =
+			try
+			    ( letrec
+				  '$patina_forward'/1 =
+				      fun (_@patina_jump) ->
+					  _@patina_jump
+			      in  let <_@patina_value> =
+				      try
+					  ( letrec
+						'$patina_forward'/1 =
+						    fun (_@patina_jump) ->
+							_@patina_jump
+					    in  do  %% Line 134
+						    case _0 of
+						      <'true'> when 'true' ->
+							  apply '$patina_forward'/1
+							      ({'$patina_label_0',10})
+						      <_18> when 'true' ->
+							  'ok'
+						    end
+						    do  %% Line 137
+							apply _1
+							    ()
+							%% Line 138
+							( 20
+							  -| ['result_not_wanted'] )
+					    -| ['letrec_goto','no_inline'] )
+				      of <_3> ->
+					  _3
+				      catch <_6,_5,_4> ->
+					  %% Line 140
+					  case <_6,_5,_4> of
+					    <( 'error'
+					       -| ['compiler_generated'] ),_19,_20> when 'true' ->
+						( 30
+						  -| ['result_not_wanted'] )
+					    ( <_23,_24,_25> when 'true' ->
+						  primop 'raise'
+						      (_25, _24)
+					      -| ['compiler_generated'] )
+					  end
+				  in  case _@patina_value of
+					<_@patina_jump = {'$patina_label_0',_@patina_arg_1}> when 'true' ->
+					    apply '$patina_forward'/1
+						(_@patina_jump)
+					<_@patina_other> when 'true' ->
+					    _@patina_other
+				      end
+			      -| ['letrec_goto','no_inline'] )
+			of <_8> ->
+			    do  %% Line 142
+				apply 'mark'/1
+				    (( 0
+				       -| ['result_not_wanted'] ))
+				_8
+			catch <_11,_10,_9> ->
+			    do  %% Line 142
+				apply 'mark'/1
+				    (( 0
+				       -| ['result_not_wanted'] ))
+				primop 'raise'
+				    (_9, _10)
+		    in  case _@patina_value of
+			  <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
+			      apply '$patina_label_0'/1
+				  (_@patina_arg_1)
+			  <_@patina_other> when 'true' ->
+			      _@patina_other
+			end
+		in  %% Line 144
+		    call 'erlang':'+'
+			(_12, 1)
+	    -| ['letrec_goto','no_inline'] )
+      -| [{'function',{'return_in_try',2}}] )
+'return_in_try_and_after'/2 =
+    %% Line 179
+    ( fun (_0,_1) ->
+	  ( letrec
+		'$patina_label_0'/1 =
+		    fun (%% Line 182
+			 _X_jump_value@4_0) ->
+			%% Line 182
+			_X_jump_value@4_0
+	    in  let <_@patina_value> =
+		    try
+			( letrec
+			      '$patina_forward'/1 =
+				  fun (_@patina_jump) ->
+				      _@patina_jump
+			  in  do  %% Line 181
+				  case _0 of
+				    <'true'> when 'true' ->
+					let <_X_jump_value@2_0> =
+					    apply %% Line 182
+						  'mark'/1
+						(%% Line 182
+						 ( 1
+						   -| ['result_not_wanted'] ))
+					in  apply '$patina_forward'/1
+						({'$patina_label_0',%% Line 182
+								    _X_jump_value@2_0})
+				    <_16> when 'true' ->
+					'ok'
+				  end
+				  %% Line 184
+				  2
+			  -| ['letrec_goto','no_inline'] )
+		    of <_8> ->
+			do  %% Line 186
+			    case _1 of
+			      <'true'> when 'true' ->
+				  let <_X_jump_value@3_0> =
+				      apply %% Line 187
+					    'mark'/1
+					  (%% Line 187
+					   ( 3
+					     -| ['result_not_wanted'] ))
+				  in  apply '$patina_label_0'/1
+					  (%% Line 187
+					   _X_jump_value@3_0)
+			      <_17> when 'true' ->
+				  'ok'
+			    end
+			    _8
+		    catch <_11,_10,_9> ->
+			do  %% Line 186
+			    case _1 of
+			      <'true'> when 'true' ->
+				  let <_X_jump_value@3_0> =
+				      apply %% Line 187
+					    'mark'/1
+					  (%% Line 187
+					   ( 3
+					     -| ['result_not_wanted'] ))
+				  in  apply '$patina_label_0'/1
+					  (%% Line 187
+					   _X_jump_value@3_0)
+			      <_19> when 'true' ->
+				  'ok'
+			    end
+			    primop 'raise'
+				(_9, _10)
+		in  case _@patina_value of
+		      <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
+			  apply '$patina_label_0'/1
+			      (_@patina_arg_1)
+		      <_@patina_other> when 'true' ->
+			  _@patina_other
+		    end
+	    -| ['letrec_goto','no_inline'] )
+      -| [{'function',{'return_in_try_and_after',2}}] )
+'return_in_try_without_after'/2 =
+    %% Line 222
+    ( fun (_0,_1) ->
+	  ( letrec
+		'$patina_label_0'/1 =
+		    fun (%% Line 225
+			 _X_jump_value@3_0) ->
+			%% Line 225
+			_X_jump_value@3_0
+	    in  let <_7> =
+		    let <_@patina_value> =
+			try
+			    ( letrec
+				  '$patina_forward'/1 =
+				      fun (_@patina_jump) ->
+					  _@patina_jump
+			      in  do  %% Line 224
+				      case _0 of
+					<'true'> when 'true' ->
+					    apply '$patina_forward'/1
+						({'$patina_label_0',10})
+					<_13> when 'true' ->
+					    'ok'
+				      end
+				      do  %% Line 227
+					  apply _1
+					      ()
+					  %% Line 228
+					  ( 20
+					    -| ['result_not_wanted'] )
+			      -| ['letrec_goto','no_inline'] )
+			of <_3> ->
+			    _3
+			catch <_6,_5,_4> ->
+			    %% Line 230
+			    case <_6,_5,_4> of
+			      <( 'error'
+				 -| ['compiler_generated'] ),_14,_15> when 'true' ->
+				  ( 30
+				    -| ['result_not_wanted'] )
+			      ( <_16,_17,_18> when 'true' ->
+				    primop 'raise'
+					(_18, _17)
+				-| ['compiler_generated'] )
+			    end
+		    in  case _@patina_value of
+			  <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
+			      apply '$patina_label_0'/1
+				  (_@patina_arg_1)
+			  <_@patina_other> when 'true' ->
+			      _@patina_other
+			end
+		in  %% Line 232
+		    call 'erlang':'+'
+			(_7, 1)
+	    -| ['letrec_goto','no_inline'] )
+      -| [{'function',{'return_in_try_without_after',2}}] )
+'return_through_nested_afters'/1 =
+    %% Line 192
+    ( fun (_0) ->
+	  ( letrec
+		'$patina_label_0'/1 =
+		    fun (%% Line 196
+			 _X_jump_value@2_0) ->
+			%% Line 196
+			_X_jump_value@2_0
+	    in  let <_@patina_value> =
+		    try
+			( letrec
+			      '$patina_forward'/1 =
+				  fun (_@patina_jump) ->
+				      _@patina_jump
+			  in  let <_@patina_value> =
+				  try
+				      ( letrec
+					    '$patina_forward'/1 =
+						fun (_@patina_jump) ->
+						    _@patina_jump
+					in  do  %% Line 195
+						case ( _0
+						       -| [{'function',{'return_through_nested_afters',1}}] ) of
+						  <'true'> when 'true' ->
+						      let <_X_jump_value@1_0> =
+							  apply %% Line 196
+								'mark'/1
+							      (%% Line 196
+							       ( 1
+								 -| ['result_not_wanted'] ))
+						      in  apply '$patina_forward'/1
+							      ({'$patina_label_0',%% Line 196
+										  _X_jump_value@1_0})
+						  <_16> when 'true' ->
+						      'ok'
+						end
+						%% Line 198
+						2
+					-| ['letrec_goto','no_inline'] )
+				  of <_4> ->
+				      do  %% Line 200
+					  apply 'mark'/1
+					      (10)
+					  _4
+				  catch <_7,_6,_5> ->
+				      do  %% Line 200
+					  apply 'mark'/1
+					      (10)
+					  primop 'raise'
+					      (_5, _6)
+			      in  case _@patina_value of
+				    <_@patina_jump = {'$patina_label_0',_@patina_arg_1}> when 'true' ->
+					apply '$patina_forward'/1
+					    (_@patina_jump)
+				    <_@patina_other> when 'true' ->
+					_@patina_other
+				  end
+			  -| ['letrec_goto','no_inline'] )
+		    of <_9> ->
+			do  %% Line 203
+			    apply 'mark'/1
+				(20)
+			    _9
+		    catch <_12,_11,_10> ->
+			do  %% Line 203
+			    apply 'mark'/1
+				(20)
+			    primop 'raise'
+				(_10, _11)
+		in  case _@patina_value of
+		      <{'$patina_label_0',_@patina_arg_1}> when 'true' ->
+			  apply '$patina_label_0'/1
+			      (_@patina_arg_1)
+		      <_@patina_other> when 'true' ->
+			  _@patina_other
+		    end
+	    -| ['letrec_goto','no_inline'] )
+      -| [{'function',{'return_through_nested_afters',1}}] )
 'module_info'/0 =
     ( fun () ->
 	  call 'erlang':'get_module_info'

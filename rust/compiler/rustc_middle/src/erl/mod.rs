@@ -17,7 +17,7 @@ use rustc_hir::attrs::{
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CrateNum, DefId, LocalDefId};
 use rustc_hir::definitions::DefPathData;
-use rustc_hir::{Attribute, CRATE_HIR_ID, HirId, PrimTy};
+use rustc_hir::{Attribute, CRATE_HIR_ID, HirId, ItemId, ItemKind, PrimTy};
 use rustc_macros::{StableHash, TyDecodable, TyEncodable};
 use rustc_session::lint::builtin::CLASHING_ERLANG_MODULES;
 use rustc_span::{Span, Symbol, kw};
@@ -46,13 +46,22 @@ pub enum ErlModuleId {
     Prim(PrimTy),
 }
 
-/// An Erlang function produced by an impl.
-#[derive(Copy, Clone, Debug)]
-pub enum ErlImplFn<'tcx> {
-    /// An associated item of the impl.
-    Item(&'tcx ty::AssocItem),
-    /// The impl's witness, `$patina_witness`.
-    Witness,
+/// A source of one or more Erlang functions in an emitted BEAM module.
+#[derive(Copy, Clone, Debug, PartialEq, Eq, StableHash)]
+pub enum ErlFnSource {
+    /// A free or associated function, type, or constant.
+    /// Often maps to one BEAM function, but can also emit helpers.
+    Item(LocalDefId),
+    /// `$patina_witness/N` function is generated when a generic trait
+    /// impl needs it. `LocalDefId` points at that impl.
+    WitnessConstructor(LocalDefId),
+    /// Elixir struct wants `__struct__/0` and `/1` in a dedicated module.
+    /// `LocalDefId` points at the struct requiring construction.
+    ElixirStructFns(LocalDefId),
+    /// We use emitted constructors to work around the fact that constructing
+    /// Native Records does not auto-load the record's module.
+    /// `LocalDefId` points at the variant requiring construction.
+    NativeRecordConstructor(LocalDefId),
 }
 
 /// The semantic target of an Erlang call.
@@ -118,30 +127,11 @@ enum ErlTag {
 }
 
 impl<'tcx> TyCtxt<'tcx> {
-    /// The Erlang functions produced by an impl.
-    pub fn erl_impl_fns(self, impl_def_id: LocalDefId) -> impl Iterator<Item = ErlImplFn<'tcx>> {
-        let trait_def_id = self.impl_opt_trait_id(impl_def_id);
-        let items = self.associated_items(impl_def_id).in_definition_order().filter(move |item| {
-            (trait_def_id.is_some() || item.is_fn())
-                && !item.is_impl_trait_in_trait()
-                && self.intrinsic(item.def_id).is_none()
-        });
-        let witness = trait_def_id
-            .is_some_and(|trait_def_id| self.erl_trait_needs_witness(trait_def_id))
-            .then_some(ErlImplFn::Witness);
-
-        items.map(ErlImplFn::Item).chain(witness)
-    }
-
     /// Determines the generated module in which a Rust definition is emitted.
     pub fn erl_definition_module(self, def_id: impl Into<DefId>) -> Option<ErlModuleId> {
         let mut def_id = def_id.into();
 
         loop {
-            if self.is_erl_nested_item(def_id) {
-                return Some(ErlModuleId::Mod(self.lexical_erl_module(def_id)));
-            }
-
             match self.def_kind(def_id) {
                 DefKind::Mod => return Some(ErlModuleId::Mod(def_id)),
 
@@ -150,10 +140,6 @@ impl<'tcx> TyCtxt<'tcx> {
                 }
 
                 DefKind::ExternMod => return Some(ErlModuleId::Extern(def_id)),
-
-                DefKind::Impl { of_trait: true } => {
-                    return Some(ErlModuleId::Mod(self.lexical_erl_module(def_id)));
-                }
 
                 DefKind::Impl { of_trait: false } => {
                     let self_ty = self.type_of(def_id).instantiate_identity().skip_normalization();
@@ -204,15 +190,6 @@ impl<'tcx> TyCtxt<'tcx> {
             self.def_kind(def_id),
             DefKind::Fn | DefKind::AssocFn | DefKind::AssocConst { .. } | DefKind::AssocTy
         ) && !self.is_impl_trait_in_trait(def_id)
-    }
-
-    /// Whether `def_id` is a `fn` or `trait` item declared inside a body, like another function's.
-    pub fn is_erl_nested_item(self, def_id: DefId) -> bool {
-        matches!(self.def_kind(def_id), DefKind::Fn | DefKind::Trait)
-            && !matches!(
-                self.def_kind(self.parent(def_id)),
-                DefKind::Mod | DefKind::ExternMod | DefKind::ForeignMod
-            )
     }
 
     /// Returns the trait of a trait method or trait impl item.
@@ -429,69 +406,25 @@ impl<'tcx> TyCtxt<'tcx> {
         owner: DefId,
         target: ErlCallTarget<'tcx>,
     ) -> Option<ErlModuleResolution> {
-        let typing_env = TypingEnv::post_analysis(self, owner);
-        match target {
-            ErlCallTarget::Item { def_id, args } => {
-                self.erl_module_for_target_item(def_id, args, typing_env)
+        let def_id = match target {
+            ErlCallTarget::Item { def_id, args } if self.trait_of_assoc(def_id).is_some() => {
+                let typing_env = TypingEnv::post_analysis(self, owner);
+
+                let ty::Instance { def: ty::InstanceKind::Item(item), .. } =
+                    ty::Instance::try_resolve(self, typing_env, def_id, args).ok()??
+                else {
+                    return self.resolve_erl_receiver_module(args.type_at(0), typing_env);
+                };
+
+                item
             }
+            ErlCallTarget::Item { def_id, .. } => def_id,
+            ErlCallTarget::Constructor { nominal_type, .. } => nominal_type,
+            ErlCallTarget::Extern { module, .. } => module,
+            ErlCallTarget::Dynamic => return Some(ErlModuleResolution::Dynamic),
+        };
 
-            ErlCallTarget::Constructor { nominal_type, .. } => {
-                Some(ErlModuleResolution::Static(ErlModuleId::Adt(nominal_type)))
-            }
-
-            ErlCallTarget::Extern { module, .. } => {
-                Some(ErlModuleResolution::Static(ErlModuleId::Extern(module)))
-            }
-
-            ErlCallTarget::Dynamic => Some(ErlModuleResolution::Dynamic),
-        }
-    }
-
-    fn erl_module_for_target_item(
-        self,
-        def_id: DefId,
-        args: GenericArgsRef<'tcx>,
-        typing_env: TypingEnv<'tcx>,
-    ) -> Option<ErlModuleResolution> {
-        match self.def_kind(def_id) {
-            DefKind::Fn => {
-                Some(ErlModuleResolution::Static(ErlModuleId::Mod(self.lexical_erl_module(def_id))))
-            }
-
-            DefKind::AssocFn | DefKind::AssocConst { .. } | DefKind::AssocTy => {
-                let parent = self.parent(def_id);
-
-                match self.def_kind(parent) {
-                    DefKind::Impl { of_trait: true } => {
-                        self.erl_definition_module(parent).map(ErlModuleResolution::Static)
-                    }
-
-                    DefKind::Impl { of_trait: false } => {
-                        let self_ty =
-                            self.type_of(parent).instantiate(self, args).skip_normalization();
-                        self.resolve_erl_receiver_module(self_ty, typing_env)
-                    }
-
-                    DefKind::Trait => {
-                        match ty::Instance::try_resolve(self, typing_env, def_id, args) {
-                            Ok(Some(ty::Instance {
-                                def: ty::InstanceKind::Item(item), ..
-                            })) => {
-                                self.erl_definition_module(item).map(ErlModuleResolution::Static)
-                            }
-                            Ok(Some(_)) => {
-                                self.resolve_erl_receiver_module(args.type_at(0), typing_env)
-                            }
-                            Ok(None) | Err(_) => None,
-                        }
-                    }
-
-                    _ => bug!("associated function has unexpected parent: {parent:?}"),
-                }
-            }
-
-            kind => bug!("non-callable item passed to erl_module_for_target_item: {kind:?}"),
-        }
+        self.erl_definition_module(def_id).map(ErlModuleResolution::Static)
     }
 
     /// Finds the module used to dispatch an associated callable on `receiver`.
@@ -531,15 +464,6 @@ impl<'tcx> TyCtxt<'tcx> {
             ty::Dynamic(..) | ty::FnPtr(..) => Some(Dynamic),
 
             _ => Some(Dynamic),
-        }
-    }
-
-    fn lexical_erl_module(self, mut def_id: DefId) -> DefId {
-        loop {
-            if self.def_kind(def_id) == DefKind::Mod {
-                return def_id;
-            }
-            def_id = self.parent(def_id);
         }
     }
 
@@ -828,7 +752,10 @@ fn erl_fn_name(tcx: TyCtxt<'_>, def_id: LocalDefId) -> Symbol {
     }
 
     if tcx.def_kind(def_id) == DefKind::Fn {
-        let module_depth = tcx.def_path(tcx.lexical_erl_module(def_id)).data.len();
+        let module_depth = match tcx.erl_definition_module(def_id) {
+            Some(ErlModuleId::Mod(id)) => tcx.def_path(id).data.len(),
+            _ => 0,
+        };
         let path = tcx.def_path(def_id);
         let name = path.data[module_depth..]
             .iter()
@@ -1055,42 +982,98 @@ fn erl_module_name(tcx: TyCtxt<'_>, module: ErlModuleId) -> Symbol {
     }
 }
 
-/// Provider for [`TyCtxt::erl_local_modules`].
-fn erl_local_modules(tcx: TyCtxt<'_>, (): ()) -> FxIndexMap<ErlModuleId, &[LocalDefId]> {
-    let mut hosted = FxIndexMap::<ErlModuleId, Vec<LocalDefId>>::default();
+fn erl_item_fns(tcx: TyCtxt<'_>, item_id: ItemId) -> impl Iterator<Item = ErlFnSource> {
+    gen move {
+        let item = tcx.hir_item(item_id);
+        let def_id = item.owner_id.def_id;
+        match item.kind {
+            ItemKind::Struct(..) | ItemKind::Enum(..) => {
+                let adt = tcx.adt_def(def_id);
+                let reprs = tcx.erl_adt_reprs(adt.did());
 
-    for owner in tcx.hir_crate_items(()).owners() {
-        let def_id = owner.to_def_id();
-        let module = match tcx.def_kind(def_id) {
-            DefKind::Mod => ErlModuleId::Mod(def_id),
-            DefKind::Struct | DefKind::Enum => ErlModuleId::Adt(def_id),
-            _ => continue,
-        };
-        hosted.insert(module, Vec::new());
+                for (variant, repr) in adt.variants().iter().zip(reprs) {
+                    let variant_def_id = variant.def_id.expect_local();
+                    match repr.kind {
+                        ErlReprKind::Elixir => yield ErlFnSource::ElixirStructFns(variant_def_id),
+                        ErlReprKind::NativeRecord => {
+                            yield ErlFnSource::NativeRecordConstructor(variant_def_id)
+                        }
+                        ErlReprKind::Atom
+                        | ErlReprKind::Tagged
+                        | ErlReprKind::Transparent { .. }
+                        | ErlReprKind::Int => {}
+                    }
+                }
+            }
+
+            ItemKind::Fn { has_body: true, .. } => yield ErlFnSource::Item(def_id),
+
+            ItemKind::Trait { .. } => {
+                for item in tcx.associated_items(def_id).in_definition_order() {
+                    if item.defaultness(tcx).has_value() && !item.is_impl_trait_in_trait() {
+                        yield ErlFnSource::Item(item.def_id.expect_local());
+                    }
+                }
+            }
+
+            ItemKind::Impl(..) => {
+                let trait_def_id = tcx.impl_opt_trait_id(def_id);
+
+                for item in tcx.associated_items(def_id).in_definition_order() {
+                    if (trait_def_id.is_some() || item.is_fn())
+                        && !item.is_impl_trait_in_trait()
+                        && tcx.intrinsic(item.def_id).is_none()
+                    {
+                        yield ErlFnSource::Item(item.def_id.expect_local())
+                    }
+                }
+
+                if let Some(trait_def_id) = trait_def_id
+                    && tcx.erl_trait_needs_witness(trait_def_id)
+                {
+                    yield ErlFnSource::WitnessConstructor(def_id)
+                }
+            }
+
+            _ => {}
+        }
     }
+}
+
+/// Provider for [`TyCtxt::erl_beam_modules_fns`].
+fn erl_beam_modules_fns<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    (): (),
+) -> FxIndexMap<ErlModuleId, &'tcx [ErlFnSource]> {
+    let mut hosted = FxIndexMap::<ErlModuleId, Vec<ErlFnSource>>::default();
 
     for item_id in tcx.hir_free_items() {
-        let def_id = item_id.owner_id.def_id;
-        if !matches!(tcx.def_kind(def_id), DefKind::Impl { .. })
-            || tcx.erl_impl_fns(def_id).next().is_none()
-        {
+        let mut fns = erl_item_fns(tcx, item_id).peekable();
+        if fns.peek().is_none() {
             continue;
         }
 
+        let def_id = item_id.owner_id.def_id;
         let Some(module) = tcx.erl_definition_module(def_id) else {
             let span = tcx.hir_expect_item(def_id).expect_impl().self_ty.span;
             tcx.dcx()
                 .span_fatal(span, "inherent impl on a type without a module not yet implemented");
         };
-        hosted.entry(module).or_default().push(def_id);
+
+        hosted.entry(module).or_default().extend(fns);
     }
 
-    hosted.into_iter().map(|(module, impls)| (module, &*tcx.arena.alloc_slice(&impls))).collect()
+    hosted.into_iter().map(|(module, fns)| (module, &*tcx.arena.alloc_slice(&fns))).collect()
+}
+
+/// Provider for [`TyCtxt::erl_beam_module_fns`].
+fn erl_beam_module_fns<'tcx>(tcx: TyCtxt<'tcx>, module: ErlModuleId) -> &'tcx [ErlFnSource] {
+    tcx.erl_beam_modules_fns(()).get(&module).copied().unwrap_or(&[])
 }
 
 /// Provider for [`TyCtxt::beam_modules`] of the local crate.
 fn beam_modules(tcx: TyCtxt<'_>, LocalCrate: LocalCrate) -> FxIndexSet<Symbol> {
-    tcx.erl_local_modules(()).keys().map(|&module| tcx.erl_module_name(module)).collect()
+    tcx.erl_beam_modules_fns(()).keys().map(|&module| tcx.erl_module_name(module)).collect()
 }
 
 /// Provider for [`TyCtxt::otp_app_name`] of the local crate.
@@ -1137,13 +1120,17 @@ fn check_erl_module_clashes(tcx: TyCtxt<'_>, (): ()) {
         }
     }
 
-    for (&module, impls) in tcx.erl_local_modules(()) {
+    for (&module, &sources) in tcx.erl_beam_modules_fns(()) {
         let name = tcx.erl_module_name(module);
 
         let def_id = match module {
             ErlModuleId::Mod(def_id) | ErlModuleId::Adt(def_id) => def_id.expect_local(),
-            // Impl-only modules have no item of their own, so report them at their first impl.
-            _ => impls[0],
+            // Primitive modules have no item of their own, so report them at their first impl.
+            ErlModuleId::Prim(_) => match sources {
+                [ErlFnSource::Item(id), ..] => tcx.local_parent(*id),
+                _ => bug!("expected a method in primitive module {module:?}"),
+            },
+            ErlModuleId::Extern(_) => bug!("local Erlang module {module:?} is extern"),
         };
         let span = tcx.def_span(def_id);
 
@@ -1201,7 +1188,8 @@ pub fn provide(providers: &mut Providers) {
         erl_assoc_type_bounds: witness::erl_assoc_type_bounds,
         erl_bounds: witness::erl_bounds,
         erl_module_name,
-        erl_local_modules,
+        erl_beam_modules_fns,
+        erl_beam_module_fns,
         beam_modules,
         otp_app_name,
         otp_version,

@@ -115,6 +115,12 @@ pub(crate) fn etir_body<'tcx>(tcx: TyCtxt<'tcx>, def_id: LocalDefId) -> &'tcx et
             let span = tcx.hir_expect_item(def_id).expect_impl().self_ty.span;
             BodyBuildCx::build_witness_constructor(tcx, owner, span)
         }
+        DefKind::AssocConst { is_type_const: true } => {
+            not_implemented(tcx, tcx.def_span(def_id), "associated type const")
+        }
+        DefKind::AssocTy if tcx.trait_of_assoc(owner).is_some() => {
+            not_implemented(tcx, tcx.def_span(def_id), "associated type default")
+        }
         DefKind::AssocTy => {
             let span = tcx.def_span(def_id);
             let trait_item = tcx

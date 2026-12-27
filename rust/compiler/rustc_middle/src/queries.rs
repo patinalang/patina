@@ -1301,11 +1301,18 @@ rustc_queries! {
         desc { "translating the Erlang module `{module:?}`" }
     }
 
-    /// Every Erlang module emitted by the local crate, mapped to the impls hosted by that module.
-    /// Impls that produce no Erlang functions are left out.
-    query erl_local_modules(_: ()) -> &'tcx FxIndexMap<crate::erl::ErlModuleId, &'tcx [LocalDefId]> {
+    /// Erlang function sources (i.e. the items that caused their emission) of the local package,
+    /// grouped by their BEAM module.
+    query erl_beam_modules_fns(_: ()) -> &'tcx FxIndexMap<crate::erl::ErlModuleId, &'tcx [crate::erl::ErlFnSource]> {
         arena_cache
-        desc { "collecting the Erlang modules of the local package" }
+        desc { "collecting the BEAM functions of the local package" }
+    }
+
+    /// Erlang function sources (i.e. the items that caused their emission) for a given module.
+    /// Depend on this query for better incremental rebuild,
+    /// rather than [`Self::erl_beam_modules_fns`].
+    query erl_beam_module_fns(module: crate::erl::ErlModuleId) -> &'tcx [crate::erl::ErlFnSource] {
+        desc { "collecting the BEAM functions of module `{module:?}`" }
     }
 
     /// The names of every BEAM module emitted by a crate.

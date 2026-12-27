@@ -1,4 +1,4 @@
--file("tests/ui/src/module_attr.pt", 16).
+-file("tests/ui/src/module_attr.pt", 28).
 
 -module(module_attr_helpers).
 

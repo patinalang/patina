@@ -14,5 +14,17 @@ Whitespace
 Ident
 Whitespace
 OpenBrace
+Whitespace
+Ident
+Whitespace
+Ident
+Whitespace
+Ident
+OpenParen
+CloseParen
+Whitespace
+OpenBrace
+CloseBrace
+Whitespace
 CloseBrace
 Whitespace

@@ -1,6 +1,6 @@
--file("tests/ui/src/assignment_type.pt", 62).
+-file("tests/ui/src/fn/nested_fns.pt", 133).
 
--module('Elixir.Patina.AssignmentType.Point').
+-module('Elixir.Patina.NestedFns.Value').
 
 -compile([no_auto_import]).
 
@@ -8,7 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1]).
+-export(['__info__'/1, read/2, 'read<str>'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -22,3 +22,13 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
+
+read(_witnesses_where_read@0_0, _self@1_0) ->
+    'shown::{impl#0}::read::helper'().
+
+'read<str>'(_self@0_0) ->
+    'strings::{impl#0}::read::helper'().
+
+'shown::{impl#0}::read::helper'() -> 11.
+
+'strings::{impl#0}::read::helper'() -> 22.

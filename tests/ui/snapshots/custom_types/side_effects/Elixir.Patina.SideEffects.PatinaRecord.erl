@@ -9,11 +9,11 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         fields/0,
          base/0,
-         update/0,
+         fields/0,
          mixed/0,
-         replace/0]).
+         replace/0,
+         update/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -28,15 +28,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-fields() ->
-    _x@0_0 = 'Elixir.Patina.SideEffects':effect(x, 10),
-    _y@1_0 = 'Elixir.Patina.SideEffects':effect(y, 20),
-    _z@2_0 = 'Elixir.Patina.SideEffects':effect(z, 30),
-    {'Elixir.Patina.SideEffects.PatinaRecord',
-     _x@0_0,
-     _y@1_0,
-     _z@2_0}.
-
 base() ->
     _field_base@0_0 =
         'Elixir.Patina.SideEffects':effect(base,
@@ -46,14 +37,14 @@ base() ->
                                             3}),
     _field_base@0_0.
 
-update() ->
-    _field_base@0_0 =
-        'Elixir.Patina.SideEffects':effect(base,
-                                           {'Elixir.Patina.SideEffects.PatinaRecord',
-                                            1,
-                                            2,
-                                            3}),
-    erlang:setelement(2, _field_base@0_0, 10).
+fields() ->
+    _x@0_0 = 'Elixir.Patina.SideEffects':effect(x, 10),
+    _y@1_0 = 'Elixir.Patina.SideEffects':effect(y, 20),
+    _z@2_0 = 'Elixir.Patina.SideEffects':effect(z, 30),
+    {'Elixir.Patina.SideEffects.PatinaRecord',
+     _x@0_0,
+     _y@1_0,
+     _z@2_0}.
 
 mixed() ->
     _field_base@0_0 =
@@ -85,3 +76,12 @@ replace() ->
                                                           _x@1_0),
                                         _y@2_0),
                       _z@3_0).
+
+update() ->
+    _field_base@0_0 =
+        'Elixir.Patina.SideEffects':effect(base,
+                                           {'Elixir.Patina.SideEffects.PatinaRecord',
+                                            1,
+                                            2,
+                                            3}),
+    erlang:setelement(2, _field_base@0_0, 10).

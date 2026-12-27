@@ -10,13 +10,13 @@
 
 -export(['__info__'/1,
          create/0,
+         duplicate/0,
          empty/0,
-         param_and_return/1,
          infer_empty_by_usage/0,
          infer_from_base/1,
+         param_and_return/1,
          update/1,
-         update_identity/1,
-         duplicate/0]).
+         update_identity/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -33,9 +33,9 @@
 
 create() -> #{<<"a"/utf8>> => 1, <<"b"/utf8>> => 2}.
 
-empty() -> #{}.
+duplicate() -> #{<<"a"/utf8>> => 1, <<"a"/utf8>> => 2}.
 
-param_and_return(_map@0_0) -> _map@0_0.
+empty() -> #{}.
 
 erase_map_type(_map@0_0) -> _map@0_0.
 
@@ -45,9 +45,9 @@ infer_empty_by_usage() ->
 
 infer_from_base(_base@0_0) -> _base@0_0#{}.
 
+param_and_return(_map@0_0) -> _map@0_0.
+
 update(_base@0_0) ->
     _base@0_0#{<<"a"/utf8>> => 10, <<"c"/utf8>> => 3}.
 
 update_identity(_base@0_0) -> _base@0_0#{}.
-
-duplicate() -> #{<<"a"/utf8>> => 1, <<"a"/utf8>> => 2}.

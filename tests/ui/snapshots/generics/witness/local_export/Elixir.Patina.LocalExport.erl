@@ -10,9 +10,9 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         main/0,
+         'local_export::Priv::$patina_witness<local_export::S>'/0,
          'local_export::Priv::p<local_export::S>'/2,
-         'local_export::Priv::$patina_witness<local_export::S>'/0]).
+         main/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,8 +27,10 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-main() ->
-    'Elixir.Patina.LocalExport.S':q('Elixir.Patina.LocalExport.S').
+'local_export::Priv::$patina_witness<local_export::S>'() ->
+    {{fun 'Elixir.Patina.LocalExport':'local_export::Priv::p<local_export::S>'/2},
+     {},
+     {}}.
 
 'local_export::Priv::p<local_export::S>'(_witness_Priv@0_0,
                                          _self@1_0) ->
@@ -45,7 +47,5 @@ main() ->
     io:nl(),
     {}.
 
-'local_export::Priv::$patina_witness<local_export::S>'() ->
-    {{fun 'Elixir.Patina.LocalExport':'local_export::Priv::p<local_export::S>'/2},
-     {},
-     {}}.
+main() ->
+    'Elixir.Patina.LocalExport.S':q('Elixir.Patina.LocalExport.S').

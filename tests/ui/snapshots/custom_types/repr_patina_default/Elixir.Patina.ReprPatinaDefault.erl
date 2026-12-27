@@ -10,26 +10,26 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         atom_structs/0,
-         default_atoms/0,
-         explicit_atoms/0,
          atom_patterns/0,
-         greedy_first/1,
-         greedy_second/1,
-         greedy_text/1,
-         greedy_nil/0,
-         source_order/0,
-         open/1,
-         classify_open/1,
-         later_inferred/1,
-         later_explicit/1,
+         atom_structs/0,
          cascade/0,
          classify_cascade/1,
-         wrapped/1,
-         unit/0,
+         classify_open/1,
+         default_atoms/0,
+         explicit_atoms/0,
+         greedy_first/1,
+         greedy_nil/0,
+         greedy_second/1,
+         greedy_text/1,
+         later_explicit/1,
+         later_inferred/1,
          newtype/1,
+         open/1,
          record/2,
-         record_value/1]).
+         record_value/1,
+         source_order/0,
+         unit/0,
+         wrapped/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -43,21 +43,6 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-atom_structs() ->
-    {'Elixir.Patina.ReprPatinaDefault.AtomUnit',
-     'Elixir.Patina.ReprPatinaDefault.AtomBraced',
-     'Elixir.Patina.ReprPatinaDefault.AtomTuple'}.
-
-default_atoms() ->
-    {'Elixir.Patina.ReprPatinaDefault.DefaultAtom.Unit',
-     'Elixir.Patina.ReprPatinaDefault.DefaultAtom.Braced',
-     'Elixir.Patina.ReprPatinaDefault.DefaultAtom.Tuple'}.
-
-explicit_atoms() ->
-    {'Elixir.Patina.ReprPatinaDefault.ExplicitAtom.Unit',
-     'Elixir.Patina.ReprPatinaDefault.ExplicitAtom.Braced',
-     'Elixir.Patina.ReprPatinaDefault.ExplicitAtom.Tuple'}.
 
 atom_patterns() ->
     'Elixir.Patina.ReprPatinaDefault.AtomUnit' =
@@ -89,53 +74,10 @@ atom_patterns() ->
                    end,
     {_element@0_0, _element@1_0, _element@2_0}.
 
-greedy_first(_value@0_0) -> _value@0_0.
-
-greedy_second(_value@0_0) ->
-    {'Elixir.Patina.ReprPatinaDefault.Greedy.Second',
-     _value@0_0}.
-
-greedy_text(_value@0_0) -> _value@0_0.
-
-greedy_nil() ->
-    'Elixir.Patina.ReprPatinaDefault.Greedy.Nil'.
-
-source_order() ->
-    _element@0_0 = x,
-    _element@1_0 = true,
-    {_element@0_0,
-     {'Elixir.Patina.ReprPatinaDefault.WideFirst.Flag',
-      true},
-     _element@1_0,
-     {'Elixir.Patina.ReprPatinaDefault.NarrowFirst.Name',
-      x}}.
-
-open(_value@0_0) ->
-    _element@1_0 =
-        {'Elixir.Patina.ReprPatinaDefault.Open.Open',
-         _value@0_0},
-    _element@2_0 = <<"text"/utf8>>,
-    {_element@1_0,
-     _element@2_0,
-     'Elixir.Patina.ReprPatinaDefault.Open.Nil',
-     {'Elixir.Patina.ReprPatinaDefault.Open.Pair', 1, 2}}.
-
-classify_open(_value@0_0) ->
-    case _value@0_0 of
-        {'Elixir.Patina.ReprPatinaDefault.Open.Open', _} ->
-            open;
-        _value@1_0 = _ when erlang:is_binary(_value@1_0) ->
-            text;
-        'Elixir.Patina.ReprPatinaDefault.Open.Nil' -> nil;
-        {'Elixir.Patina.ReprPatinaDefault.Open.Pair', _, _} ->
-            pair
-    end.
-
-later_inferred(_value@0_0) ->
-    {'Elixir.Patina.ReprPatinaDefault.LaterExplicit.Inferred',
-     _value@0_0}.
-
-later_explicit(_value@0_0) -> _value@0_0.
+atom_structs() ->
+    {'Elixir.Patina.ReprPatinaDefault.AtomUnit',
+     'Elixir.Patina.ReprPatinaDefault.AtomBraced',
+     'Elixir.Patina.ReprPatinaDefault.AtomTuple'}.
 
 cascade() ->
     _element@0_0 = 1,
@@ -154,6 +96,76 @@ classify_cascade(_value@0_0) ->
         _value@2_0 = _ when erlang:is_binary(_value@2_0) -> text
     end.
 
+classify_open(_value@0_0) ->
+    case _value@0_0 of
+        {'Elixir.Patina.ReprPatinaDefault.Open.Open', _} ->
+            open;
+        _value@1_0 = _ when erlang:is_binary(_value@1_0) ->
+            text;
+        'Elixir.Patina.ReprPatinaDefault.Open.Nil' -> nil;
+        {'Elixir.Patina.ReprPatinaDefault.Open.Pair', _, _} ->
+            pair
+    end.
+
+default_atoms() ->
+    {'Elixir.Patina.ReprPatinaDefault.DefaultAtom.Unit',
+     'Elixir.Patina.ReprPatinaDefault.DefaultAtom.Braced',
+     'Elixir.Patina.ReprPatinaDefault.DefaultAtom.Tuple'}.
+
+explicit_atoms() ->
+    {'Elixir.Patina.ReprPatinaDefault.ExplicitAtom.Unit',
+     'Elixir.Patina.ReprPatinaDefault.ExplicitAtom.Braced',
+     'Elixir.Patina.ReprPatinaDefault.ExplicitAtom.Tuple'}.
+
+greedy_first(_value@0_0) -> _value@0_0.
+
+greedy_nil() ->
+    'Elixir.Patina.ReprPatinaDefault.Greedy.Nil'.
+
+greedy_second(_value@0_0) ->
+    {'Elixir.Patina.ReprPatinaDefault.Greedy.Second',
+     _value@0_0}.
+
+greedy_text(_value@0_0) -> _value@0_0.
+
+later_explicit(_value@0_0) -> _value@0_0.
+
+later_inferred(_value@0_0) ->
+    {'Elixir.Patina.ReprPatinaDefault.LaterExplicit.Inferred',
+     _value@0_0}.
+
+newtype(_value@0_0) -> _value@0_0.
+
+open(_value@0_0) ->
+    _element@1_0 =
+        {'Elixir.Patina.ReprPatinaDefault.Open.Open',
+         _value@0_0},
+    _element@2_0 = <<"text"/utf8>>,
+    {_element@1_0,
+     _element@2_0,
+     'Elixir.Patina.ReprPatinaDefault.Open.Nil',
+     {'Elixir.Patina.ReprPatinaDefault.Open.Pair', 1, 2}}.
+
+record(_value@0_0, _label@1_0) ->
+    {'Elixir.Patina.ReprPatinaDefault.Record',
+     _value@0_0,
+     _label@1_0}.
+
+record_value(_record@0_0) ->
+    erlang:element(2, _record@0_0).
+
+source_order() ->
+    _element@0_0 = x,
+    _element@1_0 = true,
+    {_element@0_0,
+     {'Elixir.Patina.ReprPatinaDefault.WideFirst.Flag',
+      true},
+     _element@1_0,
+     {'Elixir.Patina.ReprPatinaDefault.NarrowFirst.Name',
+      x}}.
+
+unit() -> 'Elixir.Patina.ReprPatinaDefault.Unit'.
+
 wrapped(_value@0_0) ->
     _element@2_0 = case _value@0_0 of
                        _value@1_0
@@ -167,15 +179,3 @@ wrapped(_value@0_0) ->
                        _value@1_0 -> _value@1_0
                    end,
     {_element@2_0, none}.
-
-unit() -> 'Elixir.Patina.ReprPatinaDefault.Unit'.
-
-newtype(_value@0_0) -> _value@0_0.
-
-record(_value@0_0, _label@1_0) ->
-    {'Elixir.Patina.ReprPatinaDefault.Record',
-     _value@0_0,
-     _label@1_0}.
-
-record_value(_record@0_0) ->
-    erlang:element(2, _record@0_0).

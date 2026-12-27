@@ -9,25 +9,25 @@
 -export_record([]).
 
 -export(['__info__'/1,
+         closure_value/1,
+         expression_value/1,
+         if_condition_value/1,
+         inlined_closure_value/1,
          is_negative/1,
          is_negative_implicit/1,
-         closure_value/1,
-         inlined_closure_value/1,
-         passed_closure_value/1,
-         expression_value/1,
-         match_stopped/0,
          match_continued/0,
          match_scrutinee_value/1,
+         match_stopped/0,
          nested_value/1,
-         if_condition_value/1,
-         return_in_try/2,
-         return_in_catch/2,
-         return_in_after/2,
-         return_in_try_and_after/2,
-         return_through_nested_afters/1,
+         passed_closure_value/1,
          return_from_inner_after/1,
+         return_in_after/2,
+         return_in_catch/2,
+         return_in_large_after/2,
+         return_in_try/2,
+         return_in_try_and_after/2,
          return_in_try_without_after/2,
-         return_in_large_after/2]).
+         return_through_nested_afters/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -42,23 +42,80 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-mark(_value@0_0) ->
-    _marks@1_0 = erlang:get(marks),
-    erlang:put(marks, [_value@0_0 | _marks@1_0]),
-    _value@0_0.
+call_with(_f@0_0, _x@1_0) -> _f@0_0(_x@1_0) * 10.
 
-match_value(_choice@0_0) ->
+closure_value(_stop@0_0) ->
+    __closure@2_0 = fun () ->
+                            case [] of
+                                {'$patina_label_0', _jump_value@1_0} ->
+                                    _jump_value@1_0;
+                                _ ->
+                                    case _stop@0_0 of
+                                        true ->
+                                            '$patina_marker':jump('$patina_label_0',
+                                                                  4),
+                                            [];
+                                        _ -> {}
+                                    end,
+                                    5
+                            end
+                    end,
+    10.
+
+expression_value(_stop@0_0) ->
     case [] of
         {'$patina_label_0', _jump_value@2_0} -> _jump_value@2_0;
         _ ->
-            _value@1_0 = case _choice@0_0 of
-                             'Elixir.Patina.EarlyReturn.Choice.Stop' ->
-                                 '$patina_marker':jump('$patina_label_0', 10),
-                                 [];
-                             'Elixir.Patina.EarlyReturn.Choice.Continue' -> 20
-                         end,
-            _value@1_0 + 1
+            mark(1) +
+                begin
+                    case _stop@0_0 of
+                        true ->
+                            _jump_value@1_0 = mark(2),
+                            '$patina_marker':jump('$patina_label_0',
+                                                  _jump_value@1_0),
+                            [];
+                        _ -> {}
+                    end,
+                    mark(3)
+                end
     end.
+
+if_condition_value(_stop@0_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@1_0} -> _jump_value@1_0;
+        _ ->
+            case begin
+                     case _stop@0_0 of
+                         true ->
+                             '$patina_marker':jump('$patina_label_0', 10),
+                             [];
+                         _ -> {}
+                     end,
+                     true
+                 end
+                of
+                true -> 20;
+                _ -> 30
+            end
+    end.
+
+inlined_closure_value(_stop@0_0) ->
+    _closure@2_0 = fun () ->
+                           case [] of
+                               {'$patina_label_0', _jump_value@1_0} ->
+                                   _jump_value@1_0;
+                               _ ->
+                                   case _stop@0_0 of
+                                       true ->
+                                           '$patina_marker':jump('$patina_label_0',
+                                                                 4),
+                                           [];
+                                       _ -> {}
+                                   end,
+                                   5
+                           end
+                   end,
+    _closure@2_0() * 10.
 
 is_negative(_x@0_0) ->
     case [] of
@@ -87,82 +144,10 @@ is_negative_implicit(_x@0_0) ->
             true
     end.
 
-closure_value(_stop@0_0) ->
-    __closure@2_0 = fun () ->
-                            case [] of
-                                {'$patina_label_0', _jump_value@1_0} ->
-                                    _jump_value@1_0;
-                                _ ->
-                                    case _stop@0_0 of
-                                        true ->
-                                            '$patina_marker':jump('$patina_label_0',
-                                                                  4),
-                                            [];
-                                        _ -> {}
-                                    end,
-                                    5
-                            end
-                    end,
-    10.
-
-inlined_closure_value(_stop@0_0) ->
-    _closure@2_0 = fun () ->
-                           case [] of
-                               {'$patina_label_0', _jump_value@1_0} ->
-                                   _jump_value@1_0;
-                               _ ->
-                                   case _stop@0_0 of
-                                       true ->
-                                           '$patina_marker':jump('$patina_label_0',
-                                                                 4),
-                                           [];
-                                       _ -> {}
-                                   end,
-                                   5
-                           end
-                   end,
-    _closure@2_0() * 10.
-
-call_with(_f@0_0, _x@1_0) -> _f@0_0(_x@1_0) * 10.
-
-passed_closure_value(_x@0_0) ->
-    call_with(fun (_y@1_0) ->
-                      case [] of
-                          {'$patina_label_0', _jump_value@2_0} ->
-                              _jump_value@2_0;
-                          _ ->
-                              case _y@1_0 < 0 of
-                                  true ->
-                                      '$patina_marker':jump('$patina_label_0',
-                                                            0),
-                                      [];
-                                  _ -> {}
-                              end,
-                              _y@1_0 + 1
-                      end
-              end,
-              _x@0_0).
-
-expression_value(_stop@0_0) ->
-    case [] of
-        {'$patina_label_0', _jump_value@2_0} -> _jump_value@2_0;
-        _ ->
-            mark(1) +
-                begin
-                    case _stop@0_0 of
-                        true ->
-                            _jump_value@1_0 = mark(2),
-                            '$patina_marker':jump('$patina_label_0',
-                                                  _jump_value@1_0),
-                            [];
-                        _ -> {}
-                    end,
-                    mark(3)
-                end
-    end.
-
-match_stopped() ->
-    match_value('Elixir.Patina.EarlyReturn.Choice.Stop').
+mark(_value@0_0) ->
+    _marks@1_0 = erlang:get(marks),
+    erlang:put(marks, [_value@0_0 | _marks@1_0]),
+    _value@0_0.
 
 match_continued() ->
     match_value('Elixir.Patina.EarlyReturn.Choice.Continue').
@@ -184,6 +169,22 @@ match_scrutinee_value(_stop@0_0) ->
                 'Elixir.Patina.EarlyReturn.Choice.Stop' -> 50;
                 'Elixir.Patina.EarlyReturn.Choice.Continue' -> 60
             end
+    end.
+
+match_stopped() ->
+    match_value('Elixir.Patina.EarlyReturn.Choice.Stop').
+
+match_value(_choice@0_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@2_0} -> _jump_value@2_0;
+        _ ->
+            _value@1_0 = case _choice@0_0 of
+                             'Elixir.Patina.EarlyReturn.Choice.Stop' ->
+                                 '$patina_marker':jump('$patina_label_0', 10),
+                                 [];
+                             'Elixir.Patina.EarlyReturn.Choice.Continue' -> 20
+                         end,
+            _value@1_0 + 1
     end.
 
 nested_value(_x@0_0) ->
@@ -210,64 +211,41 @@ nested_value(_x@0_0) ->
             _result@1_0 + 1
     end.
 
-if_condition_value(_stop@0_0) ->
+passed_closure_value(_x@0_0) ->
+    call_with(fun (_y@1_0) ->
+                      case [] of
+                          {'$patina_label_0', _jump_value@2_0} ->
+                              _jump_value@2_0;
+                          _ ->
+                              case _y@1_0 < 0 of
+                                  true ->
+                                      '$patina_marker':jump('$patina_label_0',
+                                                            0),
+                                      [];
+                                  _ -> {}
+                              end,
+                              _y@1_0 + 1
+                      end
+              end,
+              _x@0_0).
+
+return_from_inner_after(_stop@0_0) ->
     case [] of
         {'$patina_label_0', _jump_value@1_0} -> _jump_value@1_0;
         _ ->
-            case begin
-                     case _stop@0_0 of
-                         true ->
-                             '$patina_marker':jump('$patina_label_0', 10),
-                             [];
-                         _ -> {}
-                     end,
-                     true
-                 end
-                of
-                true -> 20;
-                _ -> 30
+            try try 2 after
+                    case _stop@0_0 of
+                        true ->
+                            '$patina_marker':jump('$patina_label_0', 1),
+                            [];
+                        _ -> {}
+                    end,
+                    mark(10),
+                    {}
+                end
+            after
+                mark(20), {}
             end
-    end.
-
-return_in_try(_stop@0_0, _f@1_0) ->
-    case [] of
-        {'$patina_label_0', _jump_value@3_0} -> _jump_value@3_0;
-        _ ->
-            _value@2_0 = try case _stop@0_0 of
-                                 true ->
-                                     '$patina_marker':jump('$patina_label_0',
-                                                           10),
-                                     [];
-                                 _ -> {}
-                             end,
-                             _f@1_0(),
-                             20
-                         catch
-                             error:_ -> 30
-                         after
-                             mark(0), {}
-                         end,
-            _value@2_0 + 1
-    end.
-
-return_in_catch(_stop@0_0, _f@1_0) ->
-    case [] of
-        {'$patina_label_0', _jump_value@3_0} -> _jump_value@3_0;
-        _ ->
-            _value@2_0 = try _f@1_0(), 20 catch
-                             error:_ ->
-                                 case _stop@0_0 of
-                                     true ->
-                                         '$patina_marker':jump('$patina_label_0',
-                                                               10),
-                                         [];
-                                     _ -> {}
-                                 end,
-                                 30
-                         after
-                             mark(0), {}
-                         end,
-            _value@2_0 + 1
     end.
 
 return_in_after(_stop@0_0, _f@1_0) ->
@@ -289,87 +267,22 @@ return_in_after(_stop@0_0, _f@1_0) ->
             _value@2_0 + 1
     end.
 
-return_in_try_and_after(_stop_try@0_0,
-                        _stop_after@1_0) ->
-    case [] of
-        {'$patina_label_0', _jump_value@4_0} -> _jump_value@4_0;
-        _ ->
-            try case _stop_try@0_0 of
-                    true ->
-                        _jump_value@2_0 = mark(1),
-                        '$patina_marker':jump('$patina_label_0',
-                                              _jump_value@2_0),
-                        [];
-                    _ -> {}
-                end,
-                2
-            after
-                case _stop_after@1_0 of
-                    true ->
-                        _jump_value@3_0 = mark(3),
-                        '$patina_marker':jump('$patina_label_0',
-                                              _jump_value@3_0),
-                        [];
-                    _ -> {}
-                end
-            end
-    end.
-
-return_through_nested_afters(_stop@0_0) ->
-    case [] of
-        {'$patina_label_0', _jump_value@2_0} -> _jump_value@2_0;
-        _ ->
-            try try case _stop@0_0 of
-                        true ->
-                            _jump_value@1_0 = mark(1),
-                            '$patina_marker':jump('$patina_label_0',
-                                                  _jump_value@1_0),
-                            [];
-                        _ -> {}
-                    end,
-                    2
-                after
-                    mark(10), {}
-                end
-            after
-                mark(20), {}
-            end
-    end.
-
-return_from_inner_after(_stop@0_0) ->
-    case [] of
-        {'$patina_label_0', _jump_value@1_0} -> _jump_value@1_0;
-        _ ->
-            try try 2 after
-                    case _stop@0_0 of
-                        true ->
-                            '$patina_marker':jump('$patina_label_0', 1),
-                            [];
-                        _ -> {}
-                    end,
-                    mark(10),
-                    {}
-                end
-            after
-                mark(20), {}
-            end
-    end.
-
-return_in_try_without_after(_stop@0_0, _f@1_0) ->
+return_in_catch(_stop@0_0, _f@1_0) ->
     case [] of
         {'$patina_label_0', _jump_value@3_0} -> _jump_value@3_0;
         _ ->
-            _value@2_0 = try case _stop@0_0 of
-                                 true ->
-                                     '$patina_marker':jump('$patina_label_0',
-                                                           10),
-                                     [];
-                                 _ -> {}
-                             end,
-                             _f@1_0(),
-                             20
-                         catch
-                             error:_ -> 30
+            _value@2_0 = try _f@1_0(), 20 catch
+                             error:_ ->
+                                 case _stop@0_0 of
+                                     true ->
+                                         '$patina_marker':jump('$patina_label_0',
+                                                               10),
+                                         [];
+                                     _ -> {}
+                                 end,
+                                 30
+                         after
+                             mark(0), {}
                          end,
             _value@2_0 + 1
     end.
@@ -416,4 +329,91 @@ return_in_large_after(_stop@0_0, _x@1_0) ->
                               {}
                           end,
             _value@27_0 + 1
+    end.
+
+return_in_try(_stop@0_0, _f@1_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@3_0} -> _jump_value@3_0;
+        _ ->
+            _value@2_0 = try case _stop@0_0 of
+                                 true ->
+                                     '$patina_marker':jump('$patina_label_0',
+                                                           10),
+                                     [];
+                                 _ -> {}
+                             end,
+                             _f@1_0(),
+                             20
+                         catch
+                             error:_ -> 30
+                         after
+                             mark(0), {}
+                         end,
+            _value@2_0 + 1
+    end.
+
+return_in_try_and_after(_stop_try@0_0,
+                        _stop_after@1_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@4_0} -> _jump_value@4_0;
+        _ ->
+            try case _stop_try@0_0 of
+                    true ->
+                        _jump_value@2_0 = mark(1),
+                        '$patina_marker':jump('$patina_label_0',
+                                              _jump_value@2_0),
+                        [];
+                    _ -> {}
+                end,
+                2
+            after
+                case _stop_after@1_0 of
+                    true ->
+                        _jump_value@3_0 = mark(3),
+                        '$patina_marker':jump('$patina_label_0',
+                                              _jump_value@3_0),
+                        [];
+                    _ -> {}
+                end
+            end
+    end.
+
+return_in_try_without_after(_stop@0_0, _f@1_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@3_0} -> _jump_value@3_0;
+        _ ->
+            _value@2_0 = try case _stop@0_0 of
+                                 true ->
+                                     '$patina_marker':jump('$patina_label_0',
+                                                           10),
+                                     [];
+                                 _ -> {}
+                             end,
+                             _f@1_0(),
+                             20
+                         catch
+                             error:_ -> 30
+                         end,
+            _value@2_0 + 1
+    end.
+
+return_through_nested_afters(_stop@0_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@2_0} -> _jump_value@2_0;
+        _ ->
+            try try case _stop@0_0 of
+                        true ->
+                            _jump_value@1_0 = mark(1),
+                            '$patina_marker':jump('$patina_label_0',
+                                                  _jump_value@1_0),
+                            [];
+                        _ -> {}
+                    end,
+                    2
+                after
+                    mark(10), {}
+                end
+            after
+                mark(20), {}
+            end
     end.

@@ -9,10 +9,10 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         'value<int>'/1,
-         'value<str>'/1,
          f/2,
-         'f<int>'/2]).
+         'f<int>'/2,
+         'value<int>'/1,
+         'value<str>'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,10 +27,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'value<int>'(_self@0_0) -> _self@0_0.
-
-'value<str>'(_self@0_0) -> _self@0_0.
-
 f(_witnesses_where_f@0_0, _self@1_0) ->
     _witness_Show@2_0 = erlang:element(1,
                                        _witnesses_where_f@0_0),
@@ -39,3 +35,7 @@ f(_witnesses_where_f@0_0, _self@1_0) ->
     _fn_Show_show@4_0(_witness_Show@2_0, _self@1_0).
 
 'f<int>'(_self@0_0, _x@1_0) -> _self@0_0 + _x@1_0.
+
+'value<int>'(_self@0_0) -> _self@0_0.
+
+'value<str>'(_self@0_0) -> _self@0_0.

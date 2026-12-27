@@ -9,10 +9,10 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         fields/0,
          base/0,
-         update/0,
-         mixed/0]).
+         fields/0,
+         mixed/0,
+         update/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,20 +27,15 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-fields() ->
-    _value@0_0 = 'Elixir.Patina.SideEffects':effect(field,
-                                                    10),
-    _value@0_0.
-
 base() ->
     _field_base@0_0 =
         'Elixir.Patina.SideEffects':effect(base, 1),
     _field_base@0_0.
 
-update() ->
-    _field_base@0_0 =
-        'Elixir.Patina.SideEffects':effect(base, 1),
-    10.
+fields() ->
+    _value@0_0 = 'Elixir.Patina.SideEffects':effect(field,
+                                                    10),
+    _value@0_0.
 
 mixed() ->
     _field_base@0_0 =
@@ -48,3 +43,8 @@ mixed() ->
     _value@1_0 = 'Elixir.Patina.SideEffects':effect(field,
                                                     10),
     _value@1_0.
+
+update() ->
+    _field_base@0_0 =
+        'Elixir.Patina.SideEffects':effect(base, 1),
+    10.

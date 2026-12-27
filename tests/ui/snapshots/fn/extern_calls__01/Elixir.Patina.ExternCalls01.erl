@@ -8,7 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1, public_function/0, main/0]).
+-export(['__info__'/1, main/0, public_function/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -23,13 +23,13 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-priv_function() -> 42.
-
-public_function() -> 42.
-
 main() ->
     public_function(),
     public_function(),
     'Elixir.Patina.ExternCalls01':public_function(),
     priv_function(),
     {}.
+
+priv_function() -> 42.
+
+public_function() -> 42.

@@ -23,12 +23,12 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-call_me_ref(_f@0_0) ->
-    _f@0_0(1),
-    {}.
-
 call_me(_f@0_0) ->
     _f@0_0(2),
+    {}.
+
+call_me_ref(_f@0_0) ->
+    _f@0_0(1),
     {}.
 
 function(_x@0_0) -> _x@0_0 + 1.

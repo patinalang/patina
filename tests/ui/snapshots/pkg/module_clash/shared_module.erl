@@ -1,4 +1,4 @@
--file("tests/ui/src/pkg/module_clash.pt", 2).
+-file("tests/ui/src/pkg/module_clash.pt", 3).
 
 -module(shared_module).
 
@@ -8,7 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1]).
+-export(['__info__'/1, f/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -22,3 +22,5 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
+
+f() -> {}.

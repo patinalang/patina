@@ -11,11 +11,11 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         sum_chars/1,
-         sum_chars_not_inlined/1,
          'core::iter::Iterator::$patina_type::Item<for_str_match_context::Chars>'/1,
+         'core::iter::Iterator::$patina_witness<for_str_match_context::Chars>'/0,
          'core::iter::Iterator::next<for_str_match_context::Chars>'/2,
-         'core::iter::Iterator::$patina_witness<for_str_match_context::Chars>'/0]).
+         sum_chars/1,
+         sum_chars_not_inlined/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -29,6 +29,30 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
+
+'core::iter::Iterator::$patina_type::Item<for_str_match_context::Chars>'(_witness_Iterator@0_0) ->
+    {}.
+
+'core::iter::Iterator::$patina_witness<for_str_match_context::Chars>'() ->
+    {{fun 'Elixir.Patina.ForStrMatchContext':'core::iter::Iterator::$patina_type::Item<for_str_match_context::Chars>'/1,
+      fun 'Elixir.Patina.ForStrMatchContext':'core::iter::Iterator::next<for_str_match_context::Chars>'/2,
+      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::count'/2,
+      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::map'/3,
+      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::intersperse'/3,
+      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::collect'/3},
+     {},
+     {}}.
+
+'core::iter::Iterator::next<for_str_match_context::Chars>'(_witness_Iterator@0_0,
+                                                           _self@1_0) ->
+    case _self@1_0 of
+        <<_c@2_0/utf8, _rest@3_0/binary>> ->
+            _0@5_0 = begin
+                         _element@4_0 = _rest@3_0, {_c@2_0, _element@4_0}
+                     end,
+            _0@5_0;
+        _ -> nil
+    end.
 
 'sum_chars$patina_loop_0'(_iter@4_0, _total@1_0) ->
     case [] of
@@ -143,27 +167,3 @@ sum_chars_not_inlined(_s@0_0) ->
                                               _total@2_0,
                                               _witness_Iterator@1_0),
     _total@2_1.
-
-'core::iter::Iterator::$patina_type::Item<for_str_match_context::Chars>'(_witness_Iterator@0_0) ->
-    {}.
-
-'core::iter::Iterator::next<for_str_match_context::Chars>'(_witness_Iterator@0_0,
-                                                           _self@1_0) ->
-    case _self@1_0 of
-        <<_c@2_0/utf8, _rest@3_0/binary>> ->
-            _0@5_0 = begin
-                         _element@4_0 = _rest@3_0, {_c@2_0, _element@4_0}
-                     end,
-            _0@5_0;
-        _ -> nil
-    end.
-
-'core::iter::Iterator::$patina_witness<for_str_match_context::Chars>'() ->
-    {{fun 'Elixir.Patina.ForStrMatchContext':'core::iter::Iterator::$patina_type::Item<for_str_match_context::Chars>'/1,
-      fun 'Elixir.Patina.ForStrMatchContext':'core::iter::Iterator::next<for_str_match_context::Chars>'/2,
-      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::count'/2,
-      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::map'/3,
-      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::intersperse'/3,
-      fun 'Elixir.Patina.Core.Iter':'core::iter::Iterator::collect'/3},
-     {},
-     {}}.

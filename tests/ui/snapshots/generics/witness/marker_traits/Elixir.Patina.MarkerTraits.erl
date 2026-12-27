@@ -10,12 +10,12 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         marker_bounds_only/1,
-         subtrait_of_marker/2,
          a_both/0,
          a_marked/0,
+         marker_bounds_only/1,
+         'marker_traits::Show::$patina_witness<marker_traits::A>'/0,
          'marker_traits::Show::show<marker_traits::A>'/2,
-         'marker_traits::Show::$patina_witness<marker_traits::A>'/0]).
+         subtrait_of_marker/2]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -29,16 +29,6 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-marker_bounds_only(_t@0_0) -> _t@0_0.
-
-subtrait_of_marker(_witnesses_where_subtrait_of_marker@0_0,
-                   _t@1_0) ->
-    _witness_Show@2_0 = erlang:element(1,
-                                       _witnesses_where_subtrait_of_marker@0_0),
-    _vtable_Show@3_0 = erlang:element(1, _witness_Show@2_0),
-    _fn_Show_show@4_0 = erlang:element(1, _vtable_Show@3_0),
-    _fn_Show_show@4_0(_witness_Show@2_0, _t@1_0).
 
 a_both() ->
     _witness_Show@0_0 =
@@ -54,11 +44,21 @@ a_marked() ->
     'marker_traits::Show::show<marker_traits::A>'(_witness_Show@0_0,
                                                   marker_bounds_only('Elixir.Patina.MarkerTraits.A')).
 
-'marker_traits::Show::show<marker_traits::A>'(_witness_Show@0_0,
-                                              _self@1_0) ->
-    <<"a"/utf8>>.
+marker_bounds_only(_t@0_0) -> _t@0_0.
 
 'marker_traits::Show::$patina_witness<marker_traits::A>'() ->
     {{fun 'Elixir.Patina.MarkerTraits':'marker_traits::Show::show<marker_traits::A>'/2},
      {},
      {}}.
+
+'marker_traits::Show::show<marker_traits::A>'(_witness_Show@0_0,
+                                              _self@1_0) ->
+    <<"a"/utf8>>.
+
+subtrait_of_marker(_witnesses_where_subtrait_of_marker@0_0,
+                   _t@1_0) ->
+    _witness_Show@2_0 = erlang:element(1,
+                                       _witnesses_where_subtrait_of_marker@0_0),
+    _vtable_Show@3_0 = erlang:element(1, _witness_Show@2_0),
+    _fn_Show_show@4_0 = erlang:element(1, _vtable_Show@3_0),
+    _fn_Show_show@4_0(_witness_Show@2_0, _t@1_0).

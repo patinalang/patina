@@ -8,7 +8,10 @@
 
 -export_record([]).
 
--export(['__info__'/1, trait_in_method/1]).
+-export(['__info__'/1,
+         'nested_fns::{impl#1}::trait_in_method::Base::$patina_witness<nested_fns::Wrapper>'/0,
+         'nested_fns::{impl#1}::trait_in_method::Base::base'/2,
+         trait_in_method/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -23,8 +26,17 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
+'nested_fns::{impl#1}::trait_in_method::Base::$patina_witness<nested_fns::Wrapper>'() ->
+    {{fun 'Elixir.Patina.NestedFns.Wrapper':'nested_fns::{impl#1}::trait_in_method::Base::base'/2},
+     {},
+     {}}.
+
+'nested_fns::{impl#1}::trait_in_method::Base::base'(_witness_Base@0_0,
+                                                    _self@1_0) ->
+    1000.
+
 trait_in_method(_self@0_0) ->
     _witness_Base@1_0 =
-        'Elixir.Patina.NestedFns':'nested_fns::{impl#1}::trait_in_method::Base::$patina_witness<nested_fns::Wrapper>'(),
-    'Elixir.Patina.NestedFns':'nested_fns::{impl#1}::trait_in_method::Base::base'(_witness_Base@1_0,
-                                                                                  _self@0_0).
+        'nested_fns::{impl#1}::trait_in_method::Base::$patina_witness<nested_fns::Wrapper>'(),
+    'nested_fns::{impl#1}::trait_in_method::Base::base'(_witness_Base@1_0,
+                                                        _self@0_0).

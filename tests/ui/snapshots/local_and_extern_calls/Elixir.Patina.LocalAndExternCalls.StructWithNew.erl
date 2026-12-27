@@ -28,6 +28,6 @@ new(_value@0_0) ->
     _ = public_new(_value@0_0),
     'Elixir.Patina.LocalAndExternCalls.StructWithNew':public_new(_value@0_0).
 
-public_new(_value@0_0) -> priv_new(_value@0_0).
-
 priv_new(_value@0_0) -> _value@0_0.
+
+public_new(_value@0_0) -> priv_new(_value@0_0).

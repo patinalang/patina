@@ -12,14 +12,14 @@
 
 -export(['__info__'/1,
          main/0,
-         'trait_argument_patterns::Marker::value<trait_argument_patterns::Marked>'/2,
-         'trait_argument_patterns::Marker::$patina_witness<trait_argument_patterns::Marked>'/0,
-         'trait_argument_patterns::Contains<int, _>::contains<trait_argument_patterns::UnboundContainer>'/4,
+         'trait_argument_patterns::Contains<int, _>::$patina_witness<trait_argument_patterns::BoundContainer>'/1,
          'trait_argument_patterns::Contains<int, _>::$patina_witness<trait_argument_patterns::UnboundContainer>'/0,
          'trait_argument_patterns::Contains<int, _>::contains<trait_argument_patterns::BoundContainer>'/4,
-         'trait_argument_patterns::Contains<int, _>::$patina_witness<trait_argument_patterns::BoundContainer>'/1,
+         'trait_argument_patterns::Contains<int, _>::contains<trait_argument_patterns::UnboundContainer>'/4,
+         'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::$patina_witness<trait_argument_patterns::NestedContainer>'/0,
          'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::contains<trait_argument_patterns::NestedContainer>'/4,
-         'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::$patina_witness<trait_argument_patterns::NestedContainer>'/0]).
+         'trait_argument_patterns::Marker::$patina_witness<trait_argument_patterns::Marked>'/0,
+         'trait_argument_patterns::Marker::value<trait_argument_patterns::Marked>'/2]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -82,50 +82,10 @@ main() ->
     io:nl(),
     {}.
 
-'trait_argument_patterns::Marker::value<trait_argument_patterns::Marked>'(_witness_Marker@0_0,
-                                                                          _self@1_0) ->
-    io:put_chars(begin
-                     _element@3_0 = begin
-                                        _element@2_0 = io_lib:format("~ktp",
-                                                                     [_self@1_0]),
-                                        [<<"Marker::value("/utf8>>,
-                                         _element@2_0,
-                                         <<")"/utf8>>]
-                                    end,
-                     [_element@3_0]
-                 end),
-    io:nl(),
-    _self@1_0.
-
-'trait_argument_patterns::Marker::$patina_witness<trait_argument_patterns::Marked>'() ->
-    {{fun 'Elixir.Patina.TraitArgumentPatterns':'trait_argument_patterns::Marker::value<trait_argument_patterns::Marked>'/2},
+'trait_argument_patterns::Contains<int, _>::$patina_witness<trait_argument_patterns::BoundContainer>'(_witnesses_where_Contains@0_0) ->
+    {{fun 'Elixir.Patina.TraitArgumentPatterns':'trait_argument_patterns::Contains<int, _>::contains<trait_argument_patterns::BoundContainer>'/4},
      {},
-     {}}.
-
-'trait_argument_patterns::Contains<int, _>::contains<trait_argument_patterns::UnboundContainer>'(_witness_Contains@0_0,
-                                                                                                 _self@1_0,
-                                                                                                 _a@2_0,
-                                                                                                 _b@3_0) ->
-    io:put_chars(begin
-                     _element@7_0 = begin
-                                        _element@4_0 = io_lib:format("~ktp",
-                                                                     [_self@1_0]),
-                                        _element@5_0 = io_lib:format("~ktp",
-                                                                     [_a@2_0]),
-                                        _element@6_0 = io_lib:format("~ktp",
-                                                                     [_b@3_0]),
-                                        [<<"UnboundContainer::contains("/utf8>>,
-                                         _element@4_0,
-                                         <<", "/utf8>>,
-                                         _element@5_0,
-                                         <<", "/utf8>>,
-                                         _element@6_0,
-                                         <<")"/utf8>>]
-                                    end,
-                     [_element@7_0]
-                 end),
-    io:nl(),
-    true.
+     _witnesses_where_Contains@0_0}.
 
 'trait_argument_patterns::Contains<int, _>::$patina_witness<trait_argument_patterns::UnboundContainer>'() ->
     {{fun 'Elixir.Patina.TraitArgumentPatterns':'trait_argument_patterns::Contains<int, _>::contains<trait_argument_patterns::UnboundContainer>'/4},
@@ -166,10 +126,35 @@ main() ->
     _fn_Marker_value@7_0(_witness_Marker@5_0, _value@3_0) >
         0.
 
-'trait_argument_patterns::Contains<int, _>::$patina_witness<trait_argument_patterns::BoundContainer>'(_witnesses_where_Contains@0_0) ->
-    {{fun 'Elixir.Patina.TraitArgumentPatterns':'trait_argument_patterns::Contains<int, _>::contains<trait_argument_patterns::BoundContainer>'/4},
+'trait_argument_patterns::Contains<int, _>::contains<trait_argument_patterns::UnboundContainer>'(_witness_Contains@0_0,
+                                                                                                 _self@1_0,
+                                                                                                 _a@2_0,
+                                                                                                 _b@3_0) ->
+    io:put_chars(begin
+                     _element@7_0 = begin
+                                        _element@4_0 = io_lib:format("~ktp",
+                                                                     [_self@1_0]),
+                                        _element@5_0 = io_lib:format("~ktp",
+                                                                     [_a@2_0]),
+                                        _element@6_0 = io_lib:format("~ktp",
+                                                                     [_b@3_0]),
+                                        [<<"UnboundContainer::contains("/utf8>>,
+                                         _element@4_0,
+                                         <<", "/utf8>>,
+                                         _element@5_0,
+                                         <<", "/utf8>>,
+                                         _element@6_0,
+                                         <<")"/utf8>>]
+                                    end,
+                     [_element@7_0]
+                 end),
+    io:nl(),
+    true.
+
+'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::$patina_witness<trait_argument_patterns::NestedContainer>'() ->
+    {{fun 'Elixir.Patina.TraitArgumentPatterns':'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::contains<trait_argument_patterns::NestedContainer>'/4},
      {},
-     _witnesses_where_Contains@0_0}.
+     {}}.
 
 'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::contains<trait_argument_patterns::NestedContainer>'(_witness_Contains@0_0,
                                                                                                                                   _self@1_0,
@@ -196,7 +181,22 @@ main() ->
     io:nl(),
     true.
 
-'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::$patina_witness<trait_argument_patterns::NestedContainer>'() ->
-    {{fun 'Elixir.Patina.TraitArgumentPatterns':'trait_argument_patterns::Contains<int, trait_argument_patterns::Wrapped<_>>::contains<trait_argument_patterns::NestedContainer>'/4},
+'trait_argument_patterns::Marker::$patina_witness<trait_argument_patterns::Marked>'() ->
+    {{fun 'Elixir.Patina.TraitArgumentPatterns':'trait_argument_patterns::Marker::value<trait_argument_patterns::Marked>'/2},
      {},
      {}}.
+
+'trait_argument_patterns::Marker::value<trait_argument_patterns::Marked>'(_witness_Marker@0_0,
+                                                                          _self@1_0) ->
+    io:put_chars(begin
+                     _element@3_0 = begin
+                                        _element@2_0 = io_lib:format("~ktp",
+                                                                     [_self@1_0]),
+                                        [<<"Marker::value("/utf8>>,
+                                         _element@2_0,
+                                         <<")"/utf8>>]
+                                    end,
+                     [_element@3_0]
+                 end),
+    io:nl(),
+    _self@1_0.

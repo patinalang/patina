@@ -1,2 +1,4 @@
 #[module = "shared_module"]
-pub mod mine { }
+pub mod mine {
+    pub fn f() {}
+}

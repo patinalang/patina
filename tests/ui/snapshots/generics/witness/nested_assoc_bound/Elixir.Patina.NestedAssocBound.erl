@@ -11,15 +11,15 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         root_label/0,
-         'nested_assoc_bound::Label::label<nested_assoc_bound::Tag>'/2,
-         'nested_assoc_bound::Label::$patina_witness<nested_assoc_bound::Tag>'/0,
          'nested_assoc_bound::HasItem::$patina_type::Item<nested_assoc_bound::Leaf>'/1,
-         'nested_assoc_bound::HasItem::item<nested_assoc_bound::Leaf>'/2,
          'nested_assoc_bound::HasItem::$patina_witness<nested_assoc_bound::Leaf>'/0,
+         'nested_assoc_bound::HasItem::item<nested_assoc_bound::Leaf>'/2,
+         'nested_assoc_bound::Label::$patina_witness<nested_assoc_bound::Tag>'/0,
+         'nested_assoc_bound::Label::label<nested_assoc_bound::Tag>'/2,
          'nested_assoc_bound::Outer::$patina_type::Inner<nested_assoc_bound::Root>'/1,
+         'nested_assoc_bound::Outer::$patina_witness<nested_assoc_bound::Root>'/0,
          'nested_assoc_bound::Outer::inner<nested_assoc_bound::Root>'/2,
-         'nested_assoc_bound::Outer::$patina_witness<nested_assoc_bound::Root>'/0]).
+         root_label/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -33,6 +33,50 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
+
+'nested_assoc_bound::HasItem::$patina_type::Item<nested_assoc_bound::Leaf>'(_witness_HasItem@0_0) ->
+    {}.
+
+'nested_assoc_bound::HasItem::$patina_witness<nested_assoc_bound::Leaf>'() ->
+    {{fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::HasItem::$patina_type::Item<nested_assoc_bound::Leaf>'/1,
+      fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::HasItem::item<nested_assoc_bound::Leaf>'/2},
+     {},
+     {}}.
+
+'nested_assoc_bound::HasItem::item<nested_assoc_bound::Leaf>'(_witness_HasItem@0_0,
+                                                              _self@1_0) ->
+    'Elixir.Patina.NestedAssocBound.Tag'.
+
+'nested_assoc_bound::Label::$patina_witness<nested_assoc_bound::Tag>'() ->
+    {{fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::Label::label<nested_assoc_bound::Tag>'/2},
+     {},
+     {}}.
+
+'nested_assoc_bound::Label::label<nested_assoc_bound::Tag>'(_witness_Label@0_0,
+                                                            _self@1_0) ->
+    <<"tag"/utf8>>.
+
+'nested_assoc_bound::Outer::$patina_type::Inner<nested_assoc_bound::Root>'(_witness_Outer@0_0) ->
+    _witness_HasItem@1_0 =
+        {{fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::HasItem::$patina_type::Item<nested_assoc_bound::Leaf>'/1,
+          fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::HasItem::item<nested_assoc_bound::Leaf>'/2},
+         {},
+         {}},
+    _witness_Label@2_0 =
+        {{fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::Label::label<nested_assoc_bound::Tag>'/2},
+         {},
+         {}},
+    {_witness_HasItem@1_0, _witness_Label@2_0}.
+
+'nested_assoc_bound::Outer::$patina_witness<nested_assoc_bound::Root>'() ->
+    {{fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::Outer::$patina_type::Inner<nested_assoc_bound::Root>'/1,
+      fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::Outer::inner<nested_assoc_bound::Root>'/2},
+     {},
+     {}}.
+
+'nested_assoc_bound::Outer::inner<nested_assoc_bound::Root>'(_witness_Outer@0_0,
+                                                             _self@1_0) ->
+    'Elixir.Patina.NestedAssocBound.Leaf'.
 
 nested_label(_witnesses_where_nested_label@0_0,
              _t@1_0) ->
@@ -70,47 +114,3 @@ root_label() ->
         {_witness_Outer@0_0},
     nested_label(_witnesses_where_nested_label@1_0,
                  'Elixir.Patina.NestedAssocBound.Root').
-
-'nested_assoc_bound::Label::label<nested_assoc_bound::Tag>'(_witness_Label@0_0,
-                                                            _self@1_0) ->
-    <<"tag"/utf8>>.
-
-'nested_assoc_bound::Label::$patina_witness<nested_assoc_bound::Tag>'() ->
-    {{fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::Label::label<nested_assoc_bound::Tag>'/2},
-     {},
-     {}}.
-
-'nested_assoc_bound::HasItem::$patina_type::Item<nested_assoc_bound::Leaf>'(_witness_HasItem@0_0) ->
-    {}.
-
-'nested_assoc_bound::HasItem::item<nested_assoc_bound::Leaf>'(_witness_HasItem@0_0,
-                                                              _self@1_0) ->
-    'Elixir.Patina.NestedAssocBound.Tag'.
-
-'nested_assoc_bound::HasItem::$patina_witness<nested_assoc_bound::Leaf>'() ->
-    {{fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::HasItem::$patina_type::Item<nested_assoc_bound::Leaf>'/1,
-      fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::HasItem::item<nested_assoc_bound::Leaf>'/2},
-     {},
-     {}}.
-
-'nested_assoc_bound::Outer::$patina_type::Inner<nested_assoc_bound::Root>'(_witness_Outer@0_0) ->
-    _witness_HasItem@1_0 =
-        {{fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::HasItem::$patina_type::Item<nested_assoc_bound::Leaf>'/1,
-          fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::HasItem::item<nested_assoc_bound::Leaf>'/2},
-         {},
-         {}},
-    _witness_Label@2_0 =
-        {{fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::Label::label<nested_assoc_bound::Tag>'/2},
-         {},
-         {}},
-    {_witness_HasItem@1_0, _witness_Label@2_0}.
-
-'nested_assoc_bound::Outer::inner<nested_assoc_bound::Root>'(_witness_Outer@0_0,
-                                                             _self@1_0) ->
-    'Elixir.Patina.NestedAssocBound.Leaf'.
-
-'nested_assoc_bound::Outer::$patina_witness<nested_assoc_bound::Root>'() ->
-    {{fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::Outer::$patina_type::Inner<nested_assoc_bound::Root>'/1,
-      fun 'Elixir.Patina.NestedAssocBound':'nested_assoc_bound::Outer::inner<nested_assoc_bound::Root>'/2},
-     {},
-     {}}.

@@ -126,8 +126,6 @@ CloseBrace
 Whitespace
 CloseBrace
 Whitespace
-LineComment { doc_style: None }
-Whitespace
 Ident
 Whitespace
 Ident

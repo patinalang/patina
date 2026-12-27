@@ -9,9 +9,9 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         prepend/1,
+         let_else_tail/1,
          match_tail/1,
-         let_else_tail/1]).
+         prepend/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -25,15 +25,6 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-prepend(_xs@0_0) -> [-1, 0 | _xs@0_0].
-
-match_tail(_xs@0_0) ->
-    _more_xs@1_0 = [-1, 0 | _xs@0_0],
-    case _more_xs@1_0 of
-        [-1, 0 | _tail@2_0 = _] -> _tail@2_0;
-        _ -> []
-    end.
 
 let_else_tail(_xs@0_0) ->
     case [] of
@@ -54,3 +45,12 @@ let_else_tail(_xs@0_0) ->
             end,
             _tail@2_1
     end.
+
+match_tail(_xs@0_0) ->
+    _more_xs@1_0 = [-1, 0 | _xs@0_0],
+    case _more_xs@1_0 of
+        [-1, 0 | _tail@2_0 = _] -> _tail@2_0;
+        _ -> []
+    end.
+
+prepend(_xs@0_0) -> [-1, 0 | _xs@0_0].

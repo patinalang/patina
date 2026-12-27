@@ -6,10 +6,16 @@ extern pkg core;
 use core::prelude::*;
 
 #[module = "duplicated_module"]
-mod first { }
+mod first {
+    pub fn f() {}
+}
 
 #[module = "duplicated_module"]
 struct Second;
 
-#[module = "other_module"]
+impl Second {
+    pub fn g() {}
+}
+
+#[module = "duplicated_module"]
 mod third { }

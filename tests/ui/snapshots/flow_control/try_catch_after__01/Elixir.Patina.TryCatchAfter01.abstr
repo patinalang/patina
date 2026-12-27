@@ -55,7 +55,6 @@
     [{var,{4,1},'Key'}],
     [],
     [{call,{4,1},{atom,{4,1},module_info},[{var,{4,1},'Key'}]}]}]},
- {function,{4,1},open_resource,0,[{clause,{4,1},[],[],[{atom,{5,5},ok}]}]},
  {function,
   {8,1},
   main,0,
@@ -348,4 +347,5 @@
            {nil,{32,9}}},
           {nil,{32,9}}}]},
        {call,{32,9},{remote,{32,9},{atom,{32,9},io},{atom,{32,9},nl}},[]},
-       {tuple,{32,9},[]}]}]}]}]
+       {tuple,{32,9},[]}]}]}]},
+ {function,{4,1},open_resource,0,[{clause,{4,1},[],[],[{atom,{5,5},ok}]}]}]

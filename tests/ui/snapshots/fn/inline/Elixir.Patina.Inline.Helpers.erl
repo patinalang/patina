@@ -8,7 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1, secret/1, reveal/1]).
+-export(['__info__'/1, reveal/1, secret/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -23,6 +23,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-secret(_x@0_0) -> _x@0_0 * 10.
-
 reveal(_x@0_0) -> secret(_x@0_0).
+
+secret(_x@0_0) -> _x@0_0 * 10.

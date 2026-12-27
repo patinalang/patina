@@ -23,18 +23,16 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-lazy_add(_fx@0_0, _fy@1_0) ->
-    fun () -> _fx@0_0() + _fy@1_0() end.
-
 add(_x@0_0, _y@1_0) -> _x@0_0 + _y@1_0.
-
-mul(_x@0_0, _y@1_0) -> _x@0_0 * _y@1_0.
 
 choose_op(_op@0_0) ->
     case _op@0_0 of
         'Elixir.Patina.Parameters02.MathOp.Add' -> fun add/2;
         'Elixir.Patina.Parameters02.MathOp.Mul' -> fun mul/2
     end.
+
+lazy_add(_fx@0_0, _fy@1_0) ->
+    fun () -> _fx@0_0() + _fy@1_0() end.
 
 main() ->
     _fx@0_0 = fun () ->
@@ -69,3 +67,5 @@ main() ->
                  end),
     io:nl(),
     {}.
+
+mul(_x@0_0, _y@1_0) -> _x@0_0 * _y@1_0.

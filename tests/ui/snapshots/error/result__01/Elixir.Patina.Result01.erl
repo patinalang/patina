@@ -23,6 +23,29 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
+main() ->
+    _twenty@0_0 = multiply(<<"10"/utf8>>, <<"2"/utf8>>),
+    io:put_chars(begin
+                     _element@2_0 = begin
+                                        _element@1_0 = io_lib:format("~ktp",
+                                                                     [_twenty@0_0]),
+                                        [<<"double is "/utf8>>, _element@1_0]
+                                    end,
+                     [_element@2_0]
+                 end),
+    io:nl(),
+    _tt@3_0 = multiply(<<"t"/utf8>>, <<"2"/utf8>>),
+    io:put_chars(begin
+                     _element@5_0 = begin
+                                        _element@4_0 = io_lib:format("~ktp",
+                                                                     [_tt@3_0]),
+                                        [<<"double is "/utf8>>, _element@4_0]
+                                    end,
+                     [_element@5_0]
+                 end),
+    io:nl(),
+    {}.
+
 multiply(_first_number_str@0_0,
          _second_number_str@1_0) ->
     _first_number@8_0 = begin
@@ -77,26 +100,3 @@ multiply(_first_number_str@0_0,
                               end
                           end,
     _first_number@8_0 * _second_number@15_0.
-
-main() ->
-    _twenty@0_0 = multiply(<<"10"/utf8>>, <<"2"/utf8>>),
-    io:put_chars(begin
-                     _element@2_0 = begin
-                                        _element@1_0 = io_lib:format("~ktp",
-                                                                     [_twenty@0_0]),
-                                        [<<"double is "/utf8>>, _element@1_0]
-                                    end,
-                     [_element@2_0]
-                 end),
-    io:nl(),
-    _tt@3_0 = multiply(<<"t"/utf8>>, <<"2"/utf8>>),
-    io:put_chars(begin
-                     _element@5_0 = begin
-                                        _element@4_0 = io_lib:format("~ktp",
-                                                                     [_tt@3_0]),
-                                        [<<"double is "/utf8>>, _element@4_0]
-                                    end,
-                     [_element@5_0]
-                 end),
-    io:nl(),
-    {}.

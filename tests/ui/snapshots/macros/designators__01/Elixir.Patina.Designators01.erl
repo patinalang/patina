@@ -23,11 +23,11 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-foo() ->
+bar() ->
     io:put_chars(begin
                      _element@1_0 = begin
                                         _element@0_0 = io_lib:format("~ktp",
-                                                                     [<<"foo"/utf8>>]),
+                                                                     [<<"bar"/utf8>>]),
                                         [<<"You called "/utf8>>,
                                          _element@0_0,
                                          <<"()"/utf8>>]
@@ -37,11 +37,11 @@ foo() ->
     io:nl(),
     {}.
 
-bar() ->
+foo() ->
     io:put_chars(begin
                      _element@1_0 = begin
                                         _element@0_0 = io_lib:format("~ktp",
-                                                                     [<<"bar"/utf8>>]),
+                                                                     [<<"foo"/utf8>>]),
                                         [<<"You called "/utf8>>,
                                          _element@0_0,
                                          <<"()"/utf8>>]

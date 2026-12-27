@@ -24,8 +24,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-some_number() -> 42.
-
 main() ->
     case some_number() of
         _value@1_0 = _n@0_0 = 42
@@ -59,3 +57,5 @@ main() ->
             {};
         _ -> {}
     end.
+
+some_number() -> 42.

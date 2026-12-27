@@ -11,10 +11,10 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         pair/1,
-         exhaustive/1,
          bytes/1,
-         head_equals_tail/1]).
+         exhaustive/1,
+         head_equals_tail/1,
+         pair/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -28,26 +28,6 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-pair(_pair@0_0) ->
-    case _pair@0_0 of
-        {_x@1_0, _x@1_0} -> _x@1_0;
-        _ -> -1
-    end.
-
-exhaustive(_pair@0_0) ->
-    case [] of
-        {'$patina_label_0', _x@2_0} -> _x@2_0;
-        _ ->
-            case _pair@0_0 of
-                {_x@1_0, _x@1_0} ->
-                    '$patina_marker':jump('$patina_label_0', _x@1_0),
-                    [];
-                {_, _x@1_0} ->
-                    '$patina_marker':jump('$patina_label_0', _x@1_0),
-                    []
-            end
-    end.
 
 bytes(_b@0_0) ->
     case [] of
@@ -68,9 +48,29 @@ bytes(_b@0_0) ->
             _x@1_1
     end.
 
+exhaustive(_pair@0_0) ->
+    case [] of
+        {'$patina_label_0', _x@2_0} -> _x@2_0;
+        _ ->
+            case _pair@0_0 of
+                {_x@1_0, _x@1_0} ->
+                    '$patina_marker':jump('$patina_label_0', _x@1_0),
+                    [];
+                {_, _x@1_0} ->
+                    '$patina_marker':jump('$patina_label_0', _x@1_0),
+                    []
+            end
+    end.
+
 head_equals_tail(_value@0_0) ->
     case _value@0_0 of
         [_xs@1_0 | _xs@1_0 = _] when erlang:is_list(_xs@1_0) ->
             true;
         _ -> false
+    end.
+
+pair(_pair@0_0) ->
+    case _pair@0_0 of
+        {_x@1_0, _x@1_0} -> _x@1_0;
+        _ -> -1
     end.

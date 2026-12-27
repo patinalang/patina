@@ -5,10 +5,16 @@ extern pkg core;
 use core::prelude::*;
 
 #[attr = ErlModule("duplicated_module")]
-mod first { }
+mod first {
+    fn f() ({ } as ())
+}
 
 #[attr = ErlModule("duplicated_module")]
 struct Second;
 
-#[attr = ErlModule("other_module")]
+impl Second {
+    fn g() ({ } as ())
+}
+
+#[attr = ErlModule("duplicated_module")]
 mod third { }

@@ -3,7 +3,7 @@
  {attribute,{5,1},compile,[no_auto_import]},
  {attribute,{5,1},import,{erlang,[{is_record,3}]}},
  {attribute,{5,1},export_record,[]},
- {attribute,{5,1},export,[{'__info__',1}]},
+ {attribute,{5,1},export,[{'__info__',1},{name,1}]},
  {function,
      {5,1},
      '__info__',1,
@@ -73,4 +73,12 @@
           {5,1},
           [{var,{5,1},'Key'}],
           [],
-          [{call,{5,1},{atom,{5,1},module_info},[{var,{5,1},'Key'}]}]}]}]
+          [{call,{5,1},{atom,{5,1},module_info},[{var,{5,1},'Key'}]}]}]},
+ {function,
+     {10,5},
+     name,1,
+     [{clause,
+          {10,5},
+          [{var,{10,17},'_self@0_0'}],
+          [],
+          [{var,{11,9},'_self@0_0'}]}]}]

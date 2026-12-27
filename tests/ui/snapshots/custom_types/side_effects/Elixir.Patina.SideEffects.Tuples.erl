@@ -8,7 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1, fields/0, base/0, mixed/0]).
+-export(['__info__'/1, base/0, fields/0, mixed/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -23,6 +23,10 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
+base() ->
+    erlang:element(2,
+                   'Elixir.Patina.SideEffects':effect(base, {1, 2, 3})).
+
 fields() ->
     _element@0_0 = 'Elixir.Patina.SideEffects':effect(x,
                                                       10),
@@ -31,10 +35,6 @@ fields() ->
     _element@2_0 = 'Elixir.Patina.SideEffects':effect(z,
                                                       30),
     {_element@0_0, _element@1_0, _element@2_0}.
-
-base() ->
-    erlang:element(2,
-                   'Elixir.Patina.SideEffects':effect(base, {1, 2, 3})).
 
 mixed() ->
     _element@0_0 = 'Elixir.Patina.SideEffects':effect(x,

@@ -25,18 +25,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-initialized_in_branches(_condition@0_0) ->
-    _value@1_0 = {},
-    case _condition@0_0 of
-        true ->
-            _value@1_1 = 1,
-            {};
-        _ ->
-            _value@1_1 = 2,
-            {}
-    end,
-    _value@1_1.
-
 initialized_after_diverging_branch(_condition@0_0) ->
     case [] of
         {'$patina_label_0', _jump_value@3_0} -> _jump_value@3_0;
@@ -55,6 +43,18 @@ initialized_after_diverging_branch(_condition@0_0) ->
             _value@1_2 = 2,
             _value@1_2
     end.
+
+initialized_in_branches(_condition@0_0) ->
+    _value@1_0 = {},
+    case _condition@0_0 of
+        true ->
+            _value@1_1 = 1,
+            {};
+        _ ->
+            _value@1_1 = 2,
+            {}
+    end,
+    _value@1_1.
 
 'initialized_on_every_loop_exit$patina_loop_0'(_value@1_0,
                                                _condition@0_0) ->

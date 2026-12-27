@@ -9,24 +9,24 @@
 -export_record([]).
 
 -export(['__info__'/1,
+         'core::PartialEq::$patina_witness<native_eq::EqByParity>'/0,
+         'core::PartialEq::$patina_witness<native_eq::HandWrittenNativeEq>'/0,
+         'core::PartialEq::eq<native_eq::EqByParity>'/3,
+         'core::PartialEq::eq<native_eq::HandWrittenNativeEq>'/3,
          eq_by_parity_eq/2,
-         eq_by_parity_terms_eq/2,
-         int_lists_eq/2,
-         tuples_eq/2,
-         maps_eq/2,
-         int_options_eq/2,
-         hand_written_native_eq_lists_eq/2,
          eq_by_parity_lists_eq/2,
-         eq_by_parity_tuples_eq/2,
+         eq_by_parity_lists_eq_in_generic_fn/2,
+         eq_by_parity_lists_eq_through_witness/2,
          eq_by_parity_maps_eq/2,
          eq_by_parity_options_eq/2,
+         eq_by_parity_terms_eq/2,
+         eq_by_parity_tuples_eq/2,
+         hand_written_native_eq_lists_eq/2,
+         int_lists_eq/2,
          int_lists_eq_through_witness/2,
-         eq_by_parity_lists_eq_through_witness/2,
-         eq_by_parity_lists_eq_in_generic_fn/2,
-         'core::PartialEq::eq<native_eq::EqByParity>'/3,
-         'core::PartialEq::$patina_witness<native_eq::EqByParity>'/0,
-         'core::PartialEq::eq<native_eq::HandWrittenNativeEq>'/3,
-         'core::PartialEq::$patina_witness<native_eq::HandWrittenNativeEq>'/0]).
+         int_options_eq/2,
+         maps_eq/2,
+         tuples_eq/2]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -41,52 +41,34 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
+'core::PartialEq::$patina_witness<native_eq::EqByParity>'() ->
+    {{fun 'Elixir.Patina.NativeEq':'core::PartialEq::eq<native_eq::EqByParity>'/3,
+      fun 'Elixir.Patina.Core':'core::PartialEq::ne'/3},
+     {},
+     {}}.
+
+'core::PartialEq::$patina_witness<native_eq::HandWrittenNativeEq>'() ->
+    {{fun 'Elixir.Patina.NativeEq':'core::PartialEq::eq<native_eq::HandWrittenNativeEq>'/3,
+      fun 'Elixir.Patina.Core':'core::PartialEq::ne'/3},
+     {},
+     {}}.
+
+'core::PartialEq::eq<native_eq::EqByParity>'(_witness_PartialEq@0_0,
+                                             _self@1_0, _other@2_0) ->
+    _a@3_0 = _self@1_0,
+    _b@4_0 = _other@2_0,
+    _a@3_0 rem 2 =:= _b@4_0 rem 2.
+
+'core::PartialEq::eq<native_eq::HandWrittenNativeEq>'(_witness_PartialEq@0_0,
+                                                      _self@1_0, _other@2_0) ->
+    _self@1_0 =:= _other@2_0.
+
 eq_by_parity_eq(_a@0_0, _b@1_0) ->
     _witness_PartialEq@2_0 =
         'core::PartialEq::$patina_witness<native_eq::EqByParity>'(),
     'core::PartialEq::eq<native_eq::EqByParity>'(_witness_PartialEq@2_0,
                                                  _a@0_0,
                                                  _b@1_0).
-
-eq_by_parity_terms_eq(_a@0_0, _b@1_0) ->
-    _a@0_0 =:= _b@1_0.
-
-int_lists_eq(_a@0_0, _b@1_0) ->
-    _self@2_0 = _a@0_0,
-    _other@3_0 = _b@1_0,
-    _self@2_0 =:= _other@3_0.
-
-tuples_eq(_a@0_0, _b@1_0) ->
-    _self@2_0 = _a@0_0,
-    _other@3_0 = _b@1_0,
-    _self@2_0 =:= _other@3_0.
-
-maps_eq(_a@0_0, _b@1_0) ->
-    _self@2_0 = _a@0_0,
-    _other@3_0 = _b@1_0,
-    _self@2_0 =:= _other@3_0.
-
-int_options_eq(_a@0_0, _b@1_0) ->
-    _self@2_0 = _a@0_0,
-    _other@3_0 = _b@1_0,
-    _self@2_0 =:= _other@3_0.
-
-hand_written_native_eq_lists_eq(_a@0_0, _b@1_0) ->
-    _self@3_0 = begin
-                    _element@2_0 =
-                        {'Elixir.Patina.NativeEq.HandWrittenNativeEq',
-                         _a@0_0,
-                         0},
-                    [_element@2_0]
-                end,
-    _other@5_0 = begin
-                     _element@4_0 =
-                         {'Elixir.Patina.NativeEq.HandWrittenNativeEq',
-                          _b@1_0,
-                          0},
-                     [_element@4_0]
-                 end,
-    _self@3_0 =:= _other@5_0.
 
 eq_by_parity_lists_eq(_a@0_0, _b@1_0) ->
     _witness_PartialEq@2_0 =
@@ -107,26 +89,27 @@ eq_by_parity_lists_eq(_a@0_0, _b@1_0) ->
                                                                       [_element@6_0]
                                                                   end).
 
-eq_by_parity_tuples_eq(_a@0_0, _b@1_0) ->
+eq_by_parity_lists_eq_in_generic_fn(_a@0_0, _b@1_0) ->
     _witness_PartialEq@2_0 =
-        'Elixir.Patina.Core':'core::PartialEq::$patina_witness<int>'(),
-    _witness_PartialEq@3_0 =
         'core::PartialEq::$patina_witness<native_eq::EqByParity>'(),
-    _witnesses_where_PartialEq@4_0 =
-        {_witness_PartialEq@2_0, _witness_PartialEq@3_0},
-    _witness_PartialEq@5_0 =
-        'Elixir.Patina.Core':'core::PartialEq::$patina_witness<(_, _)>'(_witnesses_where_PartialEq@4_0),
-    'Elixir.Patina.Core':'core::PartialEq::eq<(_, _)>'(_witness_PartialEq@5_0,
-                                                       begin
-                                                           _element@6_0 =
-                                                               _a@0_0,
-                                                           {0, _element@6_0}
-                                                       end,
-                                                       begin
-                                                           _element@7_0 =
-                                                               _b@1_0,
-                                                           {0, _element@7_0}
-                                                       end).
+    _witnesses_where_generic_lists_eq@3_0 =
+        {_witness_PartialEq@2_0},
+    generic_lists_eq(_witnesses_where_generic_lists_eq@3_0,
+                     begin _element@4_0 = _a@0_0, [_element@4_0] end,
+                     begin _element@5_0 = _b@1_0, [_element@5_0] end).
+
+eq_by_parity_lists_eq_through_witness(_a@0_0, _b@1_0) ->
+    _witness_PartialEq@2_0 =
+        'core::PartialEq::$patina_witness<native_eq::EqByParity>'(),
+    _witnesses_where_PartialEq@3_0 =
+        {_witness_PartialEq@2_0},
+    _witness_PartialEq@4_0 =
+        'Elixir.Patina.Core.PrimImpl.List':'core::PartialEq::$patina_witness<[_]>'(_witnesses_where_PartialEq@3_0),
+    _witnesses_where_generic_eq@5_0 =
+        {_witness_PartialEq@4_0},
+    generic_eq(_witnesses_where_generic_eq@5_0,
+               begin _element@6_0 = _a@0_0, [_element@6_0] end,
+               begin _element@7_0 = _b@1_0, [_element@7_0] end).
 
 eq_by_parity_maps_eq(_a@0_0, _b@1_0) ->
     _witness_PartialEq@2_0 =
@@ -167,6 +150,30 @@ eq_by_parity_options_eq(_a@0_0, _b@1_0) ->
         _ -> false
     end.
 
+eq_by_parity_terms_eq(_a@0_0, _b@1_0) ->
+    _a@0_0 =:= _b@1_0.
+
+eq_by_parity_tuples_eq(_a@0_0, _b@1_0) ->
+    _witness_PartialEq@2_0 =
+        'Elixir.Patina.Core':'core::PartialEq::$patina_witness<int>'(),
+    _witness_PartialEq@3_0 =
+        'core::PartialEq::$patina_witness<native_eq::EqByParity>'(),
+    _witnesses_where_PartialEq@4_0 =
+        {_witness_PartialEq@2_0, _witness_PartialEq@3_0},
+    _witness_PartialEq@5_0 =
+        'Elixir.Patina.Core':'core::PartialEq::$patina_witness<(_, _)>'(_witnesses_where_PartialEq@4_0),
+    'Elixir.Patina.Core':'core::PartialEq::eq<(_, _)>'(_witness_PartialEq@5_0,
+                                                       begin
+                                                           _element@6_0 =
+                                                               _a@0_0,
+                                                           {0, _element@6_0}
+                                                       end,
+                                                       begin
+                                                           _element@7_0 =
+                                                               _b@1_0,
+                                                           {0, _element@7_0}
+                                                       end).
+
 generic_eq(_witnesses_where_generic_eq@0_0, _a@1_0,
            _b@2_0) ->
     _witness_PartialEq@3_0 = erlang:element(1,
@@ -178,32 +185,6 @@ generic_eq(_witnesses_where_generic_eq@0_0, _a@1_0,
     _fn_PartialEq_eq@5_0(_witness_PartialEq@3_0,
                          _a@1_0,
                          _b@2_0).
-
-int_lists_eq_through_witness(_a@0_0, _b@1_0) ->
-    _witness_PartialEq@2_0 =
-        'Elixir.Patina.Core':'core::PartialEq::$patina_witness<int>'(),
-    _witnesses_where_PartialEq@3_0 =
-        {_witness_PartialEq@2_0},
-    _witness_PartialEq@4_0 =
-        'Elixir.Patina.Core.PrimImpl.List':'core::PartialEq::$patina_witness<core::list::{impl#6}>'(_witnesses_where_PartialEq@3_0),
-    _witnesses_where_generic_eq@5_0 =
-        {_witness_PartialEq@4_0},
-    generic_eq(_witnesses_where_generic_eq@5_0,
-               _a@0_0,
-               _b@1_0).
-
-eq_by_parity_lists_eq_through_witness(_a@0_0, _b@1_0) ->
-    _witness_PartialEq@2_0 =
-        'core::PartialEq::$patina_witness<native_eq::EqByParity>'(),
-    _witnesses_where_PartialEq@3_0 =
-        {_witness_PartialEq@2_0},
-    _witness_PartialEq@4_0 =
-        'Elixir.Patina.Core.PrimImpl.List':'core::PartialEq::$patina_witness<[_]>'(_witnesses_where_PartialEq@3_0),
-    _witnesses_where_generic_eq@5_0 =
-        {_witness_PartialEq@4_0},
-    generic_eq(_witnesses_where_generic_eq@5_0,
-               begin _element@6_0 = _a@0_0, [_element@6_0] end,
-               begin _element@7_0 = _b@1_0, [_element@7_0] end).
 
 generic_lists_eq(_witnesses_where_generic_lists_eq@0_0,
                  _a@1_0, _b@2_0) ->
@@ -221,33 +202,52 @@ generic_lists_eq(_witnesses_where_generic_lists_eq@0_0,
                          _a@1_0,
                          _b@2_0).
 
-eq_by_parity_lists_eq_in_generic_fn(_a@0_0, _b@1_0) ->
+hand_written_native_eq_lists_eq(_a@0_0, _b@1_0) ->
+    _self@3_0 = begin
+                    _element@2_0 =
+                        {'Elixir.Patina.NativeEq.HandWrittenNativeEq',
+                         _a@0_0,
+                         0},
+                    [_element@2_0]
+                end,
+    _other@5_0 = begin
+                     _element@4_0 =
+                         {'Elixir.Patina.NativeEq.HandWrittenNativeEq',
+                          _b@1_0,
+                          0},
+                     [_element@4_0]
+                 end,
+    _self@3_0 =:= _other@5_0.
+
+int_lists_eq(_a@0_0, _b@1_0) ->
+    _self@2_0 = _a@0_0,
+    _other@3_0 = _b@1_0,
+    _self@2_0 =:= _other@3_0.
+
+int_lists_eq_through_witness(_a@0_0, _b@1_0) ->
     _witness_PartialEq@2_0 =
-        'core::PartialEq::$patina_witness<native_eq::EqByParity>'(),
-    _witnesses_where_generic_lists_eq@3_0 =
+        'Elixir.Patina.Core':'core::PartialEq::$patina_witness<int>'(),
+    _witnesses_where_PartialEq@3_0 =
         {_witness_PartialEq@2_0},
-    generic_lists_eq(_witnesses_where_generic_lists_eq@3_0,
-                     begin _element@4_0 = _a@0_0, [_element@4_0] end,
-                     begin _element@5_0 = _b@1_0, [_element@5_0] end).
+    _witness_PartialEq@4_0 =
+        'Elixir.Patina.Core.PrimImpl.List':'core::PartialEq::$patina_witness<core::list::{impl#6}>'(_witnesses_where_PartialEq@3_0),
+    _witnesses_where_generic_eq@5_0 =
+        {_witness_PartialEq@4_0},
+    generic_eq(_witnesses_where_generic_eq@5_0,
+               _a@0_0,
+               _b@1_0).
 
-'core::PartialEq::eq<native_eq::EqByParity>'(_witness_PartialEq@0_0,
-                                             _self@1_0, _other@2_0) ->
-    _a@3_0 = _self@1_0,
-    _b@4_0 = _other@2_0,
-    _a@3_0 rem 2 =:= _b@4_0 rem 2.
+int_options_eq(_a@0_0, _b@1_0) ->
+    _self@2_0 = _a@0_0,
+    _other@3_0 = _b@1_0,
+    _self@2_0 =:= _other@3_0.
 
-'core::PartialEq::$patina_witness<native_eq::EqByParity>'() ->
-    {{fun 'Elixir.Patina.NativeEq':'core::PartialEq::eq<native_eq::EqByParity>'/3,
-      fun 'Elixir.Patina.Core':'core::PartialEq::ne'/3},
-     {},
-     {}}.
+maps_eq(_a@0_0, _b@1_0) ->
+    _self@2_0 = _a@0_0,
+    _other@3_0 = _b@1_0,
+    _self@2_0 =:= _other@3_0.
 
-'core::PartialEq::eq<native_eq::HandWrittenNativeEq>'(_witness_PartialEq@0_0,
-                                                      _self@1_0, _other@2_0) ->
-    _self@1_0 =:= _other@2_0.
-
-'core::PartialEq::$patina_witness<native_eq::HandWrittenNativeEq>'() ->
-    {{fun 'Elixir.Patina.NativeEq':'core::PartialEq::eq<native_eq::HandWrittenNativeEq>'/3,
-      fun 'Elixir.Patina.Core':'core::PartialEq::ne'/3},
-     {},
-     {}}.
+tuples_eq(_a@0_0, _b@1_0) ->
+    _self@2_0 = _a@0_0,
+    _other@3_0 = _b@1_0,
+    _self@2_0 =:= _other@3_0.

@@ -351,9 +351,13 @@ fn run_stages(
     });
 
     let serialized_modules = tcx
-        .erl_local_modules(())
+        .erl_beam_modules_fns(())
         .keys()
-        .map(|&module| (module, tcx.erl_module_name(module), tcx.erl_module_eaf(module)))
+        .map(|&module| {
+            // The dep graph can't recover an ErlModuleId to recheck this dependency on its own.
+            tcx.ensure_ok().erl_beam_module_fns(module);
+            (module, tcx.erl_module_name(module), tcx.erl_module_eaf(module))
+        })
         .collect::<Vec<_>>();
 
     consume_stage!(stages_left, Stage::Eaf, {
@@ -560,7 +564,13 @@ fn clean_up_and_update_files_list(
     out_dir: &Path,
     files: &FxIndexSet<PathBuf>,
 ) -> io::Result<()> {
-    let emitted_kinds: FxHashSet<&OsStr> = files.iter().flat_map(|name| name.extension()).collect();
+    let mut emitted_kinds: FxHashSet<&OsStr> =
+        files.iter().flat_map(|name| name.extension()).collect();
+    // If our code change has only deleted the last function that constitutes a module,
+    // technically no new BEAMs are emitted, even though we must clean up one of them.
+    // Reaching here already implies that BEAM emission was requested, so we just always
+    // force "beam". It's a hack.
+    emitted_kinds.insert(OsStr::new("beam"));
 
     let list_path = files_list_path(incremental_dir);
     let previous_files = match std::fs::read_to_string(&list_path) {

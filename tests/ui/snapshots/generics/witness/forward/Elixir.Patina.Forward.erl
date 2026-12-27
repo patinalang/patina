@@ -9,9 +9,9 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         main/0,
+         'forward::Tr::$patina_witness<forward::S>'/0,
          'forward::Tr::method<forward::S>'/2,
-         'forward::Tr::$patina_witness<forward::S>'/0]).
+         main/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -26,6 +26,12 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
+a(_witnesses_where_a@0_0, _x@1_0) ->
+    _witness_Tr@2_0 = erlang:element(1,
+                                     _witnesses_where_a@0_0),
+    _witnesses_where_b@3_0 = {_witness_Tr@2_0},
+    b(_witnesses_where_b@3_0, _x@1_0).
+
 b(_witnesses_where_b@0_0, _x@1_0) ->
     _witness_Tr@2_0 = erlang:element(1,
                                      _witnesses_where_b@0_0),
@@ -33,17 +39,10 @@ b(_witnesses_where_b@0_0, _x@1_0) ->
     _fn_Tr_method@4_0 = erlang:element(1, _vtable_Tr@3_0),
     _fn_Tr_method@4_0(_witness_Tr@2_0, _x@1_0).
 
-a(_witnesses_where_a@0_0, _x@1_0) ->
-    _witness_Tr@2_0 = erlang:element(1,
-                                     _witnesses_where_a@0_0),
-    _witnesses_where_b@3_0 = {_witness_Tr@2_0},
-    b(_witnesses_where_b@3_0, _x@1_0).
-
-main() ->
-    _witness_Tr@0_0 =
-        'forward::Tr::$patina_witness<forward::S>'(),
-    _witnesses_where_a@1_0 = {_witness_Tr@0_0},
-    a(_witnesses_where_a@1_0, 'Elixir.Patina.Forward.S').
+'forward::Tr::$patina_witness<forward::S>'() ->
+    {{fun 'Elixir.Patina.Forward':'forward::Tr::method<forward::S>'/2},
+     {},
+     {}}.
 
 'forward::Tr::method<forward::S>'(_witness_Tr@0_0,
                                   _self@1_0) ->
@@ -60,7 +59,8 @@ main() ->
     io:nl(),
     {}.
 
-'forward::Tr::$patina_witness<forward::S>'() ->
-    {{fun 'Elixir.Patina.Forward':'forward::Tr::method<forward::S>'/2},
-     {},
-     {}}.
+main() ->
+    _witness_Tr@0_0 =
+        'forward::Tr::$patina_witness<forward::S>'(),
+    _witnesses_where_a@1_0 = {_witness_Tr@0_0},
+    a(_witnesses_where_a@1_0, 'Elixir.Patina.Forward.S').

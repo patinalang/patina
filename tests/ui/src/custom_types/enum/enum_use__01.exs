@@ -14,14 +14,8 @@ defmodule EnumUse01Test do
            """ == capture_io(fn -> Patina.EnumUse01.main() end)
   end
 
-  test "unit variants do not emit record definitions" do
-    Code.ensure_all_loaded!([Stage, Role])
-
-    Enum.each(
-      [{Stage, :Beginner}, {Stage, :Advanced}, {Role, :Student}, {Role, :Teacher}],
-      fn {module, variant} ->
-        assert_raise ArgumentError, fn -> :records.get_definition(module, variant) end
-      end
-    )
+  test "importing unit variants does not emit enum modules" do
+    assert {:error, :nofile} = Code.ensure_loaded(Stage)
+    assert {:error, :nofile} = Code.ensure_loaded(Role)
   end
 end

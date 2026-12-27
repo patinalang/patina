@@ -9,20 +9,20 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         match_pin/2,
-         if_let_pin/2,
-         while_let_pin/2,
-         let_else_pin/2,
-         or_pin/3,
-         map_value_pin/2,
          alias_pin/2,
          closure_pin/2,
-         mutable_closure_pin/2,
-         loop_rebound_pin/1,
          guarded_pin/3,
+         if_let_pin/2,
+         let_else_pin/2,
+         loop_rebound_pin/1,
          macro_pin/2,
          map_key_field_pin/2,
-         map_key_tuple_field_pin/2]).
+         map_key_tuple_field_pin/2,
+         map_value_pin/2,
+         match_pin/2,
+         mutable_closure_pin/2,
+         or_pin/3,
+         while_let_pin/2]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -37,9 +37,24 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-match_pin(_actual@0_0, _expected@1_0) ->
-    case _actual@0_0 of
-        _expected@1_0 -> true;
+alias_pin(_value@0_0, _expected@1_0) ->
+    case _value@0_0 of
+        _matched@2_0 = _expected@1_0 -> _matched@2_0;
+        _ -> -1
+    end.
+
+closure_pin(_actual@0_0, _expected@1_0) ->
+    _matcher@2_0 = fun () ->
+                           case _actual@0_0 of
+                               _expected@1_0 -> true;
+                               _ -> false
+                           end
+                   end,
+    _matcher@2_0().
+
+guarded_pin(_value@0_0, _expected@1_0, _enabled@2_0) ->
+    case _value@0_0 of
+        _expected@1_0 when _enabled@2_0 -> true;
         _ -> false
     end.
 
@@ -47,6 +62,104 @@ if_let_pin(_actual@0_0, _expected@1_0) ->
     case _actual@0_0 of
         _expected@1_0 -> true;
         _ -> false
+    end.
+
+let_else_pin(_actual@0_0, _expected@1_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@2_0} -> _jump_value@2_0;
+        _ ->
+            case _actual@0_0 of
+                _expected@1_0 -> {};
+                _ ->
+                    '$patina_marker':jump('$patina_label_0', false),
+                    []
+            end,
+            true
+    end.
+
+'loop_rebound_pin$patina_loop_0'(_expected@1_0,
+                                 _target@0_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@3_0} -> _jump_value@3_0;
+        _ ->
+            case _target@0_0 of
+                _expected@1_0 ->
+                    _branch_value@2_0 = begin
+                                            '$patina_marker':jump('$patina_label_0',
+                                                                  _expected@1_0),
+                                            []
+                                        end,
+                    _expected@1_1 = _expected@1_0,
+                    _branch_value@2_0;
+                _ -> _expected@1_1 = _expected@1_0 + 1
+            end,
+            'loop_rebound_pin$patina_loop_0'(_expected@1_1,
+                                             _target@0_0)
+    end.
+
+loop_rebound_pin(_target@0_0) ->
+    _expected@1_0 = 1,
+    _jump_value@4_0 =
+        'loop_rebound_pin$patina_loop_0'(_expected@1_0,
+                                         _target@0_0),
+    _jump_value@4_0.
+
+macro_pin(_value@0_0, _expected@1_0) ->
+    case _value@0_0 of
+        _expected@1_0 -> true;
+        _ -> false
+    end.
+
+map_key_field_pin(_map@0_0, _key@1_0) ->
+    case _map@0_0 of
+        #{erlang:element(2, _key@1_0) := _value@2_0} ->
+            _value@2_0;
+        _ -> -1
+    end.
+
+map_key_tuple_field_pin(_map@0_0, _pair@1_0) ->
+    case _map@0_0 of
+        #{erlang:element(1, _pair@1_0) := _value@2_0} ->
+            _value@2_0;
+        _ -> -1
+    end.
+
+map_value_pin(_map@0_0, _expected@1_0) ->
+    case _map@0_0 of
+        #{<<"key"/utf8>> := _expected@1_0} -> true;
+        _ -> false
+    end.
+
+match_pin(_actual@0_0, _expected@1_0) ->
+    case _actual@0_0 of
+        _expected@1_0 -> true;
+        _ -> false
+    end.
+
+mutable_closure_pin(_actual@0_0, _initial@1_0) ->
+    _expected@2_0 = _initial@1_0,
+    _expected@2_1 = _expected@2_0 + 1,
+    _matcher@3_0 = fun () ->
+                           case _actual@0_0 of
+                               _expected@2_1 -> true;
+                               _ -> false
+                           end
+                   end,
+    _matcher@3_0().
+
+or_pin(_value@0_0, _first@1_0, _second@2_0) ->
+    case [] of
+        {'$patina_label_0'} -> true;
+        _ ->
+            case _value@0_0 of
+                _first@1_0 ->
+                    '$patina_marker':jump('$patina_label_0'),
+                    [];
+                _second@2_0 ->
+                    '$patina_marker':jump('$patina_label_0'),
+                    [];
+                _ -> false
+            end
     end.
 
 'while_let_pin$patina_loop_0'(_current@2_0, _count@3_0,
@@ -84,116 +197,3 @@ while_let_pin(_start@0_0, _expected@1_0) ->
                                       _count@3_0,
                                       _expected@1_0),
     _count@3_1 * 10 + _current@2_1.
-
-let_else_pin(_actual@0_0, _expected@1_0) ->
-    case [] of
-        {'$patina_label_0', _jump_value@2_0} -> _jump_value@2_0;
-        _ ->
-            case _actual@0_0 of
-                _expected@1_0 -> {};
-                _ ->
-                    '$patina_marker':jump('$patina_label_0', false),
-                    []
-            end,
-            true
-    end.
-
-or_pin(_value@0_0, _first@1_0, _second@2_0) ->
-    case [] of
-        {'$patina_label_0'} -> true;
-        _ ->
-            case _value@0_0 of
-                _first@1_0 ->
-                    '$patina_marker':jump('$patina_label_0'),
-                    [];
-                _second@2_0 ->
-                    '$patina_marker':jump('$patina_label_0'),
-                    [];
-                _ -> false
-            end
-    end.
-
-map_value_pin(_map@0_0, _expected@1_0) ->
-    case _map@0_0 of
-        #{<<"key"/utf8>> := _expected@1_0} -> true;
-        _ -> false
-    end.
-
-alias_pin(_value@0_0, _expected@1_0) ->
-    case _value@0_0 of
-        _matched@2_0 = _expected@1_0 -> _matched@2_0;
-        _ -> -1
-    end.
-
-closure_pin(_actual@0_0, _expected@1_0) ->
-    _matcher@2_0 = fun () ->
-                           case _actual@0_0 of
-                               _expected@1_0 -> true;
-                               _ -> false
-                           end
-                   end,
-    _matcher@2_0().
-
-mutable_closure_pin(_actual@0_0, _initial@1_0) ->
-    _expected@2_0 = _initial@1_0,
-    _expected@2_1 = _expected@2_0 + 1,
-    _matcher@3_0 = fun () ->
-                           case _actual@0_0 of
-                               _expected@2_1 -> true;
-                               _ -> false
-                           end
-                   end,
-    _matcher@3_0().
-
-'loop_rebound_pin$patina_loop_0'(_expected@1_0,
-                                 _target@0_0) ->
-    case [] of
-        {'$patina_label_0', _jump_value@3_0} -> _jump_value@3_0;
-        _ ->
-            case _target@0_0 of
-                _expected@1_0 ->
-                    _branch_value@2_0 = begin
-                                            '$patina_marker':jump('$patina_label_0',
-                                                                  _expected@1_0),
-                                            []
-                                        end,
-                    _expected@1_1 = _expected@1_0,
-                    _branch_value@2_0;
-                _ -> _expected@1_1 = _expected@1_0 + 1
-            end,
-            'loop_rebound_pin$patina_loop_0'(_expected@1_1,
-                                             _target@0_0)
-    end.
-
-loop_rebound_pin(_target@0_0) ->
-    _expected@1_0 = 1,
-    _jump_value@4_0 =
-        'loop_rebound_pin$patina_loop_0'(_expected@1_0,
-                                         _target@0_0),
-    _jump_value@4_0.
-
-guarded_pin(_value@0_0, _expected@1_0, _enabled@2_0) ->
-    case _value@0_0 of
-        _expected@1_0 when _enabled@2_0 -> true;
-        _ -> false
-    end.
-
-macro_pin(_value@0_0, _expected@1_0) ->
-    case _value@0_0 of
-        _expected@1_0 -> true;
-        _ -> false
-    end.
-
-map_key_field_pin(_map@0_0, _key@1_0) ->
-    case _map@0_0 of
-        #{erlang:element(2, _key@1_0) := _value@2_0} ->
-            _value@2_0;
-        _ -> -1
-    end.
-
-map_key_tuple_field_pin(_map@0_0, _pair@1_0) ->
-    case _map@0_0 of
-        #{erlang:element(1, _pair@1_0) := _value@2_0} ->
-            _value@2_0;
-        _ -> -1
-    end.

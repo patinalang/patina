@@ -76,13 +76,13 @@
           [{call,{1,1},{atom,{1,1},module_info},[{var,{1,1},'Key'}]}]}]},
  {function,{4,1},function,0,[{clause,{4,1},[],[],[{integer,{5,5},1}]}]},
  {function,
-     {8,1},
-     private_function,0,
-     [{clause,{8,1},[],[],[{integer,{9,5},2}]}]},
- {function,
      {12,1},
      indirect_access,0,
      [{clause,
           {12,1},
           [],[],
-          [{call,{13,5},{atom,{13,5},private_function},[]}]}]}]
+          [{call,{13,5},{atom,{13,5},private_function},[]}]}]},
+ {function,
+     {8,1},
+     private_function,0,
+     [{clause,{8,1},[],[],[{integer,{9,5},2}]}]}]

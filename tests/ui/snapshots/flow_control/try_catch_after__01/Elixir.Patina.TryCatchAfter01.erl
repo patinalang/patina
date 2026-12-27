@@ -24,8 +24,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-open_resource() -> ok.
-
 main() ->
     try open_resource(), {} catch
         error:badarg ->
@@ -97,3 +95,5 @@ main() ->
     after
         io:put_chars([[<<"cleaning up"/utf8>>]]), io:nl(), {}
     end.
+
+open_resource() -> ok.

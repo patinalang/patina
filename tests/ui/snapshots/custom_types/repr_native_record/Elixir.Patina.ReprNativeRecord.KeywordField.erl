@@ -9,8 +9,14 @@
 
 -export_record(['KeywordField']).
 
--export(['__info__'/1,
-         '$patina_constructor__KeywordField'/2]).
+-export(['$patina_constructor__KeywordField'/2,
+         '__info__'/1]).
+
+-record #'KeywordField'{type, other}.
+
+'$patina_constructor__KeywordField'(_type@0_0,
+                                    _other@1_0) ->
+    #'KeywordField'{type = _type@0_0, other = _other@1_0}.
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -24,9 +30,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
--record #'KeywordField'{type, other}.
-
-'$patina_constructor__KeywordField'(_type@0_0,
-                                    _other@1_0) ->
-    #'KeywordField'{type = _type@0_0, other = _other@1_0}.

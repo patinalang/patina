@@ -9,12 +9,12 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         half_open/2,
-         closed/2,
-         half_open_bounds/0,
-         closed_bounds/0,
          char_range/0,
-         destructure/1]).
+         closed/2,
+         closed_bounds/0,
+         destructure/1,
+         half_open/2,
+         half_open_bounds/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -29,8 +29,10 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-half_open(_start@0_0, _end@1_0) ->
-    {'Elixir.Patina.Core.Range.Range',
+char_range() ->
+    _start@0_0 = $a,
+    _end@1_0 = $z,
+    {'Elixir.Patina.Core.Range.RangeInclusive',
      _start@0_0,
      _end@1_0}.
 
@@ -40,12 +42,6 @@ closed(_start@0_0, _end@1_0) ->
     {'Elixir.Patina.Core.Range.RangeInclusive',
      _start@2_0,
      _end@3_0}.
-
-half_open_bounds() ->
-    _range@0_0 = {'Elixir.Patina.Core.Range.Range', 1, 101},
-    _element@1_0 = erlang:element(2, _range@0_0),
-    _element@2_0 = erlang:element(3, _range@0_0),
-    {_element@1_0, _element@2_0}.
 
 closed_bounds() ->
     _range@2_0 = begin
@@ -59,16 +55,20 @@ closed_bounds() ->
     _element@4_0 = erlang:element(3, _range@2_0),
     {_element@3_0, _element@4_0}.
 
-char_range() ->
-    _start@0_0 = $a,
-    _end@1_0 = $z,
-    {'Elixir.Patina.Core.Range.RangeInclusive',
-     _start@0_0,
-     _end@1_0}.
-
 destructure(_range@0_0) ->
     {'Elixir.Patina.Core.Range.Range',
      _start@1_0,
      _end@2_0} =
         _range@0_0,
     _end@2_0 - _start@1_0.
+
+half_open(_start@0_0, _end@1_0) ->
+    {'Elixir.Patina.Core.Range.Range',
+     _start@0_0,
+     _end@1_0}.
+
+half_open_bounds() ->
+    _range@0_0 = {'Elixir.Patina.Core.Range.Range', 1, 101},
+    _element@1_0 = erlang:element(2, _range@0_0),
+    _element@2_0 = erlang:element(3, _range@0_0),
+    {_element@1_0, _element@2_0}.

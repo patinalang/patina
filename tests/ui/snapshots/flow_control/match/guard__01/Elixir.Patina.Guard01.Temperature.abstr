@@ -1,6 +1,0 @@
-[{attribute,{4,1},file,{"tests/ui/src/flow_control/match/guard__01.pt",4}},
- {attribute,{4,1},module,'Elixir.Patina.Guard01.Temperature'},
- {attribute,{4,1},compile,[no_auto_import]},
- {attribute,{4,1},import,{erlang,[{is_record,3}]}},
- {attribute,{4,1},export_record,[]},
- {attribute,{4,1},export,[]}]

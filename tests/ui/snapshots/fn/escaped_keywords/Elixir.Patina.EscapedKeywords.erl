@@ -23,8 +23,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-type() -> 1.
-
 print() ->
     _type@0_0 = type(),
     io:put_chars(begin
@@ -55,3 +53,5 @@ print() ->
                  end),
     io:nl(),
     {}.
+
+type() -> 1.

@@ -8,8 +8,13 @@
 
 -export_record(['Record']).
 
--export(['__info__'/1,
-         '$patina_constructor__Record'/2]).
+-export(['$patina_constructor__Record'/2,
+         '__info__'/1]).
+
+-record #'Record'{a, b}.
+
+'$patina_constructor__Record'(_a@0_0, _b@1_0) ->
+    #'Record'{a = _a@0_0, b = _b@1_0}.
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -23,8 +28,3 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
--record #'Record'{a, b}.
-
-'$patina_constructor__Record'(_a@0_0, _b@1_0) ->
-    #'Record'{a = _a@0_0, b = _b@1_0}.

@@ -10,15 +10,15 @@
 
 -export(['__info__'/1,
          explicit_panic/0,
-         panic_with_message/0,
-         todo_without_message/0,
-         todo_with_message/0,
          panic_in_let_else/1,
-         todo_in_let_else/1,
          panic_in_loop/1,
          panic_in_nested_loop/1,
-         unreachable_without_message/0,
-         unreachable_with_message/0]).
+         panic_with_message/0,
+         todo_in_let_else/1,
+         todo_with_message/0,
+         todo_without_message/0,
+         unreachable_with_message/0,
+         unreachable_without_message/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -39,24 +39,6 @@ explicit_panic() ->
                  [{error_info,
                    #{module => 'Elixir.Patina.Core.Panic'}}]).
 
-panic_with_message() ->
-    erlang:error('Elixir.Patina.Core.Panic':new(<<"unexpected value"/utf8>>),
-                 none,
-                 [{error_info,
-                   #{module => 'Elixir.Patina.Core.Panic'}}]).
-
-todo_without_message() ->
-    erlang:error('Elixir.Patina.Core.Panic':new(<<"not yet implemented"/utf8>>),
-                 none,
-                 [{error_info,
-                   #{module => 'Elixir.Patina.Core.Panic'}}]).
-
-todo_with_message() ->
-    erlang:error('Elixir.Patina.Core.Panic':new(<<"not yet implemented: handle the value"/utf8>>),
-                 none,
-                 [{error_info,
-                   #{module => 'Elixir.Patina.Core.Panic'}}]).
-
 panic_in_let_else(_map@0_0) ->
     _value@1_0 = {},
     case _map@0_0 of
@@ -64,21 +46,6 @@ panic_in_let_else(_map@0_0) ->
         _ ->
             _branch_value@2_0 =
                 erlang:error('Elixir.Patina.Core.Panic':new(<<"missing key"/utf8>>),
-                             none,
-                             [{error_info,
-                               #{module => 'Elixir.Patina.Core.Panic'}}]),
-            _value@1_1 = _value@1_0,
-            _branch_value@2_0
-    end,
-    _value@1_1.
-
-todo_in_let_else(_map@0_0) ->
-    _value@1_0 = {},
-    case _map@0_0 of
-        #{1 := _value@1_1} -> {};
-        _ ->
-            _branch_value@2_0 =
-                erlang:error('Elixir.Patina.Core.Panic':new(<<"not yet implemented"/utf8>>),
                              none,
                              [{error_info,
                                #{module => 'Elixir.Patina.Core.Panic'}}]),
@@ -149,9 +116,35 @@ panic_in_nested_loop(_limit@0_0) ->
     'panic_in_nested_loop$patina_loop_0'(_i@1_0,
                                          _limit@0_0).
 
-unreachable_without_message() ->
-    erlang:error('Elixir.Patina.Core.Panic':new(<<"internal error: entered unreachable "
-                                                  "code"/utf8>>),
+panic_with_message() ->
+    erlang:error('Elixir.Patina.Core.Panic':new(<<"unexpected value"/utf8>>),
+                 none,
+                 [{error_info,
+                   #{module => 'Elixir.Patina.Core.Panic'}}]).
+
+todo_in_let_else(_map@0_0) ->
+    _value@1_0 = {},
+    case _map@0_0 of
+        #{1 := _value@1_1} -> {};
+        _ ->
+            _branch_value@2_0 =
+                erlang:error('Elixir.Patina.Core.Panic':new(<<"not yet implemented"/utf8>>),
+                             none,
+                             [{error_info,
+                               #{module => 'Elixir.Patina.Core.Panic'}}]),
+            _value@1_1 = _value@1_0,
+            _branch_value@2_0
+    end,
+    _value@1_1.
+
+todo_with_message() ->
+    erlang:error('Elixir.Patina.Core.Panic':new(<<"not yet implemented: handle the value"/utf8>>),
+                 none,
+                 [{error_info,
+                   #{module => 'Elixir.Patina.Core.Panic'}}]).
+
+todo_without_message() ->
+    erlang:error('Elixir.Patina.Core.Panic':new(<<"not yet implemented"/utf8>>),
                  none,
                  [{error_info,
                    #{module => 'Elixir.Patina.Core.Panic'}}]).
@@ -159,6 +152,13 @@ unreachable_without_message() ->
 unreachable_with_message() ->
     erlang:error('Elixir.Patina.Core.Panic':new(<<"internal error: entered unreachable "
                                                   "code: value was checked"/utf8>>),
+                 none,
+                 [{error_info,
+                   #{module => 'Elixir.Patina.Core.Panic'}}]).
+
+unreachable_without_message() ->
+    erlang:error('Elixir.Patina.Core.Panic':new(<<"internal error: entered unreachable "
+                                                  "code"/utf8>>),
                  none,
                  [{error_info,
                    #{module => 'Elixir.Patina.Core.Panic'}}]).

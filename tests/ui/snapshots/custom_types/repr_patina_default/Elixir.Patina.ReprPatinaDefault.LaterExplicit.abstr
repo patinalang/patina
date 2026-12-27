@@ -1,8 +1,0 @@
-[{attribute,{53,1},
-            file,
-            {"tests/ui/src/custom_types/repr_patina_default.pt",53}},
- {attribute,{53,1},module,'Elixir.Patina.ReprPatinaDefault.LaterExplicit'},
- {attribute,{53,1},compile,[no_auto_import]},
- {attribute,{53,1},import,{erlang,[{is_record,3}]}},
- {attribute,{53,1},export_record,[]},
- {attribute,{53,1},export,[]}]

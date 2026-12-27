@@ -9,13 +9,13 @@
 -export_record([]).
 
 -export(['__info__'/1,
+         phantom_record/2,
+         phantom_record_marker/1,
+         phantom_record_name/1,
          phantom_tuple/1,
          phantom_tuple_value/1,
-         phantom_record/2,
-         phantom_record_name/1,
-         phantom_record_marker/1,
-         rename_phantom_record/1,
          recursive/0,
+         rename_phantom_record/1,
          unwrap_recursive/1]).
 
 '__info__'(functions) ->
@@ -31,18 +31,9 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-phantom_tuple(_n@0_0) -> _n@0_0.
-
-phantom_tuple_value(_value@0_0) ->
-    _n@1_0 = _value@0_0,
-    _n@1_0.
-
 phantom_record(_id@0_0, _name@1_0) ->
     'Elixir.Patina.Wrappers.PhantomRecord':'$patina_constructor__PhantomRecord'(_id@0_0,
                                                                                 _name@1_0).
-
-phantom_record_name(_value@0_0) ->
-    _value@0_0#'Elixir.Patina.Wrappers.PhantomRecord':'PhantomRecord'.name.
 
 phantom_record_marker(_value@0_0) ->
     #'Elixir.Patina.Wrappers.PhantomRecord':'PhantomRecord'{id
@@ -51,16 +42,25 @@ phantom_record_marker(_value@0_0) ->
         _value@0_0,
     'Elixir.Patina.Core.PhantomData'.
 
-rename_phantom_record(_value@0_0) ->
-    _value@0_0#'Elixir.Patina.Wrappers.PhantomRecord':'PhantomRecord'{name
-                                                                          =
-                                                                          <<"renamed"/utf8>>}.
+phantom_record_name(_value@0_0) ->
+    _value@0_0#'Elixir.Patina.Wrappers.PhantomRecord':'PhantomRecord'.name.
+
+phantom_tuple(_n@0_0) -> _n@0_0.
+
+phantom_tuple_value(_value@0_0) ->
+    _n@1_0 = _value@0_0,
+    _n@1_0.
 
 recursive() ->
     _0@2_0 = begin
                  _0@1_0 = begin _0@0_0 = 17, _0@0_0 end, _0@1_0
              end,
     {'Elixir.Patina.ForeignStructs.Recursive.Next', _0@2_0}.
+
+rename_phantom_record(_value@0_0) ->
+    _value@0_0#'Elixir.Patina.Wrappers.PhantomRecord':'PhantomRecord'{name
+                                                                          =
+                                                                          <<"renamed"/utf8>>}.
 
 unwrap_recursive(_value@0_0) ->
     case _value@0_0 of

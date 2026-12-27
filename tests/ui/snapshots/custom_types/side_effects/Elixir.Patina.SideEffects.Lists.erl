@@ -9,10 +9,10 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         fields/0,
          base/0,
-         mixed/0,
-         empty_tail/0]).
+         empty_tail/0,
+         fields/0,
+         mixed/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,6 +27,18 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
+base() ->
+    _tail@0_0 = 'Elixir.Patina.SideEffects':effect(base,
+                                                   [1, 2, 3]),
+    [0 | _tail@0_0].
+
+empty_tail() ->
+    _tail@0_0 = 'Elixir.Patina.SideEffects':effect(base,
+                                                   []),
+    _element@1_0 = 'Elixir.Patina.SideEffects':effect(field,
+                                                      10),
+    [_element@1_0 | _tail@0_0].
+
 fields() ->
     _element@0_0 = 'Elixir.Patina.SideEffects':effect(x,
                                                       10),
@@ -36,11 +48,6 @@ fields() ->
                                                       30),
     [_element@0_0, _element@1_0, _element@2_0].
 
-base() ->
-    _tail@0_0 = 'Elixir.Patina.SideEffects':effect(base,
-                                                   [1, 2, 3]),
-    [0 | _tail@0_0].
-
 mixed() ->
     _tail@0_0 = 'Elixir.Patina.SideEffects':effect(base,
                                                    [3, 4]),
@@ -49,10 +56,3 @@ mixed() ->
     _element@2_0 = 'Elixir.Patina.SideEffects':effect(y,
                                                       20),
     [_element@1_0, _element@2_0 | _tail@0_0].
-
-empty_tail() ->
-    _tail@0_0 = 'Elixir.Patina.SideEffects':effect(base,
-                                                   []),
-    _element@1_0 = 'Elixir.Patina.SideEffects':effect(field,
-                                                      10),
-    [_element@1_0 | _tail@0_0].

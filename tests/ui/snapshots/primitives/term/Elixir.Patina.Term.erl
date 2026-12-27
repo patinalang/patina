@@ -29,9 +29,6 @@
 equal(_left@0_0, _right@1_0) ->
     _left@0_0 =:= _right@1_0.
 
-not_equal(_left@0_0, _right@1_0) ->
-    _left@0_0 =/= _right@1_0.
-
 generic_equal(_witnesses_where_generic_equal@0_0,
               _left@1_0, _right@2_0) ->
     _witness_PartialEq@3_0 = erlang:element(1,
@@ -43,6 +40,9 @@ generic_equal(_witnesses_where_generic_equal@0_0,
     _fn_PartialEq_eq@5_0(_witness_PartialEq@3_0,
                          _left@1_0,
                          _right@2_0).
+
+not_equal(_left@0_0, _right@1_0) ->
+    _left@0_0 =/= _right@1_0.
 
 partial_eq_equal(_left@0_0, _right@1_0) ->
     _witness_PartialEq@2_0 =

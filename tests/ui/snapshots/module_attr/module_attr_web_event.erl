@@ -1,4 +1,4 @@
--file("tests/ui/src/module_attr.pt", 10).
+-file("tests/ui/src/module_attr.pt", 16).
 
 -module(module_attr_web_event).
 
@@ -8,4 +8,20 @@
 
 -export_record([]).
 
--export([]).
+-export(['__info__'/1, click/2]).
+
+'__info__'(functions) ->
+    ordsets:subtract(lists:sort(module_info(exports)),
+                     [{'__info__', 1}, {module_info, 0}, {module_info, 1}]);
+'__info__'(macros) -> [];
+'__info__'(struct) -> nil;
+'__info__'(exports_md5) ->
+    erlang:md5(erlang:term_to_binary({lists:sort(module_info(exports)),
+                                      [],
+                                      '__info__'(struct)},
+                                     [deterministic]));
+'__info__'(deprecated) -> [];
+'__info__'(Key) -> module_info(Key).
+
+click(_x@0_0, _y@1_0) ->
+    {'module_attr_web_event.Click', _x@0_0, _y@1_0}.

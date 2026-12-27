@@ -11,17 +11,17 @@
 -export(['__info__'/1,
          kind/1,
          pids_equal/2,
+         pids_equal_generic/2,
          pids_less_than/2,
          pids_less_than_equal/2,
-         pids_equal_generic/2,
          pids_less_than_generic/2,
          ports_equal/2,
-         ports_less_than/2,
          ports_equal_generic/2,
+         ports_less_than/2,
          ports_less_than_generic/2,
          refs_equal/2,
-         refs_less_than/2,
          refs_equal_generic/2,
+         refs_less_than/2,
          refs_less_than_generic/2]).
 
 '__info__'(functions) ->
@@ -72,12 +72,6 @@ kind(_value@0_0) ->
 pids_equal(_left@0_0, _right@1_0) ->
     _left@0_0 =:= _right@1_0.
 
-pids_less_than(_left@0_0, _right@1_0) ->
-    _left@0_0 < _right@1_0.
-
-pids_less_than_equal(_left@0_0, _right@1_0) ->
-    _left@0_0 =< _right@1_0.
-
 pids_equal_generic(_left@0_0, _right@1_0) ->
     _witness_PartialEq@2_0 =
         'Elixir.Patina.Core':'core::PartialEq::$patina_witness<pid>'(),
@@ -86,6 +80,12 @@ pids_equal_generic(_left@0_0, _right@1_0) ->
     generic_equal(_witnesses_where_generic_equal@3_0,
                   _left@0_0,
                   _right@1_0).
+
+pids_less_than(_left@0_0, _right@1_0) ->
+    _left@0_0 < _right@1_0.
+
+pids_less_than_equal(_left@0_0, _right@1_0) ->
+    _left@0_0 =< _right@1_0.
 
 pids_less_than_generic(_left@0_0, _right@1_0) ->
     _witness_PartialOrd@2_0 =
@@ -99,9 +99,6 @@ pids_less_than_generic(_left@0_0, _right@1_0) ->
 ports_equal(_left@0_0, _right@1_0) ->
     _left@0_0 =:= _right@1_0.
 
-ports_less_than(_left@0_0, _right@1_0) ->
-    _left@0_0 < _right@1_0.
-
 ports_equal_generic(_left@0_0, _right@1_0) ->
     _witness_PartialEq@2_0 =
         'Elixir.Patina.Core':'core::PartialEq::$patina_witness<port>'(),
@@ -110,6 +107,9 @@ ports_equal_generic(_left@0_0, _right@1_0) ->
     generic_equal(_witnesses_where_generic_equal@3_0,
                   _left@0_0,
                   _right@1_0).
+
+ports_less_than(_left@0_0, _right@1_0) ->
+    _left@0_0 < _right@1_0.
 
 ports_less_than_generic(_left@0_0, _right@1_0) ->
     _witness_PartialOrd@2_0 =
@@ -123,9 +123,6 @@ ports_less_than_generic(_left@0_0, _right@1_0) ->
 refs_equal(_left@0_0, _right@1_0) ->
     _left@0_0 =:= _right@1_0.
 
-refs_less_than(_left@0_0, _right@1_0) ->
-    _left@0_0 < _right@1_0.
-
 refs_equal_generic(_left@0_0, _right@1_0) ->
     _witness_PartialEq@2_0 =
         'Elixir.Patina.Core':'core::PartialEq::$patina_witness<ref>'(),
@@ -134,6 +131,9 @@ refs_equal_generic(_left@0_0, _right@1_0) ->
     generic_equal(_witnesses_where_generic_equal@3_0,
                   _left@0_0,
                   _right@1_0).
+
+refs_less_than(_left@0_0, _right@1_0) ->
+    _left@0_0 < _right@1_0.
 
 refs_less_than_generic(_left@0_0, _right@1_0) ->
     _witness_PartialOrd@2_0 =

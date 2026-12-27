@@ -8,7 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1, public_main/0, main/0]).
+-export(['__info__'/1, main/0, public_main/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -22,14 +22,6 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
-
-priv_main() ->
-    'Elixir.Patina.CallQual.StructWithNew':new(42).
-
-public_main() ->
-    _ = priv_main(),
-    _ = priv_main(),
-    priv_main().
 
 main() ->
     _ = public_main(),
@@ -47,3 +39,11 @@ main() ->
                  end),
     io:nl(),
     {}.
+
+priv_main() ->
+    'Elixir.Patina.CallQual.StructWithNew':new(42).
+
+public_main() ->
+    _ = priv_main(),
+    _ = priv_main(),
+    priv_main().

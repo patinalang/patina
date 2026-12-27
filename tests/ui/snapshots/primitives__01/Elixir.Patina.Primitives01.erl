@@ -23,6 +23,8 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
+add_floats(_a@0_0, _b@1_0) -> _a@0_0 + _b@1_0.
+
 main() ->
     _logical@0_0 = true,
     _a_float@1_0 = 1.0,
@@ -39,5 +41,3 @@ main() ->
     _add_ref@9_0 = fun add_floats/2,
     _add_fn@10_0 = _add_ref@9_0,
     {}.
-
-add_floats(_a@0_0, _b@1_0) -> _a@0_0 + _b@1_0.

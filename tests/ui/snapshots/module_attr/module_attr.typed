@@ -10,12 +10,23 @@ struct Person {
     name: str,
 }
 
+impl Person {
+    fn name(self) -> str ({ ((self as Person).name as str) } as str)
+}
+
 #[attr = ErlModule("module_attr_web_event")]
 enum WebEvent {
     Click {
             x: int,
             y: int,
         },
+}
+
+impl WebEvent {
+    fn click(x: int, y: int)
+        ->
+            Self ({ (Self::Click { (x as int), (y as int) } as WebEvent) } as
+        WebEvent)
 }
 
 #[attr = ErlModule("module_attr_helpers")]

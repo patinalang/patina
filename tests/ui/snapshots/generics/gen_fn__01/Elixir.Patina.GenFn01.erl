@@ -23,11 +23,9 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-reg_fn(__s@0_0) -> {}.
+gen_spec_int(__s@0_0) -> {}.
 
 gen_spec_t(__s@0_0) -> {}.
-
-gen_spec_int(__s@0_0) -> {}.
 
 generic(__s@0_0) -> {}.
 
@@ -37,3 +35,5 @@ main() ->
     gen_spec_int(6),
     generic($a),
     generic($c).
+
+reg_fn(__s@0_0) -> {}.

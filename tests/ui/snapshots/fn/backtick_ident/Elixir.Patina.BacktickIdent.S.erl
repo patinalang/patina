@@ -8,7 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1, 'valid?'/1, check_via_self/1]).
+-export(['__info__'/1, check_via_self/1, 'valid?'/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -23,6 +23,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'valid?'(_self@0_0) -> _self@0_0 > 0.
-
 check_via_self(_s@0_0) -> 'valid?'(_s@0_0).
+
+'valid?'(_self@0_0) -> _self@0_0 > 0.

@@ -62,52 +62,6 @@ module 'Elixir.Patina.LetElse' ['__info__'/1,
 	    end
 	    -| [{'function',{'__info__',1}}] )
       -| [{'function',{'__info__',1}}] )
-'tuple_pattern'/0 =
-    %% Line 3
-    ( fun () ->
-	  ( case ( <>
-		   -| [{'function',{'tuple_pattern',0}}] ) of
-	      <> when 'true' ->
-		  ( letrec
-			'$patina_label_0'/1 =
-			    fun (%% Line 5
-				 _X_jump_value@2_0) ->
-				%% Line 5
-				_X_jump_value@2_0
-		    in  let <_X_second@0_0> =
-			    {}
-			in  let <_8,_X_second@0_1> =
-				case %% Line 4
-				     {20,22} of
-				  %% Line 4
-				  <{20,_X_second@0_1}> when 'true' ->
-				      <{},_X_second@0_1>
-				  %% Line 4
-				  <_6> when 'true' ->
-				      apply '$patina_label_0'/1
-					  (%% Line 5
-					   ( 0
-					     -| ['result_not_wanted'] ))
-				  ( <_3> when 'true' ->
-					let <_7> =
-					    primop 'match_fail'
-						({'case_clause',_3})
-					in  <_7,[]>
-				    -| ['compiler_generated'] )
-				end
-			    in  %% Line 7
-				call 'erlang':'+'
-				    (20, _X_second@0_1)
-		    -| ['letrec_goto','no_inline'] )
-	      ( <> when 'true' ->
-		    ( primop 'match_fail'
-			  (( {'function_clause'}
-			     -| [{'function',{'tuple_pattern',0}}] ))
-		      -| [{'function',{'tuple_pattern',0}}] )
-		-| ['compiler_generated'] )
-	    end
-	    -| [{'function',{'tuple_pattern',0}}] )
-      -| [{'function',{'tuple_pattern',0}}] )
 'list_pattern'/1 =
     %% Line 10
     ( fun (_0) ->
@@ -156,6 +110,52 @@ module 'Elixir.Patina.LetElse' ['__info__'/1,
 	    end
 	    -| [{'function',{'list_pattern',1}}] )
       -| [{'function',{'list_pattern',1}}] )
+'tuple_pattern'/0 =
+    %% Line 3
+    ( fun () ->
+	  ( case ( <>
+		   -| [{'function',{'tuple_pattern',0}}] ) of
+	      <> when 'true' ->
+		  ( letrec
+			'$patina_label_0'/1 =
+			    fun (%% Line 5
+				 _X_jump_value@2_0) ->
+				%% Line 5
+				_X_jump_value@2_0
+		    in  let <_X_second@0_0> =
+			    {}
+			in  let <_8,_X_second@0_1> =
+				case %% Line 4
+				     {20,22} of
+				  %% Line 4
+				  <{20,_X_second@0_1}> when 'true' ->
+				      <{},_X_second@0_1>
+				  %% Line 4
+				  <_6> when 'true' ->
+				      apply '$patina_label_0'/1
+					  (%% Line 5
+					   ( 0
+					     -| ['result_not_wanted'] ))
+				  ( <_3> when 'true' ->
+					let <_7> =
+					    primop 'match_fail'
+						({'case_clause',_3})
+					in  <_7,[]>
+				    -| ['compiler_generated'] )
+				end
+			    in  %% Line 7
+				call 'erlang':'+'
+				    (20, _X_second@0_1)
+		    -| ['letrec_goto','no_inline'] )
+	      ( <> when 'true' ->
+		    ( primop 'match_fail'
+			  (( {'function_clause'}
+			     -| [{'function',{'tuple_pattern',0}}] ))
+		      -| [{'function',{'tuple_pattern',0}}] )
+		-| ['compiler_generated'] )
+	    end
+	    -| [{'function',{'tuple_pattern',0}}] )
+      -| [{'function',{'tuple_pattern',0}}] )
 'module_info'/0 =
     ( fun () ->
 	  ( case ( <>

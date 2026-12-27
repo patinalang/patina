@@ -23,31 +23,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-give_adult(_drink@0_0) ->
-    case _drink@0_0 of
-        _value@1_0 = <<"lemonade"/utf8>>
-            when erlang:is_binary(_value@1_0) ->
-            io:put_chars([[<<"Yuck! Too sugary."/utf8>>]]),
-            io:nl(),
-            {};
-        _value@3_0 = _inner@2_0
-            when erlang:is_binary(_value@3_0) ->
-            io:put_chars(begin
-                             _element@5_0 = begin
-                                                _element@4_0 = _inner@2_0,
-                                                [_element@4_0,
-                                                 <<"? How nice."/utf8>>]
-                                            end,
-                             [_element@5_0]
-                         end),
-            io:nl(),
-            {};
-        nil ->
-            io:put_chars([[<<"No drink? Oh well."/utf8>>]]),
-            io:nl(),
-            {}
-    end.
-
 drink(_drink@0_0) ->
     _inside@4_0 = begin
                       _self@1_0 = _drink@0_0,
@@ -83,6 +58,31 @@ drink(_drink@0_0) ->
                  end),
     io:nl(),
     {}.
+
+give_adult(_drink@0_0) ->
+    case _drink@0_0 of
+        _value@1_0 = <<"lemonade"/utf8>>
+            when erlang:is_binary(_value@1_0) ->
+            io:put_chars([[<<"Yuck! Too sugary."/utf8>>]]),
+            io:nl(),
+            {};
+        _value@3_0 = _inner@2_0
+            when erlang:is_binary(_value@3_0) ->
+            io:put_chars(begin
+                             _element@5_0 = begin
+                                                _element@4_0 = _inner@2_0,
+                                                [_element@4_0,
+                                                 <<"? How nice."/utf8>>]
+                                            end,
+                             [_element@5_0]
+                         end),
+            io:nl(),
+            {};
+        nil ->
+            io:put_chars([[<<"No drink? Oh well."/utf8>>]]),
+            io:nl(),
+            {}
+    end.
 
 main() ->
     _water@0_0 = <<"water"/utf8>>,

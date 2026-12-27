@@ -56,19 +56,6 @@ module 'Elixir.Patina.LetElse' ['__info__'/1,
 	    end
 	    -| [{'function',{'__info__',1}}] )
       -| [{'function',{'__info__',1}}] )
-'tuple_pattern'/0 =
-    %% Line 3
-    ( fun () ->
-	  ( letrec
-		'$patina_label_0'/1 =
-		    fun (%% Line 5
-			 _X_jump_value@2_0) ->
-			%% Line 5
-			_X_jump_value@2_0
-	    in  %% Line 7
-		42
-	    -| ['letrec_goto','no_inline'] )
-      -| [{'function',{'tuple_pattern',0}}] )
 'list_pattern'/1 =
     %% Line 10
     ( fun (_0) ->
@@ -96,6 +83,19 @@ module 'Elixir.Patina.LetElse' ['__info__'/1,
 			(_X_first@1_1, _X_second@2_1)
 	    -| ['letrec_goto','no_inline'] )
       -| [{'function',{'list_pattern',1}}] )
+'tuple_pattern'/0 =
+    %% Line 3
+    ( fun () ->
+	  ( letrec
+		'$patina_label_0'/1 =
+		    fun (%% Line 5
+			 _X_jump_value@2_0) ->
+			%% Line 5
+			_X_jump_value@2_0
+	    in  %% Line 7
+		42
+	    -| ['letrec_goto','no_inline'] )
+      -| [{'function',{'tuple_pattern',0}}] )
 'module_info'/0 =
     ( fun () ->
 	  call 'erlang':'get_module_info'

@@ -3,4 +3,6 @@ extern pkg core;
 #[attr = PreludeImport]
 use core::prelude::*;
 #[attr = ErlModule("shared_module")]
-mod mine { }
+mod mine {
+    fn f() ({ } as ())
+}

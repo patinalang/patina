@@ -10,8 +10,8 @@
 
 -export(['__info__'/1,
          float_to_int/1,
-         int_to_float/1,
          float_to_int_to_term/1,
+         int_to_float/1,
          int_to_float_to_term/1,
          main/0]).
 
@@ -30,10 +30,10 @@
 
 float_to_int(_value@0_0) -> erlang:trunc(_value@0_0).
 
-int_to_float(_value@0_0) -> erlang:float(_value@0_0).
-
 float_to_int_to_term(_value@0_0) ->
     erlang:trunc(_value@0_0).
+
+int_to_float(_value@0_0) -> erlang:float(_value@0_0).
 
 int_to_float_to_term(_value@0_0) ->
     erlang:float(_value@0_0).

@@ -5,6 +5,10 @@ defmodule Enum03Test do
 
   alias Patina.Enum03.VeryVerboseEnumOfThingsToDoWithNumbers, as: Operation
 
+  test "enum modules expose Elixir module info" do
+    assert Operation.__info__(:struct) == nil
+  end
+
   test "unit variants do not emit record definitions" do
     Code.ensure_loaded!(Operation)
 

@@ -8,7 +8,7 @@
 
 -export_record([]).
 
--export(['__info__'/1]).
+-export(['__info__'/1, name/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -22,3 +22,5 @@
                                      [deterministic]));
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
+
+name(_self@0_0) -> _self@0_0.

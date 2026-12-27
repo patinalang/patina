@@ -20,6 +20,12 @@ defmodule NestedFnsTest do
     assert NestedFns.shadowed_blocks() == 30
   end
 
+  test "same-named methods in different inherent impls call their own helpers" do
+    assert NestedFns.inherent_impl_helpers() == {11, 22}
+    assert {:error, :nofile} = Code.ensure_loaded(NestedFns.Shown)
+    assert {:error, :nofile} = Code.ensure_loaded(NestedFns.Strings)
+  end
+
   test "a nested fn can recurse from inside a loop" do
     assert NestedFns.recursive_loop(5) == 8
   end

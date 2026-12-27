@@ -23,21 +23,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-main() -> fizzbuzz_to(100).
-
-is_divisible_by(_lhs@0_0, _rhs@1_0) ->
-    case [] of
-        {'$patina_label_0', _jump_value@2_0} -> _jump_value@2_0;
-        _ ->
-            case _rhs@1_0 =:= 0 of
-                true ->
-                    '$patina_marker':jump('$patina_label_0', false),
-                    [];
-                _ -> {}
-            end,
-            _lhs@0_0 rem _rhs@1_0 =:= 0
-    end.
-
 fizzbuzz(_n@0_0) ->
     case is_divisible_by(_n@0_0, 15) of
         true ->
@@ -158,3 +143,18 @@ fizzbuzz_to(_n@0_0) ->
                 end,
     'fizzbuzz_to$patina_loop_0'(_iter@4_0),
     {}.
+
+is_divisible_by(_lhs@0_0, _rhs@1_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@2_0} -> _jump_value@2_0;
+        _ ->
+            case _rhs@1_0 =:= 0 of
+                true ->
+                    '$patina_marker':jump('$patina_label_0', false),
+                    [];
+                _ -> {}
+            end,
+            _lhs@0_0 rem _rhs@1_0 =:= 0
+    end.
+
+main() -> fizzbuzz_to(100).

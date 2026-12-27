@@ -253,3 +253,40 @@ fn answers_in_blocks()
         } as int);
     (((a as int) * (10 as int) as int) + (b as int) as int)
 } as int)
+
+struct Value<T>(T);
+
+mod shown {
+    impl <T> super::Value<T> where T: super::Show {
+        fn read(self)
+            ->
+                int ({
+            fn helper() -> int ({ (11 as int) } as int)
+            ((helper as fn() -> int {shown::<impl Value<T>>::read::helper})()
+                as int)
+        } as int)
+    }
+}
+
+mod strings {
+    impl super::Value<str> {
+        fn read(self)
+            ->
+                int ({
+            fn helper() -> int ({ (22 as int) } as int)
+            ((helper as
+                    fn() -> int {strings::<impl Value<str>>::read::helper})() as
+                int)
+        } as int)
+    }
+}
+
+fn inherent_impl_helpers()
+    ->
+        (int,
+        int) ({
+    (((((Value as fn(int) -> Value<int> {Value::<int>})((0 as int)) as
+                Value<int>).read() as int),
+        (((Value as fn(str) -> Value<str> {Value::<str>})(("" as str)) as
+                Value<str>).read() as int)) as (int, int))
+} as (int, int))

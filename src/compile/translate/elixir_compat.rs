@@ -1,24 +1,26 @@
+use rustc_data_structures::smallvec::smallvec;
 use rustc_hir::FieldDef;
 use rustc_span::{Span, Symbol, kw, sym};
 
+use super::Function;
 use crate::compile::eaf_builder::EafBuilder;
 use crate::erlang::abstract_format as eaf;
 
 pub(super) fn info_function<'tcx, 'arena>(
     afb: &EafBuilder<'tcx, 'arena>,
     span: Span,
-    struct_fields: Option<&[&FieldDef<'tcx>]>,
-) -> eaf::ModuleForm<'arena> {
-    let clauses = [
+    struct_info: eaf::Expr<'arena>,
+) -> Function<'arena> {
+    let clauses = smallvec![
         info_functions_clause(afb, span),
         info_macros_clause(afb, span),
-        info_struct_clause(afb, span, struct_fields),
+        afb.clause(span, [afb.pat_atom(span, kw::Struct)], None, struct_info),
         info_exports_md5_clause(afb, span),
         info_deprecated_clause(afb, span),
         info_default_clause(afb, span),
     ];
 
-    afb.function(span, sym::__info__, 1, clauses)
+    Function { span, name: sym::__info__, clauses, exported: true, lifted: Vec::new() }
 }
 
 fn info_functions_clause<'tcx, 'arena>(
@@ -72,20 +74,11 @@ fn info_macros_clause<'tcx, 'arena>(
     afb.clause(span, [arg], None, body)
 }
 
-fn info_struct_clause<'tcx, 'arena>(
+pub(super) fn struct_info<'tcx, 'arena>(
     afb: &EafBuilder<'tcx, 'arena>,
     span: Span,
-    struct_fields: Option<&[&FieldDef<'tcx>]>,
-) -> eaf::Clause<'arena> {
-    let fields = match struct_fields {
-        Some(fields) => fields,
-        None => {
-            let body = afb.expr_atom(span, sym::nil);
-            let arg = afb.pat_atom(span, kw::Struct);
-            return afb.clause(span, [arg], None, body);
-        }
-    };
-
+    fields: &[&FieldDef<'tcx>],
+) -> eaf::Expr<'arena> {
     let list_elems = fields.iter().map(|field| {
         // field => $field_name
         let field_key = afb.expr_atom(field.ident.span, sym::field);
@@ -107,9 +100,7 @@ fn info_struct_clause<'tcx, 'arena>(
     });
 
     // (struct) -> [#{field => $field_name, default => nil, required => false}, ...]
-    let body = afb.expr_list(span, list_elems, None);
-    let arg = afb.pat_atom(span, kw::Struct);
-    afb.clause(span, [arg], None, body)
+    afb.expr_list(span, list_elems, None)
 }
 
 fn info_exports_md5_clause<'tcx, 'arena>(
@@ -180,16 +171,22 @@ pub(super) fn struct0_function<'tcx, 'arena>(
     span: Span,
     mod_name: Symbol,
     fields: &[&FieldDef<'tcx>],
-) -> eaf::ModuleForm<'arena> {
+) -> Function<'arena> {
     let base_map = base_struct_map(afb, span, mod_name, fields);
-    let clause0 = afb.clause(span, [], None, base_map);
-    afb.function(span, sym::__struct__, 0, [clause0])
+    let clause = afb.clause(span, [], None, base_map);
+    Function {
+        span,
+        name: sym::__struct__,
+        clauses: smallvec![clause],
+        exported: true,
+        lifted: Vec::new(),
+    }
 }
 
 pub(super) fn struct1_function<'tcx, 'arena>(
     afb: &EafBuilder<'tcx, 'arena>,
     span: Span,
-) -> eaf::ModuleForm<'arena> {
+) -> Function<'arena> {
     // {Key, Value}
     let pair_pat =
         afb.pat_tuple(span, [afb.pat_var(span, sym::Key), afb.pat_var(span, sym::Value)]);
@@ -216,7 +213,13 @@ pub(super) fn struct1_function<'tcx, 'arena>(
     );
 
     let clause = afb.clause(span, [afb.pat_var(span, sym::Fields)], None, reduce_call);
-    afb.function(span, sym::__struct__, 1, [clause])
+    Function {
+        span,
+        name: sym::__struct__,
+        clauses: smallvec![clause],
+        exported: true,
+        lifted: Vec::new(),
+    }
 }
 
 fn base_struct_map<'tcx, 'arena>(

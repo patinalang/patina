@@ -25,8 +25,6 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-red(_) -> <<"red"/utf8>>.
-
 blue(_) -> <<"blue"/utf8>>.
 
 main() ->
@@ -53,3 +51,5 @@ main() ->
                  end),
     io:nl(),
     {}.
+
+red(_) -> <<"red"/utf8>>.

@@ -9,10 +9,10 @@
 -export_record([]).
 
 -export(['__info__'/1,
-         inferred_target/1,
          explicit_target/1,
-         term_into_struct/1,
-         round_trip/0]).
+         inferred_target/1,
+         round_trip/0,
+         term_into_struct/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,18 +27,18 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-inferred_target(_map@0_0) -> maps:keys(_map@0_0).
-
 explicit_target(_xs@0_0) ->
     _len@1_0 = erlang:length(_xs@0_0),
     _len@1_0 * 2.
 
-term_into_struct(_point@0_0) ->
-    {'Elixir.Patina.CastUnchecked.Point', _x@1_0, _y@2_0} =
-        _point@0_0,
-    _x@1_0 + _y@2_0.
+inferred_target(_map@0_0) -> maps:keys(_map@0_0).
 
 round_trip() ->
     term_into_struct({'Elixir.Patina.CastUnchecked.Point',
                       1,
                       2}).
+
+term_into_struct(_point@0_0) ->
+    {'Elixir.Patina.CastUnchecked.Point', _x@1_0, _y@2_0} =
+        _point@0_0,
+    _x@1_0 + _y@2_0.

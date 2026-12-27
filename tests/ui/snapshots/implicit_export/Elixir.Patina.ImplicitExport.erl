@@ -9,10 +9,10 @@
 -export_record([]).
 
 -export(['__info__'/1,
+         'implicit_export::FooTrait::$patina_witness<implicit_export::Foo>'/0,
          'implicit_export::FooTrait::bar'/1,
-         main/0,
          'implicit_export::FooTrait::bar<implicit_export::Foo>'/1,
-         'implicit_export::FooTrait::$patina_witness<implicit_export::Foo>'/0]).
+         main/0]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -27,15 +27,15 @@
 '__info__'(deprecated) -> [];
 '__info__'(Key) -> module_info(Key).
 
-'implicit_export::FooTrait::bar'(_witness_FooTrait@0_0) ->
-    {}.
-
-main() -> 'Elixir.Patina.ImplicitExport.Bar':bar().
-
-'implicit_export::FooTrait::bar<implicit_export::Foo>'(_witness_FooTrait@0_0) ->
-    'Elixir.Patina.ImplicitExport.Foo':priv_foo().
-
 'implicit_export::FooTrait::$patina_witness<implicit_export::Foo>'() ->
     {{fun 'Elixir.Patina.ImplicitExport':'implicit_export::FooTrait::bar<implicit_export::Foo>'/1},
      {},
      {}}.
+
+'implicit_export::FooTrait::bar'(_witness_FooTrait@0_0) ->
+    {}.
+
+'implicit_export::FooTrait::bar<implicit_export::Foo>'(_witness_FooTrait@0_0) ->
+    'Elixir.Patina.ImplicitExport.Foo':priv_foo().
+
+main() -> 'Elixir.Patina.ImplicitExport.Bar':bar().

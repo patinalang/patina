@@ -11,11 +11,11 @@
 
 -export(['__info__'/1,
          classify/1,
+         classify_if_let/1,
+         classify_let_else/1,
          classify_nested/1,
          classify_nested_map/1,
-         classify_if_let/1,
-         unwrap_zero_pair_if_let/1,
-         classify_let_else/1]).
+         unwrap_zero_pair_if_let/1]).
 
 '__info__'(functions) ->
     ordsets:subtract(lists:sort(module_info(exports)),
@@ -56,6 +56,29 @@ classify(_number@0_0) ->
                         _ -> 0
                     end
             end
+    end.
+
+classify_if_let(_number@0_0) ->
+    case _number@0_0 of
+        1 -> 10;
+        3 -> 10;
+        5 -> 10;
+        _ -> 0
+    end.
+
+classify_let_else(_number@0_0) ->
+    case [] of
+        {'$patina_label_0', _jump_value@1_0} -> _jump_value@1_0;
+        _ ->
+            case _number@0_0 of
+                1 -> {};
+                3 -> {};
+                5 -> {};
+                _ ->
+                    '$patina_marker':jump('$patina_label_0', 0),
+                    []
+            end,
+            10
     end.
 
 classify_nested(_pair@0_0) ->
@@ -100,32 +123,9 @@ classify_nested_map(_map@0_0) ->
             end
     end.
 
-classify_if_let(_number@0_0) ->
-    case _number@0_0 of
-        1 -> 10;
-        3 -> 10;
-        5 -> 10;
-        _ -> 0
-    end.
-
 unwrap_zero_pair_if_let(_pair@0_0) ->
     case _pair@0_0 of
         {0, _value@1_0} -> _value@1_0;
         {_value@1_0, 0} -> _value@1_0;
         _ -> -1
-    end.
-
-classify_let_else(_number@0_0) ->
-    case [] of
-        {'$patina_label_0', _jump_value@1_0} -> _jump_value@1_0;
-        _ ->
-            case _number@0_0 of
-                1 -> {};
-                3 -> {};
-                5 -> {};
-                _ ->
-                    '$patina_marker':jump('$patina_label_0', 0),
-                    []
-            end,
-            10
     end.
